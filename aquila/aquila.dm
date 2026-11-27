@@ -3365,6 +3365,13 @@
 #include "code\modules\test_chamber\kits\pr_719_reaktor_fuzyjny.dm"
 // HFR: koniec
 
+// Wybrane pomysły, etap A: słuch, magazynki sklejone taśmą, trwałe medale
+#include "code\modules\mob\living\carbon\hearing_loss.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_hearing_loss.dm"
+#endif
+// Wybrane pomysły, etap A: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
