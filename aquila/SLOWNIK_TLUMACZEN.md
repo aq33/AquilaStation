@@ -4825,3 +4825,8 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | alien capsule | obca kapsuła | ż; nowe |
 | alien sampler | obcy próbnik | m; nowe |
 | alien gift | obcy dar | m; nowe |
+| obedient xenomorph (leashed) | posłuszny ksenomorf | m; nowe (ksenomorf na smyczy, cmss13-devs/cmss13#11199) |
+| feral xenomorph | zdziczały ksenomorf | m; nowe |
+| embryo incubator | inkubator zarodków | m; nowe (maszyna nauki) |
+| xenomorph control headphones | słuchawki sterujące ksenomorfem | mn; nowe |
+| control headset (on the xenomorph) | słuchawka kontrolna | ż; nowe |
