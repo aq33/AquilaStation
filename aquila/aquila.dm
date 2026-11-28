@@ -3367,8 +3367,10 @@
 
 // Wybrane pomysły, etap A: słuch, magazynki sklejone taśmą, trwałe medale
 #include "code\modules\mob\living\carbon\hearing_loss.dm"
+#include "code\modules\projectiles\boxes_magazines\taped_magazines.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_hearing_loss.dm"
+#include "code\modules\unit_tests\aquila_taped_magazines.dm"
 #endif
 // Wybrane pomysły, etap A: koniec
 

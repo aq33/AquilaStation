@@ -35756,5 +35756,14 @@
 "<span class='warning'>Nie wystartowały: [jointext(skipped, \", \")].</span>": "<span class='warning'>Did not start: [jointext(skipped, \", \")].</span>",
 "Spam na faksie": "Fax Spam",
 "Odpalić teraz wszystkie eventy etapu na całym okręcie? Część z nich daje role antagonistów albo stwory, a wpływa na wszystkich graczy w rundzie.": "Fire all events of this stage on the whole ship now? Some of them give antagonist roles or creatures and affect every player in the round.",
-"<span class='notice'>Eventów nie odpalono, zostały tylko narzędzia.</span>": "<span class='notice'>No events were fired, only the tools are left.</span>"
+"<span class='notice'>Eventów nie odpalono, zostały tylko narzędzia.</span>": "<span class='notice'>No events were fired, only the tools are left.</span>",
+"<span class='warning'>[src] jest już sklejony z drugim magazynkiem.</span>": "<span class='warning'>[src] is already taped to another magazine.</span>",
+"<span class='warning'>Żeby skleić parę, trzymaj w drugiej ręce drugi taki sam magazynek.</span>": "<span class='warning'>To tape a pair, hold an identical magazine in your other hand.</span>",
+"<span class='notice'>Zaczynasz sklejać [src] taśmą z drugim magazynkiem.</span>": "<span class='notice'>You start taping [src] to the other magazine.</span>",
+"<span class='notice'>Sklejasz [src] taśmą z drugim magazynkiem. Wyjęcie pustego z broni od razu włoży drugi.</span>": "<span class='notice'>You tape [src] to the other magazine. Ejecting the empty one from a gun will load the other right away.</span>",
+"<span class='notice'>Zrywasz taśmę i rozdzielasz magazynki.</span>": "<span class='notice'>You rip off the tape and separate the magazines.</span>",
+"<span class='notice'>Sklejony taśmą z drugim magazynkiem (naboje: [aq_taped_mag.ammo_count(FALSE)]). Alt+klik rozkleja parę.</span>": "<span class='notice'>Taped to another magazine (rounds: [aq_taped_mag.ammo_count(FALSE)]). Alt-click to separate the pair.</span>",
+"<span class='notice'>Taśmą klejącą można go skleić z drugim takim samym magazynkiem trzymanym w drugiej ręce.</span>": "<span class='notice'>Sticky tape can join it to an identical magazine held in your other hand.</span>",
+"<span class='notice'>Odwracasz sklejoną parę i wkładasz drugi magazynek do [src].</span>": "<span class='notice'>You flip the taped pair and load the other magazine into [src].</span>",
+"<span class='notice'>Do magazynka jest przyklejony drugi (naboje: [magazine.aq_taped_mag.ammo_count(FALSE)]).</span>": "<span class='notice'>Another magazine is taped to the loaded one (rounds: [magazine.aq_taped_mag.ammo_count(FALSE)]).</span>"
 }
