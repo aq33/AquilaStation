@@ -4812,3 +4812,6 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | bot elevator | winda dla botów | ż; istniejące |
 | survey scanner | skaner pomiarowy | m; nowe (planety, shiptest-ss13/Shiptest#2103) |
 | survey point | punkt pomiarowy | m; nowe |
+| post-traumatic stress | stres pourazowy | m; nowe (licznik traumy psychicznej, analizator zdrowia) |
+| therapy session | rozmowa terapeutyczna | ż; nowe (teczka terapeuty) |
+| therapist's folder | teczka terapeuty | ż; nowe |
