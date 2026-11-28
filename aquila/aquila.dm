@@ -3377,6 +3377,12 @@
 #include "code\modules\test_chamber\kits\pr_wybrane_trauma.dm"
 // TRAUMA PSYCHICZNA: koniec
 
+// SAPERZY SYNDYKATU (antagonista midround, utrzymanie strefy)
+#include "code\modules\antagonists\sapper\sapper.dm"
+#include "code\modules\events\sappers.dm"
+#include "code\modules\unit_tests\aquila_sappers.dm"
+#include "code\modules\test_chamber\kits\pr_wybrane_saperzy.dm"
+#include "code\modules\tracy\tracy.dm"
+// SAPERZY: koniec
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
-#include "code\modules\tracy\tracy.dm"
