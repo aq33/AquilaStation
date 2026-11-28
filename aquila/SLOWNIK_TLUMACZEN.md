@@ -4810,3 +4810,8 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | vibing scanners | skanery wajbu | m mn.; nowe |
 | task module (Secbuddy) | moduł zadań | m; nowe |
 | bot elevator | winda dla botów | ż; istniejące |
+| Syndicate sapper | saper Syndykatu | m; nowe (antagonista midround) |
+| sapper leader | dowódca saperów | m; nowe |
+| sapper zone | strefa saperów | ż; nowe |
+| zone marker | znacznik strefy | m; nowe |
+| Syndicate foothold | przyczółek Syndykatu | m; nowe |
