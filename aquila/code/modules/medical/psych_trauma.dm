@@ -1,4 +1,4 @@
-// AQUILA - trauma psychiczna. Pomysł z tgstation/tgstation#54203 i #48403 (oba odrzucone), kod własny i prostszy:
+// AQUILA - trauma psychiczna. Pomysł z tgstation/tgstation#54203 i tgstation/tgstation#48403 (oba odrzucone), kod własny i prostszy:
 // bez nowych zaburzeń. Postać zbiera licznik traumy po reanimacji, wejściu w stan krytyczny, utracie kończyny
 // i silnym porażeniu prądem. Licznik powoli spada sam, szybciej przy dobrym nastroju i po psykodynie.
 // Po progu postać dostaje losowy łagodny uraz mózgu z puli „psychicznych” (lekarstwa na urazy mózgu go leczą),
@@ -95,15 +95,22 @@ GLOBAL_LIST_INIT(aq_psych_trauma_pool, list(
 	aq_psych_in_crit = TRUE
 	aq_add_psych_trauma(AQ_PSYCH_TRAUMA_CRIT)
 
-/// Opis do analizatora zdrowia
-/mob/living/carbon/human/proc/aq_psych_trauma_desc()
+/// Poziom stresu pourazowego dla analizatora zdrowia: 0 brak, 1 lekki, 2 wyraźny, 3 poważny
+/mob/living/carbon/human/proc/aq_psych_trauma_level()
 	switch(aq_psych_trauma)
 		if(70 to INFINITY)
-			return "poważny"
+			return 3
 		if(40 to 70)
-			return "wyraźny"
+			return 2
 		if(10 to 40)
-			return "lekki"
+			return 1
+	return 0
+
+/// Nazwa poziomu do okna analizatora zdrowia
+/mob/living/carbon/human/proc/aq_psych_trauma_desc()
+	var/level = aq_psych_trauma_level()
+	if(level)
+		return list("Lekki stres pourazowy", "Wyraźny stres pourazowy", "Poważny stres pourazowy")[level]
 
 /mob/living/carbon/human/Life()
 	. = ..()
@@ -115,7 +122,7 @@ GLOBAL_LIST_INIT(aq_psych_trauma_pool, list(
 /mob/living/carbon/human/revive(full_heal = FALSE, admin_revive = FALSE)
 	var/was_dead = stat == DEAD
 	. = ..()
-	if(. && was_dead && !admin_revive)
+	if(was_dead && stat != DEAD && !admin_revive) // human/revive() w core nie zwraca wyniku
 		aq_psych_in_crit = health <= crit_threshold // ożywienie w krytycznym stanie liczy się już jako reanimacja
 		aq_add_psych_trauma(AQ_PSYCH_TRAUMA_REVIVE)
 
@@ -138,9 +145,13 @@ GLOBAL_LIST_INIT(aq_psych_trauma_pool, list(
 
 /mob/living/carbon/human/get_wound_scan_lines()
 	. = ..()
-	var/level = aq_psych_trauma_desc()
-	if(level)
-		. += "<span class='alert'>Wykryto [level] stres pourazowy. Zalecana rozmowa terapeutyczna z lekarzem.</span>"
+	switch(aq_psych_trauma_level())
+		if(1)
+			. += "<span class='alert'>Wykryto lekki stres pourazowy. Zalecana rozmowa terapeutyczna z lekarzem.</span>"
+		if(2)
+			. += "<span class='alert'>Wykryto wyraźny stres pourazowy. Zalecana rozmowa terapeutyczna z lekarzem.</span>"
+		if(3)
+			. += "<span class='alert'>Wykryto poważny stres pourazowy. Zalecana rozmowa terapeutyczna z lekarzem.</span>"
 
 // --- Rozmowa terapeutyczna ---
 
@@ -187,7 +198,9 @@ GLOBAL_LIST_INIT(aq_psych_trauma_pool, list(
 	if(trauma && prob(AQ_PSYCH_THERAPY_CURE_CHANCE))
 		qdel(trauma)
 		cured = TRUE
-	to_chat(user, "<span class='notice'>Kończysz rozmowę z [patient].[cured ? " Pacjentowi wyraźnie ulżyło." : ""]</span>")
+	to_chat(user, "<span class='notice'>Kończysz rozmowę z [patient].</span>")
+	if(cured)
+		to_chat(user, "<span class='notice'>Pacjentowi wyraźnie ulżyło.</span>")
 	to_chat(patient, "<span class='notice'>Rozmowa z [user] pomaga ci uporządkować myśli.</span>")
 	return TRUE
 

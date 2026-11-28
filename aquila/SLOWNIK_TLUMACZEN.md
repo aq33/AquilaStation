@@ -4810,3 +4810,6 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | vibing scanners | skanery wajbu | m mn.; nowe |
 | task module (Secbuddy) | moduł zadań | m; nowe |
 | bot elevator | winda dla botów | ż; istniejące |
+| post-traumatic stress | stres pourazowy | m; nowe (licznik traumy psychicznej, analizator zdrowia) |
+| therapy session | rozmowa terapeutyczna | ż; nowe (teczka terapeuty) |
+| therapist's folder | teczka terapeuty | ż; nowe |

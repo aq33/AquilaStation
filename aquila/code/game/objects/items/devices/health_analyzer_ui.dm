@@ -186,7 +186,7 @@
 	var/mob/living/carbon/human/stressed = target
 	var/stress_level = istype(stressed) && stressed.aq_psych_trauma_desc() // medical/psych_trauma.dm
 	if(stress_level)
-		body += list(aq_injury("Stres pourazowy: [stress_level]", "Rozmowa terapeutyczna z lekarzem, psykodyna, dobry nastrój", null, 1))
+		body += list(aq_injury(stress_level, "Rozmowa terapeutyczna z lekarzem, psykodyna, dobry nastrój", null, 1))
 	for(var/datum/disease/disease as anything in target.diseases)
 		if(disease.visibility_flags & HIDDEN_SCANNER)
 			continue

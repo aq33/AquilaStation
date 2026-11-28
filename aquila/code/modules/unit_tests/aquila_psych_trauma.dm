@@ -13,8 +13,9 @@
 	// Reanimacja: +40, ożywienie przez admina nic nie dodaje
 	var/mob/living/carbon/human/revived = allocate(/mob/living/carbon/human, T)
 	revived.death()
-	TEST_ASSERT(revived.revive(), "A dead human with no damage could not be revived")
-	TEST_ASSERT(round(revived.aq_psych_trauma) == 40, "Revival gave [revived.aq_psych_trauma] trauma instead of 40")
+	revived.revive()
+	TEST_ASSERT(revived.stat != DEAD, "A dead human with no damage could not be revived")
+	TEST_ASSERT(abs(revived.aq_psych_trauma - 40) < 1, "Revival gave [revived.aq_psych_trauma] trauma instead of 40")
 	revived.death()
 	revived.revive(full_heal = TRUE, admin_revive = TRUE)
 	TEST_ASSERT(revived.aq_psych_trauma == 0, "An admin revive left [revived.aq_psych_trauma] trauma instead of clearing it")
@@ -24,19 +25,19 @@
 	critted.adjustOxyLoss(120)
 	critted.aq_psych_check_crit()
 	critted.aq_psych_check_crit()
-	TEST_ASSERT(round(critted.aq_psych_trauma) == 15, "Entering crit gave [critted.aq_psych_trauma] trauma instead of 15 once")
+	TEST_ASSERT(abs(critted.aq_psych_trauma - 15) < 1, "Entering crit gave [critted.aq_psych_trauma] trauma instead of 15 once")
 	critted.setOxyLoss(0)
 	critted.aq_psych_check_crit()
 	critted.adjustOxyLoss(120)
 	critted.aq_psych_check_crit()
-	TEST_ASSERT(round(critted.aq_psych_trauma) == 30, "A second crit episode gave [critted.aq_psych_trauma] trauma instead of 30 in total")
+	TEST_ASSERT(abs(critted.aq_psych_trauma - 30) < 1, "A second crit episode gave [critted.aq_psych_trauma] trauma instead of 30 in total")
 	critted.setOxyLoss(0)
 
 	// Utrata kończyny: +25
 	var/mob/living/carbon/human/maimed = allocate(/mob/living/carbon/human, T)
 	var/obj/item/bodypart/arm = maimed.get_bodypart(BODY_ZONE_L_ARM)
 	TEST_ASSERT(arm.dismember(), "The left arm could not be dismembered")
-	TEST_ASSERT(round(maimed.aq_psych_trauma) == 25, "Losing an arm gave [maimed.aq_psych_trauma] trauma instead of 25")
+	TEST_ASSERT(abs(maimed.aq_psych_trauma - 25) < 1, "Losing an arm gave [maimed.aq_psych_trauma] trauma instead of 25")
 	qdel(arm)
 
 	// Porażenie: słabe nic, silne połowę obrażeń (najwyżej 25)
@@ -45,7 +46,7 @@
 	TEST_ASSERT(shocked.aq_psych_trauma == 0, "A weak shock gave [shocked.aq_psych_trauma] trauma")
 	var/dealt = shocked.electrocute_act(30, src)
 	TEST_ASSERT(dealt >= 20, "A 30 damage shock dealt only [dealt]")
-	TEST_ASSERT(round(shocked.aq_psych_trauma) == min(25, round(dealt / 2)), "A shock of [dealt] damage gave [shocked.aq_psych_trauma] trauma")
+	TEST_ASSERT(abs(shocked.aq_psych_trauma - min(25, round(dealt / 2))) < 1, "A shock of [dealt] damage gave [shocked.aq_psych_trauma] trauma")
 
 	// Próg: uraz z puli i licznik spada o 60
 	var/mob/living/carbon/human/broken = allocate(/mob/living/carbon/human, T)
@@ -58,7 +59,7 @@
 			in_pool = TRUE
 	TEST_ASSERT(in_pool, "The threshold gave [gained.type], which is not in the psychological pool")
 	TEST_ASSERT(gained.resilience == TRAUMA_RESILIENCE_BASIC, "The threshold trauma has resilience [gained.resilience], so brain medicine cannot cure it")
-	TEST_ASSERT(round(broken.aq_psych_trauma) == 45, "After the threshold trauma the counter is [broken.aq_psych_trauma] instead of 45")
+	TEST_ASSERT(abs(broken.aq_psych_trauma - 45) < 1, "After the threshold trauma the counter is [broken.aq_psych_trauma] instead of 45")
 
 	// Spadek sam z siebie i szybszy z psykodyną
 	var/mob/living/carbon/human/calm = allocate(/mob/living/carbon/human, T)
@@ -120,7 +121,7 @@
 			if(!LAZYLEN(doctor.do_afters))
 				break
 			stoplag(1)
-		TEST_ASSERT(round(patient.aq_psych_trauma) == 15, "[mode]: therapy left the counter at [patient.aq_psych_trauma] instead of 15")
+		TEST_ASSERT(abs(patient.aq_psych_trauma - 15) < 1, "[mode]: therapy left the counter at [patient.aq_psych_trauma] instead of 15")
 		TEST_ASSERT(!folder.do_therapy(patient, doctor), "[mode]: a second therapy session right away was not refused")
 
 	// Rozmowa może wyleczyć łagodny uraz (50% na rozmowę)

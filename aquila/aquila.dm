@@ -3365,7 +3365,7 @@
 #include "code\modules\test_chamber\kits\pr_719_reaktor_fuzyjny.dm"
 // HFR: koniec
 
-// TRAUMA PSYCHICZNA (pomysł z tgstation/tgstation#54203 i #48403)
+// TRAUMA PSYCHICZNA (pomysł z tgstation/tgstation#54203 i tgstation/tgstation#48403)
 #include "code\modules\medical\psych_trauma.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_psych_trauma.dm"
