@@ -202,6 +202,9 @@
 	collector.aquila_persistence_ckey = "cardcollector"
 	collector.aquila_persistence_slot = 2
 
+	TEST_ASSERT_EQUAL(length(GLOB.aquila_cards_by_rarity["Rzadka"]), 8, "Rarity index must contain 8 Rare cards")
+	TEST_ASSERT_EQUAL(length(GLOB.aquila_cards_by_rarity["Legendarna"]), 2, "Rarity index must contain 2 Legendary cards")
+
 	var/obj/item/aquila_card_pack/pack = new(floor_a)
 	var/list/opened = pack.open_pack(collector, floor_a)
 	TEST_ASSERT_EQUAL(length(opened), 3, "Booster pack should dispense 3 cards")

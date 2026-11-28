@@ -13,11 +13,11 @@ GLOBAL_VAR_INIT(aquila_cards_table_ready, FALSE)
 /// Strażnik antyduplikacji: najwyżej 1 wydanie trwałego klasera na parę (ckey:slot) w danej rundzie.
 GLOBAL_LIST_EMPTY(aquila_card_binders_issued)
 GLOBAL_LIST_INIT(aquila_trading_card_catalog, aquila_init_trading_card_catalog())
-GLOBAL_LIST_EMPTY(aquila_cards_by_rarity)
+GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 
-/// Buduje katalog 24 kolekcjonerskich kart z uniwersum Aquila NSV i indeksuje je po rzadkości.
-/proc/aquila_init_trading_card_catalog()
-	var/list/defs = list(
+/// Zwraca surowe definicje 24 kolekcjonerskich kart z uniwersum Aquila NSV.
+/proc/aquila_trading_card_defs()
+	return list(
 		// 10 Pospolitych
 		list("aquila_corvette", "Okręt Klasy Aquila", "Flota Aquila", "Pospolita", 4, 6, "#64b5f6", "Niezniszczalny wół roboczy pogranicza."),
 		list("munitions_shell", "Łuska Kalibru Morskiego", "Flota Aquila", "Pospolita", 5, 3, "#90a4ae", "Najpierw strzelaj, potem pytaj o IFF."),
@@ -51,29 +51,34 @@ GLOBAL_LIST_EMPTY(aquila_cards_by_rarity)
 		list("void_leviathan", "Lewiatan Głębin", "Relikty Kosmosu", "Legendarna", 11, 12, "#7e57c2", "Nikt, kto zobaczył jego cień pod wodą, nie wrócił bez blizny."),
 	)
 
+/// Buduje słownik katalogu kart indeksowany po ID karty.
+/proc/aquila_init_trading_card_catalog()
 	var/list/catalog = list()
+	for(var/list/row as anything in aquila_trading_card_defs())
+		var/cid = row[1]
+		catalog[cid] = list(
+			"id" = cid,
+			"title" = row[2],
+			"series" = row[3],
+			"rarity" = row[4],
+			"atk" = row[5],
+			"def" = row[6],
+			"color" = row[7],
+			"flavor" = row[8],
+		)
+	return catalog
+
+/// Buduje niezależny indeks kart pogrupowany po rzadkości na potrzeby booster packów.
+/proc/aquila_init_cards_by_rarity()
 	var/list/by_rarity = list(
 		"Pospolita" = list(),
 		"Rzadka" = list(),
 		"Epicka" = list(),
 		"Legendarna" = list(),
 	)
-	for(var/list/row as anything in defs)
-		var/cid = row[1]
-		var/rarity = row[4]
-		catalog[cid] = list(
-			"id" = cid,
-			"title" = row[2],
-			"series" = row[3],
-			"rarity" = rarity,
-			"atk" = row[5],
-			"def" = row[6],
-			"color" = row[7],
-			"flavor" = row[8],
-		)
-		by_rarity[rarity] += cid
-	GLOB.aquila_cards_by_rarity = by_rarity
-	return catalog
+	for(var/list/row as anything in aquila_trading_card_defs())
+		by_rarity[row[4]] += row[1]
+	return by_rarity
 
 // --- Warstwa zapisu SQL (SS13_character_cards) + JSON fallback ---
 
