@@ -3044,6 +3044,7 @@
 #include "code\modules\unit_tests\aquila_persistence_core.dm"
 #include "code\modules\unit_tests\aquila_persistence_phase1.dm"
 #include "code\modules\unit_tests\aquila_persistence_phase2.dm"
+#include "code\modules\unit_tests\aquila_persistence_phase3.dm"
 #include "code\modules\unit_tests\aquila_ship_structure.dm"
 #include "code\modules\unit_tests\aquila_shipbreaking.dm"
 #include "code\modules\unit_tests\aquila_restaurant.dm"
@@ -3380,6 +3381,11 @@
 #include "code\modules\persistence\notices_persistence.dm"
 #include "code\modules\persistence\paintings_persistence.dm"
 #include "code\modules\persistence\secret_satchels.dm"
+
+// AQUILA PERSISTENCE: Faza 3 (#16 szafki/smartfridge/okazy, #12 butelki na morzu, #25 karty kolekcjonerskie)
+#include "code\modules\persistence\storage_persistence.dm"
+#include "code\modules\persistence\message_bottles.dm"
+#include "code\modules\persistence\trading_cards.dm"
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
