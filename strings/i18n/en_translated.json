@@ -35765,5 +35765,16 @@
 "<span class='notice'>Sklejony taśmą z drugim magazynkiem (naboje: [aq_taped_mag.ammo_count(FALSE)]). Alt+klik rozkleja parę.</span>": "<span class='notice'>Taped to another magazine (rounds: [aq_taped_mag.ammo_count(FALSE)]). Alt-click to separate the pair.</span>",
 "<span class='notice'>Taśmą klejącą można go skleić z drugim takim samym magazynkiem trzymanym w drugiej ręce.</span>": "<span class='notice'>Sticky tape can join it to an identical magazine held in your other hand.</span>",
 "<span class='notice'>Odwracasz sklejoną parę i wkładasz drugi magazynek do [src].</span>": "<span class='notice'>You flip the taped pair and load the other magazine into [src].</span>",
-"<span class='notice'>Do magazynka jest przyklejony drugi (naboje: [magazine.aq_taped_mag.ammo_count(FALSE)]).</span>": "<span class='notice'>Another magazine is taped to the loaded one (rounds: [magazine.aq_taped_mag.ammo_count(FALSE)]).</span>"
+"<span class='notice'>Do magazynka jest przyklejony drugi (naboje: [magazine.aq_taped_mag.ammo_count(FALSE)]).</span>": "<span class='notice'>Another magazine is taped to the loaded one (rounds: [magazine.aq_taped_mag.ammo_count(FALSE)]).</span>",
+"<br>Napis głosi: [entry[\"reason\"]] - [entry[\"commender\"]] ([entry[\"date\"]])": "<br>The inscription reads: [entry[\"reason\"]] - [entry[\"commender\"]] ([entry[\"date\"]])",
+"osobista kasetka z medalami": "personal medal box",
+"Kasetka z medalami nadanymi w poprzednich rejsach.": "A box with medals awarded on previous voyages.",
+"Usuwa medal zapisany między rundami (kasetka z medalami przy wejściu do gry).": "Removes a medal saved between rounds (the medal box given on joining the game).",
+"Ckey gracza": "Player ckey",
+"Zapisane medale": "Saved medals",
+"<span class='notice'>[target_ckey] nie ma zapisanych medali.</span>": "<span class='notice'>[target_ckey] has no saved medals.</span>",
+"[i]. [entry[\"character\"]]: [entry[\"name\"]] ([entry[\"date\"]], runda [entry[\"round\"]]) - [entry[\"reason\"]]": "[i]. [entry[\"character\"]]: [entry[\"name\"]] ([entry[\"date\"]], round [entry[\"round\"]]) - [entry[\"reason\"]]",
+"Który medal odebrać?": "Which medal to revoke?",
+"<span class='warning'>Ten medal zniknął już z pliku.</span>": "<span class='warning'>This medal is already gone from the file.</span>",
+"[key_name_admin(usr)] odbiera zapisany medal [target_ckey]: [chosen[\"character\"]], [chosen[\"name\"]].": "[key_name_admin(usr)] revokes a saved medal of [target_ckey]: [chosen[\"character\"]], [chosen[\"name\"]]."
 }
