@@ -76,7 +76,7 @@
 /obj/machinery/door/airlock/external{
 	name = "Śluza"
 	},
-/turf/open/floor/mineral/plastitanium/red,
+/turf/open/floor/mineral/plastitanium,
 /area/shuttle/sabre/arrival)
 "ap" = (
 /obj/machinery/door/airlock/external{
@@ -85,9 +85,6 @@
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/sabre/arrival)
 "aq" = (
-/turf/open/floor/mineral/plastitanium,
-/area/shuttle/sabre/arrival)
-"ar" = (
 /obj/machinery/light{
 	dir = 8
 	},
@@ -95,41 +92,41 @@
 /obj/item/reagent_containers/food/drinks/bottle/sake,
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/sabre/arrival)
-"as" = (
+"ar" = (
 /obj/structure/table/wood,
 /obj/item/storage/firstaid/regular,
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/sabre/arrival)
-"at" = (
+"as" = (
 /obj/machinery/suit_storage_unit/standard_unit,
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/sabre/arrival)
-"au" = (
+"at" = (
 /obj/structure/chair/fancy/shuttle{
 	dir = 2
 	},
 /obj/effect/landmark/antag_arrival_crew,
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/sabre/arrival)
-"av" = (
+"au" = (
 /obj/machinery/computer/ship/dradis/console{
 	dir = 1
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/sabre/arrival)
-"aw" = (
+"av" = (
 /obj/machinery/computer/ship/helm/console/dropship/sabre/arrival{
 	dir = 1
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/sabre/arrival)
-"ax" = (
+"aw" = (
 /obj/machinery/computer/ship/tactical/console{
 	dir = 1
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/sabre/arrival)
-"ay" = (
+"ax" = (
 /obj/effect/spawner/structure/window/plastitanium,
 /turf/open/floor/plating,
 /area/shuttle/sabre/arrival)
@@ -158,7 +155,7 @@ ab
 ab
 aj
 am
-ar
+aq
 ab
 ab
 aa
@@ -173,7 +170,7 @@ ab
 af
 ak
 ah
-as
+ar
 ab
 ab
 ab
@@ -206,8 +203,8 @@ ah
 ah
 ah
 ah
-av
-ay
+au
+ax
 "}
 (6,1,1) = {"
 aa
@@ -220,9 +217,9 @@ ah
 an
 ah
 ah
-au
-aw
-ay
+at
+av
+ax
 "}
 (7,1,1) = {"
 aa
@@ -236,8 +233,8 @@ ah
 ah
 ah
 ah
+aw
 ax
-ay
 "}
 (8,1,1) = {"
 ab
@@ -262,8 +259,8 @@ ae
 ab
 af
 al
-ao
-at
+ah
+as
 ab
 ab
 ab
@@ -277,7 +274,7 @@ ae
 ab
 ab
 ab
-ap
+ao
 ab
 ab
 ab
@@ -292,7 +289,7 @@ aa
 aa
 ab
 ab
-aq
+ap
 ab
 ab
 aa
