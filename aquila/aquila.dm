@@ -3387,6 +3387,14 @@
 #include "code\modules\persistence\message_bottles.dm"
 #include "code\modules\persistence\trading_cards.dm"
 
+// AQUILA PERSISTENCE: Faza 4 (#45 Syndimatic — globalny in-game Instagram)
+#include "code\modules\persistence\syndimatic_media.dm"
+#include "code\modules\persistence\syndimatic_db.dm"
+#include "code\modules\persistence\syndimatic_program.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_persistence_phase4.dm"
+#endif
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
