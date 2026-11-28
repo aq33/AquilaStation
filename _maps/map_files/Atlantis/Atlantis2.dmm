@@ -24539,6 +24539,25 @@
 /turf/open/floor/monotile/light,
 /area/medical/medbay/central)
 
+"paj" = (
+/obj/machinery/cargoshop_terminal,
+/obj/effect/turf_decal/stripes/line,
+/turf/open/floor/plasteel/techmaint,
+/area/quartermaster/storage)
+"fEu" = (
+/obj/machinery/personal_atm,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/neutral{
+	dir = 4
+	},
+/turf/open/floor/plasteel/grid/steel,
+/area/hallway/nsv/deck1/hallway)
+"vGK" = (
+/obj/machinery/centcom_vault,
+/turf/open/floor/plasteel/grid/steel,
+/area/hallway/nsv/deck1/hallway)
 (1,1,1) = {"
 rYi
 rYi
@@ -54733,7 +54752,7 @@ pIC
 efL
 kYE
 pIC
-wcA
+fEu
 mIa
 hwr
 hmO
@@ -56544,7 +56563,7 @@ eyM
 efH
 ydr
 aAU
-qwL
+paj
 gtX
 gtX
 gtX
@@ -64240,7 +64259,7 @@ rsN
 aRb
 pIC
 oFh
-azr
+vGK
 azr
 cEc
 wxq

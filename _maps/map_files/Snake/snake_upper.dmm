@@ -10310,6 +10310,18 @@
 /turf/open/floor/plasteel/white,
 /area/science/xenobiology)
 
+"tW" = (
+/obj/machinery/cargoshop_terminal,
+/turf/open/floor/plasteel,
+/area/quartermaster/storage)
+"VF" = (
+/obj/machinery/personal_atm,
+/turf/open/floor/plating,
+/area/crew_quarters/fitness/recreation)
+"HF" = (
+/obj/machinery/centcom_vault,
+/turf/open/floor/carpet/red,
+/area/crew_quarters/theatre)
 (1,1,1) = {"
 zQ
 zQ
@@ -36389,7 +36401,7 @@ aT
 dO
 fa
 eT
-dL
+VF
 UK
 Yb
 PF
@@ -51055,7 +51067,7 @@ cT
 dE
 cT
 dy
-cR
+HF
 Hl
 zQ
 zQ
@@ -57978,7 +57990,7 @@ lc
 lc
 Ei
 LR
-DU
+tW
 jn
 jk
 ji

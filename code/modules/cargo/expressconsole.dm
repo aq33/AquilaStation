@@ -155,7 +155,7 @@
 		if("printBeacon")
 			var/datum/bank_account/D = SSeconomy.get_dep_account(account_type)
 			if(D)
-				if(D.adjust_money(-BEACON_COST))
+				if(aquila_centcom_collect(D, BEACON_COST, "Druk nadajnika kapsuły zaopatrzeniowej")) // AQ EDIT - zamkniety obieg
 					cooldown = 10//a ~ten second cooldown for printing beacons to prevent spam
 					var/obj/item/supplypod_beacon/C = new /obj/item/supplypod_beacon(drop_location())
 					C.link_console(src, usr)//rather than in beacon's Initialize(), we can assign the computer to the beacon by reusing this proc)
@@ -211,7 +211,7 @@
 					if (SO.pack.get_cost() <= points_to_check && LZ)//we need to call the cost check again because of the CHECK_TICK call
 						new /obj/effect/pod_landingzone(LZ, podType, SO)
 						COOLDOWN_START(src, order_cooldown, ORDER_COOLDOWN)
-						D.adjust_money(-SO.pack.get_cost())
+						aquila_centcom_collect(D, SO.pack.get_cost(), "Zamówienie ekspresowe #[SO.id]") // AQ EDIT - zamkniety obieg
 						. = TRUE
 						update_icon()
 			else
@@ -223,7 +223,7 @@
 						LAZYADD(empty_turfs, T)
 						CHECK_TICK
 					if(empty_turfs && empty_turfs.len)
-						D.adjust_money(-(SO.pack.get_cost() * (0.72*MAX_EMAG_ROCKETS)))
+						aquila_centcom_collect(D, SO.pack.get_cost() * (0.72*MAX_EMAG_ROCKETS), "Ekspresowy zrzut hurtowy #[SO.id]") // AQ EDIT - zamkniety obieg
 
 						SO.generateRequisition(get_turf(src))
 						for(var/i in 1 to MAX_EMAG_ROCKETS)

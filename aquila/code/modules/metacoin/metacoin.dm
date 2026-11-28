@@ -8,6 +8,8 @@ GLOBAL_LIST_EMPTY(endround_claimed_bank_accounts)
 	var/datum/bank_account/account = find_bank_account_by_id(account_id)
 	if(istype(account, /datum/bank_account/department))
 		return null
+	if(account && !account.owner_ckey && ckey)
+		account.owner_ckey = ckey
 	return account
 
 /// Rezerwuje konto dla gracza na koniec rundy. Każde konto liczy się tylko jednemu graczowi (np. klon z tym samym kontem).
@@ -48,7 +50,7 @@ GLOBAL_LIST_EMPTY(endround_claimed_bank_accounts)
 	var/coeff = CONFIG_GET(number/bank_balance_metacoin_conversion_coefficient)
 	if(!coeff)
 		coeff = 0
-	inc_metabalance(FLOOR(banking_details.account_balance * coeff, 1), reason="Saldo konta bankowego przeliczono na [CONFIG_GET(string/metacurrency_name)].")
+	inc_metabalance(FLOOR(banking_details.total_credits() * coeff, 1), reason="Saldo konta bankowego przeliczono na [CONFIG_GET(string/metacurrency_name)].")
 	if(banking_details.welfare)
 		inc_metabalance(2 * PAYCHECK_WELFARE, reason="Premia socjalna za przeliczenie salda konta bankowego.")
 

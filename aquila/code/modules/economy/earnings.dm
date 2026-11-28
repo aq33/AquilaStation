@@ -39,7 +39,7 @@ GLOBAL_VAR_INIT(economy_leaderboard_loaded, FALSE)
 		"ckey" = ckey,
 		"name" = account.account_holder,
 		"job" = player_mind.assigned_role || account.account_job?.title || "",
-		"balance" = round(account.account_balance),
+		"balance" = round(account.total_credits()),
 		"counted" = counted,
 		"alive" = body.stat != DEAD,
 	))

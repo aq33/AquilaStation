@@ -54,6 +54,9 @@
 /obj/item/card/id
 	alt_click_loot = FALSE
 
+/obj/item/cardpay_terminal
+	alt_click_loot = FALSE
+
 /obj/item/circuitboard/machine/dish_drive
 	alt_click_loot = FALSE
 

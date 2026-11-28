@@ -765,30 +765,26 @@ GLOBAL_LIST_EMPTY(vending_products)
 			if(onstation && ishuman(usr))
 				var/mob/living/carbon/human/H = usr
 				var/obj/item/card/id/C = H.get_idcard(TRUE)
-
-				if(!C)
-					say("Nie znaleziono karty.")
+				// AQ EDIT START - obsluga platnosci zblizeniowej Holopay / portfela NtOS i atomowego przelewu
+				var/datum/bank_account/account = C?.registered_account
+				if(!account)
+					account = H.aquila_get_holopay_account()
+				if(!account)
+					say(C ? "Nie znaleziono konta." : "Nie znaleziono karty ani portfela Holopay.")
 					flick(icon_deny,src)
 					vend_ready = TRUE
 					return
-				else if (!C.registered_account)
-					say("Nie znaleziono konta.")
-					flick(icon_deny,src)
-					vend_ready = TRUE
-					return
-				var/datum/bank_account/account = C.registered_account
 				if(account.account_job && account.account_department == payment_department)
 					price_to_use = 0
 				if(coin_records.Find(R))
 					price_to_use = R.custom_premium_price ? R.custom_premium_price : extra_price
-				if(price_to_use && !account.adjust_money(-price_to_use))
+				var/datum/bank_account/D = SSeconomy.get_dep_account(payment_department) || SSeconomy.get_dep_account(ACCOUNT_CENTCOM)
+				if(price_to_use && !account.aquila_pay_to(D, price_to_use, "Zakup w automacie: [R.name]"))
 					say("Nie masz środków, by kupić [R.name].")
 					flick(icon_deny,src)
 					vend_ready = TRUE
 					return
-				var/datum/bank_account/D = SSeconomy.get_dep_account(payment_department)
-				if(D)
-					D.adjust_money(price_to_use)
+				// AQ EDIT END
 			if(last_shopper != REF(usr) || purchase_message_cooldown < world.time)
 				say("Dziękujemy za zakupy z [src]!")
 				purchase_message_cooldown = world.time + 5 SECONDS
@@ -1016,18 +1012,16 @@ GLOBAL_LIST_EMPTY(vending_products)
 			if(ishuman(usr))
 				var/mob/living/carbon/human/H = usr
 				var/obj/item/card/id/C = H.get_idcard(TRUE)
-
-				if(!C)
-					say("Nie znaleziono karty.")
+				// AQ EDIT START - Holopay i portfel NtOS w automatach wlasnych
+				var/datum/bank_account/account = C?.registered_account
+				if(!account)
+					account = H.aquila_get_holopay_account()
+				if(!account)
+					say(C ? "Nie znaleziono konta." : "Nie znaleziono karty ani portfela Holopay.")
 					flick(icon_deny,src)
 					vend_ready = TRUE
 					return
-				else if (!C.registered_account)
-					say("Nie znaleziono konta.")
-					flick(icon_deny,src)
-					vend_ready = TRUE
-					return
-				var/datum/bank_account/account = C.registered_account
+				// AQ EDIT END
 				for(var/obj/O in contents)
 					if(format_text(O.name) == N) //AQ EDIT - see ui_data
 						S = O
@@ -1040,12 +1034,11 @@ GLOBAL_LIST_EMPTY(vending_products)
 						use_power(5)
 						vend_ready = TRUE
 						return TRUE
-					if(account.has_money(S.custom_price))
-						account.adjust_money(-S.custom_price)
-						var/datum/bank_account/owner = private_a
-						if(owner)
-							owner.adjust_money(S.custom_price)
-							SSblackbox.record_feedback("amount", "vending_spent", S.custom_price)
+					// AQ EDIT START - atomowy przelew na konto wlasciciela automatu wlasnego
+					var/datum/bank_account/owner = private_a || SSeconomy.get_dep_account(ACCOUNT_CENTCOM)
+					if(account.aquila_pay_to(owner, S.custom_price, "Zakup w automacie prywatnym: [S.name]"))
+						SSblackbox.record_feedback("amount", "vending_spent", S.custom_price)
+					// AQ EDIT END
 						vending_machine_input[N] = max(vending_machine_input[N] - 1, 0)
 						S.forceMove(drop_location())
 						loaded_items--

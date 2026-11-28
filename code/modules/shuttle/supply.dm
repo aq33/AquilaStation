@@ -113,16 +113,24 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 			price *= 1.1 //TODO make this customizable by the quartermaster
 		else
 			D = SSeconomy.get_dep_account(ACCOUNT_CAR)
+		// AQ EDIT START - zamkniety obieg zamowien Cargo/CentCom
 		if(D)
-			if(!D.adjust_money(-price))
-				if(SO.paying_account)
+			if(SO.paying_account)
+				var/base_cost = SO.pack.get_cost()
+				var/handling = max(price - base_cost, 0)
+				if(!D.has_money(price))
 					D.bank_card_talk("Zamówienie zaopatrzenia nr [SO.id] odrzucone z powodu braku środków. Wymagane kredyty: [price]")
+					continue
+				aquila_centcom_collect(D, base_cost, "Zakup zaopatrzenia #[SO.id]")
+				var/datum/bank_account/department/cargo = SSeconomy.get_dep_account(ACCOUNT_CAR)
+				if(handling > 0 && cargo)
+					cargo.transfer_money(D, handling, "Marża Cargo za zamówienie #[SO.id]")
+			else if(!aquila_centcom_collect(D, price, "Zamówienie działu Cargo #[SO.id]"))
 				continue
 
 		if(SO.paying_account)
 			D.bank_card_talk("Zamówienie zaopatrzenia nr [SO.id] zostało wysłane. Z twojego konta bankowego pobrano [price] kr.")
-			var/datum/bank_account/department/cargo = SSeconomy.get_dep_account(ACCOUNT_CAR)
-			cargo.adjust_money(price - SO.pack.get_cost()) //Cargo gets the handling fee
+		// AQ EDIT END
 		value += SO.pack.get_cost()
 		SSshuttle.shoppinglist -= SO
 		SSshuttle.orderhistory += SO
@@ -206,7 +214,7 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 			continue
 
 		msg += export_text + "\n"
-		D.adjust_money(ex.total_value[E])
+		aquila_centcom_payout(D, ex.total_value[E], "Eksport promu zaopatrzenia: [E.unit_name || E.type]") // AQ EDIT - wyplata z CentCom w zamknietym obiegu
 
 	SSshuttle.centcom_message = msg
 	investigate_log("Shuttle contents sold for [D.account_balance - presale_points] credits. Contents: [ex.exported_atoms ? ex.exported_atoms.Join(",") + "." : "none."] Message: [SSshuttle.centcom_message || "none."]", INVESTIGATE_CARGO)

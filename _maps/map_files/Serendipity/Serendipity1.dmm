@@ -15340,6 +15340,26 @@
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/chemistry)
 
+"NC" = (
+/obj/machinery/cargoshop_terminal,
+/obj/effect/turf_decal/tile/ship/red{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/ship/red,
+/obj/effect/turf_decal/tile/ship/red{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/orange/hidden,
+/turf/open/floor/plasteel/tiled/light,
+/area/hallway/secondary/exit)
+"Xd" = (
+/obj/machinery/personal_atm,
+/turf/open/floor/grass,
+/area/crew_quarters/dorms/nsv/nature_deck)
+"ND" = (
+/obj/machinery/centcom_vault,
+/turf/open/floor/grass,
+/area/chapel)
 (1,1,1) = {"
 zP
 zP
@@ -43731,7 +43751,7 @@ tx
 eR
 Sv
 wK
-rP
+NC
 KN
 yX
 yX
@@ -47836,7 +47856,7 @@ ZJ
 PO
 LW
 Sj
-Kb
+Xd
 Kb
 Jz
 Jz
@@ -48362,7 +48382,7 @@ FV
 hW
 zp
 NR
-NR
+ND
 kF
 pc
 Gl

@@ -396,7 +396,14 @@
 				record_entry["blood_type"] = "[R.fields["blood_type"]]"
 				record_entry["last_death"] = R.fields["last_death"]
 				record_entry["body_only"] = R.fields["body_only"]
+				// AQ EDIT START - pakiet NFZ i priorytet klonowania
+				var/datum/bank_account/rec_acc = R.fields["bank_account"]
+				var/nfz_tier = istype(rec_acc) ? rec_acc.insurance_tier : (R.fields["nfz_tier"] || NFZ_INSURANCE_NONE)
+				record_entry["nfz_tier"] = nfz_tier
+				record_entry["nfz_priority"] = aquila_get_insurance_priority(nfz_tier)
+				// AQ EDIT END
 				records_to_send += list(record_entry)
+			aquila_sort_cloning_records(records_to_send) // AQ EDIT - sortowanie wg priorytetu NFZ
 			data["records"] = records_to_send
 		else
 			data["records"] = list()
@@ -575,6 +582,11 @@
 		var/obj/item/card/id/I = C.get_idcard(TRUE)
 		if(I)
 			has_bank_account = I.registered_account
+		// AQ EDIT START - sprawdz rowniez portfel Holopay/konto osobiste dla pokrycia NFZ
+		if(!has_bank_account)
+			var/mob/living/carbon/human/H = C
+			has_bank_account = H.aquila_get_holopay_account() || H.get_personal_bank_account()
+		// AQ EDIT END
 	if(isbrain(mob_occupant))
 		dna = B.stored_dna
 
@@ -624,6 +636,7 @@
 	//Traumas will be overriden if the brain transplant is made because '/obj/item/organ/brain/Insert' does that thing. This should be done since we want a monkey yelling to people with 'God voice syndrome'
 
 	R.fields["bank_account"] = has_bank_account
+	R.fields["nfz_tier"] = has_bank_account ? has_bank_account.insurance_tier : NFZ_INSURANCE_NONE // AQ EDIT - pakiet NFZ pacjenta
 	if(!experimental)
 		R.fields["mindref"] = "[REF(mob_occupant.mind)]"
 		R.fields["last_death"] = (mob_occupant.stat == DEAD && mob_occupant.mind) ? mob_occupant.mind.last_death : -1

@@ -30095,6 +30095,18 @@
 /turf/open/floor/monotile/light,
 /area/medical/medbay)
 
+"agA" = (
+/obj/machinery/cargoshop_terminal,
+/turf/open/floor/carpet/ship/beige_carpet,
+/area/cargo/lobby)
+"qdW" = (
+/obj/machinery/personal_atm,
+/turf/open/floor/carpet/ship,
+/area/hallway/primary/starboard)
+"xyt" = (
+/obj/machinery/centcom_vault,
+/turf/open/floor/carpet/ship,
+/area/hallway/primary/starboard)
 (1,1,1) = {"
 lfF
 lfF
@@ -44151,7 +44163,7 @@ jkL
 mmp
 xXX
 dSh
-dSh
+xyt
 ssH
 mpL
 mpL
@@ -44962,7 +44974,7 @@ mOn
 pIU
 iOx
 bDg
-dSh
+qdW
 dWn
 fzC
 whY
@@ -50022,7 +50034,7 @@ moa
 mAm
 mAm
 mAm
-mAm
+agA
 sSN
 eTK
 vsi

@@ -31,7 +31,7 @@
 /datum/controller/subsystem/economy/proc/update_station_total()
 	station_total = 0
 	for(var/datum/bank_account/account as anything in bank_accounts)
-		station_total += account.account_balance
+		station_total += account.total_credits()
 	return station_total
 
 /// Zwraca inflację: ile razy średni majątek załogi przekracza cel (nigdy poniżej 1)
@@ -58,10 +58,10 @@
 
 	var/datum/bank_account/moneybags
 	for(var/datum/bank_account/account as anything in bank_accounts)
-		if(!moneybags || moneybags.account_balance < account.account_balance)
+		if(!moneybags || moneybags.total_credits() < account.total_credits())
 			moneybags = account
-	if(moneybags?.account_balance && living_player_count() > 1)
-		report += "Najbogatszy członek załogi to <b>[moneybags.account_holder]</b> z oszczędnościami [moneybags.account_balance] kr. "
+	if(moneybags?.total_credits() && living_player_count() > 1)
+		report += "Najbogatszy członek załogi to <b>[moneybags.account_holder]</b> z oszczędnościami [moneybags.total_credits()] kr. "
 	report += "To wszystko od <i>Działu Ekonomistów Nanotrasen</i>."
 	earning_report = report.Join("")
 	GLOB.news_network.submit_article(earning_report, "Raport ekonomiczny", "Ogłoszenia stacji", null, allow_comments = FALSE, update_alert = FALSE)

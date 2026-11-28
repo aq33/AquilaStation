@@ -15562,6 +15562,27 @@
 /turf/open/floor/monotile/dark,
 /area/medical/virology)
 
+"BU" = (
+/obj/machinery/cargoshop_terminal,
+/obj/effect/turf_decal/tile/ship/green,
+/obj/effect/turf_decal/tile/ship/green{
+	dir = 8
+	},
+/turf/open/floor/durasteel/alt,
+/area/hallway/nsv/deck1/hallway)
+"kW" = (
+/obj/machinery/personal_atm,
+/obj/effect/turf_decal/tile/ship/green,
+/obj/effect/turf_decal/tile/ship/green{
+	dir = 8
+	},
+/turf/open/floor/durasteel/alt,
+/area/hallway/nsv/deck1/hallway)
+"Rr" = (
+/obj/machinery/centcom_vault,
+/obj/effect/turf_decal/tile/ship/half/green,
+/turf/open/floor/monotile/steel,
+/area/hallway/nsv/deck1/hallway)
 (1,1,1) = {"
 cL
 cL
@@ -46028,7 +46049,7 @@ dF
 kk
 MQ
 wu
-Sc
+BU
 Pk
 Qw
 En
@@ -46542,7 +46563,7 @@ UT
 gq
 Hq
 wu
-Sc
+kW
 XZ
 lo
 wj
@@ -48341,7 +48362,7 @@ tY
 Tc
 UM
 wu
-YC
+Rr
 MS
 Ge
 lh

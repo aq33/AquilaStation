@@ -224,6 +224,12 @@
 			H.apply_pref_name("human", preference_source)
 	if(!visualsOnly)
 		var/datum/bank_account/bank_account = new(H.real_name, src)
+		// AQ EDIT START - przypisanie ckey wlasciciela konta dla sejfu i Cargoshopu
+		if(preference_source)
+			bank_account.owner_ckey = preference_source.ckey
+		else if(H.ckey)
+			bank_account.owner_ckey = H.ckey
+		// AQ EDIT END
 		bank_account.payday(STARTING_PAYCHECKS, TRUE)
 		H.account_id = bank_account.account_id
 
