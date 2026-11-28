@@ -35756,5 +35756,20 @@
 "<span class='warning'>Nie wystartowały: [jointext(skipped, \", \")].</span>": "<span class='warning'>Did not start: [jointext(skipped, \", \")].</span>",
 "Spam na faksie": "Fax Spam",
 "Odpalić teraz wszystkie eventy etapu na całym okręcie? Część z nich daje role antagonistów albo stwory, a wpływa na wszystkich graczy w rundzie.": "Fire all events of this stage on the whole ship now? Some of them give antagonist roles or creatures and affect every player in the round.",
-"<span class='notice'>Eventów nie odpalono, zostały tylko narzędzia.</span>": "<span class='notice'>No events were fired, only the tools are left.</span>"
+"<span class='notice'>Eventów nie odpalono, zostały tylko narzędzia.</span>": "<span class='notice'>No events were fired, only the tools are left.</span>",
+"statek przylotu": "arrival ship",
+"nieznana jednostka": "unknown vessel",
+"prom najemników": "mercenary shuttle",
+"załoga statku przylotu": "arrival ship crew",
+"ładownia statku przylotu": "arrival ship cargo hold",
+"stanowisko pilota": "pilot station",
+"podgrzewacz paliwa": "fuel heater",
+"Trzyma plazmę, na której lata statek. Można go dopełnić kanistrem plazmy.": "Holds the plasma the ship flies on. It can be topped up with a plasma canister.",
+"Mały statek bez sygnału transpondera.": "A small ship with no transponder signal.",
+"Przylot: brak miejsca w rezerwacji na [template.name], antagoniści zostają na starcie.": "Arrival: no room in the reservation for [template.name], the antagonists stay where they started.",
+"Przylot: nie udało się wczytać [template.name], antagoniści zostają na starcie.": "Arrival: [template.name] failed to load, the antagonists stay where they started.",
+"Przylot: [craft] ([template.name]) pojawia się przy [target] z załogą: [english_list(craft.antag_arrival_crew_names(crew), \"nikt\")]. [ADMIN_JMP(craft)]": "Arrival: [craft] ([template.name]) appears near [target] with crew: [english_list(craft.antag_arrival_crew_names(crew), \"nikt\")]. [ADMIN_JMP(craft)]",
+"[src] wychodzi z nadprzestrzeni w układzie [target.current_system], niedaleko [target]. Usiądź przy stanowisku pilota i wleć w kadłub celu: komputer dokowania jest w trybie dokowania, a kamerą lądowania wybierzesz miejsce przy kadłubie, z którego śluza wyprowadzi was na pokład.": "[src] drops out of hyperspace in the [target.current_system] system, not far from [target]. Sit at the pilot station and fly into the target's hull: the docking computer is in docking mode, and the landing camera lets you pick a spot by the hull from which the airlock will lead you on board.",
+"Przylot z mapy: prom najemników": "Arrival from the map: mercenary shuttle",
+"Przenosi cię (trzeba być człowiekiem w komorze) do promu najemników, który pojawia się na overmapie niedaleko okrętu. Sprawdź: prom widać na DRADIS-ie okrętu, przy stanowisku pilota da się nim sterować, paliwo jest w podgrzewaczach w ładowniach, wlot w kadłub okrętu w trybie dokowania otwiera kamerę lądowania, a po lądowaniu śluza po prawej burcie wyprowadza na pokład. Po starcie z kadłuba prom znów lata. Leżący człowiek to drugi członek załogi do sprawdzenia, czy obaj stoją w środku.": "Moves you (you must be a human in the chamber) into the mercenary shuttle, which appears on the overmap not far from the ship. Check: the shuttle shows on the ship's DRADIS, it can be flown from the pilot station, fuel is in the heaters in the cargo holds, flying into the ship's hull in docking mode opens the landing camera, and after landing the starboard airlock leads on board. After taking off from the hull the shuttle flies again. The human lying there is a second crew member, to check that both stand inside."
 }
