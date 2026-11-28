@@ -481,6 +481,7 @@
 #include "code\modules\antagonists\traitor\objectives\sabotage.dm"
 #include "code\modules\antagonists\traitor\objectives\steal.dm"
 #include "code\modules\antagonists\traitor\objectives\target_opt_in.dm"
+#include "code\modules\antagonists\traitor\objectives\target_weaknesses.dm"
 #include "code\modules\antagonists\traitor\equipment\Malf_Modules.dm"
 #include "code\modules\antagonists\disease\disease_abilities.dm"
 #include "code\modules\antagonists\disease\disease_datum.dm"
@@ -3364,6 +3365,12 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_719_reaktor_fuzyjny.dm"
 // HFR: koniec
+
+// SŁABOŚCI POSTACI I ARCHIWUM DOKUMENTÓW (etap B wybranych pomysłów)
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_target_weaknesses.dm"
+#endif
+// SŁABOŚCI I ARCHIWUM: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md

@@ -35756,5 +35756,10 @@
 "<span class='warning'>Nie wystartowały: [jointext(skipped, \", \")].</span>": "<span class='warning'>Did not start: [jointext(skipped, \", \")].</span>",
 "Spam na faksie": "Fax Spam",
 "Odpalić teraz wszystkie eventy etapu na całym okręcie? Część z nich daje role antagonistów albo stwory, a wpływa na wszystkich graczy w rundzie.": "Fire all events of this stage on the whole ship now? Some of them give antagonist roles or creatures and affect every player in the round.",
-"<span class='notice'>Eventów nie odpalono, zostały tylko narzędzia.</span>": "<span class='notice'>No events were fired, only the tools are left.</span>"
+"<span class='notice'>Eventów nie odpalono, zostały tylko narzędzia.</span>": "<span class='notice'>No events were fired, only the tools are left.</span>",
+"Słabości i sekrety twojej postaci (dobrowolne, do 500 znaków). Zobaczy je tylko antagonista, którego celem zostanie twoja postać: nałogi, długi, lęki, tajemnice z przeszłości. Nikt inny ich nie widzi.": "Your character's weaknesses and secrets (optional, up to 500 characters). Only an antagonist whose target your character becomes will see them: addictions, debts, fears, secrets from the past. Nobody else sees them.",
+"<b>Słabości i sekrety celu ([html_encode(target.name)])</b>: [html_encode(target.aq_weaknesses)]": "<b>Weaknesses and secrets of your target ([html_encode(target.name)])</b>: [html_encode(target.aq_weaknesses)]",
+"Słabości i sekrety": "Weaknesses and secrets",
+"Dobrowolne. Zobaczy je tylko antagonista, którego celem zostanie twoja postać (w swoich notatkach). Nikt inny ich nie widzi.": "Optional. Only an antagonist whose target your character becomes will see them (in their notes). Nobody else sees them.",
+"name: 'Słabości i sekrety',": "name: 'Weaknesses and secrets',"
 }
