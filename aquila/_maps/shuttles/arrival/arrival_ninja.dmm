@@ -1,0 +1,301 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/template_noop,
+/area/template_noop)
+"ab" = (
+/turf/closed/wall/r_wall/syndicate,
+/area/shuttle/sabre/arrival)
+"ac" = (
+/obj/structure/shuttle/engine/propulsion/left{
+	dir = 1
+	},
+/turf/open/floor/plating/airless,
+/area/shuttle/sabre/arrival)
+"ad" = (
+/obj/structure/shuttle/engine/propulsion/right{
+	dir = 1
+	},
+/turf/open/floor/plating/airless,
+/area/shuttle/sabre/arrival)
+"ae" = (
+/obj/structure/shuttle/engine/heater{
+	dir = 1
+	},
+/turf/open/floor/plating/airless,
+/area/shuttle/sabre/arrival)
+"af" = (
+/obj/machinery/atmospherics/components/unary/shuttle/heater/sabre/arrival{
+	dir = 2
+	},
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"ag" = (
+/obj/structure/rack,
+/obj/item/tank/internals/oxygen,
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"ah" = (
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"ai" = (
+/obj/structure/closet/syndicate/personal,
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"aj" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"ak" = (
+/obj/structure/bed,
+/obj/item/bedsheet/black,
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"al" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"am" = (
+/obj/effect/landmark/antag_arrival_crew,
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"an" = (
+/obj/docking_port/mobile/sabre/arrival{
+	dir = 1;
+	dwidth = 5;
+	dheight = 5;
+	width = 11;
+	height = 13
+	},
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"ao" = (
+/obj/machinery/door/airlock/external{
+	name = "Śluza"
+	},
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"ap" = (
+/obj/machinery/door/airlock/external{
+	name = "Śluza zewnętrzna"
+	},
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/sabre/arrival)
+"aq" = (
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/sabre/arrival)
+"ar" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/structure/table/wood,
+/obj/item/reagent_containers/food/drinks/bottle/sake,
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"as" = (
+/obj/structure/table/wood,
+/obj/item/storage/firstaid/regular,
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"at" = (
+/obj/machinery/suit_storage_unit/standard_unit,
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"au" = (
+/obj/structure/chair/fancy/shuttle{
+	dir = 2
+	},
+/obj/effect/landmark/antag_arrival_crew,
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"av" = (
+/obj/machinery/computer/ship/dradis/console{
+	dir = 1
+	},
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"aw" = (
+/obj/machinery/computer/ship/helm/console/dropship/sabre/arrival{
+	dir = 1
+	},
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"ax" = (
+/obj/machinery/computer/ship/tactical/console{
+	dir = 1
+	},
+/turf/open/floor/mineral/plastitanium/red,
+/area/shuttle/sabre/arrival)
+"ay" = (
+/obj/effect/spawner/structure/window/plastitanium,
+/turf/open/floor/plating,
+/area/shuttle/sabre/arrival)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+ac
+ae
+ab
+ab
+aj
+am
+ar
+ab
+ab
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+aa
+ad
+ae
+ab
+af
+ak
+ah
+as
+ab
+ab
+ab
+aa
+"}
+(4,1,1) = {"
+ab
+ab
+ab
+ab
+ab
+ag
+ah
+ah
+ah
+aj
+ah
+ab
+ab
+"}
+(5,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+ah
+ah
+ah
+ah
+ah
+ah
+av
+ay
+"}
+(6,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+ah
+ah
+an
+ah
+ah
+au
+aw
+ay
+"}
+(7,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+ah
+ah
+ah
+ah
+ah
+ah
+ax
+ay
+"}
+(8,1,1) = {"
+ab
+ab
+ab
+ab
+ab
+ai
+ah
+ah
+ah
+al
+ah
+ab
+ab
+"}
+(9,1,1) = {"
+aa
+aa
+ac
+ae
+ab
+af
+al
+ao
+at
+ab
+ab
+ab
+aa
+"}
+(10,1,1) = {"
+aa
+aa
+ad
+ae
+ab
+ab
+ab
+ap
+ab
+ab
+ab
+aa
+aa
+"}
+(11,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+aq
+ab
+ab
+aa
+aa
+aa
+"}
