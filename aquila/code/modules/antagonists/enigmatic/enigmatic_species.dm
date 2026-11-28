@@ -58,7 +58,7 @@
 		return
 	H.set_species(/datum/species/abductor/aq_enigmatic)
 	var/datum/language/alien_language = GLOB.language_datum_instances[/datum/language/aq_enigmatic]
-	H.fully_replace_character_name(H.real_name, alien_language.get_random_name(name_count = 1, syllable_count = 3))
+	H.fully_replace_character_name(H.real_name, alien_language.get_random_name(NEUTER, 1, 3))
 	H.dna.update_dna_identity()
 	for(var/obj/item/worn in H.get_equipped_items(TRUE))
 		qdel(worn)
