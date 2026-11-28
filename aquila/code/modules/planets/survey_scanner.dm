@@ -80,7 +80,7 @@ GLOBAL_LIST_EMPTY(survey_points)
 		var/turf/spot = pick(spots)
 		used[spot] = TRUE
 		new /obj/effect/survey_point(spot)
-	for(var/attempt in 1 to 50)
+	for(var/attempt in 1 to 200)
 		if(length(used) >= wanted || !length(inner))
 			break
 		var/turf/T = pick(inner)

@@ -404,6 +404,7 @@
 	check_bombardment(planet)
 	check_drop_pod(planet)
 	check_survey_mission(planet)
+	check_survey_points(planet)
 	check_evacuation_mission(planet)
 	check_site_fallback(planet)
 	check_spacevine_cap(planet)
@@ -513,6 +514,18 @@
 	TEST_ASSERT_EQUAL(mission.status, 1, "The survey didn't finish with all samples delivered and the probe done")
 	qdel(mission)
 	QDEL_LIST(samples)
+
+/// Powierzchnia dostaje punkty pomiarowe dla skanera naukowców (survey_scanner.dm), wszystkie na niej i na polach,
+/// na które da się wejść
+/datum/unit_test/planet_surface_mechanics/proc/check_survey_points(obj/structure/overmap/planet/planet)
+	var/on_surface = 0
+	for(var/obj/effect/survey_point/point as anything in GLOB.survey_points)
+		var/turf/T = get_turf(point)
+		if(!planet.surface.contains(T))
+			continue
+		on_surface++
+		TEST_ASSERT(!is_planet_hazard_turf(T), "A survey point stands on a hazard turf ([T.type])")
+	TEST_ASSERT(on_surface >= 3 && on_surface <= 5, "The planet surface got [on_surface] survey points (expected 3-5)")
 
 /// Ewakuacja stawia schron z kolonistami i zalicza się, gdy trzech jest żywych na okręcie
 /datum/unit_test/planet_surface_mechanics/proc/check_evacuation_mission(obj/structure/overmap/planet/planet)
