@@ -3365,6 +3365,15 @@
 #include "code\modules\test_chamber\kits\pr_719_reaktor_fuzyjny.dm"
 // HFR: koniec
 
+// TRAUMA PSYCHICZNA (pomysł z tgstation/tgstation#54203 i #48403)
+#include "code\modules\medical\psych_trauma.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_psych_trauma.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_wybrane_trauma.dm"
+// TRAUMA PSYCHICZNA: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
