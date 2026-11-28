@@ -166,3 +166,62 @@ SUBSYSTEM_DEF(aquila_ship_persistence)
 /datum/controller/subsystem/persistence/CollectData()
 	. = ..()
 	SSaquila_ship_persistence?.save_all()
+
+/// Sprawdza, czy wskazany turf należy do właściwego obszaru statku i nie podlega pomijaniu (np. prom/klatka).
+/proc/aquila_ship_is_valid_turf(turf/T)
+	if(!istype(T))
+		return FALSE
+	if(SSship_structure?.structure)
+		var/area/A = get_area(T)
+		return SSship_structure.structure.is_ship_area(A) && !SSship_structure.structure.skip_turf(T)
+	return is_station_level(T.z) && !isspaceturf(T)
+
+/// Zwraca stabilny klucz współrzędnych "x;y;z_index" dla turfa statku albo null.
+/proc/aquila_ship_turf_key(turf/T)
+	if(!istype(T))
+		return null
+	if(SSship_structure?.structure)
+		return SSship_structure.structure.key_for(T)
+	if(!is_station_level(T.z))
+		return null
+	var/list/z_levels = SSmapping.levels_by_trait(ZTRAIT_STATION)
+	var/z_idx = z_levels.Find(T.z)
+	return z_idx ? "[T.x];[T.y];[z_idx]" : null
+
+/// Odtwarza turf statku na podstawie klucza "x;y;z_index" albo null przy błędnych współrzędnych.
+/proc/aquila_ship_turf_from_key(key)
+	if(!istext(key) || !length(key))
+		return null
+	var/list/parts = splittext(key, ";")
+	if(length(parts) != 3)
+		return null
+	var/tx = text2num(parts[1])
+	var/ty = text2num(parts[2])
+	var/tz_idx = text2num(parts[3])
+	if(!isnum(tx) || !isnum(ty) || !isnum(tz_idx))
+		return null
+	tx = round(tx)
+	ty = round(ty)
+	tz_idx = round(tz_idx)
+	if(tx < 1 || tx > world.maxx || ty < 1 || ty > world.maxy || tz_idx < 1)
+		return null
+	if(SSship_structure?.structure)
+		if(tz_idx > length(SSship_structure.structure.z_levels))
+			return null
+		return SSship_structure.structure.turf_for(key)
+	var/list/z_levels = SSmapping.levels_by_trait(ZTRAIT_STATION)
+	if(tz_idx > length(z_levels))
+		return null
+	return locate(tx, ty, z_levels[tz_idx])
+
+/// Zwraca listę pól statku do skanowania przy zapisie modułów.
+/proc/aquila_ship_get_turfs()
+	if(SSship_structure?.structure)
+		return SSship_structure.structure.get_turfs()
+	var/list/result = list()
+	for(var/z in SSmapping.levels_by_trait(ZTRAIT_STATION))
+		for(var/turf/T as anything in Z_TURFS(z))
+			if(!isspaceturf(T))
+				result += T
+	return result
+

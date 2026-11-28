@@ -3043,6 +3043,7 @@
 #include "code\modules\unit_tests\aquila_prosthetics_organs.dm"
 #include "code\modules\unit_tests\aquila_persistence_core.dm"
 #include "code\modules\unit_tests\aquila_persistence_phase1.dm"
+#include "code\modules\unit_tests\aquila_persistence_phase2.dm"
 #include "code\modules\unit_tests\aquila_ship_structure.dm"
 #include "code\modules\unit_tests\aquila_shipbreaking.dm"
 #include "code\modules\unit_tests\aquila_restaurant.dm"
@@ -3373,6 +3374,12 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_719_reaktor_fuzyjny.dm"
 // HFR: koniec
+
+// AQUILA PERSISTENCE: Faza 2 (#7 brud/graffiti, #8 ogłoszenia/plakaty/karteczki, #10 obrazy, #13 skrytki)
+#include "code\modules\persistence\filth_persistence.dm"
+#include "code\modules\persistence\notices_persistence.dm"
+#include "code\modules\persistence\paintings_persistence.dm"
+#include "code\modules\persistence\secret_satchels.dm"
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
