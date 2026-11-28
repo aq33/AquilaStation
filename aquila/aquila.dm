@@ -1368,6 +1368,7 @@
 #include "code\modules\overmap\dradis_window.dm"
 #include "code\modules\overmap\damage_control\dc_locker.dm"
 #include "code\modules\paperwork\contract.dm"
+#include "code\modules\paperwork\filing_archive.dm"
 #include "code\modules\monke\desk_bell.dm"
 #include "code\modules\monke\loafer.dm"
 #include "code\modules\monke\modular_bartending.dm"
@@ -3369,7 +3370,10 @@
 // SŁABOŚCI POSTACI I ARCHIWUM DOKUMENTÓW (etap B wybranych pomysłów)
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_target_weaknesses.dm"
+#include "code\modules\unit_tests\aquila_filing_archive.dm"
 #endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_wybrane_postac_archiwum.dm"
 // SŁABOŚCI I ARCHIWUM: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
