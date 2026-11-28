@@ -34,9 +34,16 @@
 		if(!possible_item.owner_present())
 			continue
 		approved += possible_item
-	. = set_steal_target(safepick(approved))
-	if(.)
-		explanation_text = "Zdobądźcie technologię statku: [targetinfo.name]. Wystarczy, że ma ją przy sobie jeden z was."
+	var/datum/objective_item/item = safepick(approved)
+	if(!item)
+		return null
+	// Jak set_steal_target(), ale sprzęt specjalny tylko wtedy, gdy jest komu go dać (drużyna może być jeszcze pusta)
+	targetinfo = item
+	steal_target = item.targetitem
+	if(length(get_owners()))
+		give_special_equipment(item.special_equipment)
+	explanation_text = "Zdobądźcie technologię statku: [item.name]. Wystarczy, że ma ją przy sobie jeden z was."
+	return steal_target
 
 /// Porwanie: cel z załogi ma na koniec rundy żyć i być w waszej kapsule
 /datum/objective/aq_enigmatic/abduct
