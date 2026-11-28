@@ -4810,3 +4810,8 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | vibing scanners | skanery wajbu | m mn.; nowe |
 | task module (Secbuddy) | moduł zadań | m; nowe |
 | bot elevator | winda dla botów | ż; istniejące |
+| obedient xenomorph (leashed) | posłuszny ksenomorf | m; nowe (ksenomorf na smyczy, cmss13-devs/cmss13#11199) |
+| feral xenomorph | zdziczały ksenomorf | m; nowe |
+| embryo incubator | inkubator zarodków | m; nowe (maszyna nauki) |
+| xenomorph control headphones | słuchawki sterujące ksenomorfem | mn; nowe |
+| control headset (on the xenomorph) | słuchawka kontrolna | ż; nowe |
