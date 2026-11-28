@@ -123,7 +123,8 @@ GLOBAL_LIST_EMPTY(leashed_xenos)
 	desc = "Łowca obcych wyhodowany bez roju. Jego słuchawka kontrolna zamilkła i nic go już nie powstrzymuje."
 	if(stat != DEAD)
 		visible_message(span_danger("[src] wydaje przeraźliwy syk i rzuca się na wszystko wokół!"))
-	for(var/mob/living/friend as anything in ai_controller?.blackboard[BB_FRIENDS_LIST])
+	var/list/friends = ai_controller?.blackboard[BB_FRIENDS_LIST]
+	for(var/mob/living/friend as anything in friends?.Copy()) // unfriend() takes them off this very list
 		unfriend(friend)
 	qdel(GetComponent(/datum/component/obeys_commands))
 	faction = list(FACTION_FERAL_XENO)
