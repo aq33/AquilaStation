@@ -4820,3 +4820,8 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | sapper zone | strefa saperów | ż; nowe |
 | zone marker | znacznik strefy | m; nowe |
 | Syndicate foothold | przyczółek Syndykatu | m; nowe |
+| Enigmatic Extraterrestrials | Tajemniczy Pozaziemscy | m mn.; nowe (antagonista) |
+| Enigmatic (language) | Enigmatyczny | m; nowe (język kosmitów) |
+| alien capsule | obca kapsuła | ż; nowe |
+| alien sampler | obcy próbnik | m; nowe |
+| alien gift | obcy dar | m; nowe |
