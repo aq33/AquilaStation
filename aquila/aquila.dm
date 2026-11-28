@@ -1111,6 +1111,7 @@
 #include "code\modules\planets\planet_landing_ground.dm"
 #include "code\modules\planets\planet_cleanup_fixes.dm"
 #include "code\modules\planets\planet_spacevine_cap.dm"
+#include "code\modules\planets\survey_scanner.dm"
 #include "code\modules\planets\shiptest_flora\beach.dm"
 #include "code\modules\planets\biomes\beach.dm"
 #include "code\modules\planets\biomes\water.dm"
@@ -1533,6 +1534,7 @@
 // #include "code\modules\test_chamber\kits\pr_420_traitor_cele.dm"
 #include "code\modules\test_chamber\kits\test_subjects.dm"
 // Komora testowa - zestawy PR-ów niżej (usuwać razem z plikiem zestawu po przetestowaniu)
+#include "code\modules\test_chamber\kits\pr_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_720_eventy_mapy.dm"
 #include "code\modules\test_chamber\kits\pr_695_dowodztwo.dm"
 #include "code\modules\test_chamber\kits\pr_717_reagenty.dm"
@@ -2792,6 +2794,7 @@
 #include "code\modules\unit_tests\aquila_emotki_rewolucja_misje.dm"
 #include "code\modules\unit_tests\aquila_derelict_ruin.dm"
 #include "code\modules\unit_tests\aquila_planets.dm"
+#include "code\modules\unit_tests\aquila_survey_scanner.dm"
 #include "code\modules\unit_tests\aquila_planet_sky.dm"
 #include "code\modules\unit_tests\aquila_planet_descent.dm"
 #include "code\modules\unit_tests\aquila_planet_piaski.dm"
