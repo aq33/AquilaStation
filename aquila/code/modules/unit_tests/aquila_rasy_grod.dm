@@ -71,6 +71,33 @@
 	var/obj/item/clothing/head/hardhat/yellow_hat = allocate(/obj/item/clothing/head/hardhat)
 	TEST_ASSERT(grod_can_wear_check(H, yellow_hat, ITEM_SLOT_HEAD), "A grod cannot wear a hard hat drawn for grods")
 
+	// Kolorowe kombinezony i spódnice (wspólny stan "jumpsuit" w greyscale) dostają kamizelkę w swoim kolorze, nie szarą
+	var/obj/item/clothing/under/color/pink/pink_suit = allocate(/obj/item/clothing/under/color/pink)
+	sprite = grod_worn_sprite(pink_suit, "uniform", H.dna.species)
+	TEST_ASSERT_EQUAL(sprite?[2], "pink", "A pink jumpsuit is not drawn as the pink grod vest")
+	var/obj/item/clothing/under/color/jumpskirt/blue/blue_skirt = allocate(/obj/item/clothing/under/color/jumpskirt/blue)
+	sprite = grod_worn_sprite(blue_skirt, "uniform", H.dna.species)
+	TEST_ASSERT_EQUAL(sprite?[2], "lightblue", "A blue jumpskirt is not drawn as the light blue grod vest")
+	var/obj/item/clothing/under/color/black/ghost/ghost_suit = allocate(/obj/item/clothing/under/color/black/ghost)
+	sprite = grod_worn_sprite(ghost_suit, "uniform", H.dna.species)
+	TEST_ASSERT_EQUAL(sprite?[2], "black", "A jumpsuit subtype does not inherit its parent's colour")
+
+	// Oglądanie ubrania mówi Grodowi, czy wejdzie; kolorowe cylindry są w ClothesMate i tylko dla Grodów
+	TEST_ASSERT(findtext(jointext(pink_suit.examine(H), " "), "Pasuje na ciało Groda"), "Examining a jumpsuit does not tell a grod that it fits")
+	TEST_ASSERT(findtext(jointext(suit.examine(H), " "), "Nie pasuje na ciało Groda"), "Examining a space suit does not tell a grod that it does not fit")
+	var/obj/item/clothing/head/grodhat/pink/pink_hat = allocate(/obj/item/clothing/head/grodhat/pink)
+	TEST_ASSERT(icon_exists(pink_hat.icon, pink_hat.icon_state), "The pink grod top hat has no sprite")
+	var/mob/living/carbon/human/human_wearer = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	TEST_ASSERT(!human_wearer.equip_to_slot_if_possible(pink_hat, ITEM_SLOT_HEAD, disable_warning = TRUE), "A human put on a grod top hat")
+	var/obj/machinery/vending/clothing/clothesmate = allocate(/obj/machinery/vending/clothing)
+	var/hat_on_sale = FALSE
+	var/jumpsuit_on_sale = FALSE
+	for(var/datum/data/vending_product/record in clothesmate.product_records)
+		hat_on_sale ||= record.product_path == /obj/item/clothing/head/grodhat/pink
+		jumpsuit_on_sale ||= record.product_path == /obj/item/clothing/under/color/pink
+	TEST_ASSERT(hat_on_sale, "ClothesMate does not sell grod top hats")
+	TEST_ASSERT(jumpsuit_on_sale, "ClothesMate does not sell coloured jumpsuits")
+
 	// Kajdanki i krew rysowane dla ciała Groda
 	var/obj/item/restraints/handcuffs/cuffs = allocate(/obj/item/restraints/handcuffs)
 	cuffs.forceMove(H)

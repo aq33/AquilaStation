@@ -576,6 +576,25 @@ GLOBAL_LIST_INIT(grod_type_map, list(
 	/obj/item/clothing/shoes/sneakers = "black",
 ))
 
+/// Kolory kombinezonów, których Grod nie ma pod tą samą nazwą: kolor z typu -> stan kamizelki
+GLOBAL_LIST_INIT(grod_jumpsuit_colors, list(
+	"blue" = "lightblue",
+	"green" = "lightgreen",
+	"lightpurple" = "purple",
+))
+
+/// Kolorowe kombinezony i spódnice mają wspólny stan "jumpsuit" barwiony w greyscale, więc kolor bierzemy z typu
+/// (/obj/item/clothing/under/color/jumpskirt/pink -> "pink"), idąc w górę drzewa dla podtypów (black/ghost -> "black")
+/proc/grod_jumpsuit_color(path, file)
+	while(ispath(path, /obj/item/clothing/under/color) && path != /obj/item/clothing/under/color && path != /obj/item/clothing/under/color/jumpskirt)
+		var/text_path = "[path]"
+		var/color = copytext(text_path, findlasttext(text_path, "/") + 1)
+		color = GLOB.grod_jumpsuit_colors[color] || color
+		if(icon_exists(file, color))
+			return color
+		path = type2parent(path)
+	return null
+
 /// Plik i stan sprite'u Groda dla przedmiotu w danej części ciała, albo null
 /proc/grod_worn_sprite(obj/item/I, part, datum/species/grod/species)
 	var/file = species.get_custom_icons(part)
@@ -584,6 +603,10 @@ GLOBAL_LIST_INIT(grod_type_map, list(
 	for(var/type in GLOB.grod_type_map)
 		if(istype(I, type) && icon_exists(file, GLOB.grod_type_map[type]))
 			return list(file, GLOB.grod_type_map[type])
+	if(part == "uniform" && istype(I, /obj/item/clothing/under/color))
+		var/color_state = grod_jumpsuit_color(I.type, file)
+		if(color_state)
+			return list(file, color_state)
 	var/state = I.worn_icon_state || I.icon_state
 	if(icon_exists(file, state))
 		return list(file, state)
@@ -603,6 +626,25 @@ GLOBAL_LIST_INIT(grod_type_map, list(
 	if(!rule || rule[2])
 		return TRUE
 	return !!grod_worn_sprite(I, rule[1], src)
+
+/// Sloty, w których Grod nosi tylko rzeczy ze swoim sprite'em (pierwszy pasujący do slot_flags decyduje)
+GLOBAL_LIST_INIT(grod_examine_slots, list(ITEM_SLOT_ICLOTHING, ITEM_SLOT_OCLOTHING, ITEM_SLOT_HEAD, ITEM_SLOT_FEET, ITEM_SLOT_GLOVES, ITEM_SLOT_NECK))
+
+/// Grod oglądający ubranie widzi od razu, czy wejdzie na jego ciało
+/obj/item/clothing/examine(mob/user)
+	. = ..()
+	var/mob/living/carbon/human/grod_user = user
+	if(!isgrod(grod_user))
+		return
+	var/datum/species/grod/grod = grod_user.dna.species
+	for(var/slot in GLOB.grod_examine_slots)
+		if(!(slot_flags & slot))
+			continue
+		if(grod.grod_can_wear(src, slot))
+			. += "<span class='notice'>Pasuje na ciało Groda.</span>"
+		else
+			. += "<span class='warning'>Nie pasuje na ciało Groda.</span>"
+		return
 
 /datum/species/grod/can_equip(obj/item/I, slot, disable_warning, mob/living/carbon/human/H, bypass_equip_delay_self = FALSE)
 	if(!grod_can_wear(I, slot))
@@ -706,6 +748,116 @@ GLOBAL_LIST_INIT(grod_type_map, list(
 	icon_state = "grey"
 	item_state = "grey"
 	flags_inv = HIDEHAIR
+
+/// Cylinder jest uszyty pod koronę: inne rasy nie mają jego sprite'u (w Bee species_restricted)
+/obj/item/clothing/head/grodhat/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
+	if(slot == ITEM_SLOT_HEAD && !isgrod(M))
+		if(!disable_warning)
+			to_chat(equipper || M, "<span class='warning'>[src] jest uszyty pod koronę Groda!</span>")
+		return FALSE
+	return ..()
+
+// Kolorowe cylindry do kupienia w ClothesMate, w kolorach kamizelek Groda
+
+/obj/item/clothing/head/grodhat/black
+	name = "czarny cylinder Groda"
+	icon_state = "black"
+	item_state = "black"
+
+/obj/item/clothing/head/grodhat/white
+	name = "biały cylinder Groda"
+	icon_state = "white"
+	item_state = "white"
+
+/obj/item/clothing/head/grodhat/red
+	name = "czerwony cylinder Groda"
+	icon_state = "red"
+	item_state = "red"
+
+/obj/item/clothing/head/grodhat/maroon
+	name = "bordowy cylinder Groda"
+	icon_state = "maroon"
+	item_state = "maroon"
+
+/obj/item/clothing/head/grodhat/orange
+	name = "pomarańczowy cylinder Groda"
+	icon_state = "orange"
+	item_state = "orange"
+
+/obj/item/clothing/head/grodhat/yellow
+	name = "żółty cylinder Groda"
+	icon_state = "yellow"
+	item_state = "yellow"
+
+/obj/item/clothing/head/grodhat/lightgreen
+	name = "jasnozielony cylinder Groda"
+	icon_state = "lightgreen"
+	item_state = "lightgreen"
+
+/obj/item/clothing/head/grodhat/darkgreen
+	name = "ciemnozielony cylinder Groda"
+	icon_state = "darkgreen"
+	item_state = "darkgreen"
+
+/obj/item/clothing/head/grodhat/teal
+	name = "morski cylinder Groda"
+	icon_state = "teal"
+	item_state = "teal"
+
+/obj/item/clothing/head/grodhat/lightblue
+	name = "błękitny cylinder Groda"
+	icon_state = "lightblue"
+	item_state = "lightblue"
+
+/obj/item/clothing/head/grodhat/darkblue
+	name = "granatowy cylinder Groda"
+	icon_state = "darkblue"
+	item_state = "darkblue"
+
+/obj/item/clothing/head/grodhat/purple
+	name = "fioletowy cylinder Groda"
+	icon_state = "purple"
+	item_state = "purple"
+
+/obj/item/clothing/head/grodhat/pink
+	name = "różowy cylinder Groda"
+	icon_state = "pink"
+	item_state = "pink"
+
+/obj/item/clothing/head/grodhat/lightbrown
+	name = "jasnobrązowy cylinder Groda"
+	icon_state = "lightbrown"
+	item_state = "lightbrown"
+
+/obj/item/clothing/head/grodhat/darkbrown
+	name = "ciemnobrązowy cylinder Groda"
+	icon_state = "darkbrown"
+	item_state = "darkbrown"
+
+/obj/item/clothing/head/grodhat/khaki
+	name = "cylinder Groda khaki"
+	icon_state = "khaki"
+	item_state = "khaki"
+
+/obj/item/clothing/head/grodhat/rainbow
+	name = "tęczowy cylinder Groda"
+	icon_state = "rainbow"
+	item_state = "rainbow"
+
+/// ClothesMate: kolorowe cylindry Grodów i kolorowe kombinezony (kombinezony były dotąd tylko w szafach)
+/obj/machinery/vending/clothing/Initialize(mapload)
+	products = products.Copy()
+	for(var/hat in subtypesof(/obj/item/clothing/head/grodhat))
+		products[hat] = 2
+	for(var/jumpsuit in list(
+		/obj/item/clothing/under/color/grey, /obj/item/clothing/under/color/black, /obj/item/clothing/under/color/white,
+		/obj/item/clothing/under/color/red, /obj/item/clothing/under/color/maroon, /obj/item/clothing/under/color/orange,
+		/obj/item/clothing/under/color/yellow, /obj/item/clothing/under/color/green, /obj/item/clothing/under/color/darkgreen,
+		/obj/item/clothing/under/color/teal, /obj/item/clothing/under/color/blue, /obj/item/clothing/under/color/darkblue,
+		/obj/item/clothing/under/color/lightpurple, /obj/item/clothing/under/color/pink, /obj/item/clothing/under/color/lightbrown,
+		/obj/item/clothing/under/color/brown))
+		products[jumpsuit] = 2
+	return ..()
 
 /// Profesja -> stan cylindra
 GLOBAL_LIST_INIT(grod_job_hats, list(
@@ -811,7 +963,7 @@ GLOBAL_LIST_INIT(grod_job_hats, list(
 			SPECIES_PERK_TYPE = SPECIES_NEGATIVE_PERK,
 			SPECIES_PERK_ICON = "tshirt",
 			SPECIES_PERK_NAME = "Własna moda",
-			SPECIES_PERK_DESC = "Nosisz tylko kamizelki, cylindry, buty i rękawice uszyte dla Grodów. Stroje wierzchnie, skafandry i pancerze na ciebie nie wejdą.",
+			SPECIES_PERK_DESC = "Nosisz tylko kamizelki, cylindry, buty i rękawice uszyte dla Grodów. Stroje wierzchnie, skafandry i pancerze na ciebie nie wejdą. Oglądając ubranie, od razu widzisz, czy pasuje. Kolorowe cylindry kupisz w ClothesMate.",
 		),
 		list(
 			SPECIES_PERK_TYPE = SPECIES_NEGATIVE_PERK,
