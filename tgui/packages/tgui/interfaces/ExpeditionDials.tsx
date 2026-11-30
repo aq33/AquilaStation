@@ -42,7 +42,6 @@ export const ExpeditionDials = (props) => {
                   maxValue={100}
                   step={1}
                   stepPixelSize={2}
-                  disabled={!!data.solved}
                   onChange={(e, next) =>
                     act('set', { index: i + 1, value: next })
                   }
@@ -54,9 +53,7 @@ export const ExpeditionDials = (props) => {
                   maxValue={100}
                   step={1}
                   disabled={!!data.solved}
-                  onChange={(next) =>
-                    act('set', { index: i + 1, value: next })
-                  }
+                  onChange={(next) => act('set', { index: i + 1, value: next })}
                 />
               </Stack.Item>
             ))}
