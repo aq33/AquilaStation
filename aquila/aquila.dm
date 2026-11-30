@@ -3402,34 +3402,54 @@
 // SAPERZY SYNDYKATU (antagonista midround, utrzymanie strefy)
 #include "code\modules\antagonists\sapper\sapper.dm"
 #include "code\modules\events\sappers.dm"
+#ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_sappers.dm"
+#endif
+// Komora testowa
 #include "code\modules\test_chamber\kits\pr_wybrane_saperzy.dm"
 // SAPERZY: koniec
+
 // KSENOMORF NA SMYCZY (pomysł cmss13-devs/cmss13#11199): inkubator zarodków w nauce, słuchawki sterujące
 #include "code\modules\mob\living\basic\alien\leashed_xeno.dm"
+#ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_leashed_xeno.dm"
+#endif
+// Komora testowa
 #include "code\modules\test_chamber\kits\pr_wybrane_ksenomorf.dm"
 // KSENOMORF NA SMYCZY: koniec
+
 // Wybrane pomysły, etap A: słuch, magazynki sklejone taśmą, trwałe medale
 #include "code\modules\mob\living\carbon\hearing_loss.dm"
 #include "code\modules\projectiles\boxes_magazines\taped_magazines.dm"
 #include "code\modules\clothing\medals_persistence.dm"
+#ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_hearing_loss.dm"
 #include "code\modules\unit_tests\aquila_taped_magazines.dm"
 #include "code\modules\unit_tests\aquila_medals_persistence.dm"
+#endif
+// Komora testowa
 #include "code\modules\test_chamber\kits\pr_wybrane_etap_a.dm"
 // Wybrane pomysły, etap A: koniec
+
 // SŁABOŚCI POSTACI I ARCHIWUM DOKUMENTÓW (etap B wybranych pomysłów)
+#ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_target_weaknesses.dm"
 #include "code\modules\unit_tests\aquila_filing_archive.dm"
+#endif
+// Komora testowa
 #include "code\modules\test_chamber\kits\pr_wybrane_postac_archiwum.dm"
 // SŁABOŚCI I ARCHIWUM: koniec
+
 // PRZYLOT Z MAPY (plan wybranych, etap C 10: najemnicy, ninja, szablon Skipjacka; API dla saperów i Pozaziemskich)
 #include "code\modules\overmap\antag_arrival.dm"
 #include "code\modules\antagonists\_common\antag_arrival_hooks.dm"
+#ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_antag_arrival.dm"
+#endif
+// Komora testowa
 #include "code\modules\test_chamber\kits\pr_wybrane_przylot.dm"
 // PRZYLOT Z MAPY: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"

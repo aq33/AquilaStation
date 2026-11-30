@@ -31,9 +31,12 @@
 	sapper.moveToNullspace()
 	team.announce_when_aboard()
 	TEST_ASSERT(!team.detected, "Sappers still flying must not be announced as aboard")
-	var/list/ship_turfs = get_safe_random_station_turfs(amount = 1)
-	TEST_ASSERT(length(ship_turfs), "No turf on the main ship")
-	leader.forceMove(ship_turfs[1])
+	var/obj/structure/overmap/main_ship = SSstar_system.find_main_overmap()
+	TEST_ASSERT(length(main_ship?.occupying_levels), "No main ship with its own z-levels")
+	var/datum/space_level/ship_level = main_ship.occupying_levels[1]
+	var/turf/aboard = locate(round(world.maxx / 2), round(world.maxy / 2), ship_level.z_value)
+	TEST_ASSERT_EQUAL(aboard?.get_overmap(), main_ship, "The test turf isn't on the main ship")
+	leader.forceMove(aboard)
 	team.announce_when_aboard()
 	TEST_ASSERT(team.detected, "A sapper aboard the ship should trigger the announcement")
 	team.detected = FALSE
