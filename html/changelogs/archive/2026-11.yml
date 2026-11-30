@@ -2011,6 +2011,12 @@
   - imageadd: Zamrażarka i grzałka mają sprite'y w 4 kierunkach z Paradise, króciec
       rury jest po właściwej stronie.
 '2026-11-30':
+  Joker66613:
+  - bugfix: Kolorowe kombinezony i spódnice wyglądają na Grodzie w swoim kolorze zamiast
+      szarej kamizelki.
+  - rscadd: 17 kolorowych cylindrów Groda do kupienia w ClothesMate (tylko dla Grodów).
+  - rscadd: ClothesMate sprzedaje kolorowe kombinezony.
+  - rscadd: Grod oglądający ubranie widzi, czy pasuje na jego ciało.
   Shadow3435:
   - tweak: 'Atlantis: przebudowane pomieszczenie łączności z rdzeniami danych SI i
       chłodzeniem serwerów.'
