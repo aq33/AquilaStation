@@ -1,5 +1,5 @@
 /*
- * #25: Kolekcjonerskie karty Aquila NSV, paczki boosterów, osobisty klaser oraz Quirk „Kolekcjoner Kart”.
+ * #25: Kolekcjonerskie karty Aquila NSV, paczki boosterów, kulki z pluszakami, osobisty klaser oraz Quirk „Kolekcjoner Kart”.
  * Zapis powiązany wyłącznie z parą (owner_ckey, owner_slot) w tabeli SS13_character_cards
  * (z atomowym fallbackiem JSON). Karty NIGDY nie przepadają po śmierci postaci,
  * a antyduplikację zapewnia natychmiastowa synchronizacja przy wkładaniu i wyjmowaniu kart.
@@ -14,6 +14,33 @@ GLOBAL_VAR_INIT(aquila_cards_table_ready, FALSE)
 GLOBAL_LIST_EMPTY(aquila_card_binders_issued)
 GLOBAL_LIST_INIT(aquila_trading_card_catalog, aquila_init_trading_card_catalog())
 GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
+/// Pluszaki do kolekcji: identyfikator „plush:<ścieżka>” -> typ pluszaka
+GLOBAL_LIST_INIT(aquila_plush_catalog, aquila_init_plush_catalog())
+
+/// Identyfikator pluszaka w kolekcji (mieści się w kolumnie card_id: VARCHAR(64)).
+/proc/aquila_plush_collection_id(plush_type)
+	return "plush:[replacetext("[plush_type]", "/obj/item/toy/plush/", "")]"
+
+/**
+ * Pula pluszaków do kulek i klasera: wszystkie pluszaki poza tymi, które nie są zwykłą zabawką.
+ * Losowe pluszaki same zmieniają się w inny typ, suchy karp po zmoczeniu wypuszcza żywego karpia,
+ * a pluszowa Nar'Sie liczy się jako inwokator runów kultu (jej smutna wersja zostaje w puli).
+ */
+/proc/aquila_init_plush_catalog()
+	var/list/excluded = list(
+		/obj/item/toy/plush/random,
+		/obj/item/toy/plush/moth/random,
+		/obj/item/toy/plush/carpplushie/dehy_carp,
+		/obj/item/toy/plush/narplush,
+	)
+	var/list/catalog = list()
+	for(var/plush_type in subtypesof(/obj/item/toy/plush) - excluded)
+		catalog[aquila_plush_collection_id(plush_type)] = plush_type
+	return catalog
+
+/// Czy identyfikator należy do kolekcji (karta albo pluszak).
+/proc/aquila_collection_is_valid(entry_id)
+	return (entry_id in GLOB.aquila_trading_card_catalog) || (entry_id in GLOB.aquila_plush_catalog)
 
 /// Zwraca surowe definicje 24 kolekcjonerskich kart z uniwersum Aquila NSV.
 /proc/aquila_trading_card_defs()
@@ -120,7 +147,7 @@ GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 		if(query.Execute())
 			while(query.NextRow())
 				var/cid = query.item[1]
-				if(!(cid in GLOB.aquila_trading_card_catalog))
+				if(!aquila_collection_is_valid(cid))
 					continue
 				rows += list(list(
 					"card_id" = cid,
@@ -147,7 +174,7 @@ GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 	var/list/clean_rows = list()
 	if(islist(card_rows))
 		for(var/list/row as anything in card_rows)
-			if(!islist(row) || !(row["card_id"] in GLOB.aquila_trading_card_catalog))
+			if(!islist(row) || !aquila_collection_is_valid(row["card_id"]))
 				continue
 			var/qty = isnum(row["quantity"]) ? clamp(round(row["quantity"]), 0, AQUILA_CARD_MAX_STACK) : 0
 			if(qty <= 0)
@@ -293,7 +320,7 @@ GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 
 /obj/item/aquila_card_binder
 	name = "klaser kart kolekcjonerskich"
-	desc = "Osobisty klaser na karty kolekcjonerskie. Włożone tu karty zapisują się na stałe dla właściciela i nie przepadają po śmierci."
+	desc = "Osobisty klaser na karty kolekcjonerskie i pluszaki. Włożone tu karty i pluszaki zapisują się na stałe dla właściciela i nie przepadają po śmierci."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "album"
 	item_state = "briefcase"
@@ -320,7 +347,7 @@ GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 		card_ledger = list()
 		var/target_file = fallback_file_override || AQUILA_CARDS_FALLBACK_FILE
 		for(var/list/row as anything in aquila_cards_load_for_slot(owner_ckey, owner_slot, target_file))
-			if(!islist(row) || !(row["card_id"] in GLOB.aquila_trading_card_catalog))
+			if(!islist(row) || !aquila_collection_is_valid(row["card_id"]))
 				continue
 			var/qty = isnum(row["quantity"]) ? clamp(round(row["quantity"]), 1, AQUILA_CARD_MAX_STACK) : 1
 			var/ckey_entry = "[row["card_id"]]|[row["foil"] ? 1 : 0]"
@@ -358,7 +385,25 @@ GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 /obj/item/aquila_card_binder/proc/insert_card(obj/item/aquila_trading_card/C, mob/user)
 	if(!istype(C) || QDELETED(C) || (C.flags_1 & ADMIN_SPAWNED_1) || !(C.card_id in GLOB.aquila_trading_card_catalog))
 		return FALSE
+	return store_collectible(C, "[C.card_id]|[C.foil ? 1 : 0]", user)
 
+/// Wkłada pluszaka z puli kolekcji do klasera (bez ukrytego granatu ani innej zawartości).
+/obj/item/aquila_card_binder/proc/insert_plush(obj/item/toy/plush/P, mob/user)
+	if(!istype(P) || QDELETED(P) || (P.flags_1 & ADMIN_SPAWNED_1))
+		return FALSE
+	var/plush_id = aquila_plush_collection_id(P.type)
+	if(!(plush_id in GLOB.aquila_plush_catalog))
+		if(user)
+			to_chat(user, "<span class='warning'>Tego pluszaka nie ma w katalogu kolekcji.</span>")
+		return FALSE
+	if(P.grenade || length(P.contents))
+		if(user)
+			to_chat(user, "<span class='warning'>W [P] coś jest. Opróżnij pluszaka, zanim włożysz go do kolekcji.</span>")
+		return FALSE
+	return store_collectible(P, "[plush_id]|0", user)
+
+/// Dopisuje przedmiot do rejestru właściciela, usuwa go ze świata i od razu zapisuje kolekcję.
+/obj/item/aquila_card_binder/proc/store_collectible(obj/item/source, card_key, mob/user)
 	if(!owner_ckey && ishuman(user))
 		var/mob/living/carbon/human/H = user
 		var/p_ckey = H.aquila_persistence_ckey || H.client?.ckey
@@ -372,27 +417,26 @@ GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 		caller_ckey = HU.aquila_persistence_ckey
 	if(owner_ckey && (!caller_ckey || ckey(caller_ckey) != owner_ckey))
 		if(user)
-			to_chat(user, "<span class='warning'>Możesz dokładać karty wyłącznie do własnego klasera.</span>")
+			to_chat(user, "<span class='warning'>Możesz dokładać zbiory wyłącznie do własnego klasera.</span>")
 		return FALSE
 
 	if(get_total_count() >= AQUILA_CARD_BINDER_MAX_CARDS)
 		if(user)
-			to_chat(user, "<span class='warning'>Klaser jest pełny (limit: [AQUILA_CARD_BINDER_MAX_CARDS] kart).</span>")
+			to_chat(user, "<span class='warning'>Klaser jest pełny (limit: [AQUILA_CARD_BINDER_MAX_CARDS] sztuk).</span>")
 		return FALSE
 
-	var/card_key = "[C.card_id]|[C.foil ? 1 : 0]"
 	var/cur_qty = card_ledger[card_key] || 0
 	if(cur_qty >= AQUILA_CARD_MAX_STACK)
 		if(user)
-			to_chat(user, "<span class='warning'>Masz już maksymalną liczbę kopii tej karty ([AQUILA_CARD_MAX_STACK]).</span>")
+			to_chat(user, "<span class='warning'>Masz już maksymalną liczbę kopii ([AQUILA_CARD_MAX_STACK]).</span>")
 		return FALSE
 
 	card_ledger[card_key] = cur_qty + 1
-	var/card_name = C.name
-	qdel(C)
+	var/item_name = source.name
+	qdel(source)
 	persist_ledger()
 	if(user)
-		to_chat(user, "<span class='notice'>Chowasz kartę <b>[card_name]</b> do klasera i synchronizujesz rejestr.</span>")
+		to_chat(user, "<span class='notice'>Chowasz <b>[item_name]</b> do klasera i synchronizujesz rejestr.</span>")
 	return TRUE
 
 /// Wyjmuje 1 kopię wskazanej karty z klasera (wyłącznie właściciel) i natychmiast zapisuje ubytek.
@@ -410,7 +454,7 @@ GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 	if(!isnum(qty) || qty <= 0)
 		return null
 	var/list/parts = splittext(card_key, "|")
-	if(length(parts) != 2 || !(parts[1] in GLOB.aquila_trading_card_catalog))
+	if(length(parts) != 2 || !aquila_collection_is_valid(parts[1]))
 		return null
 
 	if(qty <= 1)
@@ -420,15 +464,23 @@ GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 	persist_ledger()
 
 	var/atom/dest = target_loc || user?.drop_location() || drop_location()
-	var/obj/item/aquila_trading_card/C = new(dest, parts[1], (parts[2] == "1"))
+	var/obj/item/withdrawn
+	var/plush_type = GLOB.aquila_plush_catalog[parts[1]]
+	if(plush_type)
+		withdrawn = new plush_type(dest)
+	else
+		withdrawn = new /obj/item/aquila_trading_card(dest, parts[1], (parts[2] == "1"))
 	if(istype(user))
-		user.put_in_hands(C)
-		to_chat(user, "<span class='notice'>Wyjmujesz kartę <b>[C.name]</b> z klasera.</span>")
-	return C
+		user.put_in_hands(withdrawn)
+		to_chat(user, "<span class='notice'>Wyjmujesz <b>[withdrawn.name]</b> z klasera.</span>")
+	return withdrawn
 
 /obj/item/aquila_card_binder/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/aquila_trading_card))
 		insert_card(I, user)
+		return
+	if(istype(I, /obj/item/toy/plush))
+		insert_plush(I, user)
 		return
 	return ..()
 
@@ -449,6 +501,10 @@ GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 		var/list/parts = splittext(card_key, "|")
 		if(length(parts) != 2)
 			continue
+		var/obj/item/toy/plush/plush_type = GLOB.aquila_plush_catalog[parts[1]]
+		if(plush_type)
+			choices["Pluszak: [format_text(initial(plush_type.name))] x[card_ledger[card_key]]"] = card_key
+			continue
 		var/list/meta = GLOB.aquila_trading_card_catalog[parts[1]]
 		if(!islist(meta))
 			continue
@@ -458,7 +514,7 @@ GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 
 	if(!length(choices))
 		return
-	var/picked = tgui_input_list(user, "Wybierz kartę do wyjęcia z klasera:", "Klaser kart kolekcjonerskich", choices)
+	var/picked = tgui_input_list(user, "Wybierz kartę albo pluszaka do wyjęcia z klasera:", "Klaser kart kolekcjonerskich", choices)
 	if(!picked || QDELETED(src) || !user.canUseTopic(src, BE_CLOSE))
 		return
 	withdraw_card(choices[picked], user)
@@ -470,16 +526,23 @@ GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 	if(owner_name)
 		. += "<span class='notice'>Właściciel: <b>[owner_name]</b>.</span>"
 	var/list/unique_ids = list()
+	var/list/unique_plushes = list()
 	for(var/card_key in card_ledger)
 		var/list/parts = splittext(card_key, "|")
-		if(length(parts) >= 1)
+		if(!length(parts))
+			continue
+		if(parts[1] in GLOB.aquila_plush_catalog)
+			unique_plushes[parts[1]] = TRUE
+		else
 			unique_ids[parts[1]] = TRUE
 	. += "<span class='notice'>Postęp kolekcji: <b>[length(unique_ids)]/[length(GLOB.aquila_trading_card_catalog)]</b> unikalnych kart (łącznie sztuk: [get_total_count()]).</span>"
+	. += "<span class='notice'>Pluszaki: <b>[length(unique_plushes)]/[length(GLOB.aquila_plush_catalog)]</b> unikalnych.</span>"
 
 // --- Dostępność w automacie Donksoft i zamówieniach Cargo ---
 
 /obj/machinery/vending/donksofttoyvendor/Initialize(mapload)
 	products[/obj/item/aquila_card_pack] = 10
+	products[/obj/item/aquila_plush_capsule] = 10
 	products[/obj/item/aquila_card_binder] = 2
 	return ..()
 
@@ -496,6 +559,56 @@ GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 		/obj/item/aquila_card_binder,
 	)
 	crate_name = "skrzynia kart kolekcjonerskich"
+
+/datum/supply_pack/costumes_toys/plush_capsules
+	name = "Skrzynia kulek z pluszakami"
+	desc = "Pięć plastikowych kulek, a w każdej losowy pluszak do kolekcji."
+	cost = 1500
+	contains = list(
+		/obj/item/aquila_plush_capsule,
+		/obj/item/aquila_plush_capsule,
+		/obj/item/aquila_plush_capsule,
+		/obj/item/aquila_plush_capsule,
+		/obj/item/aquila_plush_capsule,
+	)
+	crate_name = "skrzynia kulek z pluszakami"
+
+// --- Kulki z pluszakami ---
+
+/obj/item/aquila_plush_capsule
+	name = "kulka z pluszakiem"
+	desc = "Plastikowa kulka z niespodzianką. W środku czeka losowy pluszak, którego można włożyć do klasera kolekcji."
+	icon = 'aquila/icons/obj/sticker.dmi'
+	icon_state = "gacha_red"
+	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/aquila_plush_capsule/Initialize(mapload)
+	. = ..()
+	icon_state = "gacha_[pick("red", "green", "blue")]"
+
+/obj/item/aquila_plush_capsule/attack_self(mob/user)
+	to_chat(user, "<span class='notice'>Zaczynasz podważać [src].</span>")
+	if(!do_after(user, 2.5 SECONDS, target = src))
+		to_chat(user, "<span class='warning'>Nie udaje ci się otworzyć [src].</span>")
+		return
+	open_capsule(user)
+
+/// Otwiera kulkę: losowy pluszak z puli kolekcji (każdy z tą samą szansą) trafia do ręki.
+/obj/item/aquila_plush_capsule/proc/open_capsule(mob/user)
+	if(QDELETED(src) || !length(GLOB.aquila_plush_catalog))
+		return null
+	var/plush_type = GLOB.aquila_plush_catalog[pick(GLOB.aquila_plush_catalog)]
+	var/turf/drop_turf = get_turf(src)
+	user?.dropItemToGround(src)
+	var/obj/item/toy/plush/prize = new plush_type(drop_turf)
+	if(user)
+		user.put_in_active_hand(prize)
+		playsound(user, 'sound/effects/cartoon_pop.ogg', 35, TRUE)
+		playsound(user, 'sound/items/party_horn.ogg', 35, TRUE)
+		user.add_emitter(/obj/emitter/confetti, "confetti", 10, lifespan = 15)
+		to_chat(user, "<span class='notice'>Z kulki wypada [prize]!</span>")
+	qdel(src)
+	return prize
 
 // --- Quirk Kolekcjoner Kart ---
 

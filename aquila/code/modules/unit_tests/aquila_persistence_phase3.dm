@@ -113,6 +113,15 @@
 			qdel(old_item)
 	qdel(spec_closet)
 
+	// Nowy okręt (struktura bez wczytanego zapisu): szafki i lodówki zaczynają puste
+	mock_structure.rounds = 0
+	TEST_ASSERT(storage_mod.load_from_dir(test_ship_dir), "Storage load on a new ship should succeed")
+	for(var/obj/item/I in fridge.contents)
+		TEST_ASSERT(I in fridge.component_parts, "A new ship must not restore smartfridge contents")
+	TEST_ASSERT(!(locate(/obj/structure/closet/aquila_persistent) in floor_b), "A new ship must not respawn persistent closets")
+
+	// Okręt zachowany między rundami: zawartość wraca
+	mock_structure.rounds = 1
 	TEST_ASSERT(storage_mod.load_from_dir(test_ship_dir), "Storage load_from_dir should succeed")
 	var/fridge_loaded = 0
 	for(var/obj/item/I in fridge.contents)
@@ -252,6 +261,37 @@
 	sync_check.fallback_file_override = test_cards_file
 	sync_check.bind_owner("cardcollector", 2, "Zbieracz", TRUE)
 	TEST_ASSERT_EQUAL(sync_check.get_total_count(), 1, "Withdrawal should sync immediately to prevent card duplication")
+
+	// Kulka z pluszakiem: losowy pluszak z puli, pluszak trafia do kolekcji i wraca w następnej zmianie
+	TEST_ASSERT(length(GLOB.aquila_plush_catalog) > 10, "Plush pool should contain the plushies of the game")
+	TEST_ASSERT(!(aquila_plush_collection_id(/obj/item/toy/plush/carpplushie/dehy_carp) in GLOB.aquila_plush_catalog), "Dehydrated carp must not be in the plush pool")
+	TEST_ASSERT(!(aquila_plush_collection_id(/obj/item/toy/plush/narplush) in GLOB.aquila_plush_catalog), "Cult invoker Nar'Sie plush must not be in the plush pool")
+	TEST_ASSERT(!(aquila_plush_collection_id(/obj/item/toy/plush/random) in GLOB.aquila_plush_catalog), "Random plush spawner must not be in the plush pool")
+	for(var/plush_id in GLOB.aquila_plush_catalog)
+		TEST_ASSERT(length(plush_id) <= 64, "Plush id [plush_id] must fit the card_id column")
+	var/obj/item/aquila_plush_capsule/capsule = new(floor_a)
+	var/obj/item/toy/plush/prize = capsule.open_capsule(collector_next)
+	TEST_ASSERT(istype(prize), "Capsule should dispense a plushie")
+	TEST_ASSERT(QDELETED(capsule), "Opened capsule should be consumed")
+	TEST_ASSERT(aquila_plush_collection_id(prize.type) in GLOB.aquila_plush_catalog, "Capsule plushie must come from the plush pool")
+	var/prize_type = prize.type
+	TEST_ASSERT(sync_check.insert_plush(prize, collector_next), "Owner should store a plushie in the binder")
+	TEST_ASSERT(QDELETED(prize), "Stored plushie should be consumed")
+	var/obj/item/toy/plush/stuffed = allocate(/obj/item/toy/plush/lizardplushie, floor_a)
+	stuffed.grenade = allocate(/obj/item/grenade/smokebomb, stuffed)
+	TEST_ASSERT(!sync_check.insert_plush(stuffed, collector_next), "A plushie hiding a grenade must not be stored")
+	var/obj/item/toy/plush/narplush/cult_plush = allocate(/obj/item/toy/plush/narplush, floor_a)
+	TEST_ASSERT(!sync_check.insert_plush(cult_plush, collector_next), "A plushie outside the pool must not be stored")
+
+	var/obj/item/aquila_card_binder/plush_reload = allocate(/obj/item/aquila_card_binder, floor_a)
+	plush_reload.fallback_file_override = test_cards_file
+	plush_reload.bind_owner("cardcollector", 2, "Zbieracz", TRUE)
+	var/plush_key = "[aquila_plush_collection_id(prize_type)]|0"
+	TEST_ASSERT_EQUAL(plush_reload.card_ledger[plush_key], 1, "Stored plushie should be loaded next shift")
+	var/obj/item/toy/plush/plush_back = plush_reload.withdraw_card(plush_key, collector_next, floor_a)
+	TEST_ASSERT(istype(plush_back, prize_type), "Withdrawing should give back the same plushie type")
+	qdel(plush_back)
+	TEST_ASSERT_EQUAL(plush_reload.get_total_count(), 1, "Only the card should remain after withdrawing the plushie")
 
 	// Quirk Kolekcjoner Kart: obecny w SSquirks, ma ikonę, koszt 0, wydaje klaser najwyżej raz na (ckey, slot)
 	var/datum/quirk/card_collector/quirk_type = SSquirks.quirks["Kolekcjoner Kart"]
