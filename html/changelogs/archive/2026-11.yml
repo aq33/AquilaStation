@@ -2020,6 +2020,10 @@
   - rscadd: 'Padalec: losowy silnik to teraz singularność, Tesla albo supermateria.'
   - rscadd: 'Wybór silnika w preferencjach: silnik singularności (na Atlasie hala
       Tesli, w której stoi też generator singularności).'
+  - bugfix: 'Padalec: drabina na górnym pokładzie stoi nad drabiną z dolnego.'
+  - bugfix: 'Padalec: oświetlenie w nauce na dolnym pokładzie.'
+  - bugfix: 'Padalec: konsole chirurgiczne przy stołach operacyjnych zamiast pustych
+      ram.'
   sh4dow321:
   - bugfix: Części reaktora fuzyjnego HFR nie znikają już po jego uruchomieniu.
   - imageadd: Przywrócono pełne animowane sprite'y aktywnego HFR.
