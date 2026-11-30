@@ -1,8 +1,8 @@
-// aq33/AquilaStation#0000 - Żandarmeria cz. 2, grupa „obroże”: maszyna przyjęcia zatrzymanego (A01), obroże więzienne (A25, C05)
+// aq33/AquilaStation#740 - Żandarmeria cz. 2, grupa „obroże”: maszyna przyjęcia zatrzymanego (A01), obroże więzienne (A25, C05)
 
-/datum/test_chamber_kit/pr_0000_obroze
-	name = "PR 0000: przyjęcie zatrzymanego i obroże więzienne"
-	pr = "aq33/AquilaStation#0000"
+/datum/test_chamber_kit/pr_740_obroze
+	name = "PR 740: przyjęcie zatrzymanego i obroże więzienne"
+	pr = "aq33/AquilaStation#740"
 	description = "1) Maszyna przyjęcia: wydrukuj kartę na terminalu GenPop (albo weź kartę więźnia z zestawu), włóż ją do maszyny, wepchnij obiekt testowy z plecakiem i zamknij maszynę. Obiekt ma stanąć w stroju więziennym, z kartą, opaskami i ogłuszeniem na 7 s, plecak ma trafić do stacji odbioru rzeczy, a w konsoli rekordów ochrony status ma być „w areszcie” (osobie bez rekordu maszyna zakłada nowy). Bez karty maszyna przerywa przyjęcie. \
 	2) Obroża antymagiczna: załóż ją czarodziejowi, kultyście, wampirowi albo istocie ciemności (panel admina: Traitor Panel). Zaklęcia, runy i talizmany kultu oraz moce wampira mają się nie rzucać. Obroża zatrzaskuje się po założeniu. \
 	3) Konsola zarządzania więźniami (zaloguj się kartą Naczelnika): sekcja Obroże pokazuje obroże z nosicielem i położeniem. Odblokuj: obrożę da się zdjąć. Przecięcie: przecinak w głowę noszącego (bez trybu walki), 30 s. \

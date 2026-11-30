@@ -1,8 +1,8 @@
-// aq33/AquilaStation#0000 - Żandarmeria, część 2: wieżyczki wartownicze, program „Sterowanie wieżyczkami” i ochroniarz z kriokapsuły
+// aq33/AquilaStation#740 - Żandarmeria, część 2: wieżyczki wartownicze, program „Sterowanie wieżyczkami” i ochroniarz z kriokapsuły
 
-/datum/test_chamber_kit/pr_0000_wiezyczki
-	name = "PR 0000: wieżyczki wartownicze i ochroniarz z kriokapsuły"
-	pr = "aq33/AquilaStation#0000"
+/datum/test_chamber_kit/pr_740_wiezyczki
+	name = "PR 740: wieżyczki wartownicze i ochroniarz z kriokapsuły"
+	pr = "aq33/AquilaStation#740"
 	description = "Gotowa wieżyczka wartownicza z WT-550 i podajnikiem, rama wieżyczki z częściami, tablet Żandarma, kriokapsuła najemnika i karta kapitana. \
 	1) Budowa: rama na podłodze, klucz, 2 arkusze żelaza, klucz, WT-550 (broń palna, wcześniej tylko energetyczna), podajnik amunicji, czujnik zbliżeniowy, śrubokręt, 2 arkusze, spawarka. Stań tyłem do miejsca, które ma pilnować: wieżyczka celuje tam, gdzie patrzysz. Na podstawie widać granice łuku 180°. \
 	2) Łuk i obrót: kukła (albo ty bez karty, przy ustawieniu „Wszyscy bez dostępu”) za wieżyczką nie jest celem; przed wieżyczką lufa obraca się przez chwilę (widać promień celowania), dopiero potem strzał. Wieżyczki z map strzelają dookoła jak dotąd. \

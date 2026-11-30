@@ -1537,7 +1537,7 @@
 #include "code\modules\test_chamber\kits\pr_720_eventy_mapy.dm"
 #include "code\modules\test_chamber\kits\pr_722_zandarmeria_kartoteka.dm"
 // Żandarmeria cz. 2: saper
-#include "code\modules\test_chamber\kits\pr_0000_saper.dm"
+#include "code\modules\test_chamber\kits\pr_740_saper.dm"
 #include "code\modules\test_chamber\kits\pr_695_dowodztwo.dm"
 #include "code\modules\test_chamber\kits\pr_717_reagenty.dm"
 #include "code\modules\test_chamber\kits\pr_700_mikser_dzwieku.dm"
@@ -3390,7 +3390,7 @@
 #include "code\modules\unit_tests\aquila_zandarmeria_zbrojownia.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_0000_zbrojownia.dm"
+#include "code\modules\test_chamber\kits\pr_740_zbrojownia.dm"
 // Żandarmeria cz. 2: zbrojownia - koniec
 
 // Żandarmeria cz. 2: kajdanki
@@ -3404,7 +3404,7 @@
 #include "code\modules\unit_tests\aquila_zandarmeria_kajdanki.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_0000_kajdanki.dm"
+#include "code\modules\test_chamber\kits\pr_740_kajdanki.dm"
 // Żandarmeria cz. 2: kajdanki - koniec
 
 // Żandarmeria cz. 2: sprzet
@@ -3420,7 +3420,7 @@
 #include "code\modules\unit_tests\aquila_zandarmeria_sprzet.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_0000_sprzet.dm"
+#include "code\modules\test_chamber\kits\pr_740_sprzet.dm"
 // Żandarmeria cz. 2: sprzet: koniec
 
 // Żandarmeria cz. 2: wiezyczki (D18 wieżyczki wartownicze i program sterowania, C16 ochroniarz z kriokapsuły)
@@ -3433,7 +3433,7 @@
 #include "code\modules\unit_tests\aquila_zandarmeria_wiezyczki.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_0000_wiezyczki.dm"
+#include "code\modules\test_chamber\kits\pr_740_wiezyczki.dm"
 // Żandarmeria cz. 2: wiezyczki: koniec
 
 // Żandarmeria cz. 2: obroze (maszyna przyjęcia zatrzymanego A01, obroże więzienne A25 i C05)
@@ -3444,7 +3444,7 @@
 #include "code\modules\unit_tests\aquila_zandarmeria_obroze.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_0000_obroze.dm"
+#include "code\modules\test_chamber\kits\pr_740_obroze.dm"
 // Żandarmeria cz. 2: obroze – koniec
 
 // Żandarmeria cz. 2: saper
@@ -3460,7 +3460,7 @@
 #include "code\modules\unit_tests\aquila_zandarmeria_wytrychy.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_0000_wytrychy.dm"
+#include "code\modules\test_chamber\kits\pr_740_wytrychy.dm"
 // Żandarmeria cz. 2: wytrychy - koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
