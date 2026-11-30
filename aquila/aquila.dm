@@ -3403,6 +3403,22 @@
 #include "code\modules\test_chamber\kits\pr_0000_kajdanki.dm"
 // Żandarmeria cz. 2: kajdanki - koniec
 
+// Żandarmeria cz. 2: sprzet
+#include "code\modules\projectiles\taser_tether.dm"
+#include "code\game\objects\items\devices\magnetic_lock.dm"
+#include "code\game\objects\items\melee\breaching_hammer.dm"
+#include "code\game\objects\items\grenades\breaching_charge.dm"
+#include "code\modules\projectiles\guns\energy\quick_cell.dm"
+#include "code\game\objects\items\devices\motion_detector.dm"
+#include "code\game\objects\items\melee\baton_skins.dm"
+#ifdef UNIT_TESTS
+// Żandarmeria cz. 2: sprzet
+#include "code\modules\unit_tests\aquila_zandarmeria_sprzet.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_0000_sprzet.dm"
+// Żandarmeria cz. 2: sprzet: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
