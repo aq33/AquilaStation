@@ -95,6 +95,16 @@
 /datum/reagent/blood/reaction_turf(turf/T, reac_volume)//splash the blood all over the place
 	if(!istype(T))
 		return
+	// AQ EDIT START - rozlana/rozbita krew zakaźna emituje dryfującą chmurę patogenów
+	if(reac_volume >= 1 && data && length(data["viruses"]))
+		var/list/airborne_payload = list()
+		for(var/datum/disease/D in data["viruses"])
+			if(!istype(D) || (D.spread_flags & (DISEASE_SPREAD_NON_CONTAGIOUS | DISEASE_SPREAD_FALTERED)))
+				continue
+			airborne_payload += D
+		if(length(airborne_payload))
+			aquila_spawn_pathogen_cloud(T, airborne_payload, clamp(round(reac_volume * 4), 25, 100))
+	// AQ EDIT END
 	if(reac_volume < 3)
 		return
 
@@ -1078,6 +1088,13 @@
 	rad_power = 2 // AQ EDIT - promieniowanie z Bee#13442
 	tox_damage = 1 // AQ EDIT - promieniowanie z Bee#13442
 	process_flags = ORGANIC | SYNTHETIC
+
+// AQ EDIT START - podanie radu wywołuje awaryjne przeładowanie odporności (wypala choroby uleczalne)
+/datum/reagent/uranium/radium/on_mob_life(mob/living/carbon/M)
+	. = ..()
+	if(istype(M) && length(M.diseases))
+		M.aquila_immune_overload("radium")
+// AQ EDIT END
 
 
 /datum/reagent/bluespace

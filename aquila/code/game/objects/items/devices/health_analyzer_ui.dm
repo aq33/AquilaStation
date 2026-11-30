@@ -187,6 +187,8 @@
 		if(disease.visibility_flags & HIDDEN_SCANNER)
 			continue
 		body += list(aq_injury("[disease.name] ([disease.form], [disease.spread_text])", disease.cure_text || "Nieznane", "[disease.stage]/[disease.max_stages]"))
+	if(!dead && (length(target.diseases) || advanced))
+		body += list(aq_injury("Odporność organizmu: [aquila_immunity_status_text(target)]", "Łóżko, sen, sytość, ciepło, krio, spacyklina, rosół", null, 1))
 
 	// AquilaMed 5: infection, pulse and torn organs, the same lines as the text scan (the text gives the treatment)
 	if(!dead)

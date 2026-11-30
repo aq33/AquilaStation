@@ -353,6 +353,10 @@
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plating,
 /area/medical/virology)
+"apU" = (
+/obj/machinery/antibody_extractor,
+/turf/open/floor/carpet/ship,
+/area/medical/virology)
 "aqA" = (
 /obj/machinery/requests_console{
 	announcementConsole = 1;
@@ -8870,6 +8874,13 @@
 "iOE" = (
 /turf/closed/wall/r_wall,
 /area/space/nearstation)
+"iOM" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/machinery/antibody_analyser,
+/turf/open/floor/monotile/light,
+/area/medical/virology)
 "iQi" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/curtain/obscuring/grey{
@@ -13296,6 +13307,11 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/crew_quarters/heads/xo)
+"neJ" = (
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table,
+/turf/open/floor/carpet/ship,
+/area/medical/virology)
 "nfS" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -15694,6 +15710,10 @@
 "pLH" = (
 /turf/open/floor/monotile/dark,
 /area/medical/chemistry)
+"pMj" = (
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/monotile/light,
+/area/medical/virology)
 "pMS" = (
 /obj/structure/railing{
 	dir = 1
@@ -61953,7 +61973,7 @@ hLe
 qrv
 ioi
 qVG
-fLZ
+pMj
 fLZ
 sKN
 cvE
@@ -62206,7 +62226,7 @@ vyx
 gDe
 hRA
 cvE
-sil
+neJ
 qrv
 ayy
 cvE
@@ -62720,13 +62740,13 @@ ptT
 uTq
 vKk
 cvE
-qrv
+apU
 qrv
 okN
 cvE
 fig
 fig
-ljn
+iOM
 cvE
 ubz
 gkN

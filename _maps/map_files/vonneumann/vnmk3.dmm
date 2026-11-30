@@ -15250,6 +15250,18 @@
 /obj/machinery/power/apc/auto_name/north,
 /turf/open/floor/carpet/ship,
 /area/hallway/nsv/deck1/frame2/port)
+"lSq" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 1
+	},
+/obj/structure/disposalpipe/junction/flip{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/machinery/antibody_analyser,
+/turf/open/floor/monotile/light,
+/area/medical/medbay)
 "lSt" = (
 /obj/effect/turf_decal/tile/purple/tile_side{
 	dir = 8
@@ -18158,6 +18170,21 @@
 	},
 /turf/open/floor/carpet/ship/orange_carpet,
 /area/engine/atmos/port_atmos)
+"ojj" = (
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment,
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/blue/nfz{
+	dir = 4
+	},
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/monotile/light,
+/area/medical/medbay)
 "ojs" = (
 /obj/structure/table,
 /obj/item/flashlight/flare,
@@ -22105,6 +22132,10 @@
 /obj/effect/spawner/structure/window/reinforced/ship,
 /turf/open/floor/plating,
 /area/maintenance/port/fore)
+"rBy" = (
+/obj/machinery/antibody_extractor,
+/turf/open/floor/monotile/light,
+/area/medical/medbay)
 "rCa" = (
 /obj/machinery/modular_computer/console/preset/engineering{
 	dir = 8
@@ -27274,6 +27305,15 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/ai_monitored/security/armory)
+"vIZ" = (
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table/glass,
+/obj/item/book/manual/wiki/sop/medical,
+/obj/effect/turf_decal/tile/blue/flat_side/nfz{
+	dir = 8
+	},
+/turf/open/floor/monotile/light,
+/area/medical/medbay)
 "vJc" = (
 /obj/structure/flora/junglebush/large,
 /turf/open/floor/grass,
@@ -44931,7 +44971,7 @@ huD
 dWf
 bAb
 cjt
-gUo
+vIZ
 mkq
 dKK
 scZ
@@ -45131,7 +45171,7 @@ vqz
 oDV
 rUK
 oDV
-oDV
+rBy
 oDV
 oDV
 cDx
@@ -45531,7 +45571,7 @@ jfJ
 qCQ
 nhT
 sYL
-sTy
+lSq
 mUV
 bdL
 iGj
@@ -46956,7 +46996,7 @@ xmd
 pIh
 nbY
 kYU
-eHo
+ojj
 vBi
 tsq
 ucW

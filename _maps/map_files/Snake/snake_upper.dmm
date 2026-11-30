@@ -5987,6 +5987,13 @@
 "zH" = (
 /turf/open/openspace,
 /area/maintenance/aft)
+"zI" = (
+/obj/effect/turf_decal/tile/ship/orange{
+	dir = 8
+	},
+/obj/machinery/antibody_analyser,
+/turf/open/floor/plasteel/white,
+/area/medical/apothecary)
 "zJ" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 10
@@ -6720,6 +6727,13 @@
 /mob/living/basic/bat/sgt_araneus,
 /turf/open/floor/carpet/police,
 /area/crew_quarters/heads/hos)
+"EE" = (
+/obj/effect/turf_decal/tile/ship/orange{
+	dir = 8
+	},
+/obj/machinery/antibody_extractor,
+/turf/open/floor/plasteel/white,
+/area/medical/apothecary)
 "EG" = (
 /turf/open/floor/monotile/dark,
 /area/maintenance/department/engine)
@@ -6853,6 +6867,14 @@
 	dir = 1
 	},
 /area/maintenance/fore)
+"FL" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/camera/autoname,
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/plasteel/white,
+/area/medical/virology)
 "FO" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -8143,6 +8165,14 @@
 /obj/item/pen/fourcolor,
 /turf/open/floor/circuit,
 /area/ai_monitored/turret_protected/ai)
+"Ns" = (
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table,
+/obj/machinery/reagentgrinder,
+/obj/item/radio/intercom/directional/south,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/floor/plasteel/white,
+/area/medical/virology)
 "Nt" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -43345,7 +43375,7 @@ Ui
 gK
 ox
 mb
-Sw
+Ns
 UB
 oI
 zQ
@@ -43601,7 +43631,7 @@ nN
 nN
 hu
 nN
-Nt
+FL
 dA
 gc
 vf
@@ -45144,7 +45174,7 @@ pG
 Jr
 YE
 YE
-KZ
+zI
 RJ
 zQ
 zQ
@@ -45401,7 +45431,7 @@ YE
 aF
 YE
 YE
-KZ
+EE
 RJ
 zQ
 zQ

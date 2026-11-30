@@ -35,41 +35,12 @@
 	return ..()
 
 /datum/round_event/aquila_hex_disease_outbreak_floor/start()
-	var/static/list/excluded_areas = typecacheof(list(
-		/area/shuttle,
-		/area/crew_quarters,
-		/area/holodeck,
-		/area/construction,
-		/area/engine,
-		/area/maintenance,
-		/area/medical,
-		/area/science/test_area,
-		/area/solar,
-	))
-	var/list/area_types = GLOB.the_station_areas.Copy()
-	var/list/target_turfs
-	for(var/i in 1 to 10)
-		if(!length(area_types))
-			break
-		var/area_type = pick_n_take(area_types)
-		if(excluded_areas[area_type])
-			continue
-		var/area/candidate = GLOB.areas_by_type[area_type]
-		if(!candidate || aquila_hex_area_occupied(candidate))
-			continue
-		var/list/turfs = list()
-		for(var/turf/open/floor/floor in get_area_turfs(area_type))
-			if(is_station_level(floor.z) && !is_blocked_turf(floor))
-				turfs += floor
-		if(!length(turfs))
-			continue
-		target_area = candidate
-		target_turfs = turfs
-		break
+	var/list/res = aquila_contaminate_random_room(chosen_disease, rand(5, 10), TRUE)
+	target_area = res["area"]
+	stains = length(res["stains"])
 	if(!target_area)
 		log_game("Infected Room: no unoccupied ship area with free floors, cancelling the event.")
 		return kill()
-	contaminate(target_turfs, rand(5, 10))
 	log_game("Infected Room: [stains] stain(s) with [chosen_disease.name] in [target_area].")
 	message_admins("Skażone pomieszczenie: [stains] plam z chorobą [chosen_disease.name] w [target_area.name].")
 

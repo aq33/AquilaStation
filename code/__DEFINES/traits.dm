@@ -497,3 +497,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// Trait applied by MODsuits.
 #define MOD_TRAIT "mod"
 #define SLIME_POTION_TRAIT "slime_potion"
+// AQ EDIT START - cechy nowej wirusologii (gogle patologiczne oraz halucynacje paranoi)
+#define TRAIT_PATHOGEN_VISION "pathogen_vision"
+#define TRAIT_VIRO_PARANOIA "viro_paranoia"
+// AQ EDIT END

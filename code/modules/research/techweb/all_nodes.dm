@@ -83,7 +83,7 @@
 	description = "Co sprawia, że działamy."	//the MC, silly!
 	prereq_ids = list("base")
 	// NSV13 - added design for refillable chem dispenser
-	design_ids = list("chem_heater", "chem_master", "chem_dispenser", "refillable_chem_dispenser", "pandemic", "sleeper", "defibrillator", "defibmount", "operating", "soda_dispenser", "beer_dispenser", "healthanalyzer", "medspray","genescanner", "medipen_epi", "medipen_dex", "medipen_atropine", "ph_meter") // AQ EDIT - ph_meter: fermichem z tg
+	design_ids = list("chem_heater", "chem_master", "chem_dispenser", "refillable_chem_dispenser", "pandemic", "sleeper", "defibrillator", "defibmount", "operating", "soda_dispenser", "beer_dispenser", "healthanalyzer", "medspray","genescanner", "medipen_epi", "medipen_dex", "medipen_atropine", "ph_meter", "pathology_glasses", "vitals_scanning_pad") // AQ EDIT - ph_meter + wirusologia
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 2500)
 	export_price = 5000
 
@@ -93,7 +93,7 @@
 	display_name = "Zaawansowana biotechnologia"
 	description = "Zaawansowana biotechnologia"
 	prereq_ids = list("biotech")
-	design_ids = list("piercesyringe", "crewpinpointer", "smoke_machine", "plasmarefiller", "limbgrower", "meta_beaker", "healthanalyzer_advanced", "harvester", "holobarrier_med", "defibrillator_compact")
+	design_ids = list("piercesyringe", "crewpinpointer", "smoke_machine", "plasmarefiller", "limbgrower", "meta_beaker", "healthanalyzer_advanced", "harvester", "holobarrier_med", "defibrillator_compact", "antibody_analyser", "antibody_extractor") // AQ EDIT - urządzenia wirusologii
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 2500)
 	export_price = 5000
 

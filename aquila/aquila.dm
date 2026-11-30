@@ -3367,6 +3367,19 @@
 #include "code\modules\test_chamber\kits\pr_719_reaktor_fuzyjny.dm"
 // HFR: koniec
 
+// WIRUSOLOGIA: chmury patogenów, odporność, skażone pomieszczenia, eksport Cargo, nowe objawy/choroby i urządzenia
+#include "code\modules\virology\pathogen_cloud.dm"
+#include "code\modules\virology\immunity.dm"
+#include "code\modules\virology\outbreak_rooms.dm"
+#include "code\modules\virology\cargo_virology.dm"
+#include "code\datums\diseases\advance\symptoms\aquila_viro_symptoms.dm"
+#include "code\datums\diseases\aquila_special_diseases.dm"
+#include "code\modules\virology\virology_devices.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_virology_pack.dm"
+#endif
+// WIRUSOLOGIA: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"

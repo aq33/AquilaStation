@@ -76,14 +76,17 @@
 	stage = min(stage, max_stages)
 
 	if(!cure)
-		if(prob(stage_prob))
+		var/imm_mult = L ? L.aquila_disease_immunity_multiplier() : 1 // AQ EDIT - uproszczona odporność organizmu
+		if(prob(clamp(round(stage_prob * imm_mult), 1, 95)))
 			update_stage(min(stage + 1,max_stages))
 	else
-		if(prob(cure_chance))
+		var/imm_mult = L ? L.aquila_disease_immunity_multiplier() : 1 // AQ EDIT - odporność skraca powrót z choroby
+		if(prob(clamp(round(cure_chance / imm_mult), 1, 95)))
 			update_stage(max(stage - 1, 1))
 
 	if(disease_flags & CURABLE)
-		if(cure && prob(cure_chance))
+		var/imm_cure_mult = L ? L.aquila_disease_immunity_multiplier() : 1 // AQ EDIT
+		if(cure && prob(clamp(round(cure_chance / imm_cure_mult), 1, 95)))
 			cure()
 
 /datum/disease/proc/update_stage(new_stage)
@@ -118,6 +121,10 @@
 
 	var/turf/T = affected_mob.loc
 	if(istype(T))
+		// AQ EDIT START - kaszel/kichanie rozsiewa dryfującą chmurę patogenów
+		if(force_spread || affected_mob.CanSpreadAirborneDisease())
+			aquila_spawn_pathogen_cloud(T, list(src), force_spread ? 85 : 55)
+		// AQ EDIT END
 		for(var/mob/living/carbon/C in ohearers(spread_range, affected_mob))
 			var/turf/V = get_turf(C)
 			if(disease_air_spread_walk(T, V))
