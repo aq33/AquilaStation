@@ -1,0 +1,74 @@
+// The upstream assert macros are #undef'd at the end of code/modules/unit_tests/_unit_tests.dm, so this modular test carries its own copies
+#define TEST_ASSERT(assertion, reason) if (!(assertion)) { return Fail("Assertion failed: [reason || "No reason"]") }
+
+#define TEST_ASSERT_EQUAL(a, b, message) do { \
+	var/lhs = ##a; \
+	var/rhs = ##b; \
+	if (lhs != rhs) { \
+		return Fail("Expected [isnull(lhs) ? "null" : lhs] to be equal to [isnull(rhs) ? "null" : rhs].[message ? " [message]" : ""]"); \
+	} \
+} while (FALSE)
+
+#define AQ_MEDAL_TEST_DIR "data/aquila_medals_unit_test/"
+
+/// AQUILA - medale między rundami: zapis nadania, kasetka dla tej samej postaci, inne postacie i gracze bez medali, odebranie
+/datum/unit_test/aquila_medals_persistence
+	var/old_dir
+
+/datum/unit_test/aquila_medals_persistence/Run()
+	old_dir = GLOB.aq_medal_save_dir
+	GLOB.aq_medal_save_dir = AQ_MEDAL_TEST_DIR
+	fdel(AQ_MEDAL_TEST_DIR)
+
+	var/mob/living/carbon/human/captain = allocate(/mob/living/carbon/human)
+	captain.real_name = "Kapitan Testowy"
+	var/mob/living/carbon/human/hero = allocate(/mob/living/carbon/human)
+	hero.real_name = "Jan Bohater"
+	var/obj/item/clothing/accessory/medal/silver/valor/medal = allocate(/obj/item/clothing/accessory/medal/silver/valor)
+
+	// Nadanie (hak z przypinania) zapisuje wpis
+	medal.aq_record_persistent(hero, captain, "Za odwagę na mostku", "aqmedaltest")
+	var/list/entries = aq_load_medals("aqmedaltest")
+	TEST_ASSERT_EQUAL(length(entries), 1, "Medal was not saved")
+	var/list/entry = entries[1]
+	TEST_ASSERT_EQUAL(entry["character"], "Jan Bohater", "Wrong character saved")
+	TEST_ASSERT_EQUAL(entry["medal"], "[/obj/item/clothing/accessory/medal/silver/valor]", "Wrong medal type saved")
+	TEST_ASSERT_EQUAL(entry["reason"], "Za odwagę na mostku", "Wrong reason saved")
+	TEST_ASSERT_EQUAL(entry["commender"], "Kapitan Testowy", "Wrong commender saved")
+
+	// Nowa „runda”: ta sama postać dostaje kasetkę z medalem, inna postać tego gracza i inny gracz nic
+	var/obj/item/storage/lockbox/medal/aq_personal/box = aq_build_medal_box("aqmedaltest", "Jan Bohater", get_turf(hero))
+	TEST_ASSERT(box, "No medal box for the awarded character")
+	var/obj/item/clothing/accessory/medal/silver/valor/restored = locate() in box
+	TEST_ASSERT(restored, "Medal box does not contain the saved medal")
+	TEST_ASSERT(restored.commended, "Restored medal could be commended again")
+	TEST_ASSERT(findtext(restored.desc, "Za odwagę na mostku"), "Restored medal lost its reason")
+	TEST_ASSERT(!SEND_SIGNAL(box, COMSIG_IS_STORAGE_LOCKED), "Personal medal box is locked")
+	qdel(box)
+	TEST_ASSERT(isnull(aq_build_medal_box("aqmedaltest", "Inna Postać", get_turf(hero))), "Another character of the same player got the medals")
+	TEST_ASSERT(isnull(aq_build_medal_box("ktosinny", "Jan Bohater", get_turf(hero))), "Another player's character with the same name got the medals")
+
+	// Limit wpisów na gracza
+	for(var/i in 1 to 55)
+		aq_save_medal("aqmedaltest", "Jan Bohater", medal, "nr [i]", "Kapitan Testowy")
+	entries = aq_load_medals("aqmedaltest")
+	TEST_ASSERT_EQUAL(length(entries), 50, "Medal file is not capped")
+	entry = entries[length(entries)]
+	TEST_ASSERT_EQUAL(entry["reason"], "nr 55", "Newest medal fell out instead of the oldest")
+
+	// Odebranie wpisu (jak verb admina)
+	var/index = aq_medal_entry_index(entries, entry)
+	TEST_ASSERT_EQUAL(index, 50, "Entry lookup failed")
+	entries.Cut(index, index + 1)
+	aq_write_medals("aqmedaltest", entries)
+	TEST_ASSERT_EQUAL(length(aq_load_medals("aqmedaltest")), 49, "Revoked medal is still saved")
+
+/datum/unit_test/aquila_medals_persistence/Destroy()
+	fdel(AQ_MEDAL_TEST_DIR)
+	if(old_dir)
+		GLOB.aq_medal_save_dir = old_dir
+	return ..()
+
+#undef AQ_MEDAL_TEST_DIR
+#undef TEST_ASSERT
+#undef TEST_ASSERT_EQUAL

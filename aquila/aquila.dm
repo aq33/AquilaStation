@@ -3396,6 +3396,15 @@
 #include "code\modules\unit_tests\aquila_leashed_xeno.dm"
 #include "code\modules\test_chamber\kits\pr_wybrane_ksenomorf.dm"
 // KSENOMORF NA SMYCZY: koniec
+// Wybrane pomysły, etap A: słuch, magazynki sklejone taśmą, trwałe medale
+#include "code\modules\mob\living\carbon\hearing_loss.dm"
+#include "code\modules\projectiles\boxes_magazines\taped_magazines.dm"
+#include "code\modules\clothing\medals_persistence.dm"
+#include "code\modules\unit_tests\aquila_hearing_loss.dm"
+#include "code\modules\unit_tests\aquila_taped_magazines.dm"
+#include "code\modules\unit_tests\aquila_medals_persistence.dm"
+#include "code\modules\test_chamber\kits\pr_wybrane_etap_a.dm"
+// Wybrane pomysły, etap A: koniec
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"

@@ -1546,3 +1546,10 @@ Kod: `aquila/code/datums/memory/`, makra w `aquila/code/__DEFINES/memory.dm` (do
 | Chisel in the games vendor and the artistic toolbox, tattoo kit in the art supply crate and maintenance loot (AQ EDIT lines) | `code/modules/vending/games.dm`, `code/game/objects/items/storage/toolbox.dm`, `code/modules/cargo/packs.dm`, `code/_globalvars/lists/maintenance_loot.dm` | Sources of `/obj/item/chisel` and `/obj/item/tattoo_kit` |
 
 Other memories come from overrides with `..()` in `aquila/code/datums/memory/memory_hooks.dm` (death, gib, pet death, megafauna kill, slip, fire, dismemberment, spaghetti, grenade/syndicate bomb/nuke arming, bomb defusal, supermatter, vending machine crush, russian roulette, revolution, captain spare code, quirks) and direct calls in Aquila files (tg surgery, heretic ritual, fishing, DNA infuser, prisoner transfer event). Human `examine()` does not send `COMSIG_PARENT_EXAMINE`, so tattoos on the owner are shown by an `examine()` override in `tattoo.dm` instead of the tg signal.
+
+## Wybrane pomysły, etap A (core hooks)
+
+| Hook | Location | Feature |
+|---|---|---|
+| Flashbang `soundbang_act()` with more ear damage and shorter deafness (2 `AQ EDIT` lines) | `code/game/objects/items/grenades/flashbang.dm` | Hearing loss distorts heard speech (`aquila/code/modules/mob/living/carbon/hearing_loss.dm`, idea from Baystation12/Baystation12#35827). Test: `aquila_hearing_loss` |
+| `aq_record_persistent()` after a commendation is pinned (`AQ EDIT` line) | `code/modules/clothing/under/accessories.dm` | Medals saved between rounds (`aquila/code/modules/clothing/medals_persistence.dm`, idea from tgstation/TerraGov-Marine-Corps#17141 and tgstation/TerraGov-Marine-Corps#17739). Test: `aquila_medals_persistence` |
