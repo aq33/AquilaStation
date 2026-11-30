@@ -326,6 +326,7 @@
 #include "code\game\objects\items\implants\implant_infiltrator.dm"
 #include "code\game\objects\items\implants\implant_security.dm"
 #include "code\game\objects\items\inducer.dm"
+#include "code\game\objects\items\rpd_destroy.dm"
 #include "code\game\objects\items\item_scatter.dm"
 #include "code\game\objects\items\throw_from_hand.dm"
 #include "code\game\objects\items\manuals.dm"

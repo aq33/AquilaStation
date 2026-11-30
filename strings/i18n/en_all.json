@@ -16629,6 +16629,7 @@
 "<span class='warning'>Cisza nie potrafi pojąć [src].</span>": "<span class='warning'>The quiet cannot comprehend [src].</span>",
 "<span class='warning'>Ciągle czujesz senność...</span>": "<span class='warning'>You have a constant feeling of drowsiness...</span>",
 "<span class='warning'>Ciężka: spowalnia o [slow].</span>": "<span class='warning'>Heavy: slows you down by [slow].</span>",
+"<span class='warning'>Ciśnienie w środku jest za wysokie, żeby rozebrać [pipe] przez RPD. Odkręć ją kluczem.</span>": "<span class='warning'>The pressure inside is too high to take [pipe] apart with the RPD. Unwrench it instead.</span>",
 "<span class='warning'>Co do diabła?!</span>": "<span class='warning'>What the hell?!</span>",
 "<span class='warning'>Co do... [src] przykleił się do twojej ręki!</span>": "<span class='warning'>What the... [src] is stuck to your hand!</span>",
 "<span class='warning'>Co to rzuciło?</span>": "<span class='warning'>What threw that?</span>",
