@@ -2010,3 +2010,46 @@
       iść skośną linią.
   - imageadd: Zamrażarka i grzałka mają sprite'y w 4 kierunkach z Paradise, króciec
       rury jest po właściwej stronie.
+'2026-11-30':
+  Joker66613:
+  - bugfix: Kolorowe kombinezony i spódnice wyglądają na Grodzie w swoim kolorze zamiast
+      szarej kamizelki.
+  - rscadd: 17 kolorowych cylindrów Groda do kupienia w ClothesMate (tylko dla Grodów).
+  - rscadd: ClothesMate sprzedaje kolorowe kombinezony.
+  - rscadd: Grod oglądający ubranie widzi, czy pasuje na jego ciało.
+  - rscadd: 'Wysiłek i upał pocą postać: kropla nad głową, opis przy oględzinach.
+      Pot zebrany szmatą to nowy reagent, z którego po podgrzaniu zostaje sól.'
+  - rscadd: 'Nieśmiertelniki: w oknie przeszukiwania zwłok można zdjąć nieśmiertelnik
+      i powiesić go na nowej tablicy pamięci poległych.'
+  - rscadd: Program „SOP” w PDA i ściąga zasad w czacie po każdej zmianie stanu okrętu.
+  - rscadd: Pager w kieszeni lub PDA pokazuje wiadomość drużyny napisem nad postacią.
+  - rscadd: Kamera pokładowa Sabre nadaje wnętrze promu w Spess.tv i telewizorach
+      przez całą rundę.
+  - rscadd: Sojuszniczy depot za darmo naprawia kadłub i pancerz okrętu.
+  - tweak: Rozdeptana kupa zmienia się w nieśliską plamę.
+  - spellcheck: Opis rasy Fion nie mówi już o mopsie.
+  - imageadd: Sprite nieśmiertelnika.
+  - rscadd: 'Zniszczenie okrętu kończy rundę sceną z waszym własnym okrętem: seria
+      trafień, pożary, wielki wybuch i wrak w kawałkach.'
+  - rscdel: Usunięta animacja końca rundy z klatek filmu.
+  - rscadd: Ruiny na planetach w układach Syndykatu, piratów i Nanotrasen bywają obsadzone
+      przez tę frakcję. W przestrzeni NT siedzi ochrona, która strzela dopiero zaatakowana.
+  - imageadd: Tło gwiazd do sceny zniszczenia okrętu.
+  Shadow3435:
+  - tweak: 'Atlantis: przebudowane pomieszczenie łączności z rdzeniami danych SI i
+      chłodzeniem serwerów.'
+  - tweak: 'Trawnik: kaplica zamieniona na pokład przyrodniczy, uzupełniona kuchnia,
+      nowa zatoka kapsuł desantowych.'
+  - tweak: 'Padalec: przebudowana telekomunikacja, kryjówka bitrunnerów i ładownia.'
+  - rscadd: 'Padalec: losowy silnik to teraz singularność, Tesla albo supermateria.'
+  - rscadd: 'Wybór silnika w preferencjach: silnik singularności (na Atlasie hala
+      Tesli, w której stoi też generator singularności).'
+  - bugfix: 'Padalec: drabina na górnym pokładzie stoi nad drabiną z dolnego.'
+  - bugfix: 'Padalec: oświetlenie w nauce na dolnym pokładzie.'
+  - bugfix: 'Padalec: konsole chirurgiczne przy stołach operacyjnych zamiast pustych
+      ram.'
+  - tweak: 'Padalec: zakraplacze w ksenobiologii, przeniesiony analizator destrukcyjny
+      w nauce.'
+  sh4dow321:
+  - bugfix: Części reaktora fuzyjnego HFR nie znikają już po jego uruchomieniu.
+  - imageadd: Przywrócono pełne animowane sprite'y aktywnego HFR.
