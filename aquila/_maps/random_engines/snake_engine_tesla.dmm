@@ -1,0 +1,746 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/wall/r_wall,
+/area/engine/engine_room)
+"ab" = (
+/obj/effect/spawner/structure/window/reinforced,
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"ac" = (
+/obj/effect/spawner/structure/window/reinforced/shutter,
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"ae" = (
+/obj/structure/closet/radiation,
+/obj/effect/turf_decal/box,
+/obj/machinery/light_switch/south,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"af" = (
+/obj/structure/closet/radiation,
+/obj/machinery/power/apc/auto_name/south{
+	critical_machine = 1
+	},
+/obj/effect/turf_decal/box,
+/obj/structure/cable,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"ag" = (
+/obj/machinery/camera/autoname{
+	dir = 10
+	},
+/obj/item/radio/intercom/directional/south,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"ah" = (
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"ai" = (
+/obj/effect/turf_decal/tile/yellow/tile_side/orlen{
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"aj" = (
+/obj/effect/turf_decal/tile/yellow/orlen{
+	dir = 1
+	},
+/obj/structure/sign/warning/radiation/rad_area{
+	pixel_x = 32
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/cable,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"ak" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/machinery/atmospherics/components/binary/dp_vent_pump/layer2{
+	dir = 4
+	},
+/obj/machinery/advanced_airlock_controller/directional/south{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"al" = (
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/layer_manifold{
+	dir = 8
+	},
+/obj/machinery/door/airlock/ship/external/glass{
+	dir = 8;
+	name = "External Access"
+	},
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"am" = (
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"an" = (
+/obj/machinery/camera/autoname{
+	dir = 10
+	},
+/obj/machinery/power/grounding_rod,
+/obj/structure/cable,
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"ao" = (
+/obj/machinery/power/emitter/anchored{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"ap" = (
+/obj/machinery/power/grounding_rod,
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"ar" = (
+/obj/effect/turf_decal/tile/yellow/orlen{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 5
+	},
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"as" = (
+/obj/effect/turf_decal/tile/yellow/tile_side/orlen{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 8
+	},
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"at" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 5
+	},
+/obj/structure/cable,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"au" = (
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/machinery/door/airlock/ship/external/glass{
+	dir = 8;
+	name = "External Access"
+	},
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"av" = (
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"aw" = (
+/obj/effect/turf_decal/tile/yellow/tile_side/orlen{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/cable,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"ax" = (
+/turf/open/floor/plating/airless,
+/area/engine/engine_room)
+"az" = (
+/obj/effect/turf_decal/tile/yellow/tile_side/orlen,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"aA" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 10
+	},
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"aB" = (
+/obj/machinery/particle_accelerator/control_box{
+	dir = 2
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 2
+	},
+/obj/item/book/manual/wiki/engineering_singulo_tesla,
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"aC" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 2
+	},
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"aD" = (
+/obj/structure/particle_accelerator/particle_emitter/left{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 6
+	},
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"aE" = (
+/obj/effect/turf_decal/tile/yellow/orlen{
+	dir = 8
+	},
+/obj/structure/cable/yellow,
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/structure/sign/warning/radiation/rad_area{
+	pixel_x = 32
+	},
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"aF" = (
+/obj/effect/spawner/structure/window/plasma/reinforced/shutter,
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"aG" = (
+/obj/structure/lattice/catwalk,
+/turf/open/space/basic,
+/area/engine/engine_room)
+"aH" = (
+/obj/machinery/field/generator{
+	anchored = 1
+	},
+/turf/open/floor/plating/airless,
+/area/engine/engine_room)
+"aJ" = (
+/obj/structure/particle_accelerator/end_cap{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"aK" = (
+/obj/structure/particle_accelerator/fuel_chamber{
+	dir = 4
+	},
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"aL" = (
+/obj/structure/particle_accelerator/power_box{
+	dir = 4
+	},
+/obj/item/stack/cable_coil,
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"aM" = (
+/obj/structure/particle_accelerator/particle_emitter/center{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"aN" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 6
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 6
+	},
+/obj/structure/cable/yellow,
+/obj/structure/cable,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"aO" = (
+/obj/machinery/the_singularitygen/tesla{
+	anchored = 1
+	},
+/turf/open/floor/plating/airless,
+/area/engine/engine_room)
+"aQ" = (
+/obj/effect/turf_decal/tile/yellow/tile_side/orlen,
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"aR" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 9
+	},
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"aS" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"aT" = (
+/obj/structure/particle_accelerator/particle_emitter/right{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 5
+	},
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"aV" = (
+/obj/effect/turf_decal/tile/yellow/orlen,
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
+	dir = 1
+	},
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"aW" = (
+/obj/effect/turf_decal/tile/yellow/tile_side/orlen{
+	dir = 8
+	},
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"aX" = (
+/obj/effect/turf_decal/tile/yellow/tile_side/orlen{
+	dir = 8
+	},
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"aY" = (
+/obj/effect/turf_decal/tile/yellow/tile_side/orlen{
+	dir = 8
+	},
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"aZ" = (
+/turf/template_noop,
+/area/template_noop)
+"ba" = (
+/obj/machinery/airalarm/directional/west,
+/obj/machinery/firealarm/directional/north,
+/obj/effect/landmark/start/station_engineer,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"bb" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/structure/cable/yellow,
+/obj/structure/sign/poster/official/random{
+	pixel_y = 32
+	},
+/obj/effect/landmark/start/station_engineer,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"bc" = (
+/obj/machinery/requests_console{
+	department = "Reactor Core";
+	departmentType = 3;
+	name = "Reactor Core RC";
+	pixel_y = 26
+	},
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
+"bd" = (
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/door/airlock/ship/external/glass{
+	dir = 4;
+	name = "External Access"
+	},
+/obj/structure/cable/yellow,
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"be" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/obj/machinery/atmospherics/components/binary/dp_vent_pump/layer2{
+	dir = 8
+	},
+/obj/machinery/advanced_airlock_controller/directional/north,
+/obj/structure/cable/yellow,
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"bf" = (
+/obj/structure/cable,
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/layer_manifold{
+	dir = 4
+	},
+/obj/machinery/door/airlock/ship/external/glass{
+	dir = 4;
+	name = "External Access"
+	},
+/obj/structure/cable/yellow,
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"bg" = (
+/obj/structure/cable/yellow,
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"bh" = (
+/obj/structure/cable/yellow,
+/turf/open/floor/plating/airless,
+/area/engine/engine_room)
+"bi" = (
+/obj/structure/closet/radiation,
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"bj" = (
+/obj/structure/closet/radiation,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"bk" = (
+/obj/structure/tank_dispenser,
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"bl" = (
+/obj/machinery/power/tesla_coil,
+/obj/structure/cable/yellow,
+/turf/open/floor/plating/airless,
+/area/engine/engine_room)
+"bm" = (
+/obj/structure/cable/yellow,
+/turf/open/floor/plating,
+/area/engine/engine_room)
+"bn" = (
+/obj/machinery/power/grounding_rod,
+/obj/structure/cable,
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"bo" = (
+/obj/structure/cable,
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"bp" = (
+/obj/machinery/power/emitter/anchored,
+/obj/structure/cable,
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"bq" = (
+/obj/structure/cable/yellow,
+/obj/structure/lattice/catwalk,
+/turf/open/space/basic,
+/area/engine/engine_room)
+"br" = (
+/obj/structure/lattice,
+/turf/open/space/basic,
+/area/engine/engine_room)
+"bs" = (
+/obj/machinery/atmospherics/components/unary/passive_vent{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/engine,
+/area/engine/engine_room)
+"bt" = (
+/obj/machinery/atmospherics/components/unary/passive_vent{
+	dir = 8
+	},
+/obj/structure/cable/yellow,
+/obj/structure/cable,
+/turf/open/floor/engine,
+/area/engine/engine_room)
+
+(1,1,1) = {"
+aZ
+aZ
+aZ
+aZ
+aZ
+aZ
+aZ
+aZ
+aZ
+aZ
+"}
+(2,1,1) = {"
+aa
+aa
+ba
+aV
+aQ
+az
+az
+ar
+ae
+aa
+"}
+(3,1,1) = {"
+aa
+aa
+bb
+aW
+aR
+aJ
+aA
+as
+af
+aa
+"}
+(4,1,1) = {"
+aa
+aa
+bc
+aX
+aS
+aK
+aB
+ai
+ag
+aa
+"}
+(5,1,1) = {"
+aa
+bi
+ah
+aW
+aS
+aL
+aC
+ai
+ah
+ab
+"}
+(6,1,1) = {"
+aa
+bj
+ah
+aY
+aT
+aM
+aD
+ai
+ah
+ab
+"}
+(7,1,1) = {"
+aa
+bk
+aN
+aE
+aw
+aw
+aw
+aj
+at
+aa
+"}
+(8,1,1) = {"
+aa
+aa
+bd
+aa
+aF
+aF
+aF
+aa
+au
+aa
+"}
+(9,1,1) = {"
+aa
+aa
+be
+aa
+am
+am
+am
+aa
+ak
+aa
+"}
+(10,1,1) = {"
+aa
+aa
+bf
+aa
+am
+am
+am
+aa
+al
+aa
+"}
+(11,1,1) = {"
+aa
+aa
+bt
+bg
+bg
+bg
+am
+am
+bs
+ac
+"}
+(12,1,1) = {"
+aa
+aa
+bn
+br
+br
+bq
+br
+br
+an
+aa
+"}
+(13,1,1) = {"
+aa
+aa
+bo
+av
+bl
+bh
+bl
+bm
+bo
+aa
+"}
+(14,1,1) = {"
+aa
+aa
+bp
+av
+aH
+ax
+aH
+bh
+ao
+aa
+"}
+(15,1,1) = {"
+aa
+aa
+bo
+ax
+ax
+aO
+ax
+bh
+bo
+aa
+"}
+(16,1,1) = {"
+aa
+aa
+bp
+ax
+aH
+ax
+aH
+bh
+ao
+aa
+"}
+(17,1,1) = {"
+aa
+aa
+am
+ax
+bl
+bh
+bl
+bh
+am
+aa
+"}
+(18,1,1) = {"
+aa
+aa
+ap
+br
+br
+aG
+br
+br
+ap
+aa
+"}
+(19,1,1) = {"
+aa
+aa
+am
+am
+am
+am
+am
+am
+am
+aa
+"}
+(20,1,1) = {"
+aZ
+aZ
+aZ
+aZ
+aZ
+aZ
+aZ
+aZ
+aZ
+aZ
+"}
