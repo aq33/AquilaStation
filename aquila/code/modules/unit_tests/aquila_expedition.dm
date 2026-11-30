@@ -145,5 +145,26 @@
 	TEST_ASSERT(!mission.core_read(core), "A finished expedition accepted another core")
 	qdel(mission)
 
+/// Wyprawa, dla której raz nie ma wolnego układu (test)
+/datum/overmap_objective/expedition/no_system_test
+	var/systems_available = FALSE
+
+/datum/overmap_objective/expedition/no_system_test/pick_expedition_system()
+	return systems_available ? ..() : null
+
+/// AQUILA - wyprawa bez wolnego układu nie kończy się po cichu, tylko czeka i potem wyznacza placówkę
+/datum/unit_test/expedition_no_system
+
+/datum/unit_test/expedition_no_system/Run()
+	var/datum/overmap_objective/expedition/no_system_test/mission = new()
+	mission.generate_sites = FALSE
+	mission.instance()
+	TEST_ASSERT_EQUAL(mission.status, 0, "The expedition completed without a star system for its first stop")
+	TEST_ASSERT_EQUAL(mission.stop_index, 0, "The expedition set up a stop without a star system")
+	mission.systems_available = TRUE
+	TEST_ASSERT(mission.next_stop(), "The retry didn't set up the stop once a star system was free")
+	TEST_ASSERT_EQUAL(mission.stop_index, 1, "The retry didn't move to the first stop")
+	qdel(mission)
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

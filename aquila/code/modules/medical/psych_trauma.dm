@@ -65,6 +65,12 @@ GLOBAL_LIST_INIT(aq_psych_trauma_pool, list(
 		return
 	return gain_trauma(pick(possible), TRAUMA_RESILIENCE_BASIC)
 
+/// Uraz, który leczy rozmowa: tylko łagodny uraz z puli stresu pourazowego (urazy od obrażeń mózgu leczy się po staremu)
+/mob/living/carbon/human/proc/aq_psych_curable_trauma()
+	for(var/datum/brain_trauma/trauma as anything in get_traumas())
+		if((trauma.type in GLOB.aq_psych_trauma_pool) && trauma.resilience <= TRAUMA_RESILIENCE_BASIC)
+			return trauma
+
 /mob/living/carbon/human/proc/aq_reduce_psych_trauma(amount)
 	aq_psych_trauma = max(0, aq_psych_trauma - amount)
 
@@ -194,7 +200,7 @@ GLOBAL_LIST_INIT(aq_psych_trauma_pool, list(
 	patient.aq_psych_next_therapy = world.time + AQ_PSYCH_THERAPY_COOLDOWN
 	patient.aq_reduce_psych_trauma(AQ_PSYCH_THERAPY_RELIEF)
 	var/cured = FALSE
-	var/datum/brain_trauma/mild/trauma = patient.has_trauma_type(/datum/brain_trauma/mild, TRAUMA_RESILIENCE_BASIC)
+	var/datum/brain_trauma/trauma = patient.aq_psych_curable_trauma()
 	if(trauma && prob(AQ_PSYCH_THERAPY_CURE_CHANCE))
 		qdel(trauma)
 		cured = TRUE

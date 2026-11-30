@@ -25782,6 +25782,7 @@
 "Cel": "Target",
 "Cel Filakterium może poczuć ukłucie.": "Target of the Phylactery may feel a prick.",
 "Cel Maskarady": "Masquerade Objective",
+"Cel [name] nie znajduje układu dla placówki [stop_index + 1], ponowi szukanie za [DisplayTimeText(retry_delay)].": "Objective [name] can't find a star system for stop [stop_index + 1], it will search again in [DisplayTimeText(retry_delay)].",
 "Cel [name] nie znajduje układu dla placówki [stop_index], oznaczam go jako wykonany.": "Objective [name] can't find a system for outpost [stop_index], marking it as completed.",
 "Cel [name] nie znajduje układu docelowego, oznaczam go jako wykonany.": "[name] objective couldn't find a target system, marking it as completed.",
 "Cel [name]: brak trasy FTL do [target_system], odstęp przypomnień nie uwzględni czasu podróży.": "[name] objective: no FTL route to [target_system], the reminder interval won't account for travel time.",

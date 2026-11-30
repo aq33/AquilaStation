@@ -51,6 +51,8 @@ GLOBAL_LIST_EMPTY(expedition_missions)
 	var/research_payout = 8000
 	/// FALSE w teście: bez poziomów Z i stacji na overmapie
 	var/generate_sites = TRUE
+	/// Co ile ponawiać szukanie układu, gdy dla przystanku nie ma wolnego
+	var/retry_delay = 2 MINUTES
 
 /datum/overmap_objective/expedition/New()
 	. = ..()
@@ -71,25 +73,32 @@ GLOBAL_LIST_EMPTY(expedition_missions)
 	. = ..()
 	next_stop()
 
-/// Wyznacza kolejną placówkę: układ na mapie hex, stację na overmapie i mapę na nowym poziomie Z
-/datum/overmap_objective/expedition/proc/next_stop()
+/// Wyznacza kolejną placówkę: układ na mapie hex, stację na overmapie i mapę na nowym poziomie Z.
+/// Bez wolnego układu nie kończy misji, tylko ponawia szukanie co retry_delay. Zwraca TRUE, gdy placówka powstała.
+/datum/overmap_objective/expedition/proc/next_stop(datum/star_system/previous)
+	if(status != STATUS_INPROGRESS || stop_index >= length(stop_templates))
+		return FALSE
+	var/datum/map_template/expedition_ruin/template_type = stop_templates[stop_index + 1]
+	var/datum/star_system/found = pick_expedition_system()
+	if(!found)
+		message_admins("Cel [name] nie znajduje układu dla placówki [stop_index + 1], ponowi szukanie za [DisplayTimeText(retry_delay)].")
+		addtimer(CALLBACK(src, PROC_REF(next_stop), previous), retry_delay)
+		return FALSE
 	stop_index++
 	site_z = null
-	var/datum/map_template/expedition_ruin/template_type = stop_templates[stop_index]
 	site_name = initial(template_type.site_name)
-	target_system = pick_expedition_system()
-	if(!target_system)
-		message_admins("Cel [name] nie znajduje układu dla placówki [stop_index], oznaczam go jako wykonany.")
-		status = STATUS_COMPLETED
-		return
+	target_system = found
 	update_brief()
+	if(previous)
+		priority_announce("Odczytano rdzeń danych w układzie [previous]. Współrzędne kolejnej placówki: [site_name] w układzie [target_system].", "Dowództwo floty")
 	if(!generate_sites)
-		return
+		return TRUE
 	target_site = instance_overmap(/obj/structure/overmap/derelict_ruin/expedition)
 	target_site.name = site_name
 	target_system.add_ship(target_site)
 	target_system.objective_sector = TRUE
 	INVOKE_ASYNC(src, PROC_REF(generate_site), template_type)
+	return TRUE
 
 /datum/overmap_objective/expedition/proc/update_brief()
 	brief = "Wyprawa, placówka [stop_index] z [length(stop_templates)]: [site_name] w układzie [target_system]. Dolećcie promem desantowym albo myśliwcem z napędem FTL i komputerem dokowania (śluza jest od zachodu). Zwolnijcie zabezpieczenia według terminala instrukcji i odczytajcie rdzeń danych. Nagroda za całą wyprawę: [payout] kr i [research_payout] punktów badań."
@@ -141,9 +150,8 @@ GLOBAL_LIST_EMPTY(expedition_missions)
 		finish()
 		return
 	var/datum/star_system/previous = target_system
-	next_stop()
-	if(status == STATUS_INPROGRESS)
-		priority_announce("Odczytano rdzeń danych w układzie [previous]. Współrzędne kolejnej placówki: [site_name] w układzie [target_system].", "Dowództwo floty")
+	site_z = null // rdzeń tej placówki jest już odczytany; kolejna dostanie swój poziom
+	next_stop(previous)
 
 /// Skarbiec otwarty: nagroda i zaliczenie misji
 /datum/overmap_objective/expedition/proc/finish()

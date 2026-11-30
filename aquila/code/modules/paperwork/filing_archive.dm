@@ -209,7 +209,8 @@ GLOBAL_LIST(filing_archive_saved)
 				qdel(thing)
 		else if(filing_archive_folder_allowed(thing))
 			for(var/obj/item/inner in thing)
-				if(!filing_archive_paper_allowed(inner))
+				// Czyste kartki z teczki nie są w zapisie, więc zostają w szafce jak inne czyste kartki z mapy
+				if(!filing_archive_paper_allowed(inner) || filing_archive_paper_blank(inner))
 					inner.forceMove(src)
 			qdel(thing)
 	var/papers_left = FILING_ARCHIVE_MAX_PAPERS

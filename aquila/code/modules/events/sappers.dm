@@ -37,7 +37,8 @@
 	var/datum/team/sappers/team = new
 	var/list/mob/living/carbon/human/sappers = list()
 	for(var/i in 1 to min(length(candidates), SAPPER_TEAM_MAX))
-		var/mob/living/carbon/human/sapper = create_sapper(candidates[i], team, leader = (i == 1))
+		// Dowódcą (ze znacznikiem strefy) jest pierwszy saper, którego udało się stworzyć
+		var/mob/living/carbon/human/sapper = create_sapper(candidates[i], team, leader = !length(sappers))
 		if(sapper)
 			sappers += sapper
 	if(!length(sappers))
@@ -49,9 +50,18 @@
 
 /// Tworzy sapera z ducha: ciało, strój, imię i rola w drużynie
 /proc/create_sapper(mob/dead/observer/ghost, datum/team/sappers/team, leader = FALSE)
+	if(!ghost?.client)
+		return
 	var/mob/living/carbon/human/sapper = makeBody(ghost)
 	if(!sapper)
 		return
+	if(!sapper.mind) // Duch rozłączył się po ankiecie: bez gracza nie zostawiamy pustego ciała
+		qdel(sapper)
+		return
+	// makeBody stawia ciało w punkcie przylotu załogi; do startu Skipjacka saper czeka poza okrętem
+	var/turf/staging = antag_arrival_staging_turf()
+	if(staging)
+		sapper.forceMove(staging)
 	sapper.equipOutfit(leader ? /datum/outfit/syndicate/odst/sapper/leader : /datum/outfit/syndicate/odst/sapper)
 	sapper.fully_replace_character_name(sapper.real_name, "[leader ? "Dowódca" : "Saper"] [pick(GLOB.last_names_male)]")
 	sapper.mind.add_antag_datum(leader ? /datum/antagonist/sapper/leader : /datum/antagonist/sapper, team)

@@ -73,7 +73,8 @@ GLOBAL_LIST_EMPTY(survey_points)
 			break
 		var/list/spots = list()
 		for(var/turf/T as anything in RANGE_TURFS(SURVEY_POINT_SPREAD, anchor))
-			if(!used[T] && contains(T) && !is_planet_hazard_turf(T))
+			// Tylko pola, na które da się wejść: punkt w skale albo w ścianie trzeba by najpierw wykopać
+			if(!used[T] && contains(T) && isopenturf(T) && !is_blocked_turf(T, TRUE) && !is_planet_hazard_turf(T))
 				spots += T
 		if(!length(spots))
 			continue

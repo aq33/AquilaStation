@@ -124,7 +124,8 @@
 		TEST_ASSERT(abs(patient.aq_psych_trauma - 15) < 1, "[mode]: therapy left the counter at [patient.aq_psych_trauma] instead of 15")
 		TEST_ASSERT(!folder.do_therapy(patient, doctor), "[mode]: a second therapy session right away was not refused")
 
-	// Rozmowa może wyleczyć łagodny uraz (50% na rozmowę)
+	// Rozmowa może wyleczyć łagodny uraz z puli stresu (50% na rozmowę), ale nie uraz od obrażeń mózgu
+	patient.gain_trauma(/datum/brain_trauma/mild/dumbness, TRAUMA_RESILIENCE_BASIC)
 	patient.gain_trauma(/datum/brain_trauma/mild/stuttering, TRAUMA_RESILIENCE_BASIC)
 	for(var/i in 1 to 20)
 		patient.aq_psych_next_therapy = 0
@@ -132,6 +133,10 @@
 		if(!patient.has_trauma_type(/datum/brain_trauma/mild/stuttering))
 			break
 	TEST_ASSERT(!patient.has_trauma_type(/datum/brain_trauma/mild/stuttering), "20 therapy sessions did not cure a mild brain trauma")
+	for(var/i in 1 to 10)
+		patient.aq_psych_next_therapy = 0
+		folder.do_therapy(patient, doctor)
+	TEST_ASSERT(patient.has_trauma_type(/datum/brain_trauma/mild/dumbness), "Therapy cured a brain trauma that is not from the stress pool")
 	doctor.mock_client = null
 
 #undef TEST_ASSERT

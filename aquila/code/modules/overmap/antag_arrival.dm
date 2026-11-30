@@ -107,6 +107,14 @@
 		return
 	return ..()
 
+/// Poczekalnia antagonistów przed przylotem, poza okrętem: ta sama strefa CentCom, w której czekają kapsuły zaopatrzeniowe
+/proc/antag_arrival_staging_turf()
+	var/area/holding = GLOB.areas_by_type[/area/centcom/supplypod/supplypod_temp_holding]
+	if(holding)
+		for(var/turf/open/T in holding)
+			return T
+	return null
+
 /// Pole overmapy, na którym pojawia się statek: ANTAG_ARRIVAL_DISTANCE od celu w losowym kierunku, poza brzegiem poziomu
 /proc/antag_arrival_spot(obj/structure/overmap/target)
 	var/angle = rand(0, 359)

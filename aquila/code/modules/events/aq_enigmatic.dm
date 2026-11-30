@@ -45,10 +45,13 @@
 /// Tworzy kosmitę z ducha w poczekalni; na statek trafia dopiero z przylotem
 /proc/create_aq_enigmatic(mob/dead/observer/ghost, datum/team/aq_enigmatic/team)
 	var/turf/staging = aq_enigmatic_staging_turf()
-	if(!staging || !ghost?.key)
+	if(!staging || !ghost?.key || !ghost.client)
 		return
 	var/mob/living/carbon/human/alien = new(staging)
 	alien.key = ghost.key
+	if(!alien.mind) // Duch rozłączył się po ankiecie: bez gracza nie zostawiamy pustego ciała
+		qdel(alien)
+		return
 	aq_enigmatic_transform(alien)
 	alien.mind.special_role = ROLE_AQ_ENIGMATIC
 	alien.mind.assigned_role = ROLE_AQ_ENIGMATIC

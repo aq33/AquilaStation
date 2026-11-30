@@ -73,6 +73,14 @@
 	TEST_ASSERT(!listener.can_speak_language(/datum/language/aq_enigmatic), "The listener should not speak the alien language")
 	TEST_ASSERT(listener.mind in team.learned_minds, "The group should count the listener")
 
+	// Szept uczy tylko osoby tuż obok, zwykła mowa całe pole widzenia
+	var/mob/living/carbon/human/far_listener = allocate(/mob/living/carbon/human, locate(corner.x + 3, corner.y, corner.z))
+	far_listener.mind_initialize()
+	first_alien.on_say(first, "kli", "kli", list(WHISPER_MODE = MODE_WHISPER), /datum/language/aq_enigmatic)
+	TEST_ASSERT(!(far_listener.mind in team.heard_counts), "A whisper taught a listener three tiles away")
+	first_alien.on_say(first, "kli", "kli", list(), /datum/language/aq_enigmatic)
+	TEST_ASSERT_EQUAL(team.heard_counts[far_listener.mind], 1, "Plain speech did not teach a listener three tiles away")
+
 	// Wymiana kulturowa
 	var/datum/objective/aq_enigmatic/culture/culture = new
 	culture.team = team

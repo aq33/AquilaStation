@@ -43,20 +43,20 @@
 
 /datum/antagonist/aq_enigmatic/apply_innate_effects(mob/living/mob_override)
 	var/mob/living/M = mob_override || owner.current
-	RegisterSignal(M, COMSIG_MOB_SAY, PROC_REF(on_say))
+	RegisterSignal(M, COMSIG_LIVING_AQ_PRE_SAY, PROC_REF(on_say))
 
 /datum/antagonist/aq_enigmatic/remove_innate_effects(mob/living/mob_override)
 	var/mob/living/M = mob_override || owner.current
-	UnregisterSignal(M, COMSIG_MOB_SAY)
+	UnregisterSignal(M, COMSIG_LIVING_AQ_PRE_SAY)
 
-/// Każda wypowiedź po Enigmatycznemu to lekcja dla tych, którzy ją słyszą
-/datum/antagonist/aq_enigmatic/proc/on_say(mob/living/speaker, list/speech_args)
+/// Każda wypowiedź po Enigmatycznemu to lekcja dla tych, którzy ją słyszą. Sygnał sprzed mowy (AQ EDIT w /mob/living/say)
+/// podaje język i message_mods, więc szept (i mowa w stanie krytycznym) uczy tylko osoby tuż obok.
+/datum/antagonist/aq_enigmatic/proc/on_say(mob/living/speaker, original_message, message, list/message_mods, language, bubble_type, spans, forced)
 	SIGNAL_HANDLER
-	// 5. argument /mob/living/say() to język (SPEECH_LANGUAGE jest u nas zakomentowany)
-	var/language = speech_args[5] || speaker.get_selected_language()
-	if(language != /datum/language/aq_enigmatic || !team)
+	if((language || speaker.get_selected_language()) != /datum/language/aq_enigmatic || !team)
 		return
-	team.teach_listeners(speaker, get_hearers_in_view(7, speaker))
+	var/whispered = message_mods?[WHISPER_MODE] || speaker.InCritical()
+	team.teach_listeners(speaker, get_hearers_in_view(whispered ? 1 : 7, speaker))
 
 /datum/antagonist/aq_enigmatic/admin_add(datum/mind/new_owner, mob/admin)
 	. = ..()

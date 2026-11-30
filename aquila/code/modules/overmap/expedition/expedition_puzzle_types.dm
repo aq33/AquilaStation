@@ -355,6 +355,12 @@ GLOBAL_LIST_INIT(expedition_wire_colors, list(
 		. += "[i]. [riddles[i]]"
 	. += "Wpisz odpowiedź w terminalu przy numerze pytania. Zła odpowiedź blokuje terminal na [EXPEDITION_CROSSWORD_LOCKOUT / 10] sekund."
 
+/// Okno pokazuje odliczanie blokady i odblokowuje pola po jej końcu, więc musi się odświeżać samo
+/obj/machinery/computer/expedition_puzzle/crossword/ui_interact(mob/user, datum/tgui/ui)
+	. = ..()
+	ui = SStgui.get_open_ui(user, src)
+	ui?.set_autoupdate(TRUE)
+
 /obj/machinery/computer/expedition_puzzle/crossword/ui_data(mob/user)
 	. = ..()
 	var/list/rows = list()

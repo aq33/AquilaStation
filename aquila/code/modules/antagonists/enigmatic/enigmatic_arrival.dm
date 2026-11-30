@@ -3,11 +3,7 @@
 
 /// Poczekalnia dla świeżych ciał przed przylotem: ta sama strefa CentCom, w której czekają kapsuły zaopatrzeniowe
 /proc/aq_enigmatic_staging_turf()
-	var/area/holding = GLOB.areas_by_type[/area/centcom/supplypod/supplypod_temp_holding]
-	if(holding)
-		for(var/turf/open/T in holding)
-			return T
-	return null
+	return antag_arrival_staging_turf()
 
 /// Przylot: obca kapsuła (kapsuła zaopatrzeniowa bez wybuchu) spada w tunelach technicznych statku
 /proc/aq_enigmatic_arrival(datum/team/aq_enigmatic/team)
@@ -17,6 +13,8 @@
 		for(var/datum/mind/M as anything in team.members)
 			if(M.current)
 				SSjob.SendToLateJoin(M.current)
+				// Dom grupy (cel „porwanie”) to wtedy punkt przylotu
+				team.home_turf = team.home_turf || get_turf(M.current)
 		return null
 	var/obj/structure/closet/supplypod/pod = new(null, STYLE_BLUESPACE)
 	pod.name = "obca kapsuła"

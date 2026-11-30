@@ -27,7 +27,7 @@
 		sapper_team = new_team
 		return
 	for(var/datum/antagonist/sapper/other in GLOB.antagonists)
-		if(other.owner && other.sapper_team)
+		if(other.owner && other.sapper_team && !other.sapper_team.zone_secured)
 			sapper_team = other.sapper_team
 			return
 	sapper_team = new
