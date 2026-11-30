@@ -104,9 +104,28 @@
 	zone = null
 	return ..()
 
-/// Przylot zastępczy: drużyna ląduje kapsułą desantową Syndykatu na okręcie (jak abordażyści NSV).
-/// Jedyne miejsce, które trzeba podmienić na wywołanie wspólnego API przylotu z mapy (statek antagonistów na overmapie).
+/// Saperzy przylatują Skipjackiem z mapy (antag_arrival.dm); gdy przylot się nie uda, spadają kapsułą desantową
 /datum/team/sappers/proc/arrive(list/mob/living/sappers)
+	set waitfor = FALSE
+	if(antag_arrival_launch(/datum/map_template/shuttle/antag_arrival/skipjack, sappers, null, "Skipjack"))
+		addtimer(CALLBACK(src, PROC_REF(announce_when_aboard)), SAPPER_DETECTION_DELAY)
+		return
+	arrive_by_pod(sappers)
+
+/// Po przylocie statkiem ogłoszenie czeka, aż któryś saper wejdzie na okręt (lot i dokowanie trwają różnie długo)
+/datum/team/sappers/proc/announce_when_aboard()
+	if(detected || zone_secured)
+		return
+	var/obj/structure/overmap/main_ship = SSstar_system.find_main_overmap()
+	for(var/mob/living/sapper as anything in living_sappers())
+		if(!main_ship || sapper.get_overmap() == main_ship)
+			announce_detection()
+			return
+	if(length(living_sappers()))
+		addtimer(CALLBACK(src, PROC_REF(announce_when_aboard)), 30 SECONDS)
+
+/// Zapasowe wejście: kapsuła desantowa w losowym miejscu okrętu
+/datum/team/sappers/proc/arrive_by_pod(list/mob/living/sappers)
 	var/obj/structure/overmap/main_ship = SSstar_system.find_main_overmap()
 	var/list/landing_spots = list()
 	for(var/obj/effect/landmark/patrol_node/node in GLOB.landmarks_list)

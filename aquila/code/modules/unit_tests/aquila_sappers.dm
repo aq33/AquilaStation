@@ -26,6 +26,20 @@
 	TEST_ASSERT(FACTION_SYNDICATE in leader.faction, "Sappers should be in the syndicate faction (their turret must not shoot them)")
 	TEST_ASSERT(!hold.check_completion(), "The objective must not be complete before the zone is held")
 
+	// Po przylocie statkiem ogłoszenie czeka, aż saper wejdzie na okręt
+	leader.moveToNullspace()
+	sapper.moveToNullspace()
+	team.announce_when_aboard()
+	TEST_ASSERT(!team.detected, "Sappers still flying must not be announced as aboard")
+	var/list/ship_turfs = get_safe_random_station_turfs(amount = 1)
+	TEST_ASSERT(length(ship_turfs), "No turf on the main ship")
+	leader.forceMove(ship_turfs[1])
+	team.announce_when_aboard()
+	TEST_ASSERT(team.detected, "A sapper aboard the ship should trigger the announcement")
+	team.detected = FALSE
+	leader.forceMove(inside)
+	sapper.forceMove(inside)
+
 	// Bez strefy licznik nie rusza
 	team.process(10)
 	TEST_ASSERT_EQUAL(team.hold_progress, 0, "No zone, no hold time")

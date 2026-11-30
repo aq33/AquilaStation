@@ -3,8 +3,9 @@
 // oryginale tylko stację, więc zostaje przy swoim wejściu. Gdy przylot się nie uda, wszyscy zostają tam, gdzie wchodzili
 // do gry do tej pory (baza Syndykatu, punkt karpi).
 
-/// Ile czekać po pierwszym operatorze na resztę drużyny, zanim statek wystartuje
-#define NUKEOP_ARRIVAL_DELAY (5 SECONDS)
+/// Ile drużyna siedzi w bazie przed wylotem: czas na uzbrojenie i na deklarację wojny (ta działa tylko w bazie,
+/// a jej okno to 5 minut od startu rundy, CHALLENGE_TIME_LIMIT w nuclear_challenge.dm)
+#define NUKEOP_ARRIVAL_DELAY (5 MINUTES)
 
 /datum/team/nuclear
 	/// Czy drużyna ma już zaplanowany przylot z mapy
@@ -12,7 +13,7 @@
 	/// Prom najemników, którym drużyna przyleciała
 	var/obj/structure/overmap/small_craft/transport/sabre/shuttle/arrival/arrival_craft
 
-/// Najemnicy trafiają najpierw do bazy (zapasowe wejście), a po chwili cała drużyna z bazy przechodzi na prom
+/// Najemnicy trafiają najpierw do bazy (zapasowe wejście), a po NUKEOP_ARRIVAL_DELAY cała drużyna z bazy przechodzi na prom
 /datum/team/nuclear/proc/schedule_arrival()
 	if(arrival_scheduled)
 		return
