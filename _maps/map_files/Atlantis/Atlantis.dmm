@@ -12603,10 +12603,8 @@
 /turf/open/floor/engine,
 /area/engine/stormdrive)
 "kwf" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_1";
-	name = "Cell 1";
-	req_one_access_txt = "2"
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_1"
 	},
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -18290,10 +18288,8 @@
 /turf/open/floor/monotile/steel,
 /area/hallway/nsv/deck2/primary)
 "pcx" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_2";
-	name = "Cell 2";
-	req_one_access_txt = "2"
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_2"
 	},
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -28785,10 +28781,8 @@
 /turf/open/floor/plating,
 /area/science/mixing)
 "xQt" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_3";
-	name = "Cell 3";
-	req_one_access_txt = "2"
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_3"
 	},
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,

@@ -3378,6 +3378,18 @@
 #include "code\modules\test_chamber\kits\pr_719_reaktor_fuzyjny.dm"
 // HFR: koniec
 
+// Żandarmeria cz. 2: wytrychy (minigra z Mojave Sun, kajdanki, kraty celi na klucz)
+#include "code\__DEFINES\lockpicking.dm"
+#include "code\modules\locks\lockpicking.dm"
+#include "code\modules\locks\lockpicks.dm"
+#include "code\modules\locks\cell_bars.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_zandarmeria_wytrychy.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_0000_wytrychy.dm"
+// Żandarmeria cz. 2: wytrychy - koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"

@@ -995,9 +995,8 @@
 /turf/open/floor/plasteel,
 /area/security/brig)
 "cl" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_3";
-	name = "Cell 3"
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_3"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -12259,9 +12258,8 @@
 /turf/open/floor/plasteel/dark,
 /area/hallway/primary/central)
 "Pl" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_1";
-	name = "Cell 1"
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_1"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -12278,9 +12276,8 @@
 /turf/open/floor/plasteel,
 /area/security/brig)
 "Po" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_2";
-	name = "Cell 2"
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_2"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -12552,9 +12549,8 @@
 /turf/open/floor/engine,
 /area/nsv/weapons/fore)
 "QE" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_4";
-	name = "Cell 4"
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_4"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,

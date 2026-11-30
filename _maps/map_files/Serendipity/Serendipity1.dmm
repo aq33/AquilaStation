@@ -3640,10 +3640,8 @@
 /turf/open/floor/carpet/police,
 /area/security/brig)
 "kx" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "isolation";
-	name = "Isolation";
-	req_one_access_txt = "3;4;38;63"
+/obj/structure/mineral_door/cell_bars{
+	id = "isolation"
 	},
 /obj/structure/cable,
 /obj/machinery/flasher{
@@ -8626,10 +8624,8 @@
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/apothecary)
 "BP" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "isolation2";
-	name = "Isolation 2";
-	req_one_access_txt = "3;4;38;63"
+/obj/structure/mineral_door/cell_bars{
+	id = "isolation2"
 	},
 /obj/structure/cable,
 /obj/machinery/flasher{

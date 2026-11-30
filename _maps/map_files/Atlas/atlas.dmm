@@ -8081,9 +8081,8 @@
 /turf/open/floor/engine,
 /area/science/explab)
 "tq" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "cell1";
-	name = "Cell 1"
+/obj/structure/mineral_door/cell_bars{
+	id = "cell1"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
@@ -11354,9 +11353,8 @@
 	dir = 1
 	},
 /obj/machinery/door/firedoor/border_only,
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "cell2";
-	name = "Cell 2"
+/obj/structure/mineral_door/cell_bars{
+	id = "cell2"
 	},
 /turf/open/floor/monotile/dark,
 /area/security/brig)
