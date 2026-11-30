@@ -666,6 +666,7 @@
 #include "code\modules\broadcast\spesstv.dm"
 #include "code\modules\broadcast\telescreen.dm"
 #include "code\modules\cargo\packs.dm"
+#include "code\modules\cargo\supplypod.dm"
 #include "code\modules\cargo\civilian_bounty\bounty.dm"
 #include "code\modules\cargo\civilian_bounty\bounty_cube.dm"
 #include "code\modules\cargo\civilian_bounty\bounty_machinery.dm"
@@ -2907,6 +2908,7 @@
 #include "code\modules\unit_tests\aquila_criminal_status.dm"
 // Żandarmeria cz. 2: saper
 #include "code\modules\unit_tests\aquila_zandarmeria_saper.dm"
+#include "code\modules\unit_tests\aquila_supplypod_take_contents.dm"
 #include "code\modules\unit_tests\aquila_soft_lighting.dm"
 #include "code\modules\unit_tests\aquila_spesstv.dm"
 #include "code\modules\unit_tests\aquila_munitions_forge.dm"
