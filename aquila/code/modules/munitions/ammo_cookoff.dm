@@ -74,7 +74,7 @@ GLOBAL_VAR_INIT(aquila_cookoff_chain_count, 0)
 	. = ..()
 	if(cooking_off)
 		examine_list += "<span class='userdanger'>Syczy i dymi, zaraz wybuchnie!</span>"
-	else if(world.time < wet_until)
+	else if(aquila_is_wet())
 		examine_list += "<span class='notice'>Jest mokry: ogień go nie zapali, a wybuch obok rzadziej.</span>"
 
 /// Zamiast natychmiastowego wybuchu: ostrzeżenie i odliczanie. Po odliczaniu finish_cookoff() wywołuje explode() ponownie.
@@ -130,7 +130,8 @@ GLOBAL_VAR_INIT(aquila_cookoff_chain_count, 0)
 	var/atom/movable/bomb = parent
 	if(!istype(bomb) || QDELETED(bomb))
 		return FALSE
-	if(cookoff_cause == AQ_COOKOFF_CAUSE_HEAT && !aquila_still_heated())
+	// mokra (np. włożona do stojaka z wodą w trakcie odliczania) też stygnie
+	if(cookoff_cause == AQ_COOKOFF_CAUSE_HEAT && (aquila_is_wet() || !aquila_still_heated()))
 		cooking_off = FALSE
 		cookoff_cause = null
 		var/turf/T = get_turf(bomb)

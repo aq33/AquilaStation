@@ -94,16 +94,17 @@
 /obj/machinery/ammo_sorter/ex_act(severity, target)
 	if(aq_water <= 0 || !length(loaded))
 		return ..()
-	aq_water = max(aq_water - AQ_WET_RACK_BLAST_COST, 0)
 	var/list/shielded = list()
 	for(var/obj/item/munition in loaded)
 		if(prob(AQ_WET_RACK_SHIELD_CHANCE))
 			shielded += munition
 	loaded -= shielded
-	. = ..()
+	. = ..() // nieosłonięta zawartość jest jeszcze mokra: wodę zużywamy dopiero po wybuchu
 	for(var/obj/item/munition in shielded)
 		if(!QDELETED(src) && !QDELETED(munition) && munition.loc == src)
 			loaded += munition
+	if(!QDELETED(src))
+		aq_water = max(aq_water - AQ_WET_RACK_BLAST_COST, 0)
 
 /// Uszkodzony stojak przecieka
 /obj/machinery/ammo_sorter/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1, attack_dir, armour_penetration = 0)

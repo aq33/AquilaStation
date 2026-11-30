@@ -106,3 +106,45 @@
 	if(!QDELETED(stored_bag) && stored_bag.loc == rack && !(stored_bag in rack.loaded))
 		return "Osłonięty worek wypadł z listy zawartości stojaka"
 	stop_timer(stored)
+
+	// przy ostatnich 15 j. wody nieosłonięta zawartość jest jeszcze mokra w chwili wybuchu
+	var/obj/machinery/ammo_sorter/last_water = allocate(/obj/machinery/ammo_sorter)
+	var/obj/item/powder_bag/probe_bag = allocate(/obj/item/powder_bag)
+	qdel(probe_bag.GetComponent(/datum/component/volatile))
+	var/datum/component/volatile/aquila_test_dummy/wet_probe/probe = probe_bag.AddComponent(/datum/component/volatile/aquila_test_dummy/wet_probe, 10, TRUE)
+	last_water.load(probe_bag, force = TRUE)
+	for(var/i in 1 to 30)
+		last_water.aq_water = 15
+		last_water.ex_act(EXPLODE_LIGHT)
+		if(probe.blast_checked || QDELETED(last_water))
+			break
+	if(!probe.blast_checked)
+		return "Wybuch obok stojaka w 30 próbach nie dotarł do nieosłoniętego worka"
+	if(!probe.wet_during_blast)
+		return "Przy ostatnich 15 j. wody worek był suchy w chwili wybuchu (woda zużyta przed wybuchem)"
+	stop_timer(probe)
+
+	// worek grzany ogniem, włożony do stojaka z wodą, stygnie po odliczaniu zamiast wybuchnąć
+	var/datum/component/volatile/aquila_test_dummy/heated = dummy_bag()
+	var/obj/item/powder_bag/heated_bag = heated.parent
+	heated_bag.fire_act(T0C + 300, 100)
+	if(!heated.cooking_off)
+		return "Suchy worek w ogniu nie zaczął odliczania"
+	stop_timer(heated)
+	var/obj/machinery/ammo_sorter/wet_rack = allocate(/obj/machinery/ammo_sorter)
+	wet_rack.aq_water = 50
+	wet_rack.load(heated_bag, force = TRUE)
+	heated.last_heat_time = world.time // wciąż „grzany”: bez wody by wybuchł
+	heated.finish_cookoff()
+	if(heated.detonated || heated.cooking_off)
+		return "Grzany worek w stojaku z wodą wybuchł albo dalej odlicza"
+
+/// Zapisuje, czy worek był mokry, gdy dotarła do niego fala wybuchu
+/datum/component/volatile/aquila_test_dummy/wet_probe
+	var/blast_checked = FALSE
+	var/wet_during_blast = FALSE
+
+/datum/component/volatile/aquila_test_dummy/wet_probe/on_ex_act(datum/source, severity, target)
+	blast_checked = TRUE
+	wet_during_blast = aquila_is_wet()
+	return ..()
