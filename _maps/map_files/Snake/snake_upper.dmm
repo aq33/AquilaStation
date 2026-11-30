@@ -498,6 +498,14 @@
 	},
 /turf/open/floor/durasteel/techfloor,
 /area/science/robotics)
+"bf" = (
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 10
+	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/durasteel/techfloor,
+/area/science/xenobiology)
 "bg" = (
 /obj/structure/sign/poster/official/random{
 	pixel_y = 32
@@ -532,6 +540,22 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/maintenance/central)
+"bk" = (
+/obj/item/slime_scanner,
+/obj/item/clothing/gloves/color/latex,
+/obj/item/clothing/glasses/science,
+/obj/item/slime_extract/grey,
+/obj/item/slime_extract/grey,
+/obj/item/slime_extract/grey,
+/obj/item/slime_extract/grey,
+/obj/structure/table/glass,
+/obj/effect/turf_decal/tile/ship/purple,
+/obj/item/reagent_containers/dropper,
+/obj/item/reagent_containers/dropper{
+	pixel_y = 1
+	},
+/turf/open/floor/durasteel/techfloor,
+/area/science/xenobiology)
 "bn" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/machinery/door/poddoor/preopen{
@@ -5421,18 +5445,6 @@
 /obj/machinery/light/small,
 /turf/open/floor/plating,
 /area/medical/morgue)
-"vo" = (
-/obj/item/slime_scanner,
-/obj/item/clothing/gloves/color/latex,
-/obj/item/clothing/glasses/science,
-/obj/item/slime_extract/grey,
-/obj/item/slime_extract/grey,
-/obj/item/slime_extract/grey,
-/obj/item/slime_extract/grey,
-/obj/structure/table/glass,
-/obj/effect/turf_decal/tile/ship/purple,
-/turf/open/floor/durasteel/techfloor,
-/area/science/xenobiology)
 "vs" = (
 /obj/machinery/door/poddoor/incinerator_toxmix,
 /turf/open/floor/plating/airless,
@@ -6652,14 +6664,6 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/plasteel/dark,
 /area/ai_monitored/turret_protected/ai)
-"CD" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 10
-	},
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/durasteel/techfloor,
-/area/science/xenobiology)
 "CF" = (
 /obj/structure/closet{
 	name = "Evidence Closet"
@@ -42933,7 +42937,7 @@ np
 aI
 aI
 wB
-CD
+bf
 OP
 Hd
 Eh
@@ -43190,7 +43194,7 @@ Kq
 Xr
 Sm
 sT
-vo
+bk
 ty
 HN
 aM

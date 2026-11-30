@@ -1110,6 +1110,7 @@
 #include "code\modules\planets\planet_weather_types.dm"
 #include "code\modules\planets\greeble.dm"
 #include "code\modules\planets\planet_surface.dm"
+#include "code\modules\planets\planet_ruin_garrison.dm"
 #include "code\modules\planets\overmap_planet.dm"
 #include "code\modules\planets\planet_landing.dm"
 #include "code\modules\planets\planet_lifecycle.dm"
@@ -1176,6 +1177,7 @@
 #include "code\modules\overmap\ai_tuning.dm"
 #include "code\modules\overmap\ship_power.dm"
 #include "code\modules\overmap\ship_thrusters.dm"
+#include "code\modules\overmap\ship_kaboom_cinematic.dm"
 #include "code\modules\overmap\ship_sensor_array.dm"
 #include "code\modules\overmap\shield_cloak.dm"
 #include "code\modules\overmap\ftl_calibration.dm"
@@ -2834,6 +2836,7 @@
 #include "code\modules\unit_tests\aquila_overmap_explode_area.dm"
 #include "code\modules\unit_tests\aquila_custom_shuttle_overmap.dm"
 #include "code\modules\unit_tests\aquila_ship_thrusters.dm"
+#include "code\modules\unit_tests\aquila_ship_kaboom_garrison.dm"
 #include "code\modules\unit_tests\aquila_he_pipe_no_network.dm"
 #include "code\modules\unit_tests\aquila_ship_power.dm"
 #include "code\modules\unit_tests\aquila_ship_sensor_array.dm"
@@ -3389,6 +3392,8 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_719_reaktor_fuzyjny.dm"
 // HFR: koniec
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_721_wybuch_okretu.dm"
 
 // TRAUMA PSYCHICZNA (pomysł z tgstation/tgstation#54203 i tgstation/tgstation#48403)
 #include "code\modules\medical\psych_trauma.dm"

@@ -2029,6 +2029,12 @@
   - tweak: Rozdeptana kupa zmienia się w nieśliską plamę.
   - spellcheck: Opis rasy Fion nie mówi już o mopsie.
   - imageadd: Sprite nieśmiertelnika.
+  - rscadd: 'Zniszczenie okrętu kończy rundę sceną z waszym własnym okrętem: seria
+      trafień, pożary, wielki wybuch i wrak w kawałkach.'
+  - rscdel: Usunięta animacja końca rundy z klatek filmu.
+  - rscadd: Ruiny na planetach w układach Syndykatu, piratów i Nanotrasen bywają obsadzone
+      przez tę frakcję. W przestrzeni NT siedzi ochrona, która strzela dopiero zaatakowana.
+  - imageadd: Tło gwiazd do sceny zniszczenia okrętu.
   Shadow3435:
   - tweak: 'Atlantis: przebudowane pomieszczenie łączności z rdzeniami danych SI i
       chłodzeniem serwerów.'
@@ -2042,6 +2048,8 @@
   - bugfix: 'Padalec: oświetlenie w nauce na dolnym pokładzie.'
   - bugfix: 'Padalec: konsole chirurgiczne przy stołach operacyjnych zamiast pustych
       ram.'
+  - tweak: 'Padalec: zakraplacze w ksenobiologii, przeniesiony analizator destrukcyjny
+      w nauce.'
   sh4dow321:
   - bugfix: Części reaktora fuzyjnego HFR nie znikają już po jego uruchomieniu.
   - imageadd: Przywrócono pełne animowane sprite'y aktywnego HFR.
