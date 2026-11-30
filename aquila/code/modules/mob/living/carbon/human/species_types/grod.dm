@@ -325,6 +325,9 @@ GLOBAL_LIST_INIT(grod_last, world.file2list("strings/names/grod_last.txt"))
 	if(stance_action)
 		stance_action.Remove(C)
 		QDEL_NULL(stance_action)
+	// Cylinder jest uszyty pod koronę: po zmianie rasy spada z głowy
+	if(istype(C.head, /obj/item/clothing/head/grodhat))
+		C.dropItemToGround(C.head)
 
 /// Druga para rąk w postawie pracy: dłonie 3 i 4 są na odnóżach (held_index nóg Groda).
 /// Ciało dokłada ich części przy podpięciu kończyn, a tu poszerzamy listę trzymanych rzeczy i sloty dłoni w HUD-zie.
@@ -595,6 +598,21 @@ GLOBAL_LIST_INIT(grod_jumpsuit_colors, list(
 		path = type2parent(path)
 	return null
 
+/// Kolor kamizelki dla kolorowego kombinezonu, także przefarbowanego w pralce (dye_item zmienia wygląd, a typ zostaje):
+/// szukamy kolorowego typu o tym samym wyglądzie. Strój z własnym sprite'em (mim, kapitan...) daje null i decyduje jego stan.
+/proc/grod_jumpsuit_worn_color(obj/item/clothing/under/color/suit, file)
+	if(suit.icon_state == initial(suit.icon_state) && suit.greyscale_colors == initial(suit.greyscale_colors))
+		return grod_jumpsuit_color(suit.type, file)
+	for(var/obj/item/clothing/under/color/candidate as anything in typesof(/obj/item/clothing/under/color))
+		if(initial(candidate.icon_state) != suit.icon_state)
+			continue
+		if(initial(candidate.greyscale_config) && initial(candidate.greyscale_colors) != suit.greyscale_colors)
+			continue
+		var/color = grod_jumpsuit_color(candidate, file)
+		if(color)
+			return color
+	return null
+
 /// Plik i stan sprite'u Groda dla przedmiotu w danej części ciała, albo null
 /proc/grod_worn_sprite(obj/item/I, part, datum/species/grod/species)
 	var/file = species.get_custom_icons(part)
@@ -604,7 +622,7 @@ GLOBAL_LIST_INIT(grod_jumpsuit_colors, list(
 		if(istype(I, type) && icon_exists(file, GLOB.grod_type_map[type]))
 			return list(file, GLOB.grod_type_map[type])
 	if(part == "uniform" && istype(I, /obj/item/clothing/under/color))
-		var/color_state = grod_jumpsuit_color(I.type, file)
+		var/color_state = grod_jumpsuit_worn_color(I, file)
 		if(color_state)
 			return list(file, color_state)
 	var/state = I.worn_icon_state || I.icon_state
@@ -627,24 +645,29 @@ GLOBAL_LIST_INIT(grod_jumpsuit_colors, list(
 		return TRUE
 	return !!grod_worn_sprite(I, rule[1], src)
 
-/// Sloty, w których Grod nosi tylko rzeczy ze swoim sprite'em (pierwszy pasujący do slot_flags decyduje)
+/// Sloty, w których Grod nosi tylko rzeczy ze swoim sprite'em: tylko przy nich podpowiedź ma sens
 GLOBAL_LIST_INIT(grod_examine_slots, list(ITEM_SLOT_ICLOTHING, ITEM_SLOT_OCLOTHING, ITEM_SLOT_HEAD, ITEM_SLOT_FEET, ITEM_SLOT_GLOVES, ITEM_SLOT_NECK))
 
-/// Grod oglądający ubranie widzi od razu, czy wejdzie na jego ciało
+/// Grod oglądający ubranie widzi od razu, czy wejdzie na jego ciało (w którymkolwiek slocie, np. słuchawki na uszy)
 /obj/item/clothing/examine(mob/user)
 	. = ..()
 	var/mob/living/carbon/human/grod_user = user
 	if(!isgrod(grod_user))
 		return
-	var/datum/species/grod/grod = grod_user.dna.species
+	var/restricted = FALSE
 	for(var/slot in GLOB.grod_examine_slots)
-		if(!(slot_flags & slot))
-			continue
-		if(grod.grod_can_wear(src, slot))
-			. += "<span class='notice'>Pasuje na ciało Groda.</span>"
-		else
-			. += "<span class='warning'>Nie pasuje na ciało Groda.</span>"
+		if(slot_flags & slot)
+			restricted = TRUE
+			break
+	if(!restricted)
 		return
+	var/datum/species/grod/grod = grod_user.dna.species
+	for(var/slot_key in GLOB.grod_slot_parts)
+		var/slot = text2num(slot_key)
+		if((slot_flags & slot) && grod.grod_can_wear(src, slot))
+			. += "<span class='notice'>Pasuje na ciało Groda.</span>"
+			return
+	. += "<span class='warning'>Nie pasuje na ciało Groda.</span>"
 
 /datum/species/grod/can_equip(obj/item/I, slot, disable_warning, mob/living/carbon/human/H, bypass_equip_delay_self = FALSE)
 	if(!grod_can_wear(I, slot))

@@ -85,10 +85,27 @@
 	// Oglądanie ubrania mówi Grodowi, czy wejdzie; kolorowe cylindry są w ClothesMate i tylko dla Grodów
 	TEST_ASSERT(findtext(jointext(pink_suit.examine(H), " "), "Pasuje na ciało Groda"), "Examining a jumpsuit does not tell a grod that it fits")
 	TEST_ASSERT(findtext(jointext(suit.examine(H), " "), "Nie pasuje na ciało Groda"), "Examining a space suit does not tell a grod that it does not fit")
+	// Słuchawki nie mają sprite'u na głowę Groda, ale wchodzą na uszy, więc pasują
+	var/obj/item/clothing/ears/headphones/headphones = allocate(/obj/item/clothing/ears/headphones)
+	TEST_ASSERT(findtext(jointext(headphones.examine(H), " "), "Pasuje na ciało Groda"), "Examining headphones does not tell a grod that they fit on the ears")
+
+	// Kombinezon przefarbowany w pralce: kamizelka w nowym kolorze, nie w kolorze typu
+	pink_suit.dye_item(DYE_RED)
+	sprite = grod_worn_sprite(pink_suit, "uniform", H.dna.species)
+	TEST_ASSERT_EQUAL(sprite?[2], "red", "A jumpsuit dyed red is not drawn as the red grod vest")
+	var/obj/item/clothing/under/color/white/white_suit = allocate(/obj/item/clothing/under/color/white)
+	white_suit.dye_item(DYE_RAINBOW)
+	sprite = grod_worn_sprite(white_suit, "uniform", H.dna.species)
+	TEST_ASSERT_EQUAL(sprite?[2], "rainbow", "A jumpsuit dyed rainbow is not drawn as the rainbow grod vest")
 	var/obj/item/clothing/head/grodhat/pink/pink_hat = allocate(/obj/item/clothing/head/grodhat/pink)
 	TEST_ASSERT(icon_exists(pink_hat.icon, pink_hat.icon_state), "The pink grod top hat has no sprite")
 	var/mob/living/carbon/human/human_wearer = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
 	TEST_ASSERT(!human_wearer.equip_to_slot_if_possible(pink_hat, ITEM_SLOT_HEAD, disable_warning = TRUE), "A human put on a grod top hat")
+	// Grod, który zmienia rasę, gubi cylinder
+	var/mob/living/carbon/human/species/grod/changed_grod = allocate(/mob/living/carbon/human/species/grod, run_loc_floor_bottom_left)
+	TEST_ASSERT(changed_grod.equip_to_slot_if_possible(pink_hat, ITEM_SLOT_HEAD, disable_warning = TRUE), "A grod cannot wear a coloured grod top hat")
+	changed_grod.set_species(/datum/species/human)
+	TEST_ASSERT(changed_grod.head != pink_hat, "A grod top hat stays on the head after a species change")
 	var/obj/machinery/vending/clothing/clothesmate = allocate(/obj/machinery/vending/clothing)
 	var/hat_on_sale = FALSE
 	var/jumpsuit_on_sale = FALSE
