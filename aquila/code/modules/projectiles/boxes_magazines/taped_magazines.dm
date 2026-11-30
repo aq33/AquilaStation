@@ -109,6 +109,10 @@
 	playsound(src, 'sound/items/poster_ripped.ogg', 40, TRUE)
 	to_chat(user, "<span class='notice'>Zrywasz taśmę i rozdzielasz magazynki.</span>")
 
+/// Bez pary Alt+klik otwiera okno kafelka jak przy każdym przedmiocie
+/obj/item/ammo_box/magazine/opens_loot_panel()
+	return !aq_taped_mag
+
 /obj/item/ammo_box/magazine/examine(mob/user)
 	. = ..()
 	if(aq_taped_mag)

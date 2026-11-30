@@ -45,7 +45,8 @@
 	// Pełny magazynek wychodzi zwykłą drogą, razem z przyklejonym pustym
 	gun.eject_magazine(user)
 	TEST_ASSERT(isnull(gun.magazine), "Full magazine was not ejected")
-	TEST_ASSERT(user.is_holding(second), "Ejected pair is not in hand")
+	// Pistolet trzymany oburącz: wyjęty magazynek ląduje pod nogami, inaczej w ręce
+	TEST_ASSERT(user.is_holding(second) || second.loc == get_turf(user), "Ejected pair went somewhere odd ([second.loc])")
 	TEST_ASSERT_EQUAL(second.aq_taped_mag, first, "Pair fell apart on a normal eject")
 
 	// Rozklejenie

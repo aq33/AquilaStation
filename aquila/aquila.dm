@@ -3374,6 +3374,8 @@
 #include "code\modules\unit_tests\aquila_taped_magazines.dm"
 #include "code\modules\unit_tests\aquila_medals_persistence.dm"
 #endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_wybrane_etap_a.dm"
 // Wybrane pomysły, etap A: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
