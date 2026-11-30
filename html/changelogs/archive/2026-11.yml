@@ -2035,6 +2035,30 @@
   - rscadd: Ruiny na planetach w układach Syndykatu, piratów i Nanotrasen bywają obsadzone
       przez tę frakcję. W przestrzeni NT siedzi ochrona, która strzela dopiero zaatakowana.
   - imageadd: Tło gwiazd do sceny zniszczenia okrętu.
+  - rscadd: 'Zdrajca może kupić racę ewakuacyjną, a zmiennokształtny ma masę ewakuacyjną:
+      portal w jednym z trzech pomieszczeń pozwala uciec z rundy (z Paradise).'
+  - rscadd: 'Zmiennokształtny: nowa moc „Prawdziwa forma”. Zrzuca przebranie i staje
+      się plugastwem z wrzaskiem i pożeraniem, a potem może wrócić do ludzkiej postaci
+      (z Goonstation).'
+  - rscadd: 'Zbuntowana SI: moduły zdalnego zdjęcia zabezpieczeń, zakłócenia interkomów
+      i zmiany imienia w radiu (z tg).'
+  - rscadd: 'Porywacze: gruczoły dostępu, krwi i kwantowy, promień zmniejszający i
+      obce omninarzędzie w konsoli (z tg).'
+  - rscadd: Ksenomorfy mogą formować drzwi z żywicy (z Paradise).
+  - rscadd: Pradawny horror może nauczyć się substancji z krwi nosiciela (z Monkestation).
+  - rscadd: 'Rojowce mają cel: przekaźnik sygnału dla Mistrzów, którego trzeba bronić
+      przez 5 minut.'
+  - rscadd: Szpieg dostaje zlecenia na zdjęcia osób.
+  - rscadd: 'Piraci przylatują rajderem na overmapie: można go zniszczyć albo uciec
+      skokiem FTL, zanim przybije prom.'
+  - balance: Rojowce nie rozbierają reaktorów, silników, konsol okrętu, dział ani
+      amunicji.
+  - balance: Skuty szef w brygu na koniec rundy zalicza rewolucjonistom cel buntu.
+  - bugfix: 'Rojowce znów się pojawiają: skorupa ląduje w technicznych albo w ładowni
+      zamiast przy nieistniejącej bramie.'
+  - bugfix: Gruczoł przemiany porywaczy nie znika przy pierwszej zmianie rasy.
+  - imageadd: Grafiki racy, portalu, prawdziwej formy, przekaźnika rojowców, drzwi
+      z żywicy i sprzętu porywaczy.
   Shadow3435:
   - tweak: 'Atlantis: przebudowane pomieszczenie łączności z rdzeniami danych SI i
       chłodzeniem serwerów.'
