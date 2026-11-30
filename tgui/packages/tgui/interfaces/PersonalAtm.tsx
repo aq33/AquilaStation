@@ -16,17 +16,6 @@ import {
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
-type Transaction = {
-  timestamp: string;
-  from_id: string | number;
-  from_name: string;
-  to_id: string | number;
-  to_name: string;
-  amount: number;
-  reason: string;
-  direction: 'in' | 'out' | 'info';
-};
-
 type StockInfo = {
   dep_id: string;
   name: string;
@@ -43,16 +32,12 @@ export type BankData = {
   is_atm: boolean;
   has_account: boolean;
   ntnet_online: boolean;
-  holopay_enabled?: boolean;
   has_inserted_card?: boolean;
   inserted_card_name?: string;
   account_id?: number;
   account_holder?: string;
   account_department?: string;
   balance?: number;
-  wallet_balance?: number;
-  total_credits?: number;
-  wallet_split_pct?: number;
   syndicate_tokens?: number;
   bitrunning_points?: number;
   insurance_tier?: string;
@@ -73,18 +58,14 @@ export type BankData = {
   stocks_next_dividend_min: number;
   bitrunning_rate: number;
   union_join_cost: number;
-  transactions?: Transaction[];
 };
 
 export const BankContent = () => {
   const { act, data } = useBackend<BankData>();
   const [tab, setTab] = useState('overview');
   const [cashAmount, setCashAmount] = useState(100);
-  const [walletAmt, setWalletAmt] = useState(50);
-  const [splitPct, setSplitPct] = useState(data.wallet_split_pct || 0);
   const [transferTarget, setTransferTarget] = useState('');
   const [transferAmount, setTransferAmount] = useState(50);
-  const [transferNote, setTransferNote] = useState('Przelew');
   const [ntExchangeAmt, setNtExchangeAmt] = useState(100);
   const [synExchangeAmt, setSynExchangeAmt] = useState(5);
   const [bitPtsAmt, setBitPtsAmt] = useState(10);
@@ -93,8 +74,7 @@ export const BankContent = () => {
   if (!data.has_account) {
     return (
       <NoticeBox danger>
-        Nie wykryto karty ID ani aktywnego konta bankowego. Wsuń kartę do
-        czytnika lub włącz Holopay w tablecie NtOS.
+        Nie wykryto karty ID z kontem osobistym. Wsuń kartę do czytnika.
       </NoticeBox>
     );
   }
@@ -104,7 +84,7 @@ export const BankContent = () => {
       {!data.ntnet_online && (
         <Stack.Item>
           <NoticeBox>
-            Brak połączenia NTNet — aktywny jest wyłącznie lokalny portfel NtOS.
+            Brak połączenia NTNet: operacje bankowe są niedostępne.
           </NoticeBox>
         </Stack.Item>
       )}
@@ -115,13 +95,13 @@ export const BankContent = () => {
             selected={tab === 'overview'}
             onClick={() => setTab('overview')}
           >
-            Konto i Portfel
+            Konto
           </Tabs.Tab>
           <Tabs.Tab
             selected={tab === 'transfers'}
             onClick={() => setTab('transfers')}
           >
-            Przelewy ({data.transactions?.length || 0})
+            Przelewy
           </Tabs.Tab>
           <Tabs.Tab
             selected={tab === 'currency'}
@@ -152,31 +132,17 @@ export const BankContent = () => {
           <Section
             title={`${data.account_holder} (#${data.account_id})`}
             buttons={
-              <>
-                {data.is_atm && data.has_inserted_card && (
-                  <Button icon="eject" onClick={() => act('eject_card')}>
-                    Wysuń kartę ({data.inserted_card_name})
-                  </Button>
-                )}
-                {!data.is_atm && (
-                  <Button
-                    icon="wifi"
-                    selected={data.holopay_enabled}
-                    onClick={() => act('toggle_holopay')}
-                  >
-                    Holopay: {data.holopay_enabled ? 'WŁ.' : 'WYŁ.'}
-                  </Button>
-                )}
-              </>
+              data.is_atm &&
+              data.has_inserted_card && (
+                <Button icon="eject" onClick={() => act('eject_card')}>
+                  Wysuń kartę ({data.inserted_card_name})
+                </Button>
+              )
             }
           >
             <LabeledList>
               <LabeledList.Item label="Konto główne">
                 <b>{data.balance} kr.</b>
-              </LabeledList.Item>
-              <LabeledList.Item label="Portfel NtOS (Holopay)">
-                <b>{data.wallet_balance} kr.</b> (łącznie: {data.total_credits}{' '}
-                kr.)
               </LabeledList.Item>
               <LabeledList.Item label="Żetony Syndykatu">
                 {data.syndicate_tokens || 0} żet. (kurs: 1 żet. ={' '}
@@ -189,61 +155,6 @@ export const BankContent = () => {
                 {data.account_department || 'Brak'}
               </LabeledList.Item>
             </LabeledList>
-          </Section>
-
-          <Section title="Zarządzanie portfelem NtOS i podziałem pensji">
-            <Stack align="center">
-              <Stack.Item>
-                <NumberInput
-                  value={walletAmt}
-                  minValue={1}
-                  maxValue={50000}
-                  step={10}
-                  unit="kr."
-                  width="110px"
-                  onChange={(val) => setWalletAmt(val)}
-                />
-              </Stack.Item>
-              <Stack.Item>
-                <Button
-                  icon="arrow-down"
-                  onClick={() => act('wallet_deposit', { amount: walletAmt })}
-                >
-                  Zasil portfel NtOS
-                </Button>
-              </Stack.Item>
-              <Stack.Item>
-                <Button
-                  icon="arrow-up"
-                  onClick={() => act('wallet_withdraw', { amount: walletAmt })}
-                >
-                  Zwróć na konto
-                </Button>
-              </Stack.Item>
-            </Stack>
-            <Divider />
-            <Stack align="center">
-              <Stack.Item>Automatyczny podział wypłaty do portfela:</Stack.Item>
-              <Stack.Item>
-                <NumberInput
-                  value={splitPct}
-                  minValue={0}
-                  maxValue={100}
-                  step={5}
-                  unit="%"
-                  width="80px"
-                  onChange={(val) => setSplitPct(val)}
-                />
-              </Stack.Item>
-              <Stack.Item>
-                <Button
-                  icon="save"
-                  onClick={() => act('set_wallet_split', { pct: splitPct })}
-                >
-                  Zapisz ({data.wallet_split_pct || 0}%)
-                </Button>
-              </Stack.Item>
-            </Stack>
           </Section>
 
           {data.is_atm && (
@@ -320,14 +231,6 @@ export const BankContent = () => {
                   onChange={(v) => setTransferAmount(v)}
                 />
               </Stack.Item>
-              <Stack.Item grow>
-                <Input
-                  fluid
-                  value={transferNote}
-                  placeholder="Tytuł przelewu"
-                  onChange={(v) => setTransferNote(v)}
-                />
-              </Stack.Item>
               <Stack.Item>
                 <Button
                   icon="paper-plane"
@@ -335,7 +238,6 @@ export const BankContent = () => {
                     act('transfer', {
                       target_id: transferTarget,
                       amount: transferAmount,
-                      note: transferNote,
                     })
                   }
                 >
@@ -343,43 +245,6 @@ export const BankContent = () => {
                 </Button>
               </Stack.Item>
             </Stack>
-          </Section>
-
-          <Section title="Ostatnie operacje księgowe">
-            <Table>
-              <Table.Row header>
-                <Table.Cell>Czas</Table.Cell>
-                <Table.Cell>Strona</Table.Cell>
-                <Table.Cell>Tytuł</Table.Cell>
-                <Table.Cell textAlign="right">Kwota</Table.Cell>
-              </Table.Row>
-              {(data.transactions || []).map((tx, idx) => (
-                <Table.Row key={idx}>
-                  <Table.Cell color="label">{tx.timestamp}</Table.Cell>
-                  <Table.Cell>
-                    {tx.direction === 'in'
-                      ? `Od: ${tx.from_name}`
-                      : tx.direction === 'out'
-                        ? `Do: ${tx.to_name}`
-                        : 'Wewnętrzny'}
-                  </Table.Cell>
-                  <Table.Cell>{tx.reason}</Table.Cell>
-                  <Table.Cell
-                    textAlign="right"
-                    color={
-                      tx.direction === 'in'
-                        ? 'good'
-                        : tx.direction === 'out'
-                          ? 'bad'
-                          : 'label'
-                    }
-                  >
-                    {tx.direction === 'out' ? '-' : '+'}
-                    {tx.amount} kr.
-                  </Table.Cell>
-                </Table.Row>
-              ))}
-            </Table>
           </Section>
         </Stack.Item>
       )}

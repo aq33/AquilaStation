@@ -24539,11 +24539,6 @@
 /turf/open/floor/monotile/light,
 /area/medical/medbay/central)
 
-"paj" = (
-/obj/machinery/cargoshop_terminal,
-/obj/effect/turf_decal/stripes/line,
-/turf/open/floor/plasteel/techmaint,
-/area/quartermaster/storage)
 "fEu" = (
 /obj/machinery/personal_atm,
 /obj/effect/turf_decal/tile/neutral{
@@ -56563,7 +56558,7 @@ eyM
 efH
 ydr
 aAU
-paj
+qwL
 gtX
 gtX
 gtX

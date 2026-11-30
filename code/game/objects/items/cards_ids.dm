@@ -187,13 +187,13 @@
 		to_chat(user, "<span class='warning'>[I] wydaje się nic nie być wart!</span>")
 		return
 
-	aquila_centcom_payout(registered_account, cash_money, "Wpłata gotówki na kartę ID") // AQ EDIT - zamkniety obieg
+	registered_account.adjust_money(cash_money)
 	if(istype(I, /obj/item/stack/spacecash) || istype(I, /obj/item/coin))
 		to_chat(user, "<span class='notice'>Wpychasz [I] do [src]. Znika w małym obłoczku dymu bluespace, a na połączone konto trafia [cash_money] kredytów.</span>")
 	else
 		to_chat(user, "<span class='notice'>Wkładasz [I] do [src], wpłacając [cash_money] kredytów na połączone konto.</span>")
 
-	to_chat(user, "<span class='notice'>Saldo połączonego konta wynosi teraz [registered_account.account_balance] kr.</span>") // AQ EDIT - standard kr.
+	to_chat(user, "<span class='notice'>Saldo połączonego konta wynosi teraz $[registered_account.account_balance].</span>")
 	qdel(I)
 
 /obj/item/card/id/proc/mass_insert_money(list/money, mob/user)
@@ -210,7 +210,7 @@
 		total += physical_money.get_item_credit_value()
 		CHECK_TICK
 
-	aquila_centcom_payout(registered_account, total, "Zbiorcza wpłata gotówki na kartę ID") // AQ EDIT - zamkniety obieg
+	registered_account.adjust_money(total)
 	SSblackbox.record_feedback("amount", "credits_inserted", total)
 	QDEL_LIST(money)
 
@@ -274,7 +274,7 @@
 		return
 	if(!alt_click_can_use_id(user))
 		return
-	if(aquila_centcom_collect(registered_account, amount_to_remove, "Wypłata na holożeton")) // AQ EDIT - zamkniety obieg
+	if(registered_account.adjust_money(-amount_to_remove))
 		var/obj/item/holochip/holochip = new (user.drop_location(), amount_to_remove)
 		user.put_in_hands(holochip)
 		to_chat(user, "<span class='notice'>Wypłacasz [amount_to_remove] kredytów na holożeton.</span>")

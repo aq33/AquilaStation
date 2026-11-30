@@ -582,11 +582,6 @@
 		var/obj/item/card/id/I = C.get_idcard(TRUE)
 		if(I)
 			has_bank_account = I.registered_account
-		// AQ EDIT START - sprawdz rowniez portfel Holopay/konto osobiste dla pokrycia NFZ
-		if(!has_bank_account)
-			var/mob/living/carbon/human/H = C
-			has_bank_account = H.aquila_get_holopay_account() || H.get_personal_bank_account()
-		// AQ EDIT END
 	if(isbrain(mob_occupant))
 		dna = B.stored_dna
 

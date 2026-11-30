@@ -19,6 +19,8 @@
 	var/datum/bank_account/current_user
 	/// List of typepaths for "/datum/market"s that this uplink can access.
 	var/list/accessible_markets = list(/datum/market/blackmarket)
+	/// Żetony Syndykatu włożone do uplinku (płatność bez konta bankowego)
+	var/syndicate_tokens = 0
 
 /obj/item/market_uplink/Initialize(mapload)
 	. = ..()
@@ -35,6 +37,32 @@
 		var/list/categories = SSmarket.markets[viewing_market]?.categories
 		if(categories?.len)
 			viewing_category = categories[1]
+
+/obj/item/market_uplink/Destroy()
+	eject_tokens()
+	return ..()
+
+/obj/item/market_uplink/examine(mob/user)
+	. = ..()
+	. += "<span class='notice'>Przyjmuje Żetony Syndykatu: kliknij nimi uplink. Włożone żetony: [syndicate_tokens].</span>"
+
+/obj/item/market_uplink/attackby(obj/item/I, mob/user, params)
+	if(istype(I, /obj/item/stack/syndicate_tokens))
+		var/obj/item/stack/syndicate_tokens/tokens = I
+		syndicate_tokens += tokens.amount
+		to_chat(user, "<span class='notice'>Wkładasz [tokens.amount] żet. Syndykatu do uplinku (razem: [syndicate_tokens] żet.).</span>")
+		qdel(tokens)
+		SStgui.update_uis(src)
+		return TRUE
+	return ..()
+
+/// Wysuwa wszystkie włożone żetony jako stos
+/obj/item/market_uplink/proc/eject_tokens(mob/user)
+	if(syndicate_tokens <= 0)
+		return
+	var/obj/item/stack/syndicate_tokens/tokens = new(drop_location(), syndicate_tokens)
+	syndicate_tokens = 0
+	user?.put_in_hands(tokens)
 
 /obj/item/market_uplink/attack_self(mob/user)
 	. = ..()
@@ -69,6 +97,8 @@
 	data["money"] = "brak"
 	if(current_user)
 		data["money"] = current_user.account_balance
+	data["tokens"] = syndicate_tokens
+	data["token_rate"] = aquila_get_currency_rate(CURRENCY_SYNDICATE)
 	data["buying"] = buying
 	if(buying && market)
 		var/datum/market_item/target_item = market.available_items[viewing_category]?[selected_item]
@@ -146,6 +176,9 @@
 		if("cancel")
 			selected_item = null
 			buying = FALSE
+			. = TRUE
+		if("eject_tokens")
+			eject_tokens(usr)
 			. = TRUE
 		if("buy")
 			if(isnull(params["method"]))

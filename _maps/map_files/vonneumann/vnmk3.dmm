@@ -30095,10 +30095,6 @@
 /turf/open/floor/monotile/light,
 /area/medical/medbay)
 
-"agA" = (
-/obj/machinery/cargoshop_terminal,
-/turf/open/floor/carpet/ship/beige_carpet,
-/area/cargo/lobby)
 "qdW" = (
 /obj/machinery/personal_atm,
 /turf/open/floor/carpet/ship,
@@ -50034,7 +50030,7 @@ moa
 mAm
 mAm
 mAm
-agA
+mAm
 sSN
 eTK
 vsi

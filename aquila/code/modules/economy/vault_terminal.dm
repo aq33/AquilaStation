@@ -20,7 +20,7 @@
 /obj/machinery/centcom_vault/proc/resolve_account(mob/user)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		return H.aquila_get_holopay_account() || H.get_personal_bank_account()
+		return H.get_personal_bank_account()
 	return null
 
 /obj/machinery/centcom_vault/attackby(obj/item/W, mob/user, params)

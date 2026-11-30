@@ -73,7 +73,7 @@ GLOBAL_LIST_EMPTY(aquila_currencies)
 		if(tokens_out <= 0)
 			return list("ok" = FALSE, "error" = "Kwota jest zbyt niska po odjęciu 5% prowizji ([fee] kr.).")
 		var/actual_spent = tokens_out * rate + fee
-		if(!aquila_centcom_collect(account, actual_spent, "Wymiana [actual_spent] kr. na [tokens_out] żet. (prowizja [fee] kr.)"))
+		if(!account.adjust_money(-actual_spent))
 			return list("ok" = FALSE, "error" = "Nie udało się pobrać środków z konta.")
 		account.foreign_balances[CURRENCY_SYNDICATE] = account.get_foreign_balance(CURRENCY_SYNDICATE) + tokens_out
 		return list("ok" = TRUE, "received" = tokens_out, "spent" = actual_spent, "fee" = fee, "rate" = rate)
@@ -89,7 +89,7 @@ GLOBAL_LIST_EMPTY(aquila_currencies)
 		if(nt_out <= 0)
 			return list("ok" = FALSE, "error" = "Wartość wymiany jest niższa niż minimalna prowizja.")
 		account.foreign_balances[CURRENCY_SYNDICATE] -= amount
-		aquila_centcom_payout(account, nt_out, "Wymiana [amount] żet. na [nt_out] kr. (prowizja [fee] kr.)")
+		account.adjust_money(nt_out)
 		return list("ok" = TRUE, "received" = nt_out, "spent" = amount, "fee" = fee, "rate" = rate)
 
 	return list("ok" = FALSE, "error" = "Nieobsługiwany kierunek wymiany.")

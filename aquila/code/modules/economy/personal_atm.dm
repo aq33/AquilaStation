@@ -3,14 +3,13 @@
 /// Zwraca zbiorczy stan konta i rynków do TGUI (używane przez PersonalAtm i NtosBank)
 /proc/aquila_build_bank_ui_data(datum/bank_account/account, is_atm = FALSE, mob/user = null)
 	aquila_ensure_currencies()
-	var/datum/bank_account/lottery_acc = SSeconomy?.get_dep_account(ACCOUNT_LOTTERY)
 	var/list/data = list(
 		"is_atm" = is_atm,
 		"has_account" = istype(account),
 		"ntnet_online" = TRUE,
 		"exchange_rate" = aquila_get_currency_rate(CURRENCY_SYNDICATE),
 		"exchange_fee_pct" = round(CURRENCY_EXCHANGE_FEE * 100),
-		"lottery_pool" = lottery_acc ? round(lottery_acc.account_balance) : 0,
+		"lottery_pool" = round(GLOB.aquila_lottery_pool),
 		"lottery_ticket_cost" = AQUILA_LOTTERY_TICKET_COST,
 		"lottery_tickets_total" = aquila_lottery_total_tickets(),
 		"lottery_my_tickets" = account ? aquila_lottery_count_for(account) : 0,
@@ -28,9 +27,6 @@
 	data["account_holder"] = account.account_holder
 	data["account_department"] = account.account_department
 	data["balance"] = round(account.account_balance)
-	data["wallet_balance"] = round(account.wallet_balance)
-	data["total_credits"] = round(account.total_credits())
-	data["wallet_split_pct"] = account.wallet_split_pct
 	data["syndicate_tokens"] = account.get_foreign_balance(CURRENCY_SYNDICATE)
 	data["bitrunning_points"] = account.bitrunning_points
 	data["insurance_tier"] = account.insurance_tier
@@ -39,7 +35,6 @@
 	data["union_bonus_pct"] = round(UNION_PAYDAY_BONUS_RATE * 100)
 	data["job_task_bonus"] = account.job_task_bonus_earned
 	data["job_task_cap"] = MAX_JOB_TASK_BONUS
-	data["transactions"] = account.aquila_ui_transactions(25)
 	return data
 
 /// Obsługuje wspólne akcje bankowe dla PersonalAtm i NtosBank
@@ -50,7 +45,6 @@
 		if("transfer")
 			var/target_id = text2num(params["target_id"])
 			var/amount = FLOOR(text2num(params["amount"]) || 0, 1)
-			var/note = trim("[params["note"] || "Przelew"]")
 			if(!target_id || amount <= 0)
 				to_chat(user, "<span class='warning'>Podaj poprawny numer konta i dodatnią kwotę.</span>")
 				return TRUE
@@ -61,33 +55,11 @@
 			if(!recipient)
 				to_chat(user, "<span class='warning'>Nie znaleziono konta o numerze [target_id].</span>")
 				return TRUE
-			if(!account.aquila_pay_to(recipient, amount, "Przelew P2P: [note]", prefer_wallet = FALSE))
+			if(!recipient.transfer_money(account, amount))
 				to_chat(user, "<span class='warning'>Brak wystarczających środków ([amount] kr.).</span>")
 				return TRUE
-			recipient.bank_card_talk("Otrzymano przelew [amount] kr. od [account.account_holder] ([note]).")
+			recipient.bank_card_talk("Otrzymano przelew [amount] kr. od [account.account_holder].")
 			to_chat(user, "<span class='notice'>Przelano [amount] kr. na konto [recipient.account_holder].</span>")
-			return TRUE
-
-		if("wallet_deposit")
-			var/amount = FLOOR(text2num(params["amount"]) || 0, 1)
-			if(account.transfer_to_wallet(amount))
-				to_chat(user, "<span class='notice'>Przeniesiono [amount] kr. do portfela NtOS.</span>")
-			else
-				to_chat(user, "<span class='warning'>Nie udało się zasilić portfela NtOS.</span>")
-			return TRUE
-
-		if("wallet_withdraw")
-			var/amount = FLOOR(text2num(params["amount"]) || 0, 1)
-			if(account.transfer_from_wallet(amount))
-				to_chat(user, "<span class='notice'>Zwrócono [amount] kr. z portfela NtOS na konto główne.</span>")
-			else
-				to_chat(user, "<span class='warning'>Brak tylu środków w portfelu NtOS.</span>")
-			return TRUE
-
-		if("set_wallet_split")
-			var/pct = text2num(params["pct"])
-			if(account.aquila_set_wallet_split(pct))
-				to_chat(user, "<span class='notice'>Podział wypłaty na portfel NtOS ustawiony na [account.wallet_split_pct]%.</span>")
 			return TRUE
 
 		if("exchange_nt_to_syn")
@@ -161,7 +133,7 @@
 			if(!atm_machine)
 				to_chat(user, "<span class='warning'>Zdrapki można odebrać wyłącznie fizycznie w bankomacie lub automacie.</span>")
 				return TRUE
-			if(!aquila_centcom_collect(account, AQUILA_SCRATCHCARD_PRICE, "Zakup zdrapki w bankomacie"))
+			if(!account.adjust_money(-AQUILA_SCRATCHCARD_PRICE))
 				to_chat(user, "<span class='warning'>Brak środków na zdrapkę ([AQUILA_SCRATCHCARD_PRICE] kr.).</span>")
 				return TRUE
 			var/obj/item/scratchcard/card = new(atm_machine.drop_location())
@@ -173,7 +145,7 @@
 
 /obj/machinery/personal_atm
 	name = "bankomat osobisty NT"
-	desc = "Wielowalutowy terminal bankowy obsługujący konta osobiste, portfel NtOS, giełdę działów, loterię, ubezpieczenie NFZ oraz Żetony Syndykatu."
+	desc = "Wielowalutowy terminal bankowy obsługujący konta osobiste, giełdę działów, loterię, ubezpieczenie NFZ oraz Żetony Syndykatu."
 	icon = 'goon/icons/obj/goon_terminals.dmi'
 	icon_state = "computer"
 	density = TRUE
@@ -199,13 +171,13 @@
 	else
 		icon_state = "computer"
 
+/// Konto osobiste z karty w czytniku albo z karty przy sobie; budżety działów nie obsługują bankomatu
 /obj/machinery/personal_atm/proc/resolve_account(mob/user)
-	if(inserted_card?.registered_account)
-		return inserted_card.registered_account
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		return H.aquila_get_holopay_account()
-	return null
+	var/obj/item/card/id/card = inserted_card || user?.get_idcard(TRUE)
+	var/datum/bank_account/account = card?.registered_account
+	if(istype(account, /datum/bank_account/department))
+		return null
+	return account
 
 /obj/machinery/personal_atm/proc/eject_card(mob/user)
 	if(!inserted_card)
@@ -237,7 +209,7 @@
 	if(istype(W, /obj/item/stack/syndicate_tokens))
 		var/datum/bank_account/account = resolve_account(user)
 		if(!account)
-			to_chat(user, "<span class='warning'>Wsuń kartę ID lub podejdź z aktywnym portfelem Holopay.</span>")
+			to_chat(user, "<span class='warning'>Wsuń kartę ID z kontem osobistym.</span>")
 			return TRUE
 		var/obj/item/stack/syndicate_tokens/tokens = W
 		tokens.deposit_to_account(account, user)
@@ -247,13 +219,13 @@
 	if(istype(W, /obj/item/holochip) || istype(W, /obj/item/stack/spacecash) || istype(W, /obj/item/coin))
 		var/datum/bank_account/account = resolve_account(user)
 		if(!account)
-			to_chat(user, "<span class='warning'>Wsuń kartę ID lub podejdź z aktywnym portfelem Holopay.</span>")
+			to_chat(user, "<span class='warning'>Wsuń kartę ID z kontem osobistym.</span>")
 			return TRUE
 		var/val = W.get_item_credit_value()
 		if(!val || val <= 0)
 			to_chat(user, "<span class='warning'>[W] nie ma żadnej wartości.</span>")
 			return TRUE
-		aquila_centcom_payout(account, val, "Wpłata gotówkowa w bankomacie ([W])")
+		account.adjust_money(val)
 		to_chat(user, "<span class='notice'>Wpłacono [val] kr. na konto [account.account_holder].</span>")
 		qdel(W)
 		SStgui.update_uis(src)
@@ -291,7 +263,7 @@
 		return TRUE
 	var/datum/bank_account/account = resolve_account(user)
 	if(!account)
-		to_chat(user, "<span class='warning'>Brak wykrytego konta (włóż kartę ID lub użyj Holopay).</span>")
+		to_chat(user, "<span class='warning'>Brak wykrytego konta (włóż kartę ID z kontem osobistym).</span>")
 		return TRUE
 
 	if(action == "withdraw_holochip" || action == "withdraw_cash")
@@ -299,8 +271,8 @@
 		if(amount <= 0 || amount > 50000)
 			to_chat(user, "<span class='warning'>Dozwolona kwota wypłaty gotówki to 1–50 000 kr.</span>")
 			return TRUE
-		if(!aquila_centcom_collect(account, amount, "Wypłata gotówki z bankomatu"))
-			to_chat(user, "<span class='warning'>Niewystarczające środki na koncie głównym.</span>")
+		if(!account.adjust_money(-amount))
+			to_chat(user, "<span class='warning'>Niewystarczające środki na koncie.</span>")
 			return TRUE
 		if(action == "withdraw_cash")
 			aquila_dispense_spacecash(amount, drop_location(), user)

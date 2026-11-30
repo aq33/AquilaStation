@@ -330,18 +330,18 @@
 				connected_message("Wyrzucono klona: brak konta bankowego.")
 				if(internal_radio)
 					SPEAK("Klonowanie [mob_occupant.real_name] zostało przerwane, bo nie ma konta bankowego, z którego można by pobrać opłatę.")
-			// AQ EDIT START - pakiet NFZ Standard/Premium pokrywa koszt klonowania + atomowy przelew na ACCOUNT_MED
-			else if(current_insurance.aquila_has_nfz_cloning_coverage())
+			else if(current_insurance.aquila_has_nfz_cloning_coverage()) // AQ EDIT - pakiet NFZ pokrywa koszt klonowania
 				connected_message("Klonowanie pokryte przez ubezpieczenie NFZ ([current_insurance.insurance_tier]).")
+			else if(!current_insurance.adjust_money(-fair_market_price))
+				go_out()
+				log_cloning("[key_name(mob_occupant)] ejected from [src] at [AREACOORD(src)] due to insufficient funds.")
+				connected_message("Wyrzucono klona: brak pieniędzy.")
+				if(internal_radio)
+					SPEAK("Klonowanie [mob_occupant.real_name] zostało przedwcześnie przerwane z powodu braku możliwości zapłaty.")
 			else
-				var/datum/bank_account/department/D = SSeconomy.get_dep_account(payment_department) || SSeconomy.get_dep_account(ACCOUNT_CENTCOM)
-				if(!D.transfer_money(current_insurance, fair_market_price, "Opłata za klonowanie ([mob_occupant.real_name])"))
-					go_out()
-					log_cloning("[key_name(mob_occupant)] ejected from [src] at [AREACOORD(src)] due to insufficient funds.")
-					connected_message("Wyrzucono klona: brak pieniędzy.")
-					if(internal_radio)
-						SPEAK("Klonowanie [mob_occupant.real_name] zostało przedwcześnie przerwane z powodu braku możliwości zapłaty.")
-			// AQ EDIT END
+				var/datum/bank_account/department/D = SSeconomy.get_dep_account(payment_department)
+				if(D && !D.is_nonstation_account())
+					D.adjust_money(fair_market_price)
 		if(mob_occupant && (mob_occupant.stat == DEAD) || (mob_occupant.suiciding) || mob_occupant.ishellbound())  //Autoeject corpses and suiciding dudes.
 			connected_message("Odrzucono klona: zmarły.")
 			if(internal_radio)

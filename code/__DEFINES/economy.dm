@@ -36,12 +36,7 @@
 #define ACCOUNT_MUN_NAME "Munitions Budget" //NSV13 Munitions Department
 #define ACCOUNT_SYN "SYN" //Nsv13 - Syndicate ship gets their own cargo budget!
 #define ACCOUNT_SYN_NAME "Syndicate Defense Budget" //Nsv13 - Syndicate ship gets their own cargo budget!
-// AQ EDIT START - closed-loop bank accounts, multi-currency, NFZ insurance, job tasks & ledger defines
-#define ACCOUNT_CENTCOM "CENTCOM"
-#define ACCOUNT_CENTCOM_NAME "Rezerwa Bankowa CentCom"
-#define ACCOUNT_LOTTERY "LOTTERY"
-#define ACCOUNT_LOTTERY_NAME "Pula Loterii Stacyjnej"
-
+// AQ EDIT START - zetony Syndykatu, NFZ, premie zadaniowe i modyfikatory wyplat
 #define CURRENCY_NT "NT_CREDITS"
 #define CURRENCY_SYNDICATE "SYNDICATE_TOKENS"
 #define CURRENCY_EXCHANGE_FEE 0.05
@@ -59,8 +54,6 @@
 #define UNION_PAYDAY_BONUS_RATE 0.20
 #define BRIG_PRISONER_SECURITY_BONUS 50
 #define PAYDAY_DEAD_SKIP "DEAD_IN_RECORDS"
-
-#define AQUILA_LEDGER_MAX_LOGS 250
 // AQ EDIT END
 
 #define NO_FREEBIES "commies go home"

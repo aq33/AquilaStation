@@ -36213,5 +36213,21 @@
 "Żetony Syndykatu": "Syndicate Tokens",
 "Żetony → Kredyty NT:": "Tokens -> NT Credits:",
 "żet.": "tok.",
-"żeton Syndykatu": "Syndicate token"
+"żeton Syndykatu": "Syndicate token",
+"<span class='warning'>Uplink iskrzy: nie widzi przy tobie karty ID z kontem bankowym ani dość Żetonów Syndykatu ([token_cost] żet.).</span>": "<span class='warning'>The uplink sparks: it sees neither an ID card with a bank account nor enough Syndicate Tokens ([token_cost] tok.).</span>",
+"<span class='notice'>Przyjmuje Żetony Syndykatu: kliknij nimi uplink. Włożone żetony: [syndicate_tokens].</span>": "<span class='notice'>Accepts Syndicate Tokens: click the uplink with them. Tokens inserted: [syndicate_tokens].</span>",
+"<span class='notice'>Wkładasz [tokens.amount] żet. Syndykatu do uplinku (razem: [syndicate_tokens] żet.).</span>": "<span class='notice'>You insert [tokens.amount] Syndicate tok. into the uplink (total: [syndicate_tokens] tok.).</span>",
+"Budżet działu [dep_id] nie wystarczy na wykup [shares] akcji ([payout] kr.).": "The [dep_id] department budget cannot cover buying back [shares] shares ([payout] cr.).",
+"Ciężki żeton z czarnego kompozytu wybijany w placówkach Syndykatu. Można go wymienić w bankomacie albo zapłacić nim na czarnym rynku.": "A heavy token of black composite minted at Syndicate outposts. It can be exchanged at an ATM or used to pay on the black market.",
+"Otrzymano przelew [amount] kr. od [account.account_holder].": "Received a transfer of [amount] cr. from [account.account_holder].",
+"Wielowalutowy terminal bankowy obsługujący konta osobiste, giełdę działów, loterię, ubezpieczenie NFZ oraz Żetony Syndykatu.": "A multi-currency banking terminal handling personal accounts, the department stock exchange, the lottery, NFZ insurance and Syndicate Tokens.",
+"<span class='warning'>Wsuń kartę ID z kontem osobistym.</span>": "<span class='warning'>Insert an ID card with a personal account.</span>",
+"<span class='warning'>Brak wykrytego konta (włóż kartę ID z kontem osobistym).</span>": "<span class='warning'>No account detected (insert an ID card with a personal account).</span>",
+"<span class='warning'>Niewystarczające środki na koncie.</span>": "<span class='warning'>Insufficient funds in the account.</span>",
+"Bankowość osobista": "Personal banking",
+"Zarządzaj kontem, wymianą walut, akcjami działów, loterią i pakietem NFZ.": "Manage your account, currency exchange, department shares, the lottery and your NFZ plan.",
+"${tokens} żet. (1 żet. = ${token_rate} kr)": "${tokens} tok. (1 tok. = ${token_rate} cr)",
+"Wysuń żetony": "Eject tokens",
+"Nie wykryto karty ID z kontem osobistym. Wsuń kartę do czytnika.": "No ID card with a personal account detected. Insert a card into the reader.",
+"Brak połączenia NTNet: operacje bankowe są niedostępne.": "No NTNet connection: banking operations are unavailable."
 }

@@ -34,8 +34,8 @@
 	var/old_cost = aquila_get_insurance_cost(account.insurance_tier)
 	var/new_cost = aquila_get_insurance_cost(new_tier)
 	if(new_cost > old_cost)
-		var/datum/bank_account/med = SSeconomy?.get_dep_account(ACCOUNT_MED) || SSeconomy?.get_dep_account(ACCOUNT_CENTCOM)
-		if(!account.aquila_pay_to(med, new_cost, "Składka NFZ ([new_tier])"))
+		var/datum/bank_account/med = SSeconomy?.get_dep_account(ACCOUNT_MED)
+		if(!med?.transfer_money(account, new_cost))
 			return list("ok" = FALSE, "error" = "Brak środków na pierwszą składkę NFZ ([new_cost] kr.).")
 	account.insurance_tier = new_tier
 	var/label = new_tier == NFZ_INSURANCE_NONE ? "Brak" : (new_tier == NFZ_INSURANCE_STANDARD ? "Standard ([NFZ_INSURANCE_STANDARD_COST] kr./wypłatę)" : "Premium ([NFZ_INSURANCE_PREMIUM_COST] kr./wypłatę)")
@@ -49,7 +49,7 @@
 	var/datum/bank_account/med = SSeconomy?.get_dep_account(ACCOUNT_MED)
 	if(!med)
 		return FALSE
-	if(med.transfer_money(src, cost, "Składka NFZ ([insurance_tier])"))
+	if(med.transfer_money(src, cost))
 		return TRUE
 	bank_card_talk("Uwaga: zawieszono pakiet NFZ ([insurance_tier]) z powodu braku środków na składkę ([cost] kr.).")
 	insurance_tier = NFZ_INSURANCE_NONE

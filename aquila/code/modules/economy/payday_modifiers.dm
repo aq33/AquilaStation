@@ -25,13 +25,13 @@
 				break
 	return count
 
-/// Zapisuje konto do Związku Zawodowego NT za jednorazową opłatą na rzecz CentCom (+20% do kolejnych wypłat)
+/// Zapisuje konto do Związku Zawodowego NT za jednorazową opłatą (+20% do kolejnych wypłat)
 /proc/aquila_join_union(datum/bank_account/account)
 	if(!istype(account))
 		return list("ok" = FALSE, "error" = "Nieprawidłowe konto.")
 	if(account.union_member)
 		return list("ok" = FALSE, "error" = "To konto należy już do Związku Zawodowego NT.")
-	if(!aquila_centcom_collect(account, AQUILA_UNION_JOIN_COST, "Składka wpisowa do Związku Zawodowego NT"))
+	if(!account.adjust_money(-AQUILA_UNION_JOIN_COST))
 		return list("ok" = FALSE, "error" = "Brak środków na wpisowe ([AQUILA_UNION_JOIN_COST] kr.).")
 	account.union_member = TRUE
 	return list("ok" = TRUE, "msg" = "Zapisano do Związku Zawodowego NT (+[round(UNION_PAYDAY_BONUS_RATE * 100)]% premii przy wypłacie).")

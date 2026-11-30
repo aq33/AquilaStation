@@ -16,18 +16,12 @@ SUBSYSTEM_DEF(economy)
 										ACCOUNT_SEC = ACCOUNT_SEC_NAME,
 										ACCOUNT_MUN = ACCOUNT_MUN_NAME) //NSV13 Munitions
 	var/list/nonstation_accounts = list(ACCOUNT_VIP = ACCOUNT_VIP_NAME,
-										ACCOUNT_SYN = ACCOUNT_SYN_NAME, //NSV13 Syndicate
-										ACCOUNT_CENTCOM = ACCOUNT_CENTCOM_NAME, // AQ EDIT - zamkniety obieg kredytow
-										ACCOUNT_LOTTERY = ACCOUNT_LOTTERY_NAME) // AQ EDIT - pula loterii stacyjnej
+										ACCOUNT_SYN = ACCOUNT_SYN_NAME) //NSV13 Syndicate
 	var/list/generated_accounts = list()
 	var/full_ancap = FALSE // Enables extra money charges for things that normally would be free, such as sleepers/cryo/cloning.
 							//Take care when enabling, as players will NOT respond well if the economy is set up for low cash flows.
 	var/list/bank_accounts = list() //List of normal accounts (not department accounts)
 	var/list/dep_cards = list()
-	// AQ EDIT START - dziennik transakcji globalnych i audyt sald
-	var/list/global_ledger = list()
-	var/centcom_overdraft = 0
-	// AQ EDIT END
 	///The modifier multiplied to the value of bounties paid out.
 	///Multiplied as they go to all department accounts rather than just cargo.
 	var/bounty_modifier = 3
@@ -42,15 +36,7 @@ SUBSYSTEM_DEF(economy)
 	for(var/A in department_accounts)
 		new /datum/bank_account/department(A, budget_to_hand_out)
 	for(var/A in nonstation_accounts)
-		// AQ EDIT START - poczatkowe rezerwy CentCom i Loterii w obiegu zamknietym
-		var/start_budget = VIP_BUDGET_BASE
-		if(A == ACCOUNT_CENTCOM)
-			start_budget = CONFIG_GET(number/centcom_starting_reserve) || 10000000
-		else if(A == ACCOUNT_LOTTERY)
-			start_budget = 0
-		new /datum/bank_account/department(A, start_budget)
-		// AQ EDIT END
-	aquila_start_job_tasks_timer() // AQ EDIT - ocena zadan załogi co ~45 s
+		new /datum/bank_account/department(A, VIP_BUDGET_BASE)
 	return ..()
 
 /datum/controller/subsystem/economy/Recover()
@@ -62,7 +48,6 @@ SUBSYSTEM_DEF(economy)
 		var/datum/bank_account/B = A
 		B.payday(1)
 	distribute_funds(14000) //NSV13 - automatic payouts. Keep updated if the "departments" numbers in distribute_funds change
-	aquila_economy_tick() // AQ EDIT - gielda dzialow, loteria, zadania zawodowe i kursy walut
 
 	var/effective_mailcount = living_player_count()
 	mail_waiting += clamp(effective_mailcount, 1, MAX_MAIL_PER_MINUTE)
@@ -112,22 +97,20 @@ SUBSYSTEM_DEF(economy)
 	var/cargo_cash = parts * 2
 	var/munitions_cash = parts * 2 //NSV13
 
-	// AQ EDIT START - przelewy z rezerwy CentCom w zamknietym obiegu + poprawka ACCOUNT_SYN
-	aquila_centcom_payout(eng, engineering_cash, "Przydział budżetu działu Inżynierii")
-	aquila_centcom_payout(sec, security_cash, "Przydział budżetu działu Ochrony")
-	aquila_centcom_payout(med, medical_cash, "Przydział budżetu działu Medycznego")
-	aquila_centcom_payout(srv, service_cash, "Przydział budżetu działu Obsługi")
-	aquila_centcom_payout(sci, science_cash, "Przydział budżetu działu Nauki")
-	aquila_centcom_payout(civ, civilian_cash, "Przydział budżetu działu Cywilnego")
-	aquila_centcom_payout(car, cargo_cash, "Przydział budżetu działu Zaopatrzenia")
-	aquila_centcom_payout(mun, munitions_cash, "Przydział budżetu działu Uzbrojenia")
+	eng?.adjust_money(engineering_cash)
+	sec?.adjust_money(security_cash)
+	med?.adjust_money(medical_cash)
+	srv?.adjust_money(service_cash)
+	sci?.adjust_money(science_cash)
+	civ?.adjust_money(civilian_cash)
+	car?.adjust_money(cargo_cash)
+	mun?.adjust_money(munitions_cash) //NSV13
 
 	// VIP budget will not dry
 	var/datum/bank_account/vip = get_dep_account(ACCOUNT_VIP)
-	aquila_centcom_payout(vip, cargo_cash, "Przydział budżetu VIP")
-	// NSV13 - nor will the syndicate (poprawka buga: wczesniej pobierano ACCOUNT_MUN zamiast ACCOUNT_SYN)
-	var/datum/bank_account/syn = get_dep_account(ACCOUNT_SYN)
-	aquila_centcom_payout(syn, cargo_cash, "Przydział budżetu Syndykatu")
-	// AQ EDIT END
+	vip?.adjust_money(cargo_cash)
+	// NSV13 - nor will the syndicate
+	var/datum/bank_account/syn = get_dep_account(ACCOUNT_SYN) // AQ EDIT - wczesniej doladowywano drugi raz konto Uzbrojenia zamiast Syndykatu
+	syn?.adjust_money(cargo_cash)
 
 #undef VIP_BUDGET_BASE

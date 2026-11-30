@@ -15562,14 +15562,6 @@
 /turf/open/floor/monotile/dark,
 /area/medical/virology)
 
-"BU" = (
-/obj/machinery/cargoshop_terminal,
-/obj/effect/turf_decal/tile/ship/green,
-/obj/effect/turf_decal/tile/ship/green{
-	dir = 8
-	},
-/turf/open/floor/durasteel/alt,
-/area/hallway/nsv/deck1/hallway)
 "kW" = (
 /obj/machinery/personal_atm,
 /obj/effect/turf_decal/tile/ship/green,
@@ -46049,7 +46041,7 @@ dF
 kk
 MQ
 wu
-BU
+Sc
 Pk
 Qw
 En

@@ -66,8 +66,8 @@ GLOBAL_LIST_EMPTY(department_commission_pending)
 		if(share <= 0)
 			continue
 		for(var/datum/bank_account/account as anything in accounts)
-			if(aquila_centcom_payout(account, share, "Premia działu [department_commission_name(account_id)]"))
-				account.bank_card_talk("Premia działu [department_commission_name(account_id)] za pracę działu: [share] kr.")
+			account.adjust_money(share)
+			account.bank_card_talk("Premia działu [department_commission_name(account_id)] za pracę działu: [share] kr.")
 		log_game("Department commission: [share] cr each to [length(accounts)] members of [account_id] (pool [pool] cr)")
 	GLOB.department_commission_pending.Cut()
 

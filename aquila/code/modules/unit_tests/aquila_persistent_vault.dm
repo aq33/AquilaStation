@@ -22,17 +22,15 @@
 	GLOB.aquila_vault_round_withdrawn -= test_ckey
 	GLOB.aquila_vault_locks -= test_ckey
 
-	var/datum/bank_account/centcom = SSeconomy.get_dep_account(ACCOUNT_CENTCOM)
 	var/datum/bank_account/acc = new("Vault Tester", SSjob.GetJob(JOB_NAME_ASSISTANT))
-	acc.owner_ckey = test_ckey
-	aquila_centcom_payout(acc, 60000, "Vault test funds")
-	var/total_start = aquila_audit_exact_signature()
+	acc.adjust_money(60000)
+	var/start_balance = acc.account_balance
 
 	// 1. Depozyt waluty + limit 50 000 kr.
 	var/list/dep1 = aquila_vault_deposit_credits(test_ckey, acc, 30000)
 	TEST_ASSERT(dep1["ok"], "Depositing 30 000 kr. to vault failed: [dep1["error"]]")
 	TEST_ASSERT_EQUAL(dep1["credits"], 30000, "Vault balance must be 30 000 kr.")
-	TEST_ASSERT_EQUAL(aquila_audit_exact_signature(), total_start, "Vault deposit into CentCom reserve must keep closed-loop audit constant")
+	TEST_ASSERT_EQUAL(acc.account_balance, start_balance - 30000, "Deposit must take 30 000 kr. from the bank account")
 
 	var/list/dep_over = aquila_vault_deposit_credits(test_ckey, acc, 25000)
 	TEST_ASSERT(!dep_over["ok"], "Depositing past 50 000 kr. vault limit must be rejected")
@@ -41,7 +39,7 @@
 	var/list/w1 = aquila_vault_withdraw_credits(test_ckey, acc, 2000)
 	TEST_ASSERT(w1["ok"], "Withdrawing 2 000 kr. failed: [w1["error"]]")
 	TEST_ASSERT_EQUAL(aquila_vault_remaining_round_withdraw(test_ckey), 1000, "Remaining round withdraw limit must drop to 1 000 kr.")
-	TEST_ASSERT_EQUAL(aquila_audit_exact_signature(), total_start, "Vault withdraw from CentCom reserve must keep closed-loop audit constant")
+	TEST_ASSERT_EQUAL(acc.account_balance, start_balance - 28000, "Withdraw must put 2 000 kr. back on the bank account")
 
 	var/list/w_over = aquila_vault_withdraw_credits(test_ckey, acc, 1500)
 	TEST_ASSERT(!w_over["ok"], "Withdrawing past 3 000 kr. round limit must be rejected")
@@ -98,10 +96,7 @@
 	GLOB.aquila_vault_locks -= test_ckey
 	GLOB.aquila_vault_json_path = old_path
 	fdel(test_path)
-	aquila_centcom_collect(acc, acc.account_balance, "Cleanup vault tester")
 	qdel(acc)
-	if(centcom)
-		centcom = null
 
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

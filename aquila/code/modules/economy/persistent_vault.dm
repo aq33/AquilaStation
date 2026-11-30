@@ -191,7 +191,7 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = "Przekroczono limit pojemności Sejfu CentCom ([cap] kr.). Wolne miejsce: [max(0, cap - current)] kr.")
 
-	if(!aquila_centcom_collect(account, amount, "Depozyt w Sejfie CentCom ([ckey])"))
+	if(!account.adjust_money(-amount))
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = "Brak wystarczających środków na koncie bankowym.")
 
@@ -205,7 +205,7 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 		var/ok = q_set.Execute()
 		qdel(q_set)
 		if(!ok)
-			aquila_centcom_payout(account, amount, "Zwrot po błędzie zapisu Sejfu CentCom")
+			account.adjust_money(amount)
 			GLOB.aquila_vault_locks -= ckey
 			return list("ok" = FALSE, "error" = "Błąd zapisu stanu Sejfu do bazy SQL.")
 	else
@@ -216,7 +216,7 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 	GLOB.aquila_vault_locks -= ckey
 	return list("ok" = TRUE, "credits" = new_credits, "msg" = "Wpłacono [amount] kr. do Sejfu CentCom (saldo sejfu: [new_credits] kr.).")
 
-/// Wypłaca kredyty z Sejfu CentCom na konto bankowe w bieżącej rundzie (z rezerwy CentCom, maks. 3 000 kr./rundę)
+/// Wypłaca kredyty z Sejfu CentCom na konto bankowe w bieżącej rundzie (maks. 3 000 kr./rundę)
 /proc/aquila_vault_withdraw_credits(ckey, datum/bank_account/account, amount)
 	if(!ckey || !istype(account) || !isnum(amount) || amount != amount)
 		return list("ok" = FALSE, "error" = "Nieprawidłowe dane wypłaty z Sejfu.")
@@ -256,7 +256,7 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 		aquila_vault_write_json_store(store)
 
 	GLOB.aquila_vault_round_withdrawn[ckey] = (GLOB.aquila_vault_round_withdrawn[ckey] || 0) + amount
-	aquila_centcom_payout(account, amount, "Wypłata z Sejfu CentCom ([ckey])")
+	account.adjust_money(amount)
 
 	GLOB.aquila_vault_locks -= ckey
 	return list("ok" = TRUE, "credits" = new_credits, "msg" = "Wypłacono [amount] kr. z Sejfu CentCom (pozostały limit rundowy: [aquila_vault_remaining_round_withdraw(ckey)] kr.).")

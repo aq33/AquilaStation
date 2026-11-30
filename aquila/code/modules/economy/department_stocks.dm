@@ -75,7 +75,7 @@ GLOBAL_VAR_INIT(aquila_next_dividend_time, 0)
 
 /// Kupno udziałów działu (środki trafiają bezpośrednio do budżetu tego działu)
 /proc/aquila_buy_department_stock(datum/bank_account/account, dep_id, shares)
-	if(!istype(account) || !isnum(shares) || shares <= 0)
+	if(!istype(account) || istype(account, /datum/bank_account/department) || !account.account_id || !isnum(shares) || shares <= 0)
 		return list("ok" = FALSE, "error" = "Nieprawidłowa liczba akcji.")
 	shares = FLOOR(shares, 1)
 	aquila_ensure_dept_stocks()
@@ -86,15 +86,15 @@ GLOBAL_VAR_INIT(aquila_next_dividend_time, 0)
 	if(shares <= 0 || shares > S.available_shares())
 		return list("ok" = FALSE, "error" = "Dostępnych akcji działu [dep_id]: [S.available_shares()].")
 	var/cost = shares * S.share_price
-	if(!account.aquila_pay_to(dep_acc, cost, "Zakup [shares] akcji działu [dep_id]"))
+	if(!dep_acc.transfer_money(account, cost))
 		return list("ok" = FALSE, "error" = "Brak środków na zakup [shares] akcji ([cost] kr.).")
 	var/key = "[account.account_id]"
 	S.holdings[key] = (S.holdings[key] || 0) + shares
 	return list("ok" = TRUE, "msg" = "Kupiono [shares] szt. akcji [dep_id] za [cost] kr.")
 
-/// Sprzedaż posiadanych udziałów działu (wypłata z budżetu działu lub z rezerwy rynkowej CentCom przy braku gotówki działu)
+/// Sprzedaż posiadanych udziałów działu (wypłata z budżetu działu; bez pokrycia w budżecie sprzedaż jest odrzucana)
 /proc/aquila_sell_department_stock(datum/bank_account/account, dep_id, shares)
-	if(!istype(account) || !isnum(shares) || shares <= 0)
+	if(!istype(account) || istype(account, /datum/bank_account/department) || !isnum(shares) || shares <= 0)
 		return list("ok" = FALSE, "error" = "Nieprawidłowa liczba akcji.")
 	shares = FLOOR(shares, 1)
 	aquila_ensure_dept_stocks()
@@ -106,12 +106,8 @@ GLOBAL_VAR_INIT(aquila_next_dividend_time, 0)
 	if(shares <= 0 || owned < shares)
 		return list("ok" = FALSE, "error" = "Posiadasz tylko [owned] akcji działu [dep_id].")
 	var/payout = shares * S.share_price
-	var/from_dep = min(round(dep_acc.account_balance), payout)
-	var/from_centcom = payout - from_dep
-	if(from_dep > 0)
-		account.transfer_money(dep_acc, from_dep, "Sprzedaż [shares] akcji działu [dep_id]")
-	if(from_centcom > 0)
-		aquila_centcom_payout(account, from_centcom, "Wykup rynkowy akcji [dep_id]")
+	if(!account.transfer_money(dep_acc, payout))
+		return list("ok" = FALSE, "error" = "Budżet działu [dep_id] nie wystarczy na wykup [shares] akcji ([payout] kr.).")
 	var/key = "[account.account_id]"
 	var/left = owned - shares
 	if(left > 0)
@@ -161,7 +157,7 @@ GLOBAL_VAR_INIT(aquila_next_dividend_time, 0)
 			if(!holder)
 				continue
 			var/dividend = shares * per_share
-			if(holder.transfer_money(dep_acc, dividend, "Dywidenda działu [dep_id] ([shares] akcji × [per_share] kr.)"))
+			if(holder.transfer_money(dep_acc, dividend))
 				holder.bank_card_talk("Dywidenda z akcji [dep_id]: +[dividend] kr.")
 				total_paid += dividend
 

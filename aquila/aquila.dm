@@ -671,21 +671,17 @@
 #include "code\modules\economy\earnings.dm"
 #include "code\modules\economy\inflation.dm"
 #include "code\modules\economy\department_commission.dm"
-#include "code\modules\economy\ledger.dm"
+#include "code\modules\economy\economy_hooks.dm"
 #include "code\modules\economy\currencies.dm"
 #include "code\modules\economy\foreign_cash.dm"
-#include "code\modules\economy\holopay.dm"
-#include "code\modules\economy\pda_wallet.dm"
+#include "code\modules\economy\syndicate_tokens_antags.dm"
 #include "code\modules\economy\payday_modifiers.dm"
 #include "code\modules\economy\job_tasks.dm"
 #include "code\modules\economy\medical_insurance.dm"
 #include "code\modules\economy\department_stocks.dm"
 #include "code\modules\economy\lottery.dm"
 #include "code\modules\economy\scratchcards.dm"
-#include "code\modules\economy\cardpay_terminal.dm"
 #include "code\modules\economy\personal_atm.dm"
-#include "code\modules\economy\cargoshop\cargoshop_subsystem.dm"
-#include "code\modules\economy\cargoshop\cargoshop_terminal.dm"
 #include "code\modules\economy\persistent_vault.dm"
 #include "code\modules\economy\vault_terminal.dm"
 #include "code\modules\explorer_drone\exploration_events\_exploration_event.dm"
@@ -1090,7 +1086,6 @@
 #include "code\modules\modular_computers\file_system\programs\newscaster.dm"
 #include "code\modules\modular_computers\file_system\programs\lookup_programs.dm"
 #include "code\modules\modular_computers\file_system\programs\bank.dm"
-#include "code\modules\modular_computers\file_system\programs\cargoshop.dm"
 #include "code\modules\overmap\fighter_toilet.dm"
 #include "code\modules\overmap\hexmap\_hexmap_defines.dm"
 #include "code\modules\overmap\start_system_protection.dm"
@@ -3381,12 +3376,12 @@
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_hfr.dm"
 #include "code\modules\unit_tests\aquila_hfr_engine.dm"
-#include "code\modules\unit_tests\aquila_economy_ledger.dm"
 #include "code\modules\unit_tests\aquila_economy_features.dm"
 #include "code\modules\unit_tests\aquila_persistent_vault.dm"
 #endif
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_719_reaktor_fuzyjny.dm"
+#include "code\modules\test_chamber\kits\pr_730_ekonomia.dm"
 // HFR: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,

@@ -10310,10 +10310,6 @@
 /turf/open/floor/plasteel/white,
 /area/science/xenobiology)
 
-"tW" = (
-/obj/machinery/cargoshop_terminal,
-/turf/open/floor/plasteel,
-/area/quartermaster/storage)
 "VF" = (
 /obj/machinery/personal_atm,
 /turf/open/floor/plating,
@@ -57990,7 +57986,7 @@ lc
 lc
 Ei
 LR
-tW
+DU
 jn
 jk
 ji

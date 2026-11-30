@@ -55,8 +55,9 @@
 		return
 
 	name = "wygrana zdrapka ([prize_won] kr.)"
-	var/datum/bank_account/account = ishuman(user) ? user.aquila_get_holopay_account() : null
-	if(account && aquila_centcom_payout(account, prize_won, "Wygrana ze zdrapki"))
+	var/obj/item/card/id/id_card = user.get_idcard(TRUE)
+	var/datum/bank_account/account = id_card?.registered_account
+	if(account?.adjust_money(prize_won))
 		to_chat(user, "<span class='nicegreen'>JACKPOT! Wygrywasz [prize_won] kr. — przelano bezpośrednio na konto [account.account_holder]!</span>")
 	else
 		var/obj/item/holochip/chip = new(user.drop_location(), prize_won)

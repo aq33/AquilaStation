@@ -1,9 +1,9 @@
-// AQUILA - fizyczna waluta obca (Żetony Syndykatu) oraz jej skup/eksport
+// AQUILA - fizyczna waluta obca (Żetony Syndykatu)
 
 /obj/item/stack/syndicate_tokens
 	name = "żeton Syndykatu"
 	singular_name = "żeton Syndykatu"
-	desc = "Ciężki żeton z czarnego kompozytu wybijany w placówkach Syndykatu. Można go wymienić w bankomacie lub sprzedać w Cargo."
+	desc = "Ciężki żeton z czarnego kompozytu wybijany w placówkach Syndykatu. Można go wymienić w bankomacie albo zapłacić nim na czarnym rynku."
 	icon = 'icons/obj/economy.dmi'
 	icon_state = "coin_plasma_heads"
 	w_class = WEIGHT_CLASS_TINY

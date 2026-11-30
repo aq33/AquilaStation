@@ -3,7 +3,7 @@
 /// Czas następnego automatycznego przeglądu aktywności załogi (co ~45 sekund)
 GLOBAL_VAR_INIT(aquila_next_job_tasks_time, 0)
 
-/// Przyznaje premię zadaniową z rezerwy CentCom z zachowaniem limitu na cykl wypłaty oraz cooldownu
+/// Przyznaje premię zadaniową z zachowaniem limitu na cykl wypłaty oraz cooldownu
 /proc/aquila_award_job_task(mob_or_account, task_key, reward, label = "Zadanie zawodowe")
 	var/datum/bank_account/account
 	if(istype(mob_or_account, /datum/bank_account))
@@ -24,14 +24,13 @@ GLOBAL_VAR_INIT(aquila_next_job_tasks_time, 0)
 	var/payout = min(FLOOR(reward, 1), remaining_cap)
 	if(payout <= 0)
 		return 0
-	if(!aquila_centcom_payout(account, payout, "Premia zadaniowa: [label]"))
-		return 0
+	account.adjust_money(payout)
 	account.job_task_bonus_earned += payout
 	account.job_task_cooldowns[task_key] = world.time + JOB_TASK_COOLDOWN
 	account.bank_card_talk("Premia za pracę ([label]): +[payout] kr.")
 	return payout
 
-/// Okresowa ocena aktywnej pracy ról (wywoływana z SSeconomy oraz lekkiej pętli co ~45 s)
+/// Okresowa ocena aktywnej pracy ról (lekka pętla co ~45 s)
 /proc/aquila_process_job_tasks_cycle()
 	if(!SSeconomy || SSticker?.current_state < GAME_STATE_PLAYING)
 		return 0

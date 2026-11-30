@@ -12280,12 +12280,6 @@
 /turf/open/floor/plating,
 /area/engine/storage)
 
-"od" = (
-/obj/machinery/cargoshop_terminal,
-/turf/open/floor/stairs{
-	dir = 4
-	},
-/area/quartermaster/miningoffice)
 "yl" = (
 /obj/machinery/personal_atm,
 /obj/effect/turf_decal/guideline/guideline_out/blue,
@@ -45306,7 +45300,7 @@ gM
 hW
 YJ
 vS
-od
+vS
 Sy
 jU
 mY
