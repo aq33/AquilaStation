@@ -3378,6 +3378,17 @@
 #include "code\modules\test_chamber\kits\pr_719_reaktor_fuzyjny.dm"
 // HFR: koniec
 
+// Żandarmeria cz. 2: zbrojownia
+#include "code\modules\security\armory_auth.dm"
+#include "code\modules\detectivework\gun_registry.dm"
+#include "code\modules\paperwork\armory_manifest.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_zandarmeria_zbrojownia.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_0000_zbrojownia.dm"
+// Żandarmeria cz. 2: zbrojownia - koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
