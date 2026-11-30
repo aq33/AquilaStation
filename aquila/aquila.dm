@@ -3171,6 +3171,7 @@
 #include "code\modules\test_chamber\kits\pr_637_tlumacz_na_zywo.dm"
 #include "code\modules\test_chamber\kits\pr_654_drobiazgi_1711.dm"
 #include "code\modules\test_chamber\kits\pr_655_grod.dm"
+#include "code\modules\test_chamber\kits\pr_732_grod_ubrania.dm"
 
 // Rasy z innych kodów (okno postaci, 17.11.2026): Mięsoczłowiek z Fulpa
 #include "code\__DEFINES\species_fulp.dm"
