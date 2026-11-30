@@ -2042,6 +2042,8 @@
   - bugfix: 'Padalec: oświetlenie w nauce na dolnym pokładzie.'
   - bugfix: 'Padalec: konsole chirurgiczne przy stołach operacyjnych zamiast pustych
       ram.'
+  - tweak: 'Padalec: zakraplacze w ksenobiologii, przeniesiony analizator destrukcyjny
+      w nauce.'
   sh4dow321:
   - bugfix: Części reaktora fuzyjnego HFR nie znikają już po jego uruchomieniu.
   - imageadd: Przywrócono pełne animowane sprite'y aktywnego HFR.
