@@ -54,7 +54,7 @@
 
 /obj/structure/closet/aquila_persistent
 	name = "trwała szafa magazynowa"
-	desc = "Wzmocniona szafa z rejestrem inwentarzowym. Przechowywane tu dozwolone zapasy przechodzą na kolejną zmianę (z szansą na zaginięcie części przedmiotów)."
+	desc = "Wzmocniona szafa z rejestrem inwentarzowym. Jeśli załoga zachowa okręt, przechowywane tu dozwolone zapasy przechodzą na kolejną zmianę (z szansą na zaginięcie części przedmiotów)."
 	aquila_persist_contents = TRUE
 	aquila_max_storage = 15
 	aquila_go_missing_chance = 20
@@ -247,7 +247,18 @@
 	priority = 60
 	schema_version = 1
 
+/**
+ * Szafki i lodówki przechodzą tylko na okręcie zachowanym między rundami: trwała struktura wczytała zapis
+ * (rounds > 0). Nowy okręt (pierwsza runda, wygrane „nowy statek”, zniszczenie, reset kampanii, zapis struktury
+ * wyłączony albo uszkodzony) zaczyna z pustymi szafkami i lodówkami.
+ */
+/proc/aquila_storage_ship_kept()
+	var/datum/ship_structure/structure = SSship_structure?.structure
+	return istype(structure) && structure.rounds > 0
+
 /datum/aquila_ship_persistence_module/storage/load_from_dir(ship_dir)
+	if(!aquila_storage_ship_kept())
+		return TRUE
 	var/list/payload = aquila_persistence_read_json(get_save_path(ship_dir), schema_version)
 	var/list/containers = islist(payload) ? payload["containers"] : null
 	if(!islist(containers) || !length(containers))
@@ -319,6 +330,9 @@
 	return TRUE
 
 /datum/aquila_ship_persistence_module/storage/save_to_dir(ship_dir)
+	// Bez trwałej struktury okręt i tak zacznie następną rundę od nowa, więc nie ma czego zapisywać
+	if(!SSship_structure?.structure)
+		return TRUE
 	var/list/containers = list()
 	for(var/turf/T as anything in aquila_ship_get_turfs())
 		if(length(containers) >= AQUILA_MAX_PERSISTENT_CONTAINERS)
