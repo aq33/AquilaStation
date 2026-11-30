@@ -16669,6 +16669,15 @@
 /obj/machinery/duct,
 /turf/open/floor/plating,
 /area/maintenance/nsv/deck1/starboard)
+"qEc" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
+/obj/machinery/computer/order_console/cook{
+	dir = 1
+	},
+/turf/open/floor/monotile/light,
+/area/crew_quarters/kitchen)
 "qEf" = (
 /turf/closed/wall/r_wall,
 /area/quartermaster/qm)
@@ -50986,7 +50995,7 @@ iKh
 bPt
 jKV
 jtD
-iwP
+qEc
 rQM
 ibK
 wYO

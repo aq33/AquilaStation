@@ -1091,6 +1091,16 @@
 "aJm" = (
 /turf/closed/wall/ship,
 /area/maintenance/aft)
+"aJy" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 4
+	},
+/obj/machinery/computer/order_console/cook{
+	dir = 4
+	},
+/mob/living/basic/goat,
+/turf/open/floor/plasteel/cafeteria,
+/area/crew_quarters/kitchen)
 "aJB" = (
 /obj/machinery/atmospherics/pipe/simple/brown/hidden,
 /turf/open/floor/plating,
@@ -14950,6 +14960,15 @@
 /obj/item/banner/security,
 /turf/open/floor/carpet/police,
 /area/security/brig)
+"lzP" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 4
+	},
+/obj/machinery/computer/order_console/cook{
+	dir = 4
+	},
+/turf/open/floor/plasteel/cafeteria,
+/area/crew_quarters/kitchen)
 "lAp" = (
 /obj/machinery/porta_turret/ai,
 /obj/item/radio/intercom/directional/north,
@@ -17233,6 +17252,15 @@
 	},
 /turf/open/floor/engine/airless,
 /area/nsv/hanger)
+"ntn" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 10
+	},
+/obj/machinery/duct,
+/mob/living/basic/goat,
+/turf/open/floor/plasteel/cafeteria,
+/area/crew_quarters/kitchen)
 "ntx" = (
 /obj/machinery/light{
 	dir = 8
@@ -54834,7 +54862,7 @@ erP
 nin
 noU
 ues
-elY
+lzP
 kcr
 vZd
 nHl
@@ -55036,7 +55064,7 @@ hBR
 orm
 vUB
 ctm
-tFT
+ntn
 hCm
 dnb
 jMf
