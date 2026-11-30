@@ -7,11 +7,11 @@
 /datum/unit_test/aquila_random_engines
 
 /datum/unit_test/aquila_random_engines/Run()
-	// spawner => liczba wariantów (Padalec: bez Tesli)
+	// spawner => liczba wariantów
 	var/list/spawners = list(
 		/obj/effect/spawner/room/atlasengine = 3,
 		/obj/effect/spawner/room/serendipity_engine = 3,
-		/obj/effect/spawner/room/snake_engine = 2,
+		/obj/effect/spawner/room/snake_engine = 3,
 	)
 	for(var/spawner_type in spawners)
 		var/expected = spawners[spawner_type]
