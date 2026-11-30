@@ -2,7 +2,8 @@
 // Nieśmiertelnik wisi przy identyfikatorze: w oknie przeszukiwania zwłok przy polu identyfikatora jest akcja „Zdejmij nieśmiertelnik”.
 // Blaszka zaniesiona do tablicy pamięci wpisuje poległego na listę widoczną na każdej tablicy do końca rundy.
 
-/// Poległa załoga zapisana na tablicach pamięci w tej rundzie: "imię" -> "stanowisko, godzina"
+/// Poległa załoga zapisana na tablicach pamięci w tej rundzie, wpisy "imię (stanowisko, godzina)".
+/// Lista, nie słownik po imieniu: dwie osoby o tym samym imieniu to dwa wpisy, a jeden identyfikator daje tylko jeden nieśmiertelnik.
 GLOBAL_LIST_EMPTY(memorial_fallen)
 
 /obj/item/card/id
@@ -51,7 +52,7 @@ GLOBAL_LIST_EMPTY(memorial_fallen)
 	user.visible_message("<span class='notice'>[user] zdejmuje nieśmiertelnik z ciała [corpse].</span>", "<span class='notice'>Zdejmujesz nieśmiertelnik z ciała [corpse]...</span>")
 	if(!do_after(user, dogtag_time, target = corpse))
 		return
-	if(id_card.dogtag_taken || get_item(source) != id_card)
+	if(id_card.dogtag_taken || get_item(source) != id_card || corpse.stat != DEAD)
 		return
 	id_card.dogtag_taken = TRUE
 	var/obj/item/dogtag/tag = new(get_turf(corpse), id_card.registered_name || corpse.real_name, id_card.assignment)
@@ -76,7 +77,7 @@ GLOBAL_LIST_EMPTY(memorial_fallen)
 		return list("<span class='notice'>Tablica jest jeszcze pusta.</span>")
 	. = list("<span class='notice'><b>Polegli w tej misji:</b></span>")
 	for(var/fallen in GLOB.memorial_fallen)
-		. += "<span class='notice'>[fallen] ([GLOB.memorial_fallen[fallen]])</span>"
+		. += "<span class='notice'>[fallen]</span>"
 
 /obj/structure/memorial_board/attackby(obj/item/I, mob/living/user, params)
 	if(!istype(I, /obj/item/dogtag))
@@ -85,12 +86,9 @@ GLOBAL_LIST_EMPTY(memorial_fallen)
 	if(!tag.fallen_name)
 		to_chat(user, "<span class='warning'>Na tym nieśmiertelniku nic nie wybito.</span>")
 		return TRUE
-	if(GLOB.memorial_fallen[tag.fallen_name])
-		to_chat(user, "<span class='warning'>[tag.fallen_name] jest już na tablicy.</span>")
-		return TRUE
 	if(!user.temporarilyRemoveItemFromInventory(tag))
 		return TRUE
-	GLOB.memorial_fallen[tag.fallen_name] = "[tag.fallen_assignment || "załoga"], [station_time_timestamp("hh:mm")]"
+	GLOB.memorial_fallen += "[tag.fallen_name] ([tag.fallen_assignment || "załoga"], [station_time_timestamp("hh:mm")])"
 	user.visible_message("<span class='notice'>[user] wiesza nieśmiertelnik na [src]. Na tablicy pojawia się imię: <b>[tag.fallen_name]</b>.</span>", "<span class='notice'>Wieszasz nieśmiertelnik na [src]. [tag.fallen_name] nie zostanie zapomniany.</span>")
 	playsound(src, 'sound/items/handling/component_drop.ogg', 40, TRUE)
 	log_game("[key_name(user)] added [tag.fallen_name] to the memorial board at [AREACOORD(src)]")

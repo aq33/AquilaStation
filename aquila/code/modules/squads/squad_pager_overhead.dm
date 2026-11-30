@@ -6,9 +6,10 @@
 
 /datum/component/simple_teamchat/radio_dependent/squad/receive_message(atom/movable/sender, text, list/receipt_sound_override)
 	. = ..()
-	if(!.)
-		return
 	var/mob/living/wearer = get_user()
+	if(!isliving(wearer)) // pager w plecaku albo pudełku: get_user() widzi tylko pojemnik, noszący jest poziom wyżej
+		var/atom/movable/container = recursive_get_loc(parent)
+		wearer = container?.loc
 	if(!istype(wearer) || !wearer.client || wearer.client.prefs?.see_balloon_alerts == BALLOON_ALERT_NEVER)
 		return
 	var/obj/item/pager = parent

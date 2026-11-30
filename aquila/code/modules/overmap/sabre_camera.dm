@@ -1,7 +1,8 @@
 // AQUILA - kamera pokładowa Sabre: każdy Sabre nadaje obraz z wnętrza do Spess.tv i telewizorów rozrywkowych przez całą rundę,
 // nie tylko przy lądowaniu (to robi dalej kamera lądowiska, planet_landing_broadcast.dm). Sieć Sabre jest stałym kanałem
 // jak Thunderdome (spesstv.dm, telescreen.dm), więc nie zapala ekranów jako „na żywo”. Bez mikrofonu, żeby rozmowy
-// w kokpicie nie leciały z głośników na całym okręcie. Kamera stoi niewidzialna na środku wnętrza i leci razem z promem.
+// w kokpicie nie leciały z głośników na całym okręcie. Kamera stoi niewidzialna na środku wnętrza i leci razem z promem
+// (sieć kamer przelicza ją sama w before/afterShuttleMove, code/modules/shuttle/on_move.dm).
 
 /obj/docking_port/mobile/sabre
 	/// Kamera pokładowa nadająca do Spess.tv
@@ -18,17 +19,12 @@
 	onboard_camera.c_tag = unique_broadcast_tag("Kamera pokładowa: [craft?.name || name]", onboard_camera)
 	RegisterSignal(onboard_camera, COMSIG_PARENT_QDELETING, PROC_REF(onboard_camera_deleted))
 
+/// Bez force port odmawia usunięcia (QDEL_HINT_LETMELIVE) i żyje dalej, więc kamera zostaje z nim
 /obj/docking_port/mobile/sabre/Destroy(force)
-	if(onboard_camera)
+	if(force && onboard_camera)
 		UnregisterSignal(onboard_camera, COMSIG_PARENT_QDELETING)
 		QDEL_NULL(onboard_camera)
 	return ..()
-
-/// Kamera pojechała z promem: sieć kamer musi przeliczyć, co widać z nowego miejsca
-/obj/docking_port/mobile/sabre/initiate_docking(obj/docking_port/stationary/new_dock, movement_direction, force = FALSE)
-	. = ..()
-	if(onboard_camera)
-		GLOB.cameranet.updatePortableCamera(onboard_camera)
 
 /obj/docking_port/mobile/sabre/proc/onboard_camera_deleted(datum/source)
 	SIGNAL_HANDLER

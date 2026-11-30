@@ -102,6 +102,9 @@
 	if(wiped > 0)
 		reagents.add_reagent(/datum/reagent/sweat, wiped)
 		to_chat(user, "<span class='notice'>[capitalize(src.name)] nasiąka potem.</span>")
+	// Jak zwykłe wycieranie szmatą (footprints_and_rag.dm): zmywa też krew i farbę, a z nimi resztę potu
+	SEND_SIGNAL(sweaty, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_MEDIUM)
+	sweaty.remove_atom_colour(WASHABLE_COLOUR_PRIORITY)
 
 /datum/reagent/sweat
 	name = "Pot"

@@ -10,6 +10,8 @@
 /obj/structure/overmap
 	/// Układ, którego depot naprawia teraz okręt (null = brak naprawy)
 	var/datum/star_system/depot_repair_system
+	/// Timer następnego kroku naprawy: jedna pętla naprawy naraz, także po przejściu do innego depotu
+	var/depot_repair_timer
 
 /datum/star_system/after_enter(obj/structure/overmap/OM)
 	. = ..()
@@ -44,9 +46,11 @@
 		return
 	depot_repair_system = S
 	relay(null, "<span class='notice'><b>Depot w układzie [S] przyjmuje nas do darmowej naprawy kadłuba i pancerza.</b></span>")
-	addtimer(CALLBACK(src, PROC_REF(depot_repair_tick)), DEPOT_REPAIR_INTERVAL)
+	deltimer(depot_repair_timer)
+	depot_repair_timer = addtimer(CALLBACK(src, PROC_REF(depot_repair_tick)), DEPOT_REPAIR_INTERVAL, TIMER_STOPPABLE)
 
 /obj/structure/overmap/proc/depot_repair_tick()
+	depot_repair_timer = null
 	var/datum/star_system/S = depot_repair_system
 	if(QDELETED(src) || !S)
 		return
@@ -61,7 +65,8 @@
 		depot_repair_system = null
 		relay(null, "<span class='notice'><b>Depot w układzie [S] zakończył naprawę. Kadłub i pancerz są sprawne.</b></span>")
 		return
-	addtimer(CALLBACK(src, PROC_REF(depot_repair_tick)), DEPOT_REPAIR_INTERVAL)
+	deltimer(depot_repair_timer)
+	depot_repair_timer = addtimer(CALLBACK(src, PROC_REF(depot_repair_tick)), DEPOT_REPAIR_INTERVAL, TIMER_STOPPABLE)
 
 #undef DEPOT_REPAIR_INTERVAL
 #undef DEPOT_REPAIR_PERCENT
