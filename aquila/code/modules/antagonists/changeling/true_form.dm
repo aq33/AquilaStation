@@ -42,6 +42,9 @@
 		return FALSE
 	if(QDELETED(user) || user.stat || user.notransform)
 		return FALSE
+	if(changeling.chem_charges < TRUE_FORM_CHEM_THRESHOLD) // okno mogło wisieć, a chemikalia zejść na inne moce
+		to_chat(user, "<span class='warning'>Jesteśmy zbyt słabi, by utrzymać tę formę.</span>")
+		return FALSE
 	..()
 	transforming = TRUE
 	. = contort(user)
@@ -59,6 +62,10 @@
 	playsound(user, 'sound/effects/splat.ogg', 50, TRUE)
 	if(!do_after(user, 3 SECONDS, FALSE, user))
 		to_chat(user, "<span class='warning'>Przemiana została przerwana!</span>")
+		return FALSE
+	var/datum/antagonist/changeling/changeling = user.mind?.has_antag_datum(/datum/antagonist/changeling)
+	if(!changeling || changeling.chem_charges < TRUE_FORM_CHEM_THRESHOLD)
+		to_chat(user, "<span class='warning'>Jesteśmy zbyt słabi, by utrzymać tę formę.</span>")
 		return FALSE
 	if(!changeling_enter_true_form(user))
 		return FALSE

@@ -53,8 +53,18 @@ GLOBAL_LIST_INIT(pirate_raider_docks, list(
 		priority_announce("Piracki rajder zgubił ślad okrętu po skoku FTL.", "Sensory okrętu")
 		qdel(src)
 		return
-	if(QDELETED(last_target))
+	if(last_target != main)
 		add_enemy(main)
+
+/// Rajder bez floty: cel abordażu (ai_goal/board) szuka celu co cykl i brałby dowolny okręt z wnętrzem (prom, Sabre),
+/// do którego try_board() nie przybije. Rajder poluje tylko na okręt główny.
+/obj/structure/overmap/spacepirate/ai/boarding/raider/seek_new_target(max_weight_class, min_weight_class, interior_check, max_distance)
+	var/obj/structure/overmap/main = SSstar_system.find_main_overmap()
+	if(docked || escaped || lost_track_of(main))
+		return FALSE
+	if(last_target != main)
+		add_enemy(main)
+	return last_target == main
 
 /obj/structure/overmap/spacepirate/ai/boarding/raider/try_board(obj/structure/overmap/ship)
 	if(docked || escaped || ship?.role != MAIN_OVERMAP || overmap_dist(ship, src) > 8)
@@ -72,7 +82,9 @@ GLOBAL_LIST_INIT(pirate_raider_docks, list(
 	catch(var/exception/load_error)
 		stack_trace("Pirate raider could not load the pirate shuttle: [load_error]")
 	GLOB.pirate_raider_docking = FALSE
-	if(!aquila_dock_pirate_shuttle())
+	if(!SSshuttle.getShuttle("pirateship"))
+		message_admins("Prom piracki z rajdera się nie wczytał (błąd wczytywania mapy), piraci nie przylecą.")
+	else if(!aquila_dock_pirate_shuttle())
 		message_admins("Prom piracki z rajdera nie znalazł wolnego portu przy okręcie i został w swojej bazie.")
 	if(QDELETED(src))
 		return

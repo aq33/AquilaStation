@@ -304,7 +304,8 @@
 
 /obj/effect/aquila_exfiltration_portal/proc/on_entered(datum/source, atom/movable/arrived)
 	SIGNAL_HANDLER
-	if(isliving(arrived))
+	// mob tworzony na polu portalu jeszcze nie ma DNA ani położenia (Paralyze i upadek sypały runtime)
+	if(isliving(arrived) && (arrived.flags_1 & INITIALIZED_1))
 		INVOKE_ASYNC(src, PROC_REF(pass_through), arrived)
 
 /obj/effect/aquila_exfiltration_portal/attack_hand(mob/living/user)
@@ -348,10 +349,9 @@
 	to_chat(user, "<span class='userdanger'>Wskakujesz do portalu! Tuż przed drugą stroną czujesz przeszywający ból głowy!</span>")
 	log_game("[key_name(user)] wszedł do cudzego portalu ewakuacyjnego w [AREACOORD(src)].")
 	var/turf/destination
-	if(length(GLOB.the_station_areas))
-		var/list/turfs = get_safe_random_station_turfs(list(pick(GLOB.the_station_areas)))
-		if(length(turfs))
-			destination = turfs[1]
+	var/list/turfs = get_safe_random_station_turfs() // losuje z całego okrętu, nie z jednego obszaru, który mógł nie mieć bezpiecznego pola
+	if(length(turfs))
+		destination = turfs[1]
 	do_sparks(4, FALSE, src)
 	if(destination)
 		user.forceMove(destination)

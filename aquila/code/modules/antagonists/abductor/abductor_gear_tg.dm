@@ -13,7 +13,7 @@
 
 /datum/abductor_gear/omnitool
 	name = "Obce omninarzędzie"
-	description = "Ręczne urządzenie z absurdalną liczbą wbudowanych narzędzi. Zastępuje narzędzia każdej z ról. Użycie w ręce wybiera narzędzie, a użycie prawym przyciskiem albo na intencji rozbrajania przełącza zestaw medyczny i techniczny."
+	description = "Ręczne urządzenie z absurdalną liczbą wbudowanych narzędzi. Zastępuje narzędzia każdej z ról. Wybiera się z niego narzędzie i przełącza między zestawem medycznym a technicznym."
 	id = "omnitool"
 	cost = 2
 	build_path = /obj/item/abductor/alien_omnitool
@@ -61,7 +61,7 @@
 /// tg: quizzandric interfacer. Wybór narzędzia z menu kołowego, drugi przycisk przełącza zestaw medyczny i techniczny.
 /obj/item/abductor/alien_omnitool
 	name = "obce omninarzędzie"
-	desc = "W praktyce kosmiczny scyzoryk z mnóstwem wbudowanych narzędzi. Użyj go prawym przyciskiem albo na intencji rozbrajania, żeby przełączyć zestaw narzędzi."
+	desc = "W praktyce kosmiczny scyzoryk z mnóstwem wbudowanych narzędzi."
 	icon = 'aquila/icons/obj/antags/abductor_tg.dmi'
 	icon_state = "omnitool"
 	item_state = "silencer"
@@ -81,6 +81,7 @@
 	. = ..()
 	var/tool_name = aquila_omnitool_name(tool_behaviour) || "brak"
 	. += span_notice("Aktywne narzędzie: [tool_name].")
+	. += span_notice("Użyj go w ręce, żeby wybrać narzędzie, albo [user.secondary_click_text()], żeby przełączyć zestaw medyczny i techniczny.")
 
 /obj/item/abductor/alien_omnitool/attack_self(mob/user)
 	if(!user)

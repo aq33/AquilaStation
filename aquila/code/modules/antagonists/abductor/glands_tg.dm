@@ -132,7 +132,8 @@
 	if(active_mind_control && entangled_mob)
 		to_chat(entangled_mob, "<span class='userdanger'>Czujesz, że przymus słabnie, a ty <i>całkowicie zapominasz</i> o wcześniejszych rozkazach.</span>")
 		entangled_mob.clear_alert("mind_control")
-	return ..()
+	. = ..()
+	clear_entangled() // po rozkazie splątanie się kończy, inaczej activate() już nigdy nie wiąże nikogo nowego (błąd z tg)
 
 /// Gatunek dla gruczołu przemiany (/obj/item/organ/heart/gland/pop): tylko nasze rasy grywalne od startu rundy,
 /// najlepiej inna niż obecna, żeby przemiana była widoczna
@@ -154,7 +155,14 @@
 	var/mob/living/carbon/human/target = gland.owner
 	if(!ishuman(target))
 		return
+	// Remove() kasuje rozkaz porywacza, a gruczoł wraca do tego samego ciała, więc rozkaz (alert i timer) ma trwać dalej
+	var/was_controlled = gland.active_mind_control
+	gland.active_mind_control = FALSE
 	gland.Remove(target, TRUE)
 	target.set_species(species)
 	if(!QDELETED(gland) && !QDELETED(target))
 		gland.Insert(target, TRUE, FALSE)
+		gland.active_mind_control = was_controlled
+		gland.update_gland_hud()
+	else if(was_controlled && !QDELETED(target))
+		target.clear_alert("mind_control")

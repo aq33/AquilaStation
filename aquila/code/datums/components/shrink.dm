@@ -1,12 +1,18 @@
 // AQUILA: port of tgstation/tgstation code/datums/components/shrink.dm (AGPL-3.0), used by the abductor shrink ray.
 // Differences: our human damage resistance lives in physiology (tg: mob/living damage_resistance), so only humans take
-// the doubled damage; the small voice uses our existing "small" chat class.
+// the doubled damage; the small voice uses our existing "small" chat class. A second hit only extends the time (tg: highlander,
+// which re-shrank and then restored the state of the first hit). Doors keep their density and opacity, because for a door
+// they are its open/closed state; other objects get theirs back only if nothing changed them while shrunk.
 
 /// Zmniejsza atom na określony czas: o połowę mniejszy, przezroczysty dla widoku i przejścia, mob jest wolniejszy i łatwo go rozdeptać
 /datum/component/shrink
-	dupe_mode = COMPONENT_DUPE_HIGHLANDER
+	dupe_mode = COMPONENT_DUPE_UNIQUE_PASSARGS
 	var/olddens
 	var/oldopac
+	/// Czy zdjęliśmy obiektowi gęstość i nieprzezroczystość (drzwi zostają takie, jakie są)
+	var/changed_passability = FALSE
+	/// Timer powrotu do rozmiaru
+	var/grow_timer
 	/// Komponent rozdeptywania nałożony na zmniejszonego moba (zdejmowany razem z nami)
 	var/datum/component/squashable/newsquash
 
@@ -18,8 +24,10 @@
 	olddens = parent_atom.density
 	oldopac = parent_atom.opacity
 
-	parent_atom.set_opacity(FALSE)
-	parent_atom.density = FALSE
+	if(!istype(parent_atom, /obj/machinery/door))
+		changed_passability = TRUE
+		parent_atom.set_opacity(FALSE)
+		parent_atom.density = FALSE
 	if(isliving(parent_atom))
 		var/mob/living/living = parent_atom
 		ADD_TRAIT(living, TRAIT_UNDENSE, "shrunken")
@@ -37,19 +45,38 @@
 			newsquash = living.AddComponent(/datum/component/squashable, 75, 10)
 	parent_atom.visible_message(span_warning("[parent_atom] kurczy się do maleńkich rozmiarów!"),
 		span_userdanger("Wszystko wokół rośnie!"))
+	set_grow_timer(shrink_time)
+
+/// Kolejne trafienie zmniejszonego atomu tylko przedłuża czas
+/datum/component/shrink/InheritComponent(datum/component/C, i_am_original, shrink_time)
+	set_grow_timer(shrink_time)
+
+/datum/component/shrink/proc/set_grow_timer(shrink_time)
+	if(grow_timer)
+		deltimer(grow_timer)
+		grow_timer = null
 	if(shrink_time >= 0) // ujemny czas oznacza zmniejszenie na stałe
-		QDEL_IN(src, shrink_time)
+		grow_timer = addtimer(CALLBACK(src, PROC_REF(grow_back)), shrink_time, TIMER_STOPPABLE)
+
+/datum/component/shrink/proc/grow_back()
+	grow_timer = null
+	qdel(src)
 
 /datum/component/shrink/proc/handle_shrunk_speech(mob/living/little_guy, list/speech_args)
 	SIGNAL_HANDLER
 	speech_args[SPEECH_SPANS] |= "small"
 
 /datum/component/shrink/Destroy()
+	if(grow_timer)
+		deltimer(grow_timer)
+		grow_timer = null
 	if(newsquash)
 		QDEL_NULL(newsquash)
 	var/atom/parent_atom = parent
 	parent_atom.transform = parent_atom.transform.Scale(2, 2)
-	parent_atom.set_opacity(oldopac)
+	// przywracamy tylko to, czego nic w międzyczasie nie zmieniło
+	if(changed_passability && !parent_atom.opacity)
+		parent_atom.set_opacity(oldopac)
 	if(isliving(parent_atom))
 		var/mob/living/living = parent_atom
 		living.remove_movespeed_modifier_type(/datum/movespeed_modifier/shrink_ray)
@@ -59,7 +86,7 @@
 			var/mob/living/carbon/human/human = living
 			human.physiology.damage_resistance += 100
 		living.update_mobility()
-	else
+	else if(changed_passability && !parent_atom.density)
 		parent_atom.density = olddens
 	return ..()
 

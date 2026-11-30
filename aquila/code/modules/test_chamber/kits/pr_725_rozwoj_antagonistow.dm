@@ -10,7 +10,6 @@
 		/obj/item/aquila_exfiltration_flare/admin = 1,
 		/obj/item/aquila_exfiltration_flare = 1,
 		/obj/item/restraints/handcuffs = 1,
-		/mob/living/simple_animal/hostile/changeling_true_form = 1,
 	)
 
 /datum/test_chamber_kit/pr_725_si_porywacz_obcy

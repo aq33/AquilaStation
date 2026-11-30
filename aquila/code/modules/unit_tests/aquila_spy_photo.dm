@@ -44,6 +44,23 @@
 	placed.required_area = /area/bridge
 	TEST_ASSERT(!placed.is_stealable(good), "Zdjęcie celu w brygu liczy się jako zdjęcie na mostku")
 
+	// Szefowie działów trafiają do swoich działów, kapitan i HoP na mostek (HoP jest też w zaopatrzeniu)
+	var/list/expected = list(
+		JOB_NAME_CAPTAIN = /area/bridge,
+		JOB_NAME_HEADOFPERSONNEL = /area/bridge,
+		JOB_NAME_HEADOFSECURITY = /area/security,
+		JOB_NAME_CHIEFENGINEER = /area/engine,
+		JOB_NAME_CHIEFMEDICALOFFICER = /area/medical,
+		JOB_NAME_RESEARCHDIRECTOR = /area/science,
+	)
+	for(var/role in expected)
+		var/area/found
+		for(var/list/department as anything in placed.get_department_areas())
+			if(role in department[1])
+				found = department[2]
+				break
+		TEST_ASSERT(found == expected[role], "[role] ma zdjęcie w [found] zamiast w [expected[role]]")
+
 	qdel(bounty)
 	qdel(placed)
 	qdel(handler)

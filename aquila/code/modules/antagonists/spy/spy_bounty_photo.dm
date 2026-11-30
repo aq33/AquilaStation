@@ -47,19 +47,21 @@
 /// Zdjęcie osoby w jej dziale (szef ochrony w ochronie, kapitan na mostku)
 /datum/spy_bounty/targets_person/photo/location
 	difficulty = SPY_DIFFICULTY_MEDIUM
-	/// Działy: lista stanowisk -> obszar i opis miejsca; pierwsze pasujące wygrywa, więc dowództwo jest pierwsze
+	/// Działy: lista stanowisk -> obszar i opis miejsca; pierwsze pasujące wygrywa. Kapitan i HoP są pierwsi (HoP jest też
+	/// w zaopatrzeniu), szefowie działów trafiają do swoich działów, a reszta dowództwa na mostek na końcu
 	var/static/list/department_areas
 
 /datum/spy_bounty/targets_person/photo/location/proc/get_department_areas()
 	if(!department_areas)
 		department_areas = list(
-			list(GLOB.command_positions, /area/bridge, "na mostku"),
+			list(list(JOB_NAME_CAPTAIN, JOB_NAME_HEADOFPERSONNEL), /area/bridge, "na mostku"),
 			list(GLOB.security_positions, /area/security, "w dziale ochrony"),
 			list(GLOB.engineering_positions, /area/engine, "w inżynierii"),
 			list(GLOB.medical_positions, /area/medical, "w dziale medycznym"),
 			list(GLOB.science_positions, /area/science, "w dziale naukowym"),
 			list(GLOB.supply_positions, /area/quartermaster, "w dziale zaopatrzenia"),
 			list(GLOB.munitions_positions, /area/nsv/weapons, "w dziale uzbrojenia"),
+			list(GLOB.command_positions, /area/bridge, "na mostku"),
 		)
 	return department_areas
 

@@ -50,6 +50,7 @@
 	TEST_ASSERT(QDELETED(flare), "Flare was not used up")
 	var/obj/effect/aquila_exfiltration_portal/portal = beacon.open_portal()
 	TEST_ASSERT(portal, "Lit flare did not open a portal")
+	allocated += portal // po nieudanej asercji portal nie może zostać i łapać ludzi z kolejnych testów
 	TEST_ASSERT(QDELETED(beacon), "Lit flare stayed after opening the portal")
 
 	// A crew member jumping in is thrown back and doesn't escape
