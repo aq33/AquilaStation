@@ -24,6 +24,22 @@
 /obj/effect/spawner/room/fivexfour,
 /turf/open/floor/plating,
 /area/maintenance/department/engine)
+"ae" = (
+/obj/machinery/door/window/northleft{
+	dir = 4;
+	req_one_access_txt = "7;29"
+	},
+/obj/structure/window/reinforced/spawner/east{
+	dir = 2
+	},
+/obj/effect/landmark/start/roboticist{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/blood/trail{
+	dir = 8
+	},
+/turf/open/floor/durasteel/techfloor,
+/area/science/robotics)
 "af" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -31,10 +47,36 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plasteel/dark,
 /area/maintenance/aft)
+"ag" = (
+/obj/structure/disposalpipe/segment,
+/obj/effect/turf_decal/tile/ship/purple{
+	dir = 4
+	},
+/obj/structure/window/reinforced/spawner/east,
+/obj/effect/turf_decal/tile/ship/purple{
+	dir = 1
+	},
+/obj/structure/table{
+	dir = 8
+	},
+/obj/item/storage/backpack/duffelbag/med/surgery,
+/obj/item/mmi,
+/obj/item/mmi{
+	pixel_y = 1
+	},
+/turf/open/floor/durasteel/techfloor,
+/area/science/robotics)
 "ah" = (
 /obj/machinery/holopad,
 /turf/open/floor/plasteel,
 /area/science/mixing)
+"ai" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/effect/spawner/room/threexthree,
+/turf/open/floor/plating,
+/area/maintenance/aft)
 "aj" = (
 /obj/machinery/conveyor{
 	dir = 1;
@@ -58,6 +100,18 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /turf/open/floor/plating,
 /area/medical/morgue)
+"an" = (
+/obj/machinery/door/airlock/ship/maintenance/defaultaccess{
+	dir = 8;
+	req_one_access_txt = "7;29;303"
+	},
+/obj/machinery/door/firedoor/border_only/directional/south,
+/obj/machinery/door/firedoor/border_only/directional/south{
+	dir = 1
+	},
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/plasteel/white,
+/area/science/robotics)
 "ao" = (
 /turf/closed/wall/r_wall,
 /area/space)
@@ -139,6 +193,16 @@
 /obj/machinery/holopad,
 /turf/open/floor/plasteel,
 /area/quartermaster/miningdock)
+"ay" = (
+/obj/machinery/door/airlock/ship/station/research/glass{
+	dir = 4;
+	req_one_access_txt = "7;29;47"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/cable,
+/turf/open/floor/plasteel/techmaint,
+/area/mine/science/xenoarch)
 "az" = (
 /obj/machinery/holopad,
 /turf/open/floor/plating,
@@ -147,6 +211,13 @@
 /mob/living/basic/bear/wojtek,
 /turf/open/floor/carpet/orange,
 /area/nsv/crew_quarters/heads/maa)
+"aB" = (
+/obj/machinery/door/airlock/ship/station/research/glass{
+	dir = 4;
+	req_one_access_txt = "7;29;47"
+	},
+/turf/open/floor/plasteel/techmaint,
+/area/mine/science/xenoarch)
 "aC" = (
 /obj/effect/turf_decal/ship/techfloor,
 /obj/effect/turf_decal/tile/yellow/orlen{
@@ -183,6 +254,18 @@
 /obj/structure/grille,
 /turf/open/openspace/airless,
 /area/space/nearstation)
+"aH" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/structure/disposaloutlet/paczkomat{
+	dir = 4
+	},
+/obj/structure/disposalpipe/trunk{
+	dir = 1
+	},
+/turf/open/floor/plasteel/dark,
+/area/crew_quarters/heads/cmo)
 "aI" = (
 /obj/effect/turf_decal/tile/ship/purple{
 	dir = 1
@@ -200,9 +283,27 @@
 	},
 /turf/open/floor/plasteel,
 /area/security/brig)
+"aL" = (
+/obj/item/radio/intercom/directional/west,
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/plasteel/dark,
+/area/crew_quarters/heads/cmo)
 "aM" = (
 /turf/closed/wall/r_wall,
 /area/science/xenobiology)
+"aN" = (
+/obj/machinery/airalarm/directional/west,
+/obj/machinery/door/window/eastleft{
+	name = "Medical Tech Storage";
+	req_one_access_txt = "23;40"
+	},
+/obj/effect/spawner/lootdrop/techstorage/medical,
+/obj/structure/rack,
+/obj/structure/window/reinforced/spawner,
+/obj/structure/window/reinforced/spawner/north,
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/plasteel/dark,
+/area/crew_quarters/heads/cmo)
 "aO" = (
 /obj/machinery/door/poddoor/shutters/ship{
 	id = "riot_storage";
@@ -219,6 +320,57 @@
 /obj/structure/lattice/catwalk,
 /turf/open/openspace/airless,
 /area/space/nearstation)
+"aQ" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/rack{
+	dir = 1
+	},
+/obj/item/storage/firstaid/regular{
+	empty = 1;
+	name = "First-Aid (empty)"
+	},
+/obj/item/storage/firstaid/regular{
+	empty = 1;
+	name = "First-Aid (empty)"
+	},
+/obj/item/storage/firstaid/regular{
+	empty = 1;
+	name = "First-Aid (empty)"
+	},
+/obj/item/healthanalyzer{
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/item/healthanalyzer{
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/item/healthanalyzer{
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/item/radio/headset/headset_sci{
+	pixel_x = 3
+	},
+/obj/effect/turf_decal/tile/ship/purple{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/ship/purple{
+	dir = 4
+	},
+/turf/open/floor/plasteel/dark,
+/area/science/robotics)
+"aR" = (
+/obj/machinery/door/airlock/research/glass{
+	name = "Euthanization Chamber";
+	req_access_txt = "55"
+	},
+/obj/machinery/door/firedoor/border_only/directional/east,
+/obj/machinery/door/firedoor/border_only/directional/west,
+/obj/effect/landmark/zebra_interlock_point,
+/turf/open/floor/monotile/steel,
+/area/science/xenobiology)
 "aT" = (
 /turf/closed/wall/r_wall,
 /area/maintenance/aft)
@@ -755,12 +907,6 @@
 "cT" = (
 /turf/open/floor/wood,
 /area/crew_quarters/theatre)
-"cU" = (
-/obj/machinery/door/airlock/ship/station/research/glass{
-	dir = 4
-	},
-/turf/open/floor/plasteel/techmaint,
-/area/mine/science/xenoarch)
 "cY" = (
 /obj/machinery/light/small,
 /obj/machinery/suit_storage_unit/mining/eva,
@@ -1129,18 +1275,6 @@
 /obj/item/radio/intercom/directional/north,
 /turf/open/floor/plasteel/dark,
 /area/nsv/hanger/notkmcstupidhanger)
-"en" = (
-/obj/machinery/airalarm/directional/west,
-/obj/machinery/door/window/eastleft{
-	name = "Medical Tech Storage";
-	req_one_access_txt = "23;40"
-	},
-/obj/effect/spawner/lootdrop/techstorage/medical,
-/obj/structure/rack,
-/obj/structure/window/reinforced/spawner,
-/obj/structure/window/reinforced/spawner/north,
-/turf/open/floor/plasteel/dark,
-/area/crew_quarters/heads/cmo)
 "eo" = (
 /obj/item/soap/nanotrasen,
 /turf/open/floor/plasteel/showroomfloor,
@@ -1732,12 +1866,6 @@
 /obj/structure/hull_plate,
 /turf/open/floor/engine/airless,
 /area/space/nearstation)
-"gF" = (
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/open/floor/plasteel/dark,
-/area/crew_quarters/heads/cmo)
 "gG" = (
 /turf/open/floor/carpet/orange,
 /area/nsv/crew_quarters/heads/maa)
@@ -5304,15 +5432,6 @@
 	},
 /turf/open/floor/plating/airless,
 /area/nsv/hanger/notkmcstupidhanger)
-"vx" = (
-/obj/machinery/door/airlock/ship/station/research/glass{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/cable,
-/turf/open/floor/plasteel/techmaint,
-/area/mine/science/xenoarch)
 "vy" = (
 /obj/machinery/atmospherics/pipe/layer_manifold{
 	dir = 4
@@ -6417,19 +6536,6 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/science/robotics)
-"Cd" = (
-/obj/machinery/door/airlock/research/glass{
-	name = "Euthanization Chamber";
-	req_access_txt = "55"
-	},
-/obj/machinery/door/firedoor/border_only/directional/east,
-/obj/machinery/door/firedoor/border_only/directional/west,
-/obj/effect/landmark/zebra_interlock_point,
-/obj/machinery/atmospherics/pipe/simple/general/visible{
-	dir = 4
-	},
-/turf/open/floor/monotile/steel,
-/area/science/xenobiology)
 "Cg" = (
 /obj/machinery/door/airlock/ship/external/glass{
 	name = "Mining Airlock";
@@ -6683,16 +6789,6 @@
 	},
 /turf/open/floor/plasteel/techmaint,
 /area/science/lab)
-"Du" = (
-/obj/structure/disposalpipe/trunk{
-	dir = 1
-	},
-/obj/item/radio/intercom/directional/west,
-/obj/structure/disposaloutlet/paczkomat{
-	dir = 4
-	},
-/turf/open/floor/plasteel/dark,
-/area/crew_quarters/heads/cmo)
 "Dv" = (
 /obj/machinery/atmospherics/components/trinary/filter{
 	dir = 8
@@ -7176,45 +7272,6 @@
 	dir = 1
 	},
 /area/maintenance/fore)
-"FN" = (
-/obj/structure/rack{
-	dir = 1
-	},
-/obj/item/storage/firstaid/regular{
-	empty = 1;
-	name = "First-Aid (empty)"
-	},
-/obj/item/storage/firstaid/regular{
-	empty = 1;
-	name = "First-Aid (empty)"
-	},
-/obj/item/storage/firstaid/regular{
-	empty = 1;
-	name = "First-Aid (empty)"
-	},
-/obj/item/healthanalyzer{
-	pixel_x = -4;
-	pixel_y = 4
-	},
-/obj/item/healthanalyzer{
-	pixel_x = -4;
-	pixel_y = 4
-	},
-/obj/item/healthanalyzer{
-	pixel_x = -4;
-	pixel_y = 4
-	},
-/obj/item/radio/headset/headset_sci{
-	pixel_x = 3
-	},
-/obj/effect/turf_decal/tile/ship/purple{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/ship/purple{
-	dir = 4
-	},
-/turf/open/floor/plasteel/dark,
-/area/science/robotics)
 "FP" = (
 /obj/structure/tank_dispenser,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -7416,25 +7473,6 @@
 	},
 /turf/open/floor/wood,
 /area/quartermaster/bitrunning/den)
-"GG" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/disposalpipe/segment,
-/obj/machinery/door/window/northleft{
-	dir = 4;
-	req_one_access_txt = "7;29"
-	},
-/obj/structure/window/reinforced/spawner/east{
-	dir = 2
-	},
-/obj/effect/landmark/start/roboticist{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/blood/trail{
-	dir = 8
-	},
-/turf/open/floor/durasteel/techfloor,
-/area/science/robotics)
 "GH" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/machinery/light{
@@ -7614,18 +7652,6 @@
 /obj/structure/sign/departments/minsky/supply/cargo,
 /turf/closed/wall/r_wall,
 /area/quartermaster/storage)
-"Hu" = (
-/obj/machinery/door/airlock/ship/maintenance/defaultaccess{
-	dir = 8;
-	req_one_access_txt = "7;12;29;303"
-	},
-/obj/machinery/door/firedoor/border_only/directional/south,
-/obj/machinery/door/firedoor/border_only/directional/south{
-	dir = 1
-	},
-/obj/structure/disposalpipe/segment,
-/turf/open/floor/plasteel/white,
-/area/science/robotics)
 "Hv" = (
 /obj/structure/lattice,
 /turf/open/openspace/airless,
@@ -10441,27 +10467,6 @@
 /obj/machinery/atmospherics/components/unary/thermomachine/heater,
 /turf/open/floor/plasteel,
 /area/science/mixing)
-"UP" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/disposalpipe/segment,
-/obj/effect/turf_decal/tile/ship/purple{
-	dir = 4
-	},
-/obj/structure/window/reinforced/spawner/east,
-/obj/effect/turf_decal/tile/ship/purple{
-	dir = 1
-	},
-/obj/structure/table{
-	dir = 8
-	},
-/obj/item/storage/backpack/duffelbag/med/surgery,
-/obj/item/mmi,
-/obj/item/mmi{
-	pixel_y = 1
-	},
-/turf/open/floor/durasteel/techfloor,
-/area/science/robotics)
 "UR" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 8
@@ -34701,13 +34706,13 @@ Vo
 nI
 Vo
 KE
-cU
+aB
 pQ
 PC
 xw
 GJ
 Rd
-vx
+ay
 yq
 Ks
 aM
@@ -37017,7 +37022,7 @@ RF
 aT
 bN
 qz
-bN
+ai
 yW
 DA
 vl
@@ -37276,8 +37281,8 @@ bN
 qz
 bN
 aT
-UP
-GG
+ag
+ae
 vt
 vD
 zh
@@ -38304,7 +38309,7 @@ FC
 FC
 Tf
 OW
-FN
+aQ
 vI
 VO
 SB
@@ -38556,7 +38561,7 @@ wX
 Hj
 SS
 BJ
-Hu
+an
 pH
 Vs
 Sv
@@ -39586,7 +39591,7 @@ aM
 aM
 aM
 aM
-Cd
+aR
 aM
 aM
 aM
@@ -43698,9 +43703,9 @@ Ka
 Ka
 tV
 WF
-Du
-en
-gF
+aL
+aN
+aH
 tE
 ox
 wu

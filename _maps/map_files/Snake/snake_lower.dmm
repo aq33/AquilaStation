@@ -80,6 +80,12 @@
 /obj/machinery/holopad,
 /turf/open/floor/engine/n2o,
 /area/engine/atmos)
+"al" = (
+/obj/machinery/holopad,
+/obj/machinery/duct,
+/obj/machinery/atmospherics/components/unary/thermomachine/freezer,
+/turf/open/floor/plasteel/white,
+/area/medical/sleeper)
 "am" = (
 /obj/machinery/door/airlock/ship/security/glass{
 	name = "Labor Shuttle Dock";
@@ -112,6 +118,31 @@
 "aq" = (
 /turf/closed/wall/r_wall,
 /area/hydroponics)
+"ar" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/item/storage/toolbox/electrical{
+	pixel_y = 7
+	},
+/obj/item/toy/figure/rd{
+	pixel_x = -14
+	},
+/obj/item/storage/toolbox/mechanical,
+/obj/item/storage/toolbox/electrical,
+/obj/structure/table,
+/obj/item/storage/belt/utility,
+/obj/item/toy/figure/scientist{
+	pixel_x = 14
+	},
+/turf/open/floor/plasteel/techmaint,
+/area/science/lab)
 "as" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/machinery/door/poddoor/preopen{
@@ -159,6 +190,26 @@
 /obj/effect/spawner/structure/window/plasma/reinforced/shutter,
 /turf/open/floor/plating,
 /area/engine/atmos)
+"ay" = (
+/obj/machinery/atmospherics/pipe/simple/general/visible{
+	dir = 10
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/durasteel/techfloor,
+/area/science/lab)
+"az" = (
+/obj/machinery/atmospherics/components/unary/thermomachine/freezer/on/coldroom{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/machinery/door/window/westright{
+	dir = 4;
+	req_one_access_txt = "7;29"
+	},
+/turf/open/floor/durasteel/techfloor,
+/area/science/lab)
 "aA" = (
 /obj/machinery/atmospherics/pipe/simple/green/visible{
 	dir = 4
@@ -169,6 +220,21 @@
 /obj/machinery/light,
 /turf/open/floor/plasteel/dark,
 /area/engine/atmos)
+"aB" = (
+/obj/structure/disposaloutlet/paczkomat{
+	pixel_y = -2
+	},
+/obj/structure/disposalpipe/trunk{
+	dir = 8
+	},
+/turf/closed/wall/r_wall,
+/area/library)
+"aC" = (
+/obj/structure/disposalpipe/segment,
+/obj/machinery/libraryscanner,
+/obj/machinery/light_switch/west,
+/turf/open/floor/wood,
+/area/library)
 "aD" = (
 /obj/machinery/navbeacon{
 	codes_txt = "delivery;dir=8";
@@ -178,10 +244,24 @@
 /obj/machinery/holopad,
 /turf/open/floor/wood,
 /area/crew_quarters/bar)
+"aE" = (
+/obj/structure/destructible/cult/item_dispenser/archives/library,
+/obj/machinery/firealarm/directional/west,
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/wood,
+/area/library)
 "aF" = (
 /obj/machinery/holopad,
 /turf/open/floor/plasteel,
 /area/crew_quarters/kitchen)
+"aG" = (
+/obj/item/storage/photo_album,
+/obj/structure/table/wood,
+/obj/item/book/codex_gigas,
+/obj/machinery/newscaster/security_unit/west,
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/wood,
+/area/library)
 "aH" = (
 /obj/machinery/holopad,
 /turf/open/floor/plasteel/dark,
@@ -335,6 +415,34 @@
 /obj/item/storage/lockbox/medal,
 /turf/open/floor/carpet/royalblue,
 /area/crew_quarters/heads/captain)
+"aZ" = (
+/obj/structure/bookcase{
+	dir = 8;
+	name = "Forbidden Knowledge"
+	},
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/wood,
+/area/library)
+"ba" = (
+/obj/machinery/computer/cryopod{
+	pixel_y = 31
+	},
+/obj/effect/landmark/latejoin,
+/turf/open/floor/plasteel,
+/area/crew_quarters/cryopods)
+"bb" = (
+/obj/structure/table/wood,
+/obj/item/tape,
+/obj/item/taperecorder,
+/obj/machinery/requests_console{
+	department = "Library";
+	departmentType = 2;
+	name = "Library RC";
+	pixel_y = -23;
+	receive_ore_updates = 1
+	},
+/turf/open/floor/wood,
+/area/library)
 "bc" = (
 /obj/structure/disposalpipe/segment{
 	dir = 9
@@ -382,6 +490,12 @@
 /obj/item/gun/ballistic/shotgun/doublebarrel,
 /turf/open/floor/plating,
 /area/maintenance/department/crew_quarters/bar)
+"bi" = (
+/obj/structure/disposalpipe/segment{
+	dir = 6
+	},
+/turf/closed/wall/r_wall,
+/area/library)
 "bj" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 5
@@ -427,6 +541,30 @@
 	dir = 1
 	},
 /area/hallway/primary/central)
+"bm" = (
+/obj/structure/disposaloutlet/paczkomat{
+	dir = 1
+	},
+/obj/structure/disposalpipe/trunk{
+	dir = 8
+	},
+/turf/closed/wall/steel,
+/area/crew_quarters/kitchen)
+"bn" = (
+/obj/structure/table/reinforced,
+/obj/machinery/door/poddoor/shutters/ship/preopen{
+	id = "kitchen";
+	name = "Serving Hatch"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/plasteel,
+/area/crew_quarters/kitchen)
 "bo" = (
 /obj/machinery/atmospherics/pipe/manifold4w/yellow/visible/layer2,
 /obj/machinery/atmospherics/pipe/simple/purple/visible/layer4{
@@ -473,6 +611,24 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/hallway/secondary/entry)
+"bs" = (
+/obj/structure/table/reinforced,
+/obj/item/reagent_containers/food/condiment/peppermill{
+	pixel_x = 3
+	},
+/obj/item/reagent_containers/food/condiment/saltshaker{
+	pixel_x = -3
+	},
+/obj/machinery/door/poddoor/shutters/ship/preopen{
+	id = "kitchen";
+	name = "Serving Hatch"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/structure/disposalpipe/segment{
+	dir = 8
+	},
+/turf/open/floor/plasteel,
+/area/crew_quarters/kitchen)
 "bt" = (
 /obj/machinery/door/airlock/ship/public/glass{
 	name = "Bar";
@@ -483,6 +639,29 @@
 	},
 /turf/open/floor/wood,
 /area/crew_quarters/bar)
+"bu" = (
+/obj/structure/table/reinforced,
+/obj/item/storage/fancy/donut_box,
+/obj/machinery/door/poddoor/shutters/ship/preopen{
+	id = "kitchen";
+	name = "Serving Hatch"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/structure/disposalpipe/segment{
+	dir = 6
+	},
+/turf/open/floor/plasteel,
+/area/crew_quarters/kitchen)
+"bv" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 1
+	},
+/obj/machinery/disposal/bin,
+/obj/structure/disposalpipe/trunk{
+	dir = 1
+	},
+/turf/open/floor/plasteel/techmaint,
+/area/science/lab)
 "bw" = (
 /obj/machinery/advanced_airlock_controller/directional/east,
 /obj/machinery/suit_storage_unit/standard_unit,
@@ -530,12 +709,6 @@
 	},
 /turf/open/floor/plasteel/showroomfloor,
 /area/crew_quarters/dorms)
-"bI" = (
-/obj/structure/bookcase{
-	name = "Forbidden Knowledge"
-	},
-/turf/open/floor/wood,
-/area/library)
 "bK" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -1092,15 +1265,6 @@
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plating,
 /area/engine/engineering/reactor_control)
-"dB" = (
-/obj/machinery/atmospherics/components/unary/thermomachine/freezer/on/coldroom{
-	dir = 4
-	},
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/open/floor/durasteel/techfloor,
-/area/science/lab)
 "dC" = (
 /obj/machinery/atmospherics/miner/toxins,
 /obj/machinery/portable_atmospherics/canister/toxins,
@@ -1826,17 +1990,6 @@
 	},
 /turf/open/floor/wood,
 /area/lawoffice)
-"fL" = (
-/obj/structure/disposalpipe/segment,
-/obj/structure/table/reinforced,
-/obj/item/storage/fancy/donut_box,
-/obj/machinery/door/poddoor/shutters/ship/preopen{
-	id = "kitchen";
-	name = "Serving Hatch"
-	},
-/obj/machinery/door/firedoor/border_only,
-/turf/open/floor/plasteel,
-/area/crew_quarters/kitchen)
 "fM" = (
 /obj/structure/filingcabinet/chestdrawer{
 	pixel_y = 2
@@ -3096,10 +3249,6 @@
 /obj/machinery/duct,
 /turf/open/floor/plasteel/dark,
 /area/hallway/primary/aft)
-"jZ" = (
-/obj/machinery/newscaster/security_unit/north,
-/turf/open/floor/wood,
-/area/library)
 "ka" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -3217,14 +3366,6 @@
 	},
 /turf/open/floor/engine,
 /area/nsv/weapons/fore)
-"ky" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/disposal/bin,
-/obj/structure/disposalpipe/trunk{
-	dir = 1
-	},
-/turf/open/floor/plasteel/techmaint,
-/area/science/lab)
 "kz" = (
 /obj/machinery/air_sensor/atmos/toxin_tank,
 /turf/open/floor/engine/plasma,
@@ -4642,14 +4783,6 @@
 /obj/machinery/power/apc/auto_name/east,
 /turf/open/floor/engine,
 /area/security/execution/transfer)
-"pa" = (
-/obj/machinery/holopad,
-/obj/machinery/duct,
-/obj/machinery/atmospherics/components/unary/thermomachine/freezer{
-	dir = 1
-	},
-/turf/open/floor/plasteel/white,
-/area/medical/sleeper)
 "pb" = (
 /obj/machinery/holopad,
 /turf/open/floor/plasteel/dark,
@@ -4800,18 +4933,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plasteel,
 /area/janitor)
-"pP" = (
-/obj/structure/table/reinforced,
-/obj/machinery/door/poddoor/shutters/ship/preopen{
-	id = "kitchen";
-	name = "Serving Hatch"
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/open/floor/plasteel,
-/area/crew_quarters/kitchen)
 "pQ" = (
 /obj/machinery/air_sensor/atmos/oxygen_tank,
 /obj/machinery/portable_atmospherics/canister/oxygen,
@@ -5385,12 +5506,6 @@
 /obj/machinery/suit_storage_unit/atmos,
 /turf/open/floor/plasteel/dark,
 /area/engine/atmos)
-"rF" = (
-/obj/structure/disposalpipe/segment,
-/obj/machinery/libraryscanner,
-/obj/machinery/light_switch/west,
-/turf/open/floor/wood,
-/area/library)
 "rI" = (
 /obj/machinery/atmospherics/pipe/simple/green/visible{
 	dir = 4
@@ -5564,17 +5679,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/wood,
 /area/crew_quarters/dorms)
-"sp" = (
-/obj/structure/disposalpipe/trunk{
-	dir = 2
-	},
-/obj/structure/destructible/cult/item_dispenser/archives/library,
-/obj/machinery/firealarm/directional/west,
-/obj/structure/disposaloutlet/paczkomat{
-	dir = 1
-	},
-/turf/open/floor/wood,
-/area/library)
 "ss" = (
 /obj/machinery/atmospherics/components/unary/outlet_injector/atmos/air_input{
 	dir = 4
@@ -5874,12 +5978,6 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /turf/open/floor/wood,
 /area/library)
-"tv" = (
-/obj/structure/disposalpipe/segment{
-	dir = 8
-	},
-/turf/open/floor/plasteel,
-/area/crew_quarters/kitchen)
 "tw" = (
 /obj/structure/disposalpipe/trunk{
 	dir = 4
@@ -6327,12 +6425,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plasteel/dark,
 /area/hallway/primary/central)
-"vc" = (
-/obj/structure/table/wood,
-/obj/item/tape,
-/obj/item/taperecorder,
-/turf/open/floor/wood,
-/area/library)
 "vd" = (
 /obj/structure/closet/secure_closet/medical1,
 /obj/item/radio/intercom/directional/north,
@@ -6641,15 +6733,6 @@
 /obj/machinery/door/firedoor/border_only/directional/north,
 /turf/open/floor/plasteel/dark,
 /area/security/brig)
-"wi" = (
-/obj/structure/disposaloutlet/paczkomat{
-	dir = 8
-	},
-/obj/structure/disposalpipe/trunk{
-	dir = 8
-	},
-/turf/open/floor/plasteel,
-/area/crew_quarters/kitchen)
 "wj" = (
 /obj/machinery/duct,
 /turf/open/floor/wood,
@@ -8980,19 +9063,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plasteel/techmaint,
 /area/science/lab)
-"EZ" = (
-/obj/item/storage/photo_album,
-/obj/structure/table/wood,
-/obj/item/book/codex_gigas,
-/obj/machinery/requests_console{
-	department = "Library";
-	departmentType = 2;
-	name = "Library RC";
-	pixel_x = -32;
-	receive_ore_updates = 1
-	},
-/turf/open/floor/wood,
-/area/library)
 "Fa" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
@@ -9148,13 +9218,6 @@
 /obj/effect/spawner/structure/window/reinforced/shutter,
 /turf/open/floor/plating,
 /area/security/courtroom)
-"Fv" = (
-/obj/machinery/computer/cryopod{
-	pixel_y = 32
-	},
-/obj/effect/landmark/latejoin,
-/turf/open/floor/plasteel,
-/area/crew_quarters/cryopods)
 "Fx" = (
 /obj/structure/table,
 /obj/machinery/camera/autoname{
@@ -9946,12 +10009,6 @@
 /obj/item/radio/intercom/directional/south,
 /turf/open/floor/plasteel/dark,
 /area/hallway/secondary/entry)
-"Io" = (
-/obj/structure/disposalpipe/segment{
-	dir = 6
-	},
-/turf/open/floor/plasteel,
-/area/crew_quarters/kitchen)
 "Ip" = (
 /obj/structure/filingcabinet/medical,
 /turf/open/floor/wood,
@@ -10348,21 +10405,6 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layer4,
 /turf/open/floor/plasteel/dark,
 /area/engine/atmos)
-"JD" = (
-/obj/structure/table/reinforced,
-/obj/item/reagent_containers/food/condiment/peppermill{
-	pixel_x = 3
-	},
-/obj/item/reagent_containers/food/condiment/saltshaker{
-	pixel_x = -3
-	},
-/obj/machinery/door/poddoor/shutters/ship/preopen{
-	id = "kitchen";
-	name = "Serving Hatch"
-	},
-/obj/machinery/door/firedoor/border_only,
-/turf/open/floor/plasteel,
-/area/crew_quarters/kitchen)
 "JF" = (
 /obj/structure/chair/fancy/bench/pew/left{
 	dir = 1
@@ -14041,14 +14083,6 @@
 /obj/machinery/firealarm/directional/west,
 /turf/open/floor/carpet/royalblue,
 /area/crew_quarters/heads/captain)
-"Wk" = (
-/obj/machinery/atmospherics/pipe/simple/general/visible{
-	dir = 10
-	},
-/obj/machinery/door/window/westright,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/durasteel/techfloor,
-/area/science/lab)
 "Wl" = (
 /obj/structure/altar_of_gods,
 /turf/open/floor/plasteel/dark,
@@ -14795,34 +14829,6 @@
 /obj/effect/landmark/start/security_officer,
 /turf/open/floor/plasteel/techmaint,
 /area/security/brig)
-"Zs" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/item/storage/toolbox/electrical{
-	pixel_y = 7
-	},
-/obj/item/toy/figure/rd{
-	pixel_x = -14
-	},
-/obj/item/storage/toolbox/mechanical,
-/obj/item/storage/toolbox/electrical,
-/obj/structure/table,
-/obj/item/storage/belt/utility,
-/obj/item/toy/figure/scientist{
-	pixel_x = 14
-	},
-/turf/open/floor/plasteel/techmaint,
-/area/science/lab)
 "Zt" = (
 /obj/structure/cable/yellow,
 /obj/structure/ethernet_cable{
@@ -44689,7 +44695,7 @@ KR
 Sm
 JL
 qi
-ky
+bv
 de
 de
 de
@@ -44945,10 +44951,10 @@ UV
 Xi
 Sm
 Sm
-Zs
+ar
 de
 de
-dB
+az
 de
 de
 aJ
@@ -45205,7 +45211,7 @@ RT
 TD
 de
 zy
-Wk
+ay
 TN
 de
 xY
@@ -47762,8 +47768,8 @@ GV
 KL
 aF
 ab
-Io
-fL
+ze
+bu
 na
 St
 RB
@@ -48019,8 +48025,8 @@ GV
 HI
 dl
 ae
-tv
-JD
+ze
+bs
 zO
 EO
 RB
@@ -48276,8 +48282,8 @@ GV
 SA
 ze
 vf
-kO
-pP
+gt
+bn
 By
 yt
 RB
@@ -48533,8 +48539,8 @@ GV
 Rn
 cP
 ti
-wi
-GV
+ze
+bm
 GV
 fP
 RB
@@ -49316,7 +49322,7 @@ RD
 JJ
 iF
 xJ
-pa
+al
 vg
 WN
 Ky
@@ -62147,11 +62153,11 @@ aJ
 aJ
 cj
 oe
-PH
-bI
-EZ
-sp
-rF
+bi
+aZ
+aG
+aE
+aC
 Xo
 Xe
 To
@@ -62404,13 +62410,13 @@ aJ
 aJ
 aJ
 oe
-PH
-jZ
+aB
+tt
 tt
 ee
-vc
+bb
 PH
-Fv
+ba
 Dn
 hM
 ih

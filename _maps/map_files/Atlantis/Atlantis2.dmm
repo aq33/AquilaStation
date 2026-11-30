@@ -37,6 +37,9 @@
 "aaf" = (
 /obj/machinery/ai/data_core/primary,
 /obj/structure/ethernet_cable,
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 6
+	},
 /turf/open/floor/circuit/telecomms/server,
 /area/comms)
 "aag" = (
@@ -221,19 +224,19 @@
 	},
 /turf/open/floor/circuit/telecomms/server,
 /area/comms)
-"aaC" = (
+"aaD" = (
+/obj/machinery/door/airlock/ship/hatch,
+/turf/open/floor/plating,
+/area/comms)
+"aaE" = (
 /obj/structure/ethernet_cable{
 	icon_state = "0-2"
 	},
 /obj/structure/ethernet_cable,
-/obj/machinery/atmospherics/pipe/manifold/general{
-	dir = 8
+/obj/machinery/atmospherics/pipe/simple/general/visible{
+	dir = 6
 	},
 /turf/open/floor/circuit/telecomms/server,
-/area/comms)
-"aaD" = (
-/obj/machinery/door/airlock/ship/hatch,
-/turf/open/floor/plating,
 /area/comms)
 "abB" = (
 /obj/effect/turf_decal/tile/red{
@@ -46862,7 +46865,7 @@ ivz
 ivz
 ivz
 aai
-aaC
+aaE
 aar
 aaA
 aaw
