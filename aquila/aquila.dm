@@ -3419,6 +3419,19 @@
 #include "code\modules\test_chamber\kits\pr_0000_sprzet.dm"
 // Żandarmeria cz. 2: sprzet: koniec
 
+// Żandarmeria cz. 2: wiezyczki (D18 wieżyczki wartownicze i program sterowania, C16 ochroniarz z kriokapsuły)
+#include "code\game\machinery\porta_turret\turret_arc.dm"
+#include "code\game\machinery\porta_turret\sentry_turret.dm"
+#include "code\modules\modular_computers\file_system\programs\turret_control.dm"
+#include "code\modules\overmap\hired_crew.dm"
+#ifdef UNIT_TESTS
+// Żandarmeria cz. 2: wiezyczki
+#include "code\modules\unit_tests\aquila_zandarmeria_wiezyczki.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_0000_wiezyczki.dm"
+// Żandarmeria cz. 2: wiezyczki: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
