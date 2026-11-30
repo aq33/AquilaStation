@@ -7671,6 +7671,13 @@
 "sh" = (
 /turf/open/floor/plating,
 /area/maintenance/nsv/deck2/port/fore)
+"si" = (
+/obj/effect/turf_decal/tile/ship/half/police{
+	dir = 1
+	},
+/obj/machinery/gulag_teleporter/intake,
+/turf/open/floor/monotile/steel,
+/area/security/brig)
 "sj" = (
 /obj/machinery/door/airlock/ship/maintenance,
 /obj/machinery/door/firedoor/border_only,
@@ -16404,17 +16411,6 @@
 	},
 /turf/open/floor/plating,
 /area/maintenance/nsv/deck2/port/fore)
-"Sr" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
-	dir = 4
-	},
-/obj/structure/cable,
-/obj/effect/turf_decal/tile/ship/yellow/orlen{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/ship/blue/orlen,
-/turf/open/floor/durasteel/techfloor_grid,
-/area/engine/break_room)
 "Ss" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -45448,7 +45444,7 @@ ej
 ML
 DN
 KC
-Sr
+Il
 aq
 GU
 DN
@@ -54434,7 +54430,7 @@ Ug
 KW
 WN
 PT
-Rg
+si
 ec
 WN
 gg

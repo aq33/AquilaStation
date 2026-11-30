@@ -4904,6 +4904,19 @@
 /obj/effect/landmark/start/paramedic,
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/medbay/lobby)
+"pg" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 1
+	},
+/obj/machinery/computer/ship/viewscreen{
+	pixel_x = 32;
+	pixel_y = -6
+	},
+/obj/machinery/gulag_teleporter/intake,
+/turf/open/floor/carpet/police,
+/area/security/brig)
 "ph" = (
 /obj/structure/hull_plate,
 /turf/open/floor/engine/airless/light,
@@ -53999,7 +54012,7 @@ eD
 PW
 yu
 lm
-Wb
+pg
 Ks
 zk
 Zt
