@@ -3395,7 +3395,7 @@
 #include "code\modules\mob\living\basic\alien\leashed_xeno.dm"
 #include "code\modules\unit_tests\aquila_leashed_xeno.dm"
 #include "code\modules\test_chamber\kits\pr_wybrane_ksenomorf.dm"
-#include "code\modules\tracy\tracy.dm"
 // KSENOMORF NA SMYCZY: koniec
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
+#include "code\modules\tracy\tracy.dm"
