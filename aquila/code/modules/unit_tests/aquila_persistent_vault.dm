@@ -50,6 +50,20 @@
 	TEST_ASSERT(!locked_res["ok"], "Locked ckey must reject concurrent vault operation")
 	GLOB.aquila_vault_locks -= test_ckey
 
+	// 3a. Obniżony limit pojemności nie przycina zapisanego salda, a wypłata dalej działa
+	var/old_cap = CONFIG_GET(number/vault_max_credits)
+	CONFIG_SET(number/vault_max_credits, 10000)
+	var/list/capped_state = aquila_vault_load_state(test_ckey)
+	var/list/capped_w = aquila_vault_withdraw_credits(test_ckey, acc, 500)
+	var/list/capped_dep = aquila_vault_deposit_credits(test_ckey, acc, 100)
+	CONFIG_SET(number/vault_max_credits, old_cap)
+	TEST_ASSERT_EQUAL(capped_state["credits"], 28000, "Lowering vault_max_credits must not cut the stored balance")
+	TEST_ASSERT(capped_w["ok"], "Withdrawing from a vault above the new cap must work: [capped_w["error"]]")
+	TEST_ASSERT_EQUAL(capped_w["credits"], 27500, "Withdraw above the new cap must keep the rest of the balance")
+	TEST_ASSERT(!capped_dep["ok"], "Deposit into a vault above the cap must be rejected")
+	var/list/back_dep = aquila_vault_deposit_credits(test_ckey, acc, 500)
+	TEST_ASSERT(back_dep["ok"], "Re-depositing 500 kr. failed: [back_dep["error"]]")
+
 	// 4. Biała i czarna lista przedmiotów
 	var/obj/item/toy/plush/carpplushie/dehy_carp/plush = allocate(/obj/item/toy/plush/carpplushie/dehy_carp)
 	var/obj/item/clothing/head/bandana/hat = allocate(/obj/item/clothing/head/bandana)
@@ -68,6 +82,14 @@
 	TEST_ASSERT(!aquila_vault_is_item_allowed(armor_helm), "Combat helmets must be rejected by vault whitelist")
 	TEST_ASSERT(!aquila_vault_is_item_allowed(full_flask), "Flask containing reagents must be rejected")
 	TEST_ASSERT(!aquila_vault_is_item_allowed(nodrop_hat), "NODROP items must be rejected")
+
+	// Typ, który rodzi się z odczynnikami (piersiówka detektywa), nie wchodzi do sejfu, bo nie dałoby się go odebrać
+	var/obj/item/reagent_containers/food/drinks/flask/det/det_flask = allocate(/obj/item/reagent_containers/food/drinks/flask/det)
+	det_flask.reagents.clear_reagents()
+	TEST_ASSERT(aquila_vault_is_item_allowed(det_flask), "Emptied detective flask must pass the whitelist itself")
+	var/list/det_dep = aquila_vault_deposit_item(test_ckey, det_flask)
+	TEST_ASSERT(!det_dep["ok"], "Item type that spawns with reagents must be rejected at deposit")
+	TEST_ASSERT(!QDELETED(det_flask), "Rejected item must stay in the world")
 
 	// Depozyt, odczyt po restarcie i odbiór
 	var/list/it_dep = aquila_vault_deposit_item(test_ckey, plush)
@@ -90,6 +112,16 @@
 	var/obj/item/clothing/head/bandana/extra = allocate(/obj/item/clothing/head/bandana)
 	var/list/slot_over = aquila_vault_deposit_item(test_ckey, extra)
 	TEST_ASSERT(!slot_over["ok"], "11th item deposit must be rejected due to 10-slot limit")
+
+	// Uszkodzony plik JSON: operacja odrzucona, pieniądze zostają, plik nie jest nadpisany pustym sejfem
+	if(aquila_vault_backend() == "json")
+		rustg_file_write("{uszkodzony", test_path)
+		var/bal_before = acc.account_balance
+		var/list/corrupt_dep = aquila_vault_deposit_credits(test_ckey, acc, 100)
+		TEST_ASSERT(!corrupt_dep["ok"], "Deposit must be rejected when the vault file cannot be read")
+		TEST_ASSERT_EQUAL(acc.account_balance, bal_before, "Rejected deposit must not take money")
+		TEST_ASSERT_EQUAL(rustg_file_read(test_path), "{uszkodzony", "Unreadable vault file must not be overwritten")
+		fdel("[test_path].tmp")
 
 	// Sprzątanie
 	GLOB.aquila_vault_round_withdrawn -= test_ckey

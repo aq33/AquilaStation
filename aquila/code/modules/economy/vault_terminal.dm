@@ -41,11 +41,14 @@
 		if(!aquila_vault_is_item_allowed(W))
 			to_chat(user, "<span class='warning'>System bezpieczeństwa CentCom odrzucił [W]: Sejf przyjmuje tylko pamiątki, nakrycia głowy, pluszaki, instrumenty, ozdobne okulary i puste akcesoria.</span>")
 			return TRUE
-		if(!user.dropItemToGround(W))
+		// Przedmiot czeka na wynik zapisu wewnątrz terminala, żeby nikt inny nie zdeponował go w tym czasie
+		if(!user.transferItemToLoc(W, src))
 			return TRUE
 		var/list/res = aquila_vault_deposit_item(user.ckey, W)
 		if(!res["ok"])
-			user.put_in_hands(W)
+			if(!QDELETED(W))
+				W.forceMove(drop_location())
+				user.put_in_hands(W)
 			to_chat(user, "<span class='warning'>[res["error"]]</span>")
 			return TRUE
 		to_chat(user, "<span class='notice'>[res["msg"]]</span>")
@@ -75,7 +78,7 @@
 		"round_withdraw_remaining" = aquila_vault_remaining_round_withdraw(ckey),
 		"max_slots" = AQUILA_VAULT_MAX_SLOTS,
 		"items" = vault_state["items"] || list(),
-		"storage_mode" = (SSdbcore && SSdbcore.Connect()) ? "SQL" : "JSON",
+		"storage_mode" = vault_state["error"] ? "BŁĄD" : uppertext(aquila_vault_backend()),
 	)
 
 /obj/machinery/centcom_vault/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
