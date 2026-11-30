@@ -229,6 +229,8 @@
 	automatic_timer = addtimer(CALLBACK(src, PROC_REF(automatic_trigger)), rand(automatic_trigger_time_lower, automatic_trigger_time_upper), TIMER_STOPPABLE)
 	if(disabled || !our_controller)
 		return
+	if(ability_cooldown_time && !COOLDOWN_FINISHED(src, ability_cooldown))
+		return
 	activate_ability()
 
 /// Zdolność struktury; podtypy wołają ..() na początku
@@ -240,12 +242,13 @@
 	. = ..()
 	if(. & EMP_PROTECT_SELF)
 		return
+	// najpierw wyłączenie, potem obrażenia: impuls, który wyłącza rdzeń, nie wywołuje jego odwetu
 	if(severity == EMP_HEAVY)
-		take_damage(FLESHMIND_STRUCTURE_EMP_HEAVY_DAMAGE)
 		disable(FLESHMIND_STRUCTURE_EMP_HEAVY_TIME)
+		take_damage(FLESHMIND_STRUCTURE_EMP_HEAVY_DAMAGE)
 	else
-		take_damage(FLESHMIND_STRUCTURE_EMP_LIGHT_DAMAGE)
 		disable(FLESHMIND_STRUCTURE_EMP_LIGHT_TIME)
+		take_damage(FLESHMIND_STRUCTURE_EMP_LIGHT_DAMAGE)
 
 /obj/structure/fleshmind/structure/proc/disable(duration)
 	if(disabled || QDELETED(src))
@@ -407,7 +410,7 @@
 		return
 	our_controller?.core_damaged(src)
 	COOLDOWN_START(src, attack_move, attack_cooldown)
-	if(COOLDOWN_FINISHED(src, retaliate_effect))
+	if(!disabled && COOLDOWN_FINISHED(src, retaliate_effect))
 		COOLDOWN_START(src, retaliate_effect, retaliate_effect_cooldown)
 		INVOKE_ASYNC(src, PROC_REF(retaliate_effect))
 
@@ -457,7 +460,7 @@
 			continue
 		if((locate(/obj/structure/fleshmind/structure) in iterating_turf) || (locate(/mob/living) in iterating_turf) || (locate(/obj/machinery/door) in iterating_turf))
 			continue
-		if(is_blocked_turf(iterating_turf, TRUE))
+		if(is_blocked_turf(iterating_turf, TRUE) || !our_controller.area_allowed(iterating_turf))
 			continue
 		our_controller.spawn_wall(iterating_turf)
 
@@ -694,7 +697,7 @@
 	activation_range = FLESHMIND_VIEW_RANGE
 	ability_cooldown_time = 3 SECONDS
 	max_integrity = 300
-	converted_desc = "Kolcomiot strzela neurotoksyną we wrogów w pobliżu. Przydaje się, gdy nieprzebudzeni zaatakują twoje jądro."
+	converted_desc = "Kolcomiot strzela we wrogów w pobliżu organicznymi strzałkami, które parzą. Przydaje się, gdy nieprzebudzeni zaatakują twoje jądro."
 
 /obj/structure/fleshmind/structure/turret/Initialize(mapload)
 	. = ..()

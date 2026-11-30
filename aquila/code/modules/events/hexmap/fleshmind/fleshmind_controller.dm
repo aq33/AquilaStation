@@ -61,6 +61,8 @@
 	var/tyrant_spawned = FALSE
 	/// Rdzeń zniszczony: przewody usychają
 	var/decaying = FALSE
+	/// Ułamek przewodów do uschnięcia przeniesiony z poprzedniego wywołania
+	var/decay_progress = 0
 	/// Timer ogłoszenia dla załogi
 	var/announce_timer
 	/// Czy załoga już usłyszała o roju
@@ -176,8 +178,7 @@
 		return FALSE
 	if(get_dist(core, target) > max_radius)
 		return FALSE
-	var/area/target_area = get_area(target)
-	if(!target_area || istype(target_area, /area/space) || !(target_area.type in GLOB.the_station_areas) || aquila_hex_closed_area_type(target_area.type))
+	if(!area_allowed(target))
 		return FALSE
 	if(locate(/obj/structure/fleshmind/wireweed) in target)
 		return FALSE
@@ -186,6 +187,11 @@
 	if(locate(/obj/machinery/door) in target)
 		return FALSE
 	return TRUE
+
+/// Czy pole leży w obszarze okrętu dostępnym dla roju (nie kosmos i nie zamknięte pomieszczenie)
+/datum/fleshmind_controller/proc/area_allowed(turf/target)
+	var/area/target_area = get_area(target)
+	return target_area && !istype(target_area, /area/space) && (target_area.type in GLOB.the_station_areas) && !aquila_hex_closed_area_type(target_area.type)
 
 /// Struktury dostępne na obecnym poziomie
 /datum/fleshmind_controller/proc/available_structures()
@@ -269,7 +275,7 @@
 			if(other_vent == located_vent || other_vent.welded)
 				continue
 			var/turf/vent_turf = get_turf(other_vent)
-			if(get_dist(vent_turf, origin_turf || location) > FLESHMIND_MAX_VENT_SPREAD || !can_spread_to(vent_turf))
+			if(get_dist(vent_turf, location) > FLESHMIND_MAX_VENT_SPREAD || !can_spread_to(vent_turf))
 				continue
 			possible += vent_turf
 	if(!length(possible))
@@ -377,11 +383,11 @@
 	for(var/obj/structure/fleshmind/wireweed/wireweed as anything in controlled_wireweed)
 		wireweed.color = "#7a7a7a"
 
-/// Usycha kilka przewodów na sekundę; kontroler znika, gdy nie zostało nic
+/// Usycha kilka przewodów na sekundę (ułamki przechodzą na kolejne wywołanie); kontroler znika, gdy nie zostało nic
 /datum/fleshmind_controller/proc/handle_slow_decay(delta_time)
-	for(var/i in 1 to max(1, round(FLESHMIND_DECAY_PER_SECOND * delta_time)))
-		if(!length(controlled_wireweed))
-			break
+	decay_progress += FLESHMIND_DECAY_PER_SECOND * delta_time
+	while(decay_progress >= 1 && length(controlled_wireweed))
+		decay_progress--
 		qdel(controlled_wireweed[length(controlled_wireweed)])
 	if(!length(controlled_wireweed) && !length(controlled_mobs))
 		qdel(src)

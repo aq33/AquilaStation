@@ -100,6 +100,7 @@
 	parent_machinery.set_light(2, 1, FLESHMIND_LIGHT_BLUE)
 	parent_machinery.idle_power_usage = original_idle_power_usage * 2 + 100 // przejęte maszyny ssą prąd
 	parent_machinery.update_icon()
+	SStgui.close_uis(parent_machinery) // okna otwarte przed przejęciem przestają działać; nowe blokuje handle_attack_hand
 
 /// Maszyna rozpada się, a z niej wychodzi Mechiwer (płytka zostaje na podłodze); FALSE, gdy rój ma komplet mobów
 /datum/component/machine_corruption/proc/become_mechiver(datum/fleshmind_controller/our_controller)
@@ -233,6 +234,14 @@
 /datum/component/machine_corruption/proc/on_emp(datum/source, severity)
 	SIGNAL_HANDLER
 	qdel(src)
+
+/// Dozownik chemikaliów rysuje nakładki sam, bez update_overlays(): bez sygnału nie byłoby widać przewodów roju
+/obj/machinery/chem_dispenser/update_icon()
+	. = ..()
+	var/list/signal_overlays = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_OVERLAYS, signal_overlays)
+	if(length(signal_overlays))
+		add_overlay(signal_overlays)
 
 #undef FLESHMIND_DAMAGE_RESPONSE_PROB
 #undef FLESHMIND_DAMAGE_SPARKS_PROB

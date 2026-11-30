@@ -163,12 +163,17 @@
 	var/mob/living/basic/fleshmind/mechiver/mechiver = controller.spawn_mob(spot(0, 0), /mob/living/basic/fleshmind/mechiver)
 	TEST_ASSERT(istype(mechiver) && mechiver.gold_core_spawnable == NO_SPAWN, "No Mechiver")
 	TEST_ASSERT(!mechiver.try_consume(bystander), "The Mechiver swallowed a healthy target")
+	for(var/i in 1 to 20) // osłabiony kapłan przy pustym Mechiwerze: odrzuca go tylko sprawdzenie frakcji
+		if(priest.health < priest.maxHealth * FLESHMIND_MECHIVER_CONSUME_THRESHOLD - 5)
+			break
+		priest.adjustBruteLoss(10)
+	TEST_ASSERT(!mechiver.try_consume(priest) && priest.loc != mechiver, "The Mechiver swallowed a weakened member of the swarm")
+	priest.heal_overall_damage(200, 200)
 	for(var/i in 1 to 20) // ludzie biorą mniej obrażeń niż podano, więc ranimy po trochu aż do progu połknięcia
 		if(bystander.health < bystander.maxHealth * FLESHMIND_MECHIVER_CONSUME_THRESHOLD - 5)
 			break
 		bystander.adjustBruteLoss(10)
 	TEST_ASSERT(mechiver.try_consume(bystander) && bystander.loc == mechiver, "The Mechiver did not swallow a weak target (health [bystander.health]/[bystander.maxHealth], stat [bystander.stat], loc [bystander.loc], buckled [bystander.buckled], anchored [bystander.anchored], mechiver stat [mechiver.stat])")
-	TEST_ASSERT(!mechiver.try_consume(priest), "The Mechiver swallowed a member of the swarm")
 	for(var/i in 1 to 15) // więcej mąk niż mieści się w czasie przemiany: ofiara ma przeżyć
 		mechiver.torment_passenger()
 	TEST_ASSERT(bystander.stat != DEAD, "The Mechiver tormented its living victim to death")
@@ -179,6 +184,24 @@
 	TEST_ASSERT(!carrier.key, "A swarm mob got a player")
 	carrier.death()
 	TEST_ASSERT(isturf(bystander.loc), "The corpse did not drop out of the dead swarm mob")
+	// AI Mechiwera wybiera martwe ciało tylko wtedy, gdy może je połknąć (po odnowieniu)
+	var/datum/targeting_strategy/basic/fleshmind_mechiver/mechiver_targeting = new
+	TEST_ASSERT(!mechiver_targeting.can_attack(mechiver, bystander, 9), "The Mechiver targets a corpse while its consume cooldown runs")
+	COOLDOWN_RESET(mechiver, consume_cooldown)
+	TEST_ASSERT(mechiver_targeting.can_attack(mechiver, bystander, 9), "The Mechiver does not target a corpse it can swallow")
+	qdel(mechiver_targeting)
+
+	// Impuls, który wyłącza rdzeń, nie wywołuje odwetu
+	COOLDOWN_RESET(core, retaliate_effect)
+	core.emp_act(EMP_HEAVY)
+	TEST_ASSERT(core.disabled && COOLDOWN_FINISHED(core, retaliate_effect), "The EMP that disabled the core set off its retaliation")
+	deltimer(core.enable_timer)
+	core.enable()
+
+	// Dryfowiec rozpadający się po śmierci rdzenia nie wybucha
+	var/mob/living/basic/fleshmind/floater/floater = controller.spawn_mob(spot(0, 0), /mob/living/basic/fleshmind/floater, TRUE)
+	var/mob/living/carbon/human/floater_victim = allocate(/mob/living/carbon/human, spot(0, 0))
+	TEST_ASSERT(istype(floater), "No Floater")
 
 	// Zniszczenie rdzenia: struktury i ściany znikają, kapłan traci łącze, moby się przeciążają, przewody usychają
 	TEST_ASSERT(length(controller.controlled_structures), "The core sprouted without its first structures")
@@ -196,6 +219,7 @@
 		swarm_mob.malfunction_reset() // usterka sprzed śmierci rdzenia nie może obudzić AI
 		TEST_ASSERT(swarm_mob.ai_controller?.ai_status != AI_STATUS_ON, "[swarm_mob] woke up after the core died")
 		swarm_mob.break_apart()
+	TEST_ASSERT(!floater_victim.getBruteLoss() && !floater_victim.getFireLoss(), "The Floater exploded when it broke apart after the core died")
 	controller.handle_slow_decay(1000)
 	TEST_ASSERT(QDELETED(controller), "The swarm controller outlived its wireweed")
 	qdel(priest)

@@ -381,7 +381,7 @@
 		to_chat(user, "<span class='warning'>Twoja jednostka procesorowa jest jeszcze za słaba!</span>")
 		return
 	var/picked_type = show_radial_menu(user, user, choices, radius = 40, tooltips = TRUE)
-	if(!picked_type || QDELETED(controller) || !controller.core || !COOLDOWN_FINISHED(src, use_cooldown))
+	if(!picked_type || !IsAvailable() || QDELETED(controller) || !controller.core || !COOLDOWN_FINISHED(src, use_cooldown))
 		return
 	var/turf/user_turf = get_turf(user)
 	if(!(locate(/obj/structure/fleshmind/wireweed) in user_turf))

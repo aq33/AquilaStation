@@ -179,10 +179,14 @@
 	suffering_malfunction = FALSE
 	if(stat == DEAD || QDELETED(src))
 		return
-	if(death_timer) // rdzeń zginął w trakcie usterki: mob już się nie ocknie
+	if(!can_resume_ai())
 		return
 	ai_controller?.set_ai_status(AI_STATUS_ON)
 	INVOKE_ASYNC(src, TYPE_PROC_REF(/atom/movable, say), "System przywrócony.")
+
+/// Czy AI może wrócić: nie po śmierci rdzenia (death_timer) i nie w trakcie usterki
+/mob/living/basic/fleshmind/proc/can_resume_ai()
+	return stat != DEAD && !QDELETED(src) && !death_timer && !suffering_malfunction
 
 /// Rdzeń zniszczony: mob krzyczy, przeciąża się i po kilku sekundach się rozpada
 /mob/living/basic/fleshmind/proc/controller_destroyed()
@@ -203,6 +207,7 @@
 	INVOKE_ASYNC(src, TYPE_PROC_REF(/atom/movable, say), pick(death_cries))
 	balloon_alert_to_viewers("jego systemy się przeciążają!")
 	ai_controller?.set_ai_status(AI_STATUS_OFF)
+	qdel(GetComponent(/datum/component/ranged_attacks)) // z komponentem znikają zaplanowane strzały serii
 	death_timer = addtimer(CALLBACK(src, PROC_REF(break_apart)), rand(3, 10) SECONDS, TIMER_STOPPABLE)
 
 /mob/living/basic/fleshmind/proc/break_apart()
@@ -357,6 +362,12 @@
 	blast()
 	if(stat != DEAD)
 		death()
+
+/// Rozpad po śmierci rdzenia nie wybucha, chyba że zapalnik już się pali
+/mob/living/basic/fleshmind/floater/break_apart()
+	if(!detonate_timer)
+		exploded = TRUE
+	return ..()
 
 /// Wybuch rani obcych w zasięgu jednego pola i ich przewraca; nie niszczy otoczenia
 /mob/living/basic/fleshmind/floater/proc/blast()
@@ -605,6 +616,9 @@
 	if(faking_death)
 		awake()
 
+/mob/living/basic/fleshmind/himan/can_resume_ai()
+	return ..() && !faking_death
+
 /mob/living/basic/fleshmind/himan/malfunction(reset_time = FLESHMIND_MALFUNCTION_RESET_TIME)
 	if(faking_death)
 		return
@@ -637,7 +651,7 @@
 	faking_death = FALSE
 	look_alive()
 	icon_state = base_icon_state
-	if(death_timer) // rdzeń zginął, gdy udawał martwego: tylko wstaje, nie wraca do walki
+	if(!can_resume_ai()) // rdzeń zginął albo trwa usterka: tylko wstaje, nie wraca do walki
 		return
 	if(COOLDOWN_FINISHED(src, scream_ability))
 		scream()
@@ -792,6 +806,9 @@
 	phase_timer = null
 	if(QDELETED(src) || stat == DEAD || !place)
 		return
+	var/turf/current_turf = get_turf(src)
+	if(!current_turf || place.density || is_blocked_turf(place, TRUE) || !aquila_hex_clear_line(current_turf, place, 5)) // w trakcie skoku coś zamknęło trasę
+		return
 	playsound(place, 'sound/effects/phasein.ogg', 60, TRUE)
 	icon_state = "[base_icon_state]-[rand(1, 4)]"
 	forceMove(place)
@@ -878,6 +895,7 @@
 	attack_verb_continuous = "miażdży"
 	attack_sound = 'sound/weapons/smash.ogg'
 	speed = 2.75
+	ai_controller = /datum/ai_controller/basic_controller/fleshmind/mechiver
 	mob_size = MOB_SIZE_LARGE
 	move_force = MOVE_FORCE_OVERPOWERING
 	move_resist = MOVE_FORCE_OVERPOWERING
@@ -963,8 +981,28 @@
 		return TRUE
 	return ..()
 
-/// Połyka cel, który ma mniej niż 30% zdrowia; TRUE, gdy połknął
-/mob/living/basic/fleshmind/mechiver/proc/try_consume(mob/living/target_mob)
+/datum/ai_controller/basic_controller/fleshmind/mechiver
+	blackboard = list(
+		BB_TARGETING_STRATEGY = /datum/targeting_strategy/basic/fleshmind_mechiver,
+		BB_TARGET_MINIMUM_STAT = HARD_CRIT,
+	)
+
+/// Mechiwer wybiera też martwe ciała, ale tylko takie, które może teraz połknąć; reszta celów jak u innych mobów roju
+/datum/targeting_strategy/basic/fleshmind_mechiver
+
+/datum/targeting_strategy/basic/fleshmind_mechiver/can_attack(mob/living/living_mob, atom/the_target, vision_range)
+	var/mob/living/body = the_target
+	if(!isliving(body) || body.stat != DEAD)
+		return ..()
+	var/mob/living/basic/fleshmind/mechiver/mechiver = living_mob
+	if(!istype(mechiver) || !mechiver.can_consume(body))
+		return FALSE
+	if(vision_range && get_dist(mechiver, body) > vision_range)
+		return FALSE
+	return can_see(mechiver, body, vision_range || FLESHMIND_VIEW_RANGE)
+
+/// Czy może teraz połknąć cel: pusta komora, po odnowieniu, obcy słabszy niż 30% zdrowia (albo martwy)
+/mob/living/basic/fleshmind/mechiver/proc/can_consume(mob/living/target_mob)
 	if(swallowed_mob || stat == DEAD || !COOLDOWN_FINISHED(src, consume_cooldown))
 		return FALSE
 	if(!istype(target_mob) || fleshmind_is_ally(target_mob) || target_mob.anchored || target_mob.buckled)
@@ -972,6 +1010,12 @@
 	if(istype(target_mob, /mob/living/basic/fleshmind) || target_mob.mob_size > MOB_SIZE_HUMAN)
 		return FALSE
 	if(target_mob.health > target_mob.maxHealth * FLESHMIND_MECHIVER_CONSUME_THRESHOLD)
+		return FALSE
+	return TRUE
+
+/// Połyka cel, który ma mniej niż 30% zdrowia; TRUE, gdy połknął
+/mob/living/basic/fleshmind/mechiver/proc/try_consume(mob/living/target_mob)
+	if(!can_consume(target_mob))
 		return FALSE
 	COOLDOWN_START(src, consume_cooldown, 1 MINUTES)
 	swallowed_mob = target_mob

@@ -142,7 +142,7 @@
 	name = "Główny laser"
 	desc = "Strzela laserem w cel."
 	cooldown_time = 3 SECONDS
-	projectile_type = /obj/item/projectile/beam/laser/heavylaser
+	projectile_type = /obj/item/projectile/beam/laser/heavylaser/fleshmind
 	/// Dźwięki strzału
 	var/static/list/laser_sounds = list(
 		'aquila/sound/fleshmind/tyrant/laser_1.ogg',
@@ -167,6 +167,14 @@
 /datum/action/cooldown/mob_cooldown/projectile_attack/tyrant_slug/attack_sequence(mob/living/firer, atom/target)
 	firer.balloon_alert_to_viewers("gwałtownie warczy!")
 	playsound(firer, 'aquila/sound/fleshmind/tyrant/charge_up.ogg', 100, TRUE)
+	return ..()
+
+/// Główny laser przechodzi przez sojuszników roju (kapłana), żeby trafić wroga za nimi
+/obj/item/projectile/beam/laser/heavylaser/fleshmind
+
+/obj/item/projectile/beam/laser/heavylaser/fleshmind/prehit_pierce(atom/target)
+	if(fleshmind_is_ally(target))
+		return PROJECTILE_PIERCE_PHASE
 	return ..()
 
 /obj/item/projectile/bullet/fleshmind_tyrant
