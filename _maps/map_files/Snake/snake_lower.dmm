@@ -10529,10 +10529,6 @@
 	},
 /turf/open/floor/plasteel/techmaint,
 /area/security/brig)
-"Kj" = (
-/obj/structure/lattice,
-/turf/closed/wall/r_wall,
-/area/tcommsat/server)
 "Kk" = (
 /obj/structure/chair/office{
 	dir = 8
@@ -40562,7 +40558,7 @@ aJ
 Ix
 oe
 oe
-Kj
+xF
 xF
 yw
 mm
@@ -40818,7 +40814,7 @@ aJ
 aJ
 Ix
 oe
-Kj
+xF
 xF
 wE
 Du
