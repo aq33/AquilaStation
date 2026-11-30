@@ -13,7 +13,6 @@
 	var/list/slots = list(
 		/datum/map_template/random_room/aq_engine_atl_hfr = /datum/map_template/random_room/sk_rdm_eng_atl_02,
 		/datum/map_template/random_room/aq_engine_ser_hfr = /datum/map_template/random_room/aq_engine_ser_03,
-		/datum/map_template/random_room/aq_engine_snk_hfr = /datum/map_template/random_room/aq_engine_snk_03,
 	)
 	for(var/hfr_type in slots)
 		var/datum/map_template/random_room/hfr = new hfr_type()
