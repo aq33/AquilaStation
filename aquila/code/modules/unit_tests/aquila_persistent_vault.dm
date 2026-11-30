@@ -16,6 +16,7 @@
 	var/old_path = GLOB.aquila_vault_json_path
 	var/test_path = "data/unit_test_aquila_vault.json"
 	fdel(test_path)
+	fdel("[test_path].bak")
 	GLOB.aquila_vault_json_path = test_path
 	GLOB.aquila_vault_test_force_json = TRUE
 
@@ -130,6 +131,19 @@
 		var/list/state_after = aquila_vault_load_state(test_ckey)
 		TEST_ASSERT_EQUAL(state_after["credits"], credits_before, "Vault balance must not change after a broken write")
 		TEST_ASSERT(!fexists("[test_path].bak"), "Backup must be removed after a successful rollback")
+
+		// Nowy stan zapisany, ale odczyt kontrolny i wycofanie zawodzą: wpłata wraca, kopia zostaje, a sejf jest zablokowany
+		var/bal_before_unsure = acc.account_balance
+		GLOB.aquila_vault_test_break_write = 2
+		var/list/unsure_dep = aquila_vault_deposit_credits(test_ckey, acc, 100)
+		GLOB.aquila_vault_test_break_write = 0
+		TEST_ASSERT(!unsure_dep["ok"], "Deposit must fail when the write cannot be confirmed")
+		TEST_ASSERT_EQUAL(acc.account_balance, bal_before_unsure, "Unconfirmed deposit must refund the credits")
+		TEST_ASSERT(fexists("[test_path].bak"), "Backup must stay after an unconfirmed rollback")
+		var/list/blocked_w = aquila_vault_withdraw_credits(test_ckey, acc, 100)
+		TEST_ASSERT(!blocked_w["ok"], "Vault must stay blocked while an unconfirmed backup exists")
+		TEST_ASSERT_EQUAL(acc.account_balance, bal_before_unsure, "Blocked withdraw must not pay out")
+		fdel("[test_path].bak")
 
 		rustg_file_write("{uszkodzony", test_path)
 		var/bal_before = acc.account_balance

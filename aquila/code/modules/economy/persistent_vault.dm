@@ -12,8 +12,8 @@ GLOBAL_LIST_EMPTY(aquila_vault_locks)
 /// Czy schemat tabel sejfu został utworzony w tej sesji
 GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 #ifdef UNIT_TESTS
-/// Test: następny zapis pliku głównego JSON "urywa się" (zostaje uszkodzony plik i błąd)
-GLOBAL_VAR_INIT(aquila_vault_test_break_write, FALSE)
+/// Test: 1 = zapis pliku głównego JSON "urywa się" (uszkodzony plik i błąd), 2 = nowy stan zapisany, ale odczyt kontrolny i wycofanie zawodzą
+GLOBAL_VAR_INIT(aquila_vault_test_break_write, 0)
 /// Test: magazyn JSON niezależnie od bazy (test sprawdza logikę sejfu, nie połączenie z SQL)
 GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 #endif
@@ -133,9 +133,12 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 		return aquila_vault_ensure_tables() ? "sql" : null
 	return "json"
 
-/// Odczyt magazynu JSON. Null, gdy plik istnieje, ale nie da się go odczytać (wtedy nie wolno go nadpisać).
+/// Odczyt magazynu JSON. Null, gdy plik istnieje, ale nie da się go odczytać (wtedy nie wolno go nadpisać),
+/// albo gdy została kopia .bak po niepotwierdzonym wycofaniu zapisu (stan pliku głównego jest wtedy niepewny).
 /proc/aquila_vault_read_json_store()
 	var/path = GLOB.aquila_vault_json_path || AQUILA_VAULT_DEFAULT_JSON
+	if(fexists("[path].bak"))
+		return null
 	if(!fexists(path))
 		return list("accounts" = list(), "items" = list())
 	var/raw = rustg_file_read(path)
@@ -157,18 +160,20 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 /// Zapis magazynu JSON. Ostatni zatwierdzony stan idzie najpierw do kopii .bak (sprawdzonej odczytem),
 /// potem nowy stan do pliku głównego (sprawdzany wynikiem zapisu i odczytem). Przy błędzie plik główny wraca
 /// do starego stanu, więc zgadza się ze zwrotem środków albo przedmiotu u wywołującego. Gdy nawet to się nie uda,
-/// odczyt zwraca błąd (sejf blokuje operacje), a ostatni zatwierdzony stan zostaje w .bak do ręcznego przywrócenia.
+/// kopia .bak zostaje: odczyt zwraca błąd (sejf blokuje operacje), aż administrator przywróci z niej ostatni zatwierdzony stan.
 /// Rust-g 3.1.3 nie ma atomowej zmiany nazwy pliku, stąd kopia zamiast podmiany.
 /proc/aquila_vault_write_json_store(list/store)
 	var/path = GLOB.aquila_vault_json_path || AQUILA_VAULT_DEFAULT_JSON
 	var/bak_path = "[path].bak"
 	var/text = json_encode(store)
-	var/old_text = fexists(path) ? rustg_file_read(path) : null
-	if(old_text)
-		if(rustg_file_write(old_text, bak_path) || rustg_file_read(bak_path) != old_text)
-			return FALSE
+	// Bez pliku ostatnim zatwierdzonym stanem jest pusty sejf, więc kopia .bak powstaje zawsze
+	var/old_text = fexists(path) ? rustg_file_read(path) : json_encode(list("accounts" = list(), "items" = list()))
+	if(!old_text || rustg_file_write(old_text, bak_path) || rustg_file_read(bak_path) != old_text)
+		return FALSE
 	var/write_error = rustg_file_write(text, path)
 #ifdef UNIT_TESTS
+	if(GLOB.aquila_vault_test_break_write == 2)
+		return FALSE
 	if(GLOB.aquila_vault_test_break_write)
 		rustg_file_write("{", path)
 		write_error = TRUE
@@ -176,11 +181,8 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 	if(!write_error && rustg_file_read(path) == text)
 		fdel(bak_path)
 		return TRUE
-	if(old_text)
-		if(!rustg_file_write(old_text, path) && rustg_file_read(path) == old_text)
-			fdel(bak_path)
-	else
-		fdel(path)
+	if(!rustg_file_write(old_text, path) && rustg_file_read(path) == old_text)
+		fdel(bak_path)
 	return FALSE
 
 /// Pobiera aktualny stan sejfu dla ckey (kredyty i lista zapisanych przedmiotów).
@@ -243,7 +245,8 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 	GLOB.aquila_vault_locks[ckey] = TRUE
 
 	var/backend = aquila_vault_backend()
-	var/list/state = aquila_vault_load_state(ckey, backend)
+	// Brak magazynu odrzucamy tutaj: przekazany null i tak uruchomiłby domyślny argument z ponownym wyborem
+	var/list/state = backend ? aquila_vault_load_state(ckey, backend) : list("error" = "Baza danych Sejfu CentCom jest niedostępna. Spróbuj później.")
 	if(state["error"])
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = state["error"])
@@ -297,7 +300,8 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 		return list("ok" = FALSE, "error" = "Przekroczono rundowy limit wypłat z Sejfu CentCom (pozostało w tej rundzie: [rem_limit] kr.).")
 
 	var/backend = aquila_vault_backend()
-	var/list/state = aquila_vault_load_state(ckey, backend)
+	// Brak magazynu odrzucamy tutaj: przekazany null i tak uruchomiłby domyślny argument z ponownym wyborem
+	var/list/state = backend ? aquila_vault_load_state(ckey, backend) : list("error" = "Baza danych Sejfu CentCom jest niedostępna. Spróbuj później.")
 	if(state["error"])
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = state["error"])
@@ -353,7 +357,8 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 	GLOB.aquila_vault_locks[ckey] = TRUE
 
 	var/backend = aquila_vault_backend()
-	var/list/state = aquila_vault_load_state(ckey, backend)
+	// Brak magazynu odrzucamy tutaj: przekazany null i tak uruchomiłby domyślny argument z ponownym wyborem
+	var/list/state = backend ? aquila_vault_load_state(ckey, backend) : list("error" = "Baza danych Sejfu CentCom jest niedostępna. Spróbuj później.")
 	if(state["error"])
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = state["error"])
@@ -415,7 +420,8 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 	GLOB.aquila_vault_locks[ckey] = TRUE
 
 	var/backend = aquila_vault_backend()
-	var/list/state = aquila_vault_load_state(ckey, backend)
+	// Brak magazynu odrzucamy tutaj: przekazany null i tak uruchomiłby domyślny argument z ponownym wyborem
+	var/list/state = backend ? aquila_vault_load_state(ckey, backend) : list("error" = "Baza danych Sejfu CentCom jest niedostępna. Spróbuj później.")
 	if(state["error"])
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = state["error"])
