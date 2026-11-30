@@ -70,8 +70,8 @@
 
 /obj/machinery/atmospherics/components/unary/shuttle/heater/sabre/arrival/Initialize(mapload)
 	. = ..()
-	var/datum/gas_mixture/air_contents = airs[1]
-	air_contents.set_moles(GAS_PLASMA, 1000)
+	var/datum/gas_mixture/air_contents = length(airs) ? airs[1] : null
+	air_contents?.set_moles(GAS_PLASMA, 1000) // bez airs, gdy statek usunięto przed inicjalizacją (np. sprzątanie komory)
 
 /obj/structure/overmap/small_craft/transport/sabre/shuttle/arrival
 	name = "nieznana jednostka"

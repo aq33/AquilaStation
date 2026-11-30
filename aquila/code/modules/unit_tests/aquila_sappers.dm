@@ -102,9 +102,12 @@
 	TEST_ASSERT(locate(/obj/item/gun/ballistic/automatic/c20r) in gear, "Sappers should carry a gun")
 	TEST_ASSERT(!(locate(/obj/item/uplink) in gear), "Sappers must not get an uplink")
 
-	// Event: w puli midround trybu weighted i z własną preferencją roli
+	// Event: tylko z puli kafla „Pole minowe”, nie z losowych midroundów trybu weighted; z własną preferencją roli
 	var/datum/weighted_ghost_midround/midround = new
-	TEST_ASSERT(/datum/round_event_control/sappers in midround.medium_events(), "Sappers should be in the medium midround pool")
+	TEST_ASSERT(!(/datum/round_event_control/sappers in midround.medium_events()), "Sappers should not be in the random midround pool")
+	var/datum/hex_terrain/mines = new /datum/hex_terrain/mines
+	TEST_ASSERT(/datum/round_event_control/sappers in mines.antags, "Sappers should come from the minefield tile pool")
+	qdel(mines)
 	TEST_ASSERT(GLOB.role_preference_entries[/datum/role_preference/midround_ghost/sapper], "Sappers should have their own role preference")
 
 	qdel(team)

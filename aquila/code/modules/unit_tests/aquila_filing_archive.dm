@@ -74,7 +74,7 @@
 	var/list/obj/item/paper/papers = list()
 	var/obj/item/folder/restored_folder
 	for(var/obj/item/thing in restored)
-		if(istype(thing, /obj/item/paper) && thing != map_blank)
+		if(istype(thing, /obj/item/paper) && thing != map_blank && thing != map_folder_blank)
 			papers += thing
 		else if(istype(thing, /obj/item/folder))
 			restored_folder = thing
