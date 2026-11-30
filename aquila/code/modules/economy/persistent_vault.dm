@@ -137,8 +137,22 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 /// albo gdy została kopia .bak po niepotwierdzonym wycofaniu zapisu (stan pliku głównego jest wtedy niepewny).
 /proc/aquila_vault_read_json_store()
 	var/path = GLOB.aquila_vault_json_path || AQUILA_VAULT_DEFAULT_JSON
-	if(fexists("[path].bak"))
-		return null
+	var/bak_path = "[path].bak"
+	if(fexists(bak_path))
+		// Plik główny jest zmieniany dopiero po sprawdzeniu kopii, więc nieczytelna kopia to urwany zapis samej kopii:
+		// plik główny ma wtedy ostatni zatwierdzony stan, a kopię można usunąć. Czytelna kopia blokuje sejf do przywrócenia.
+		var/list/bak_decoded
+		var/bak_raw = rustg_file_read(bak_path)
+		if(bak_raw)
+			try
+				bak_decoded = json_decode(bak_raw)
+			catch
+				bak_decoded = null
+		if(islist(bak_decoded))
+			return null
+		fdel(bak_path)
+		if(fexists(bak_path))
+			return null
 	if(!fexists(path))
 		return list("accounts" = list(), "items" = list())
 	var/raw = rustg_file_read(path)
@@ -168,7 +182,10 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 	var/text = json_encode(store)
 	// Bez pliku ostatnim zatwierdzonym stanem jest pusty sejf, więc kopia .bak powstaje zawsze
 	var/old_text = fexists(path) ? rustg_file_read(path) : json_encode(list("accounts" = list(), "items" = list()))
-	if(!old_text || rustg_file_write(old_text, bak_path) || rustg_file_read(bak_path) != old_text)
+	if(!old_text)
+		return FALSE
+	if(rustg_file_write(old_text, bak_path) || rustg_file_read(bak_path) != old_text)
+		fdel(bak_path) // plik główny nietknięty, niepełna kopia nie może go potem zastąpić
 		return FALSE
 	var/write_error = rustg_file_write(text, path)
 #ifdef UNIT_TESTS
