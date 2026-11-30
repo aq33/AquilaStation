@@ -483,6 +483,21 @@
 	},
 /turf/open/floor/plasteel,
 /area/science/mixing)
+"be" = (
+/obj/effect/turf_decal/tile/ship/purple{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/ship/purple{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/ship/purple{
+	dir = 8
+	},
+/obj/machinery/computer/operating{
+	dir = 4
+	},
+/turf/open/floor/durasteel/techfloor,
+/area/science/robotics)
 "bg" = (
 /obj/structure/sign/poster/official/random{
 	pixel_y = 32
@@ -6854,21 +6869,6 @@
 /obj/effect/turf_decal/tile/yellow/orlen,
 /turf/open/floor/monotile/steel,
 /area/maintenance/department/engine)
-"DA" = (
-/obj/effect/turf_decal/tile/ship/purple{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/ship/purple{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/ship/purple{
-	dir = 8
-	},
-/obj/structure/frame/computer{
-	dir = 4
-	},
-/turf/open/floor/durasteel/techfloor,
-/area/science/robotics)
 "DB" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -37024,7 +37024,7 @@ bN
 qz
 ai
 yW
-DA
+be
 vl
 PS
 fl
