@@ -497,3 +497,10 @@
 
 /turf/closed/indestructible/hoteldoor
 	alt_click_loot = FALSE
+
+// Żandarmeria cz. 2
+/obj/item/aq_motion_detector
+	alt_click_loot = FALSE
+
+/obj/machinery/gulag_teleporter/intake
+	alt_click_loot = FALSE

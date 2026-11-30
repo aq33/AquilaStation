@@ -136,27 +136,7 @@
 	order.name = prisoner.real_name
 	order.prisoner = WEAKREF(prisoner)
 	if(GLOB.data_core && !find_record("name", prisoner.real_name, GLOB.data_core.general))
-		var/id = "wiezien_[order_number]_[rand(1000, 9999)]"
-		var/datum/data/record/general = new
-		general.fields["id"] = id
-		general.fields["name"] = prisoner.real_name
-		general.fields["rank"] = "Więzień"
-		general.fields["age"] = prisoner.age
-		general.fields["species"] = prisoner.dna.species.name
-		general.fields["fingerprint"] = rustg_hash_string(RUSTG_HASH_MD5, prisoner.dna.uni_identity)
-		general.fields["p_stat"] = "Active"
-		general.fields["m_stat"] = "Stable"
-		general.fields["past_records"] = ""
-		GLOB.data_core.general += general
-		var/datum/data/record/security = new
-		security.fields["id"] = id
-		security.fields["name"] = prisoner.real_name
-		security.fields["criminal"] = "None"
-		security.fields["citation"] = list()
-		security.fields["crim"] = list()
-		security.fields["notes"] = "Rozkaz osadzenia nr [order_number]: [order.crimes_text()], [DisplayTimeText(order.sentence, 1)]."
-		security.fields["past_records"] = ""
-		GLOB.data_core.security += security
+		GLOB.data_core.aq_add_prisoner_records(prisoner, "Rozkaz osadzenia nr [order_number]: [order.crimes_text()], [DisplayTimeText(order.sentence, 1)].")
 
 /datum/aq_contract/prisoners/proc/print_order(atom/destination)
 	var/list/lines = list()

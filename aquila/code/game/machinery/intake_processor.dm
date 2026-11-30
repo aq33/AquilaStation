@@ -106,8 +106,8 @@
 	var/datum/data/record/record = find_record("name", prisoner.real_name, GLOB.data_core.security)
 	if(record || !prisoner.mind)
 		return record
-	GLOB.data_core.manifest_inject(prisoner, null, TRUE, prisoner.real_name, prisoner.mind.assigned_role ? null : "Więzień")
-	record = find_record("name", prisoner.real_name, GLOB.data_core.security)
+	// bez manifest_inject: ten robi zdjęcia w tle (manekin bywa zajęty) i zakłada rekord „locked”, który robi z więźnia cel zadań antagów
+	record = GLOB.data_core.aq_add_prisoner_records(prisoner, "Przyjęty w maszynie przyjęcia zatrzymanego.")
 	if(record)
 		say("Założono rekord w kartotece: [prisoner.real_name].")
 	return record
@@ -131,3 +131,28 @@
 /datum/techweb_node/sec_basic/New()
 	. = ..()
 	design_ids += "aq_intake"
+
+/// Rekordy ogólny i Żandarmerii dla więźnia spoza manifestu (bez zdjęć i rekordu „locked”). Zwraca rekord Żandarmerii
+/datum/datacore/proc/aq_add_prisoner_records(mob/living/carbon/human/prisoner, notes)
+	var/id = "wiezien_[rand(100000, 999999)]"
+	var/datum/data/record/general_record = new
+	general_record.fields["id"] = id
+	general_record.fields["name"] = prisoner.real_name
+	general_record.fields["rank"] = "Więzień"
+	general_record.fields["age"] = prisoner.age
+	general_record.fields["species"] = prisoner.dna?.species?.name
+	general_record.fields["fingerprint"] = prisoner.dna ? rustg_hash_string(RUSTG_HASH_MD5, prisoner.dna.uni_identity) : ""
+	general_record.fields["p_stat"] = "Active"
+	general_record.fields["m_stat"] = "Stable"
+	general_record.fields["past_records"] = ""
+	general += general_record
+	var/datum/data/record/security_record = new
+	security_record.fields["id"] = id
+	security_record.fields["name"] = prisoner.real_name
+	security_record.fields["criminal"] = "None"
+	security_record.fields["citation"] = list()
+	security_record.fields["crim"] = list()
+	security_record.fields["notes"] = notes
+	security_record.fields["past_records"] = ""
+	security += security_record
+	return security_record
