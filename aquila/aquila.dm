@@ -3455,6 +3455,17 @@
 #include "code\modules\test_chamber\kits\pr_736_wybrane_przylot.dm"
 // PRZYLOT Z MAPY: koniec
 
+// WYPRAWA Z ZAGADKAMI (plan wybranych, etap D 15; pomysł z niescalonych Skyrat-SS13/Skyrat-tg#21847 i Skyrat-SS13/Skyrat-tg#15876)
+#include "code\modules\overmap\expedition\expedition_puzzles.dm"
+#include "code\modules\overmap\expedition\expedition_puzzle_types.dm"
+#include "code\modules\overmap\expedition\expedition_mission.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_expedition.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_736_wybrane_wyprawa.dm"
+// WYPRAWA: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"

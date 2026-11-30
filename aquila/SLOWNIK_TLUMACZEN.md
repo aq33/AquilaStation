@@ -4835,3 +4835,13 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | Skipjack (Vox raider ship) | Skipjack | m; nowe, nazwa własna statku |
 | fuel heater (shuttle) | podgrzewacz paliwa | m; istniejące |
 | pilot station / helm (small craft) | stanowisko pilota | n; istniejące |
+| Expedition (overmap mission) | Wyprawa | ż; nowe (misja: placówki z zagadkami po kolei, skarbiec na końcu) |
+| expedition outpost | placówka wyprawy | ż; nowe |
+| security lock (puzzle) / lock released | zabezpieczenie / zabezpieczenie zwolnione | n; nowe |
+| security bolt (puzzle blast door) | rygiel zabezpieczenia | m; nowe |
+| data core | rdzeń danych | m; nowe |
+| manual terminal | terminal instrukcji | m; nowe |
+| wire panel | panel przewodów | m; nowe |
+| dial board | tablica pokręteł | ż; nowe |
+| capacitor bank | bateria kondensatorów | ż; nowe |
+| corporate vault | skarbiec korporacji | m; nowe |
