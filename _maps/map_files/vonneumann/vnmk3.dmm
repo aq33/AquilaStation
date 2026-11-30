@@ -4178,6 +4178,10 @@
 /obj/item/beacon,
 /turf/open/floor/durasteel/techfloor_grid,
 /area/science/robotics)
+"djt" = (
+/obj/machinery/gulag_teleporter/intake,
+/turf/open/floor/carpet/police,
+/area/security/brig)
 "djz" = (
 /obj/effect/decal/cleanable/cobweb/cobweb2,
 /obj/structure/tank_dispenser/oxygen,
@@ -51802,7 +51806,7 @@ cmi
 lVv
 uGb
 dCz
-dCz
+djt
 hTn
 aSg
 iew
