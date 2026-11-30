@@ -1045,6 +1045,15 @@
 /obj/machinery/atmospherics/pipe/simple/purple/hidden,
 /turf/open/floor/plasteel/dark/side,
 /area/engine/engineering)
+"cl" = (
+/obj/structure/noticeboard{
+	pixel_y = 31
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 6
+	},
+/turf/open/floor/plasteel/tech/grid,
+/area/science/lab)
 "cm" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/cable,
@@ -1143,6 +1152,20 @@
 "cx" = (
 /turf/open/floor/plasteel/white,
 /area/medical/chemistry)
+"cy" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 6
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 5
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 6
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/rnd/destructive_analyzer,
+/turf/open/floor/plasteel/techmaint,
+/area/science/lab)
 "cA" = (
 /obj/machinery/camera{
 	c_tag = "Asteroid Magnet";
@@ -5190,19 +5213,6 @@
 /obj/machinery/air_sensor/atmos/nitrogen_tank,
 /turf/open/floor/engine/n2,
 /area/engine/atmos)
-"qi" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 6
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 5
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 6
-	},
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plasteel/techmaint,
-/area/science/lab)
 "qj" = (
 /obj/structure/cable/yellow,
 /obj/structure/ethernet_cable{
@@ -5418,16 +5428,6 @@
 	},
 /turf/open/floor/wood,
 /area/crew_quarters/bar)
-"qI" = (
-/obj/structure/noticeboard{
-	pixel_y = 31
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 6
-	},
-/obj/machinery/rnd/destructive_analyzer,
-/turf/open/floor/plasteel/tech/grid,
-/area/science/lab)
 "qJ" = (
 /turf/closed/wall/r_wall,
 /area/space/nearstation)
@@ -44702,7 +44702,7 @@ vP
 KR
 Sm
 JL
-qi
+cy
 bv
 de
 de
@@ -45727,7 +45727,7 @@ lg
 hd
 jR
 de
-qI
+cl
 Sm
 ob
 BO
