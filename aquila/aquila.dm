@@ -3378,6 +3378,20 @@
 #include "code\modules\test_chamber\kits\pr_719_reaktor_fuzyjny.dm"
 // HFR: koniec
 
+// Żandarmeria cz. 2: kajdanki
+#include "code\datums\elements\cuffsnapping.dm"
+#include "code\datums\elements\cuffable_item.dm"
+#include "code\datums\status_effects\cuffed_item.dm"
+#include "code\modules\security\restraints.dm"
+#include "code\modules\security\mutual_cuffs.dm"
+#ifdef UNIT_TESTS
+// Żandarmeria cz. 2: kajdanki
+#include "code\modules\unit_tests\aquila_zandarmeria_kajdanki.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_0000_kajdanki.dm"
+// Żandarmeria cz. 2: kajdanki - koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
