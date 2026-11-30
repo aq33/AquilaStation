@@ -196,17 +196,21 @@
 	else if(roll >= 65)
 		aq_injure_spine(WOUND_SEVERITY_SEVERE)
 
-/// Falling two or more floors breaks the spine, the long ones can break the neck
+/// Falling two or more floors can hurt the spine, the long ones can break it or the neck
 /mob/living/carbon/human/ZImpactDamage(turf/T, levels)
 	var/brute_before = getBruteLoss()
 	. = ..()
 	if(getBruteLoss() <= brute_before) // landed on its feet or something softened the fall
 		return
 	if(levels >= 3)
-		aq_injure_spine(WOUND_SEVERITY_CRITICAL, cervical = prob(30))
+		if(prob(50))
+			aq_injure_spine(WOUND_SEVERITY_CRITICAL, cervical = prob(20))
+		else
+			aq_injure_spine(WOUND_SEVERITY_SEVERE)
 	else if(levels == 2)
-		aq_injure_spine(prob(40) ? WOUND_SEVERITY_CRITICAL : WOUND_SEVERITY_SEVERE)
-	else if(prob(10))
+		if(prob(50))
+			aq_injure_spine(prob(25) ? WOUND_SEVERITY_CRITICAL : WOUND_SEVERITY_SEVERE)
+	else if(prob(4))
 		aq_injure_spine(WOUND_SEVERITY_SEVERE)
 
 /mob/living/carbon/update_wound_slowdown()
