@@ -2010,3 +2010,7 @@
       iść skośną linią.
   - imageadd: Zamrażarka i grzałka mają sprite'y w 4 kierunkach z Paradise, króciec
       rury jest po właściwej stronie.
+'2026-11-30':
+  sh4dow321:
+  - bugfix: Części reaktora fuzyjnego HFR nie znikają już po jego uruchomieniu.
+  - imageadd: Przywrócono pełne animowane sprite'y aktywnego HFR.
