@@ -2011,6 +2011,15 @@
   - imageadd: Zamrażarka i grzałka mają sprite'y w 4 kierunkach z Paradise, króciec
       rury jest po właściwej stronie.
 '2026-11-30':
+  Shadow3435:
+  - tweak: 'Atlantis: przebudowane pomieszczenie łączności z rdzeniami danych SI i
+      chłodzeniem serwerów.'
+  - tweak: 'Trawnik: kaplica zamieniona na pokład przyrodniczy, uzupełniona kuchnia,
+      nowa zatoka kapsuł desantowych.'
+  - tweak: 'Padalec: przebudowana telekomunikacja, kryjówka bitrunnerów i ładownia.'
+  - rscadd: 'Padalec: losowy silnik to teraz singularność, Tesla albo supermateria.'
+  - rscadd: 'Wybór silnika w preferencjach: silnik singularności (na Atlasie hala
+      Tesli, w której stoi też generator singularności).'
   sh4dow321:
   - bugfix: Części reaktora fuzyjnego HFR nie znikają już po jego uruchomieniu.
   - imageadd: Przywrócono pełne animowane sprite'y aktywnego HFR.
