@@ -1536,6 +1536,8 @@
 // Komora testowa - zestawy PR-ów niżej (usuwać razem z plikiem zestawu po przetestowaniu)
 #include "code\modules\test_chamber\kits\pr_720_eventy_mapy.dm"
 #include "code\modules\test_chamber\kits\pr_722_zandarmeria_kartoteka.dm"
+// Żandarmeria cz. 2: saper
+#include "code\modules\test_chamber\kits\pr_0000_saper.dm"
 #include "code\modules\test_chamber\kits\pr_695_dowodztwo.dm"
 #include "code\modules\test_chamber\kits\pr_717_reagenty.dm"
 #include "code\modules\test_chamber\kits\pr_700_mikser_dzwieku.dm"
@@ -2884,6 +2886,8 @@
 #include "code\modules\unit_tests\aquila_monke_ingame.dm"
 #include "code\modules\unit_tests\aquila_citationinator.dm"
 #include "code\modules\unit_tests\aquila_criminal_status.dm"
+// Żandarmeria cz. 2: saper
+#include "code\modules\unit_tests\aquila_zandarmeria_saper.dm"
 #include "code\modules\unit_tests\aquila_soft_lighting.dm"
 #include "code\modules\unit_tests\aquila_spesstv.dm"
 #include "code\modules\unit_tests\aquila_munitions_forge.dm"
@@ -3377,6 +3381,10 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_719_reaktor_fuzyjny.dm"
 // HFR: koniec
+
+// Żandarmeria cz. 2: saper
+#include "code\game\machinery\computer\minesweeper.dm"
+#include "code\modules\overmap\contract_prisoners.dm"
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md

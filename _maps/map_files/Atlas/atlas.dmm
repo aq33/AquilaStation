@@ -16404,17 +16404,6 @@
 	},
 /turf/open/floor/plating,
 /area/maintenance/nsv/deck2/port/fore)
-"Sr" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
-	dir = 4
-	},
-/obj/structure/cable,
-/obj/effect/turf_decal/tile/ship/yellow/orlen{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/ship/blue/orlen,
-/turf/open/floor/durasteel/techfloor_grid,
-/area/engine/break_room)
 "Ss" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -16860,6 +16849,15 @@
 /obj/item/plant_tray/pot/random,
 /turf/open/floor/plasteel/grid/steel,
 /area/hallway/secondary/exit/departure_lounge)
+"TS" = (
+/obj/machinery/computer/arcade/minesweeper,
+/obj/machinery/computer/ship/viewscreen,
+/obj/machinery/status_display/evac/west,
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/plasteel/techmaint,
+/area/security/prison)
 "TV" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 5
@@ -45448,7 +45446,7 @@ ej
 ML
 DN
 KC
-Sr
+Il
 aq
 GU
 DN
@@ -53143,7 +53141,7 @@ kH
 ga
 LU
 wl
-fG
+TS
 vO
 au
 QQ

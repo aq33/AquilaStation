@@ -106,6 +106,20 @@
 /obj/item/flatpack/schematic_reader,
 /turf/open/floor/durasteel/alt,
 /area/engine/engineering)
+"aak" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
+	dir = 1
+	},
+/obj/machinery/power/apc/auto_name/north,
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/plasteel/techmaint,
+/area/maintenance/nsv/deck2/starboard/fore)
 "aaR" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -124,20 +138,6 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/multiz,
 /turf/open/floor/durasteel/techfloor_grid,
-/area/maintenance/nsv/deck2/starboard/fore)
-"aak" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
-	dir = 1
-	},
-/obj/machinery/power/apc/auto_name/north,
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/open/floor/plasteel/techmaint,
 /area/maintenance/nsv/deck2/starboard/fore)
 "abF" = (
 /obj/effect/turf_decal/ship/techfloor{
@@ -24817,6 +24817,19 @@
 /obj/structure/cable,
 /turf/open/floor/monotile/dark,
 /area/science/research)
+"uty" = (
+/obj/machinery/atmospherics/pipe/simple/general/hidden{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/ship/half/police{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 5
+	},
+/obj/machinery/computer/arcade/minesweeper,
+/turf/open/floor/monotile/steel,
+/area/security/prison)
 "utX" = (
 /obj/effect/turf_decal/tile/purple{
 	dir = 8
@@ -60964,7 +60977,7 @@ bNt
 jnG
 bjx
 bQe
-tMG
+uty
 dtU
 alU
 fTH

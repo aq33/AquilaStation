@@ -14207,6 +14207,12 @@
 /obj/machinery/light/floor,
 /turf/open/floor/engine/light,
 /area/science/xenobiology)
+"VU" = (
+/obj/machinery/computer/arcade/minesweeper,
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/east,
+/turf/open/floor/carpet/police,
+/area/security/prison)
 "VX" = (
 /turf/open/floor/carpet/ship/beige_carpet,
 /area/bridge/meeting_room/council)
@@ -53995,7 +54001,7 @@ az
 yu
 yu
 gl
-eD
+VU
 PW
 yu
 lm

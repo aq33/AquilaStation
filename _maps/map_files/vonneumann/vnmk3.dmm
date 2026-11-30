@@ -28798,6 +28798,19 @@
 	},
 /turf/open/floor/carpet/ship/purple_carpet,
 /area/science)
+"xgz" = (
+/obj/machinery/computer/arcade/minesweeper{
+	dir = 4
+	},
+/obj/machinery/camera/autoname{
+	dir = 5
+	},
+/obj/machinery/computer/lore_terminal{
+	pixel_y = 3;
+	pixel_x = -25
+	},
+/turf/open/floor/carpet/ship,
+/area/security/brig)
 "xgG" = (
 /obj/structure/cable/yellow,
 /turf/open/floor/carpet/ship,
@@ -51596,7 +51609,7 @@ rBn
 kdT
 fVD
 bgZ
-nvC
+xgz
 eZz
 dts
 fgI
