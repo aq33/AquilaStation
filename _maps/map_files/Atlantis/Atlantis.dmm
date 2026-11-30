@@ -4420,6 +4420,19 @@
 /obj/item/stack/cable_coil,
 /turf/open/space/basic,
 /area/space/nearstation)
+"dzr" = (
+/obj/machinery/atmospherics/pipe/simple/general/hidden{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/ship/half/police{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 5
+	},
+/obj/machinery/computer/arcade/minesweeper,
+/turf/open/floor/monotile/steel,
+/area/security/prison)
 "dzB" = (
 /obj/structure/chair/office/light{
 	dir = 8
@@ -6211,12 +6224,6 @@
 /obj/item/storage/box/zipties{
 	pixel_x = 2;
 	pixel_y = -2
-	},
-/turf/open/floor/plasteel/grid/techfloor,
-/area/security/brig)
-"fdJ" = (
-/obj/machinery/genpop_interface{
-	pixel_x = -26
 	},
 /turf/open/floor/plasteel/grid/techfloor,
 /area/security/brig)
@@ -10016,19 +10023,6 @@
 	},
 /turf/open/floor/plasteel/grid/steel,
 /area/engine/atmos)
-"irg" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
-	dir = 1
-	},
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/open/floor/plasteel/techmaint,
-/area/maintenance/nsv/deck2/starboard/fore)
 "irt" = (
 /obj/structure/rack,
 /obj/item/clothing/head/helmet/decktech,
@@ -19036,13 +19030,6 @@
 /obj/structure/cable,
 /turf/open/floor/carpet/ship/purple_carpet,
 /area/crew_quarters/heads/hor)
-"pJH" = (
-/obj/machinery/genpop_interface{
-	pixel_x = -26
-	},
-/obj/machinery/gulag_teleporter/intake,
-/turf/open/floor/plasteel/grid/techfloor,
-/area/security/brig)
 "pJN" = (
 /obj/structure/dresser,
 /obj/machinery/light/small,
@@ -23944,18 +23931,6 @@
 "tMm" = (
 /turf/open/space/basic,
 /area/space/nearstation)
-"tMG" = (
-/obj/machinery/atmospherics/pipe/simple/general/hidden{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/ship/half/police{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 5
-	},
-/turf/open/floor/monotile/steel,
-/area/security/prison)
 "tNt" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
@@ -26172,6 +26147,13 @@
 	},
 /turf/open/floor/durasteel/techfloor_grid,
 /area/science)
+"vEW" = (
+/obj/machinery/genpop_interface{
+	pixel_x = -26
+	},
+/obj/machinery/gulag_teleporter/intake,
+/turf/open/floor/plasteel/grid/techfloor,
+/area/security/brig)
 "vFz" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -59693,7 +59675,7 @@ sAZ
 wKt
 wKP
 eit
-pJH
+vEW
 kKL
 ffJ
 ruD
@@ -60971,7 +60953,7 @@ bNt
 jnG
 bjx
 bQe
-tMG
+dzr
 dtU
 alU
 fTH

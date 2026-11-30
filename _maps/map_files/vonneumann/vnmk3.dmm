@@ -4178,10 +4178,6 @@
 /obj/item/beacon,
 /turf/open/floor/durasteel/techfloor_grid,
 /area/science/robotics)
-"djt" = (
-/obj/machinery/gulag_teleporter/intake,
-/turf/open/floor/carpet/police,
-/area/security/brig)
 "djz" = (
 /obj/effect/decal/cleanable/cobweb/cobweb2,
 /obj/structure/tank_dispenser/oxygen,
@@ -17341,19 +17337,6 @@
 	},
 /turf/open/floor/engine,
 /area/engine/engineering/reactor_core)
-"nvC" = (
-/obj/machinery/modular_computer/console/preset/civilian{
-	dir = 4
-	},
-/obj/machinery/camera/autoname{
-	dir = 5
-	},
-/obj/machinery/computer/lore_terminal{
-	pixel_y = 3;
-	pixel_x = -25
-	},
-/turf/open/floor/carpet/ship,
-/area/security/brig)
 "nvD" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -23714,6 +23697,19 @@
 /obj/machinery/vending/snack/random,
 /turf/open/floor/carpet/ship,
 /area/hallway/upper/primary/starboard)
+"sRr" = (
+/obj/machinery/computer/arcade/minesweeper{
+	dir = 4
+	},
+/obj/machinery/camera/autoname{
+	dir = 5
+	},
+/obj/machinery/computer/lore_terminal{
+	pixel_y = 3;
+	pixel_x = -25
+	},
+/turf/open/floor/carpet/ship,
+/area/security/brig)
 "sRB" = (
 /obj/machinery/light{
 	dir = 4
@@ -27711,6 +27707,10 @@
 	},
 /turf/open/floor/engine,
 /area/ai_monitored/turret_protected/ai_upload)
+"wbv" = (
+/obj/machinery/gulag_teleporter/intake,
+/turf/open/floor/carpet/police,
+/area/security/brig)
 "wbA" = (
 /obj/effect/landmark/latejoin,
 /obj/structure/cable,
@@ -51600,7 +51600,7 @@ rBn
 kdT
 fVD
 bgZ
-nvC
+sRr
 eZz
 dts
 fgI
@@ -51806,7 +51806,7 @@ cmi
 lVv
 uGb
 dCz
-djt
+wbv
 hTn
 aSg
 iew

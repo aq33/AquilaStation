@@ -5352,6 +5352,11 @@
 	dir = 1
 	},
 /area/engine/engineering)
+"ox" = (
+/obj/structure/cable/yellow,
+/obj/machinery/computer/arcade/minesweeper,
+/turf/open/floor/plasteel,
+/area/security/brig)
 "oA" = (
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "research_shutters";
@@ -53539,7 +53544,7 @@ aJ
 aJ
 aJ
 qP
-rs
+ox
 Be
 IA
 Pl

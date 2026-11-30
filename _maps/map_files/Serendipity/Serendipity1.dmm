@@ -2044,12 +2044,6 @@
 "eB" = (
 /turf/closed/wall/r_wall/ship,
 /area/medical/apothecary)
-"eD" = (
-/obj/machinery/computer/arcade,
-/obj/structure/cable,
-/obj/machinery/power/apc/auto_name/east,
-/turf/open/floor/carpet/police,
-/area/security/prison)
 "eF" = (
 /obj/machinery/rnd/production/techfab/department/service,
 /turf/open/floor/plating,
@@ -4904,19 +4898,6 @@
 /obj/effect/landmark/start/paramedic,
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/medbay/lobby)
-"pg" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
-/obj/machinery/computer/ship/viewscreen{
-	pixel_x = 32;
-	pixel_y = -6
-	},
-/obj/machinery/gulag_teleporter/intake,
-/turf/open/floor/carpet/police,
-/area/security/brig)
 "ph" = (
 /obj/structure/hull_plate,
 /turf/open/floor/engine/airless/light,
@@ -8529,17 +8510,6 @@
 /obj/machinery/firealarm/directional/north,
 /turf/open/floor/wood,
 /area/chapel/office)
-"Bv" = (
-/obj/structure/cable,
-/obj/effect/turf_decal/tile/ship/blue/nfz{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/ship/blue/nfz,
-/obj/effect/turf_decal/tile/ship/blue/nfz{
-	dir = 8
-	},
-/turf/open/floor/plasteel/tiled/light,
-/area/medical/nsv/trauma)
 "By" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -10115,6 +10085,19 @@
 	},
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/chemistry)
+"Hj" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 1
+	},
+/obj/machinery/computer/ship/viewscreen{
+	pixel_x = 32;
+	pixel_y = -6
+	},
+/obj/machinery/gulag_teleporter/intake,
+/turf/open/floor/carpet/police,
+/area/security/brig)
 "Hl" = (
 /obj/machinery/atmospherics/pipe/simple/orange/hidden{
 	dir = 9
@@ -14264,18 +14247,6 @@
 	},
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/nsv/trauma)
-"Wb" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
-/obj/machinery/computer/ship/viewscreen{
-	pixel_x = 32;
-	pixel_y = -6
-	},
-/turf/open/floor/carpet/police,
-/area/security/brig)
 "Wc" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/ship/maintenance,
@@ -14862,6 +14833,12 @@
 /obj/machinery/munitions_forge/arc_forge,
 /turf/open/floor/engine,
 /area/nsv/weapons/starboard)
+"Yn" = (
+/obj/machinery/computer/arcade/minesweeper,
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/east,
+/turf/open/floor/carpet/police,
+/area/security/prison)
 "Yo" = (
 /obj/machinery/computer/iff_console,
 /obj/machinery/door/window/brigdoor/southright{
@@ -54008,11 +53985,11 @@ az
 yu
 yu
 gl
-eD
+Yn
 PW
 yu
 lm
-pg
+Hj
 Ks
 zk
 Zt

@@ -2831,15 +2831,6 @@
 /obj/machinery/atmospherics/pipe/layer_manifold,
 /turf/open/floor/plating,
 /area/maintenance/department/science)
-"fG" = (
-/obj/machinery/computer/arcade,
-/obj/machinery/computer/ship/viewscreen,
-/obj/machinery/status_display/evac/west,
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/open/floor/plasteel/techmaint,
-/area/security/prison)
 "fH" = (
 /obj/structure/cable,
 /turf/open/floor/plating,
@@ -7671,13 +7662,6 @@
 "sh" = (
 /turf/open/floor/plating,
 /area/maintenance/nsv/deck2/port/fore)
-"si" = (
-/obj/effect/turf_decal/tile/ship/half/police{
-	dir = 1
-	},
-/obj/machinery/gulag_teleporter/intake,
-/turf/open/floor/monotile/steel,
-/area/security/brig)
 "sj" = (
 /obj/machinery/door/airlock/ship/maintenance,
 /obj/machinery/door/firedoor/border_only,
@@ -8168,15 +8152,6 @@
 	},
 /turf/open/floor/carpet/ship/beige_carpet,
 /area/quartermaster/qm)
-"tC" = (
-/obj/effect/turf_decal/tile/ship/half/green{
-	dir = 1
-	},
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
-/turf/open/floor/monotile/steel,
-/area/hallway/nsv/deck2/primary)
 "tE" = (
 /obj/structure/lattice/catwalk,
 /obj/structure/cable,
@@ -13034,6 +13009,15 @@
 	},
 /turf/open/floor/monotile/steel/airless,
 /area/nsv/hanger/mining)
+"IL" = (
+/obj/machinery/computer/arcade/minesweeper,
+/obj/machinery/computer/ship/viewscreen,
+/obj/machinery/status_display/evac/west,
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/plasteel/techmaint,
+/area/security/prison)
 "IM" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -18359,6 +18343,13 @@
 /obj/machinery/rnd/production/techfab/department/munitions,
 /turf/open/floor/carpet/red,
 /area/nsv/weapons)
+"YK" = (
+/obj/effect/turf_decal/tile/ship/half/police{
+	dir = 1
+	},
+/obj/machinery/gulag_teleporter/intake,
+/turf/open/floor/monotile/steel,
+/area/security/brig)
 "YL" = (
 /obj/effect/turf_decal/tile/ship/half/yellow/orlen,
 /obj/machinery/light,
@@ -53139,7 +53130,7 @@ kH
 ga
 LU
 wl
-fG
+IL
 vO
 au
 QQ
@@ -54430,7 +54421,7 @@ Ug
 KW
 WN
 PT
-si
+YK
 ec
 WN
 gg
