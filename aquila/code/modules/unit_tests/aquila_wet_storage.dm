@@ -141,6 +141,7 @@
 	last_water.load(probe_bag, force = TRUE)
 	for(var/i in 1 to 30)
 		last_water.aq_water = 15
+		last_water.obj_integrity = last_water.max_integrity // kilka lekkich wybuchów rozbiłoby stojak razem z workiem
 		last_water.ex_act(EXPLODE_LIGHT)
 		if(probe.blast_checked || QDELETED(last_water))
 			break
