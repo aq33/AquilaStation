@@ -17,6 +17,7 @@
 	var/test_path = "data/unit_test_aquila_vault.json"
 	fdel(test_path)
 	GLOB.aquila_vault_json_path = test_path
+	GLOB.aquila_vault_test_force_json = TRUE
 
 	var/test_ckey = "vault_unit_tester"
 	GLOB.aquila_vault_round_withdrawn -= test_ckey
@@ -115,20 +116,42 @@
 
 	// Uszkodzony plik JSON: operacja odrzucona, pieniądze zostają, plik nie jest nadpisany pustym sejfem
 	if(aquila_vault_backend() == "json")
+		// Przerwany zapis pliku głównego: wpłata wraca na konto, a plik i saldo sejfu zostają w ostatnim zatwierdzonym stanie
+		var/file_before = rustg_file_read(test_path)
+		var/list/state_before = aquila_vault_load_state(test_ckey)
+		var/credits_before = state_before["credits"]
+		var/bal_before_break = acc.account_balance
+		GLOB.aquila_vault_test_break_write = TRUE
+		var/list/broken_dep = aquila_vault_deposit_credits(test_ckey, acc, 100)
+		GLOB.aquila_vault_test_break_write = FALSE
+		TEST_ASSERT(!broken_dep["ok"], "Deposit must fail when the main vault file write breaks")
+		TEST_ASSERT_EQUAL(acc.account_balance, bal_before_break, "Failed deposit must refund the credits")
+		TEST_ASSERT_EQUAL(rustg_file_read(test_path), file_before, "Broken write must roll the vault file back to the last committed state")
+		var/list/state_after = aquila_vault_load_state(test_ckey)
+		TEST_ASSERT_EQUAL(state_after["credits"], credits_before, "Vault balance must not change after a broken write")
+		TEST_ASSERT(!fexists("[test_path].bak"), "Backup must be removed after a successful rollback")
+
 		rustg_file_write("{uszkodzony", test_path)
 		var/bal_before = acc.account_balance
 		var/list/corrupt_dep = aquila_vault_deposit_credits(test_ckey, acc, 100)
 		TEST_ASSERT(!corrupt_dep["ok"], "Deposit must be rejected when the vault file cannot be read")
 		TEST_ASSERT_EQUAL(acc.account_balance, bal_before, "Rejected deposit must not take money")
 		TEST_ASSERT_EQUAL(rustg_file_read(test_path), "{uszkodzony", "Unreadable vault file must not be overwritten")
-		fdel("[test_path].tmp")
+		fdel("[test_path].bak")
 
 	// Sprzątanie
 	GLOB.aquila_vault_round_withdrawn -= test_ckey
 	GLOB.aquila_vault_locks -= test_ckey
 	GLOB.aquila_vault_json_path = old_path
+	GLOB.aquila_vault_test_force_json = FALSE
 	fdel(test_path)
 	qdel(acc)
+
+/datum/unit_test/aquila_persistent_vault/Destroy()
+	GLOB.aquila_vault_test_force_json = FALSE
+	GLOB.aquila_vault_test_break_write = FALSE
+	GLOB.aquila_vault_json_path = AQUILA_VAULT_DEFAULT_JSON
+	return ..()
 
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

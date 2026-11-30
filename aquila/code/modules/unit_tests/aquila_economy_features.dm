@@ -123,6 +123,23 @@
 	TEST_ASSERT_EQUAL(GLOB.aquila_lottery_pool, 0, "Pool must be empty after the draw")
 	TEST_ASSERT_EQUAL(aquila_lottery_total_tickets(), 0, "Tickets must reset after draw")
 
+	// Konto budżetu działu nie kupi losu i nie traci pieniędzy
+	var/sci_before_lottery = sci.account_balance
+	TEST_ASSERT_EQUAL(aquila_buy_lottery_tickets(sci, 1), 0, "Department budget account must not buy lottery tickets")
+	TEST_ASSERT_EQUAL(sci.account_balance, sci_before_lottery, "Rejected department purchase must not charge the budget")
+	TEST_ASSERT_EQUAL(GLOB.aquila_lottery_pool, 0, "Rejected department purchase must not feed the pool")
+
+	// Konto zwycięzcy zniknęło przed losowaniem: pula przechodzi na następne losowanie
+	var/datum/bank_account/gone = new("Feature Tester Gone", sec_job)
+	gone.adjust_money(AQUILA_LOTTERY_TICKET_COST)
+	TEST_ASSERT_EQUAL(aquila_buy_lottery_tickets(gone, 1), 1, "Temporary account must buy a ticket")
+	qdel(gone)
+	var/list/lost_draw = aquila_process_lottery(TRUE)
+	TEST_ASSERT(isnull(lost_draw), "Draw with a missing winner account must not pay anyone")
+	TEST_ASSERT_EQUAL(GLOB.aquila_lottery_pool, AQUILA_LOTTERY_TICKET_COST, "Pool must carry over when the winner account is gone")
+	TEST_ASSERT_EQUAL(aquila_lottery_total_tickets(), 0, "Tickets of the missing account must be cleared")
+	GLOB.aquila_lottery_pool = 0
+
 	// 7. Zdrapki
 	var/obj/item/scratchcard/sc = allocate(/obj/item/scratchcard)
 	TEST_ASSERT(!sc.scratched, "Fresh scratchcard must not be scratched")

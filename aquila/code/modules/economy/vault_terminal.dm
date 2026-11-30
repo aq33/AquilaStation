@@ -41,14 +41,21 @@
 		if(!aquila_vault_is_item_allowed(W))
 			to_chat(user, "<span class='warning'>System bezpieczeństwa CentCom odrzucił [W]: Sejf przyjmuje tylko pamiątki, nakrycia głowy, pluszaki, instrumenty, ozdobne okulary i puste akcesoria.</span>")
 			return TRUE
-		// Przedmiot czeka na wynik zapisu wewnątrz terminala, żeby nikt inny nie zdeponował go w tym czasie
-		if(!user.transferItemToLoc(W, src))
+		// Przedmiot czeka na wynik zapisu poza światem (nullspace), żeby nikt go nie podniósł ani nie wypadł
+		// z rozebranego terminala i nie został zdeponowany drugi raz
+		var/ckey = user.ckey
+		var/turf/fallback = get_turf(src)
+		if(!user.temporarilyRemoveItemFromInventory(W))
 			return TRUE
-		var/list/res = aquila_vault_deposit_item(user.ckey, W)
+		W.moveToNullspace()
+		var/list/res = aquila_vault_deposit_item(ckey, W)
 		if(!res["ok"])
 			if(!QDELETED(W))
-				W.forceMove(drop_location())
-				user.put_in_hands(W)
+				if(QDELETED(user))
+					W.forceMove(fallback)
+				else
+					W.forceMove(user.drop_location())
+					user.put_in_hands(W)
 			to_chat(user, "<span class='warning'>[res["error"]]</span>")
 			return TRUE
 		to_chat(user, "<span class='notice'>[res["msg"]]</span>")

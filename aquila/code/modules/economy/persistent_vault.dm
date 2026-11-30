@@ -11,6 +11,12 @@ GLOBAL_LIST_EMPTY(aquila_vault_round_withdrawn)
 GLOBAL_LIST_EMPTY(aquila_vault_locks)
 /// Czy schemat tabel sejfu został utworzony w tej sesji
 GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
+#ifdef UNIT_TESTS
+/// Test: następny zapis pliku głównego JSON "urywa się" (zostaje uszkodzony plik i błąd)
+GLOBAL_VAR_INIT(aquila_vault_test_break_write, FALSE)
+/// Test: magazyn JSON niezależnie od bazy (test sprawdza logikę sejfu, nie połączenie z SQL)
+GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
+#endif
 
 /// Ścisła biała lista typów bezpiecznych pamiątek i akcesoriów dozwolonych w Sejfie CentCom
 /proc/aquila_vault_item_whitelist()
@@ -119,6 +125,10 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 /// Magazyn sejfu: "sql", gdy baza jest włączona w configu, "json" bez bazy, null gdy baza jest włączona, ale niedostępna.
 /// Jeden magazyn naraz: przy chwilowej awarii bazy operacje są odrzucane zamiast trafiać do JSON, którego baza potem nie widzi.
 /proc/aquila_vault_backend()
+#ifdef UNIT_TESTS
+	if(GLOB.aquila_vault_test_force_json)
+		return "json"
+#endif
 	if(CONFIG_GET(flag/sql_enabled))
 		return aquila_vault_ensure_tables() ? "sql" : null
 	return "json"
@@ -144,27 +154,41 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 		decoded["items"] = list()
 	return decoded
 
-/// Zapis magazynu JSON. Najpierw pełna kopia w pliku .tmp (sprawdzona odczytem), potem plik główny.
-/// Gdy zapis głównego pliku się urwie, odczyt zwróci błąd zamiast pustego sejfu, a pełna kopia zostaje w .tmp.
+/// Zapis magazynu JSON. Ostatni zatwierdzony stan idzie najpierw do kopii .bak (sprawdzonej odczytem),
+/// potem nowy stan do pliku głównego (sprawdzany wynikiem zapisu i odczytem). Przy błędzie plik główny wraca
+/// do starego stanu, więc zgadza się ze zwrotem środków albo przedmiotu u wywołującego. Gdy nawet to się nie uda,
+/// odczyt zwraca błąd (sejf blokuje operacje), a ostatni zatwierdzony stan zostaje w .bak do ręcznego przywrócenia.
+/// Rust-g 3.1.3 nie ma atomowej zmiany nazwy pliku, stąd kopia zamiast podmiany.
 /proc/aquila_vault_write_json_store(list/store)
 	var/path = GLOB.aquila_vault_json_path || AQUILA_VAULT_DEFAULT_JSON
-	var/tmp_path = "[path].tmp"
+	var/bak_path = "[path].bak"
 	var/text = json_encode(store)
-	rustg_file_write(text, tmp_path)
-	if(rustg_file_read(tmp_path) != text)
-		return FALSE
-	rustg_file_write(text, path)
-	if(rustg_file_read(path) != text)
-		return FALSE
-	fdel(tmp_path)
-	return TRUE
+	var/old_text = fexists(path) ? rustg_file_read(path) : null
+	if(old_text)
+		if(rustg_file_write(old_text, bak_path) || rustg_file_read(bak_path) != old_text)
+			return FALSE
+	var/write_error = rustg_file_write(text, path)
+#ifdef UNIT_TESTS
+	if(GLOB.aquila_vault_test_break_write)
+		rustg_file_write("{", path)
+		write_error = TRUE
+#endif
+	if(!write_error && rustg_file_read(path) == text)
+		fdel(bak_path)
+		return TRUE
+	if(old_text)
+		if(!rustg_file_write(old_text, path) && rustg_file_read(path) == old_text)
+			fdel(bak_path)
+	else
+		fdel(path)
+	return FALSE
 
 /// Pobiera aktualny stan sejfu dla ckey (kredyty i lista zapisanych przedmiotów).
 /// Przy błędzie odczytu zwraca listę z kluczem "error": wtedy żadna operacja nie może ruszyć salda ani slotów.
-/proc/aquila_vault_load_state(ckey)
+/// backend: magazyn wybrany raz na całą operację (odczyt i zapis muszą iść do tego samego).
+/proc/aquila_vault_load_state(ckey, backend = aquila_vault_backend())
 	if(!ckey)
 		return list("credits" = 0, "items" = list())
-	var/backend = aquila_vault_backend()
 	if(!backend)
 		return list("error" = "Baza danych Sejfu CentCom jest niedostępna. Spróbuj później.")
 	if(backend == "sql")
@@ -218,7 +242,8 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 		return list("ok" = FALSE, "error" = "Trwa przetwarzanie innej operacji na Sejfie. Spróbuj za chwilę.")
 	GLOB.aquila_vault_locks[ckey] = TRUE
 
-	var/list/state = aquila_vault_load_state(ckey)
+	var/backend = aquila_vault_backend()
+	var/list/state = aquila_vault_load_state(ckey, backend)
 	if(state["error"])
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = state["error"])
@@ -234,7 +259,7 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 
 	var/new_credits = current + amount
 	var/saved = FALSE
-	if(aquila_vault_backend() == "sql")
+	if(backend == "sql")
 		var/datum/DBQuery/q_set = SSdbcore.NewQuery({"
 			INSERT INTO [format_table_name("aquila_vault_accounts")] (ckey, credits)
 			VALUES (:ckey, :credits)
@@ -271,7 +296,8 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = "Przekroczono rundowy limit wypłat z Sejfu CentCom (pozostało w tej rundzie: [rem_limit] kr.).")
 
-	var/list/state = aquila_vault_load_state(ckey)
+	var/backend = aquila_vault_backend()
+	var/list/state = aquila_vault_load_state(ckey, backend)
 	if(state["error"])
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = state["error"])
@@ -282,7 +308,7 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 
 	var/new_credits = current - amount
 	var/saved = FALSE
-	if(aquila_vault_backend() == "sql")
+	if(backend == "sql")
 		var/datum/DBQuery/q_set = SSdbcore.NewQuery({"
 			UPDATE [format_table_name("aquila_vault_accounts")]
 			SET credits = :credits
@@ -326,7 +352,8 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 		return list("ok" = FALSE, "error" = "Trwa przetwarzanie innej operacji na Sejfie.")
 	GLOB.aquila_vault_locks[ckey] = TRUE
 
-	var/list/state = aquila_vault_load_state(ckey)
+	var/backend = aquila_vault_backend()
+	var/list/state = aquila_vault_load_state(ckey, backend)
 	if(state["error"])
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = state["error"])
@@ -341,7 +368,7 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 	var/i_desc = copytext_char(item.desc || "", 1, 500)
 
 	var/saved = FALSE
-	if(aquila_vault_backend() == "sql")
+	if(backend == "sql")
 		var/datum/DBQuery/q_ins = SSdbcore.NewQuery({"
 			INSERT INTO [format_table_name("aquila_vault_items")] (ckey, item_type, item_name, item_desc, metadata)
 			VALUES (:ckey, :item_type, :item_name, :item_desc, :metadata)
@@ -387,7 +414,8 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 		return list("ok" = FALSE, "error" = "Trwa przetwarzanie innej operacji na Sejfie.")
 	GLOB.aquila_vault_locks[ckey] = TRUE
 
-	var/list/state = aquila_vault_load_state(ckey)
+	var/backend = aquila_vault_backend()
+	var/list/state = aquila_vault_load_state(ckey, backend)
 	if(state["error"])
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = state["error"])
@@ -413,7 +441,7 @@ GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 		return list("ok" = FALSE, "error" = "Przedmiot z archiwum nie spełnia bieżącej białej listy bezpieczeństwa. Zostaje w Sejfie.")
 
 	var/removed = FALSE
-	if(aquila_vault_backend() == "sql")
+	if(backend == "sql")
 		var/datum/DBQuery/q_del = SSdbcore.NewQuery(
 			"DELETE FROM [format_table_name("aquila_vault_items")] WHERE id = :id AND ckey = :ckey",
 			list("id" = text2num(slot_id), "ckey" = ckey),

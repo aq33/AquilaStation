@@ -48,6 +48,9 @@
 
 	// Sonda w środku gwiazdy (nie w kaflu loc) zalicza skan, poza sprite'em nie
 	sun.research_points = 0 // bez punktów dla naukowców w innych testach
+	// Inne anomalie na mapie kosmosu (losowe albo z wcześniejszych testów) nie mogą przejąć sondy przed gwiazdą
+	GLOB.overmap_anomalies -= sun
+	GLOB.overmap_anomalies.Insert(1, sun)
 	var/obj/item/projectile/bullet/torpedo/probe/probe = allocate(/obj/item/projectile/bullet/torpedo/probe, locate(116, 112, overmap_z))
 	probe.forceMove(locate(115, 112, overmap_z))
 	if(sun.scanned)
