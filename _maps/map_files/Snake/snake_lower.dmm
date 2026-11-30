@@ -141,6 +141,7 @@
 /obj/item/toy/figure/scientist{
 	pixel_x = 14
 	},
+/obj/machinery/light,
 /turf/open/floor/plasteel/techmaint,
 /area/science/lab)
 "as" = (
@@ -682,6 +683,64 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/engine/atmos)
+"by" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/machinery/firealarm/directional/south,
+/obj/machinery/nanite_programmer,
+/obj/machinery/light,
+/turf/open/floor/plasteel/tech/grid,
+/area/science/lab)
+"bz" = (
+/obj/item/storage/toolbox/mechanical{
+	pixel_y = -2;
+	pixel_x = 3
+	},
+/obj/item/storage/toolbox/mechanical{
+	pixel_y = 2;
+	pixel_x = -1
+	},
+/obj/item/stack/cable_coil,
+/obj/item/stack/cable_coil,
+/obj/structure/table{
+	dir = 8
+	},
+/obj/machinery/newscaster/directional/west,
+/obj/machinery/cell_charger{
+	dir = 8
+	},
+/obj/item/stock_parts/cell/high{
+	charge = 100;
+	maxcharge = 15000
+	},
+/obj/item/stock_parts/cell/high{
+	charge = 100;
+	maxcharge = 15000
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/plasteel/tech/grid,
+/area/science/lab)
+"bA" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/structure/chair{
+	dir = 4;
+	pixel_x = -5
+	},
+/obj/structure/chair/noose,
+/obj/effect/decal/cleanable/urine,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/plasteel/tech/grid,
+/area/space)
 "bC" = (
 /obj/structure/trash_pile,
 /turf/open/floor/plating,
@@ -2544,18 +2603,6 @@
 	},
 /turf/open/space/basic,
 /area/space/nearstation)
-"hF" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/obj/structure/chair{
-	dir = 4;
-	pixel_x = -5
-	},
-/obj/structure/chair/noose,
-/obj/effect/decal/cleanable/urine,
-/turf/open/floor/plasteel/tech/grid,
-/area/space)
 "hL" = (
 /obj/structure/table/wood,
 /obj/item/taperecorder,
@@ -8683,37 +8730,6 @@
 /obj/machinery/shipbreaker,
 /turf/open/floor/plasteel/dark/corner,
 /area/engine/engineering)
-"DA" = (
-/obj/item/storage/toolbox/mechanical{
-	pixel_y = -2;
-	pixel_x = 3
-	},
-/obj/item/storage/toolbox/mechanical{
-	pixel_y = 2;
-	pixel_x = -1
-	},
-/obj/item/stack/cable_coil,
-/obj/item/stack/cable_coil,
-/obj/structure/table{
-	dir = 8
-	},
-/obj/machinery/newscaster/directional/west,
-/obj/machinery/cell_charger{
-	dir = 8
-	},
-/obj/item/stock_parts/cell/high{
-	charge = 100;
-	maxcharge = 15000
-	},
-/obj/item/stock_parts/cell/high{
-	charge = 100;
-	maxcharge = 15000
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/turf/open/floor/plasteel/tech/grid,
-/area/science/lab)
 "DB" = (
 /obj/structure/cable,
 /obj/machinery/door/firedoor/border_only/directional/north,
@@ -13635,14 +13651,6 @@
 /obj/machinery/door/firedoor/border_only/directional/east,
 /turf/open/floor/plasteel/dark,
 /area/engine/engineering)
-"UT" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/machinery/firealarm/directional/south,
-/obj/machinery/nanite_programmer,
-/turf/open/floor/plasteel/tech/grid,
-/area/science/lab)
 "UV" = (
 /obj/structure/disposalpipe/segment{
 	dir = 1
@@ -44178,12 +44186,12 @@ hd
 nG
 de
 SM
-DA
+bz
 OW
 Ha
 YP
 za
-hF
+bA
 VT
 de
 aJ
@@ -46493,7 +46501,7 @@ zq
 Tz
 OY
 rZ
-UT
+by
 oj
 lc
 SS
