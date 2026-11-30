@@ -1547,11 +1547,11 @@
 // #include "code\modules\test_chamber\kits\pr_420_traitor_cele.dm"
 #include "code\modules\test_chamber\kits\test_subjects.dm"
 // Komora testowa - zestawy PR-ów niżej (usuwać razem z plikiem zestawu po przetestowaniu)
-#include "code\modules\test_chamber\kits\pr_wybrane_skaner.dm"
+#include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_724_drobiazgi_2711.dm"
 #include "code\modules\test_chamber\kits\pr_716_mapy_padalec.dm"
 #include "code\modules\test_chamber\kits\pr_720_eventy_mapy.dm"
-#include "code\modules\test_chamber\kits\pr_wybrane_pozaziemscy.dm"
+#include "code\modules\test_chamber\kits\pr_736_wybrane_pozaziemscy.dm"
 #include "code\modules\test_chamber\kits\pr_695_dowodztwo.dm"
 #include "code\modules\test_chamber\kits\pr_717_reagenty.dm"
 #include "code\modules\test_chamber\kits\pr_700_mikser_dzwieku.dm"
@@ -3396,7 +3396,7 @@
 #include "code\modules\unit_tests\aquila_psych_trauma.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_wybrane_trauma.dm"
+#include "code\modules\test_chamber\kits\pr_736_wybrane_trauma.dm"
 // TRAUMA PSYCHICZNA: koniec
 
 // SAPERZY SYNDYKATU (antagonista midround, utrzymanie strefy)
@@ -3406,7 +3406,7 @@
 #include "code\modules\unit_tests\aquila_sappers.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_wybrane_saperzy.dm"
+#include "code\modules\test_chamber\kits\pr_736_wybrane_saperzy.dm"
 // SAPERZY: koniec
 
 // KSENOMORF NA SMYCZY (pomysł cmss13-devs/cmss13#11199): inkubator zarodków w nauce, słuchawki sterujące
@@ -3415,7 +3415,7 @@
 #include "code\modules\unit_tests\aquila_leashed_xeno.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_wybrane_ksenomorf.dm"
+#include "code\modules\test_chamber\kits\pr_736_wybrane_ksenomorf.dm"
 // KSENOMORF NA SMYCZY: koniec
 
 // Wybrane pomysły, etap A: słuch, magazynki sklejone taśmą, trwałe medale
@@ -3428,7 +3428,7 @@
 #include "code\modules\unit_tests\aquila_medals_persistence.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_wybrane_etap_a.dm"
+#include "code\modules\test_chamber\kits\pr_736_wybrane_etap_a.dm"
 // Wybrane pomysły, etap A: koniec
 
 // SŁABOŚCI POSTACI I ARCHIWUM DOKUMENTÓW (etap B wybranych pomysłów)
@@ -3437,7 +3437,7 @@
 #include "code\modules\unit_tests\aquila_filing_archive.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_wybrane_postac_archiwum.dm"
+#include "code\modules\test_chamber\kits\pr_736_wybrane_postac_archiwum.dm"
 // SŁABOŚCI I ARCHIWUM: koniec
 
 // PRZYLOT Z MAPY (plan wybranych, etap C 10: najemnicy, ninja, szablon Skipjacka; API dla saperów i Pozaziemskich)
@@ -3447,7 +3447,7 @@
 #include "code\modules\unit_tests\aquila_antag_arrival.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_wybrane_przylot.dm"
+#include "code\modules\test_chamber\kits\pr_736_wybrane_przylot.dm"
 // PRZYLOT Z MAPY: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,

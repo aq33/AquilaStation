@@ -1,8 +1,8 @@
-// aq33/AquilaStation#WYBRANE - ksenomorf na smyczy (pomysł cmss13-devs/cmss13#11199): inkubator zarodków, słuchawki sterujące
+// aq33/AquilaStation#736 - ksenomorf na smyczy (pomysł cmss13-devs/cmss13#11199): inkubator zarodków, słuchawki sterujące
 
-/datum/test_chamber_kit/pr_wybrane_ksenomorf
+/datum/test_chamber_kit/pr_736_wybrane_ksenomorf
 	name = "Ksenomorf na smyczy: inkubator i słuchawki sterujące"
-	pr = "aq33/AquilaStation#WYBRANE"
+	pr = "aq33/AquilaStation#736"
 	description = "Inkubator zarodków, dwa zarodki obcego, granat EMP i manekin. \
 	1) Włóż zarodek do inkubatora (klik zarodkiem); badanie maszyny pokazuje procent inkubacji. Po 3 minutach (z lepszym pojemnikiem na materię krócej, najmniej 1,5 min) wychodzi posłuszny ksenomorf i słuchawki sterujące. \
 	2) Załóż słuchawki na uszy: od teraz tylko ty wydajesz rozkazy. Powiedz „za mną”, „zostań”, „wróć” (idzie do inkubatora) albo „atakuj” i wskaż cel (Shift+środkowy przycisk albo wskazanie). Alt+klik na ksenomorfie otwiera menu rozkazów. Sam z siebie nikogo nie atakuje, oddaje tylko, gdy ktoś go bije. \

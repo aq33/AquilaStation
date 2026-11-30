@@ -1,8 +1,8 @@
-// aq33/AquilaStation#WYBRANE - trauma psychiczna (licznik, urazy z puli, rozmowa terapeutyczna)
+// aq33/AquilaStation#736 - trauma psychiczna (licznik, urazy z puli, rozmowa terapeutyczna)
 
-/datum/test_chamber_kit/pr_wybrane_trauma
+/datum/test_chamber_kit/pr_736_wybrane_trauma
 	name = "Wybrane: trauma psychiczna"
-	pr = "aq33/AquilaStation#WYBRANE"
+	pr = "aq33/AquilaStation#736"
 	description = "Zestaw ustawia ci rolę Lekarza (rozmowę prowadzi tylko dział medyczny i psychiatra). Pierwszy człowiek ma licznik traumy 90, drugi 0 i uraz z puli (jąkanie). \
 	1) Analizator zdrowia na pierwszym: „Wykryto poważny stres pourazowy”. Na drugim brak tej linii, jest uraz „jąkanie”. \
 	2) Teczka terapeuty, klik na pierwszego poza trybem walki (w starych intencjach: pomoc): 8 s rozmowy, licznik spada o 35 (VV aq_psych_trauma 55, skaner: wyraźny). Druga rozmowa od razu: odmowa, przerwa 3 minuty. \
@@ -19,7 +19,7 @@
 		/mob/living/carbon/human = 2,
 	)
 
-/datum/test_chamber_kit/pr_wybrane_trauma/setup(list/spawned, list/turfs, turf/center, mob/user)
+/datum/test_chamber_kit/pr_736_wybrane_trauma/setup(list/spawned, list/turfs, turf/center, mob/user)
 	. = ..()
 	if(user?.mind && !user.aq_can_do_therapy())
 		user.mind.assigned_role = JOB_NAME_MEDICALDOCTOR

@@ -1,8 +1,8 @@
-// aq33/AquilaStation#WYBRANE - saperzy Syndykatu (antagonista midround, utrzymanie strefy)
+// aq33/AquilaStation#736 - saperzy Syndykatu (antagonista midround, utrzymanie strefy)
 
-/datum/test_chamber_kit/pr_wybrane_saperzy
+/datum/test_chamber_kit/pr_736_wybrane_saperzy
 	name = "Wybrane: saperzy Syndykatu"
-	pr = "aq33/AquilaStation#WYBRANE"
+	pr = "aq33/AquilaStation#736"
 	description = "Robi z ciebie dowódcę saperów (trzeba być człowiekiem w komorze), bez przylotu. Strefę utrzymuje się tu 2 minuty zamiast 15, a wyznaczyć ją można też w komorze. \
 	1) W HUD-zie (prawy górny róg) jest alert Strefa saperów z napisem --. \
 	2) Użyj znacznika strefy w ręku i potwierdź: znacznik znika, alert pokazuje procent, po najechaniu opisuje strefę i pozostały czas. \
@@ -18,7 +18,7 @@
 		/obj/item/sbeacondrop/semiautoturret = 1,
 	)
 
-/datum/test_chamber_kit/pr_wybrane_saperzy/setup(list/spawned, list/turfs, turf/center, mob/user)
+/datum/test_chamber_kit/pr_736_wybrane_saperzy/setup(list/spawned, list/turfs, turf/center, mob/user)
 	var/mob/living/carbon/human/H = user
 	if(!istype(H) || !H.mind)
 		to_chat(user, "<span class='warning'>Musisz być człowiekiem w komorze, żeby zostać saperem. Przedmioty i tak leżą na arenie.</span>")

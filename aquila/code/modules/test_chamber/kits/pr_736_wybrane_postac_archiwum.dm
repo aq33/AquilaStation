@@ -1,9 +1,9 @@
-// aq33/AquilaStation#WYBRANE - słabości i sekrety postaci (pomysł goonstation/goonstation#6791)
+// aq33/AquilaStation#736 - słabości i sekrety postaci (pomysł goonstation/goonstation#6791)
 // i archiwum dokumentów w szafkach na akta (pomysł Aurorastation/Aurora.3#23456)
 
-/datum/test_chamber_kit/pr_wybrane_postac_archiwum
+/datum/test_chamber_kit/pr_736_wybrane_postac_archiwum
 	name = "Wybrane pomysły: słabości postaci i archiwum dokumentów"
-	pr = "aq33/AquilaStation#WYBRANE"
+	pr = "aq33/AquilaStation#736"
 	description = "Słabości: 1) Kreator postaci → „Słabości i sekrety” → Edytuj: wpisz tekst, połącz się ponownie, tekst ma zostać przy tej postaci (inna postać go nie ma, losowy wygląd go nie kasuje). \
 	2) Z dwoma graczami: drugi wchodzi do gry, pierwszy dostaje traitora (panel antagów) z celem zabójstwa na drugiego (Add objective → assassinate → wybierz cel). \
 	3) Traitor otwiera Notatki (IC → Notes): przy wspomnieniach ma „Słabości i sekrety celu (imię)” z tekstem. Drugi gracz i duch-nie-admin tego nie widzą; examine celu, manifest i kartoteki też nie pokazują tekstu. \
