@@ -584,6 +584,7 @@
 #include "code\modules\atmospherics\gasmixtures\generic_fire.dm"
 #include "code\modules\atmospherics\gas_prices.dm"
 #include "code\modules\atmospherics\machinery\airalarm_gas_tlv.dm"
+#include "code\modules\atmospherics\machinery\components\unary_devices\thermomachine.dm"
 #include "code\modules\atmospherics\gases\hydrogen.dm"
 #include "code\modules\atmospherics\gases\frezon.dm"
 #include "code\modules\atmospherics\gases\methane.dm"
@@ -1538,6 +1539,7 @@
 #include "code\modules\test_chamber\kits\test_subjects.dm"
 // Komora testowa - zestawy PR-ów niżej (usuwać razem z plikiem zestawu po przetestowaniu)
 #include "code\modules\test_chamber\kits\pr_724_drobiazgi_2711.dm"
+#include "code\modules\test_chamber\kits\pr_716_mapy_padalec.dm"
 #include "code\modules\test_chamber\kits\pr_720_eventy_mapy.dm"
 #include "code\modules\test_chamber\kits\pr_695_dowodztwo.dm"
 #include "code\modules\test_chamber\kits\pr_717_reagenty.dm"
@@ -2921,6 +2923,7 @@
 #include "code\modules\unit_tests\aquila_ghost_polls.dm"
 #include "code\modules\unit_tests\aquila_gq_lights.dm"
 #include "code\modules\unit_tests\aquila_gun_fire_without_params.dm"
+#include "code\modules\unit_tests\aquila_hitscan_reflect_tracer.dm"
 #include "code\modules\unit_tests\aquila_aphasia_qdel.dm"
 #include "code\modules\unit_tests\aquila_job_wiki_link.dm"
 #include "code\modules\unit_tests\aquila_relay_loop_stop.dm"
