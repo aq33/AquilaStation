@@ -7,7 +7,8 @@
 //   only takes a free safe ship turf outside closed areas (and not next to the crew); after 3 minutes the core is
 //   placed for the eye in the maintenance tunnels;
 // - only the priest gets the corruption component: nobody else is converted (decision 2A), so no infected crew points
-//   and no mechanical limb replacement; no darkvision tweak (our sight has no lighting cutoff colours);
+//   and no mechanical limb replacement; no darkvision tweak (our sight has no lighting cutoff colours); the link
+//   survives the priest's death (a revived priest is still of the swarm) and ends only with the core;
 // - welcome and objective in chat instead of the AntagInfoWirePriest window; the antagonist has its own ban key and
 //   role preference, and its living hours requirement;
 // - the structure menu lists only what the current level allows; texts are Polish.
@@ -239,6 +240,10 @@
 	var/datum/fleshmind_controller/our_controller
 	/// Przyznane akcje
 	var/list/granted_actions = list()
+	/// Światło kapłana sprzed poświaty roju, przywracane po zerwaniu łącza
+	var/old_light_range
+	var/old_light_power
+	var/old_light_color
 	/// Cechy kapłana
 	var/static/list/traits_to_give = list(
 		TRAIT_NOBREATH,
@@ -269,20 +274,22 @@
 	for(var/trait in traits_to_give)
 		ADD_TRAIT(infected_human, trait, "fleshmind")
 	infected_human.add_filter("corruption_glow", 2, list("type" = "outline", "color" = FLESHMIND_LIGHT_BLUE, "size" = 2))
+	old_light_range = infected_human.light_range
+	old_light_power = infected_human.light_power
+	old_light_color = infected_human.light_color
 	infected_human.set_light(3, 1, FLESHMIND_LIGHT_BLUE)
 	to_chat(infected_human, "<span class='hypnophrase'>Twój umysł jest spokojny. Twój umysł jest jednym z ciałem.</span>")
 
 /datum/component/human_corruption/RegisterWithParent()
 	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
 	RegisterSignal(parent, COMSIG_ATOM_EMP_ACT, PROC_REF(on_emp))
-	RegisterSignal(parent, COMSIG_LIVING_DEATH, PROC_REF(host_death))
 	if(our_controller)
 		RegisterSignal(our_controller, COMSIG_PARENT_QDELETING, PROC_REF(controller_deleted))
 		if(our_controller.core)
 			RegisterSignal(our_controller.core, COMSIG_PARENT_QDELETING, PROC_REF(core_death))
 
 /datum/component/human_corruption/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_PARENT_EXAMINE, COMSIG_ATOM_EMP_ACT, COMSIG_LIVING_DEATH))
+	UnregisterSignal(parent, list(COMSIG_PARENT_EXAMINE, COMSIG_ATOM_EMP_ACT))
 	if(our_controller)
 		UnregisterSignal(our_controller, COMSIG_PARENT_QDELETING)
 		if(our_controller.core)
@@ -295,7 +302,7 @@
 	for(var/trait in traits_to_give)
 		REMOVE_TRAIT(parent_human, trait, "fleshmind")
 	parent_human.remove_filter("corruption_glow")
-	parent_human.set_light(0)
+	parent_human.set_light(old_light_range, old_light_power, old_light_color)
 	our_controller = null
 	return ..()
 
@@ -310,10 +317,6 @@
 	parent_human.Jitter(20)
 	parent_human.Knockdown(1 SECONDS)
 	to_chat(parent_human, "<span class='userdanger'>Twoje implanty zamarzają!</span>")
-
-/datum/component/human_corruption/proc/host_death(datum/source)
-	SIGNAL_HANDLER
-	qdel(src)
 
 /datum/component/human_corruption/proc/core_death(datum/source)
 	SIGNAL_HANDLER

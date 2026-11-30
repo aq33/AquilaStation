@@ -6,7 +6,8 @@
 // - NPC only: nobody's key goes into a swarm mob (Bubberstation moved the swallowed player into the new mob) and no mob
 //   has the wire priest actions or gold_core_spawnable;
 // - the Mechiver keeps a swallowed corpse inside the new swarm mob (it drops out when the mob dies, so medbay can revive
-//   it), a swallowed cyborg becomes a flesh borg the same way; a living victim is spat out hurt after 20 s;
+//   it), a swallowed cyborg becomes a flesh borg the same way; the torment never takes a living victim below
+//   FLESHMIND_MECHIVER_TORMENT_FLOOR health, so it is spat out alive in critical condition after 20 s;
 //   humans are never revived into the swarm (decision 2A);
 // - no explosions: the floater bursts into a blast that hurts nearby non-swarm mobs and a mob of a dead core simply
 //   breaks apart (no hull damage); throws reach 4 tiles instead of 20;
@@ -177,6 +178,8 @@
 	malfunction_timer = null
 	suffering_malfunction = FALSE
 	if(stat == DEAD || QDELETED(src))
+		return
+	if(death_timer) // rdzeń zginął w trakcie usterki: mob już się nie ocknie
 		return
 	ai_controller?.set_ai_status(AI_STATUS_ON)
 	INVOKE_ASYNC(src, TYPE_PROC_REF(/atom/movable, say), "System przywrócony.")
@@ -634,6 +637,8 @@
 	faking_death = FALSE
 	look_alive()
 	icon_state = base_icon_state
+	if(death_timer) // rdzeń zginął, gdy udawał martwego: tylko wstaje, nie wraca do walki
+		return
 	if(COOLDOWN_FINISHED(src, scream_ability))
 		scream()
 	ai_controller?.set_ai_status(AI_STATUS_ON)
@@ -1010,7 +1015,10 @@
 		"Tuzin igieł bez wysiłku wbija się w twoje mięśnie i wstrzykuje nieznaną energię!",
 		"Czujesz zimny, robakowaty kształt, który próbuje wwiercić ci się pod skórę!",
 	)
-	swallowed_mob.adjustBruteLoss(rand(FLESHMIND_MECHIVER_TORMENT_LOWER, FLESHMIND_MECHIVER_TORMENT_UPPER))
+	// Męki doprowadzają ofiarę do stanu krytycznego, ale jej nie zabijają: żywa wychodzi po FLESHMIND_MECHIVER_CONVERSION_TIME
+	var/torment_damage = min(rand(FLESHMIND_MECHIVER_TORMENT_LOWER, FLESHMIND_MECHIVER_TORMENT_UPPER), swallowed_mob.health - FLESHMIND_MECHIVER_TORMENT_FLOOR)
+	if(torment_damage > 0)
+		swallowed_mob.adjustBruteLoss(torment_damage)
 	INVOKE_ASYNC(swallowed_mob, TYPE_PROC_REF(/mob, emote), "scream")
 	do_sparks(4, FALSE, src)
 	to_chat(swallowed_mob, "<span class='userdanger'>[pick(torment_lines)]</span>")

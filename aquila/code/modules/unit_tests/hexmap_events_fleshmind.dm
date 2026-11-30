@@ -130,6 +130,34 @@
 	TEST_ASSERT_EQUAL(length(corruption.granted_actions), 5, "The wire priest has a wrong number of actions")
 	TEST_ASSERT(priest.mind?.has_antag_datum(/datum/antagonist/fleshmind_wire_priest), "The wire priest has no antagonist datum")
 	TEST_ASSERT(priest.fleshmind_controller() == controller, "The wire priest actions see no controller")
+	// Łącze przeżywa śmierć kapłana: wskrzeszony dalej należy do roju
+	priest.death()
+	TEST_ASSERT(priest.GetComponent(/datum/component/human_corruption), "The wire priest lost the swarm link when he died")
+	priest.revive(TRUE, TRUE)
+	TEST_ASSERT(fleshmind_is_ally(priest), "The revived wire priest is not of the swarm")
+
+	// Drzwi z przewodów: rój przez nie przechodzi, obcy ich nie otwiera
+	var/turf/door_spot
+	for(var/turf/candidate as anything in list(spot(3, 3), spot(3, 1), spot(1, 4), spot(2, 4), spot(3, 4), spot(0, 3)))
+		if(!(locate(/obj/structure/fleshmind/structure) in candidate) && !(locate(/mob/living) in candidate) && !(locate(/obj/machinery) in candidate))
+			door_spot = candidate
+			break
+	TEST_ASSERT(door_spot, "No free turf for the wireweed door")
+	var/obj/structure/fleshmind/structure/wireweed_door/door = controller.spawn_wall(door_spot, /obj/structure/fleshmind/structure/wireweed_door)
+	TEST_ASSERT(istype(door) && door.density, "No closed wireweed door")
+	TEST_ASSERT(door.CanAllowThrough(priest, get_turf(priest)), "The wireweed door stops the wire priest")
+	TEST_ASSERT(!door.CanAllowThrough(bystander, get_turf(bystander)), "The wireweed door lets a stranger through")
+	door.Bumped(bystander)
+	TEST_ASSERT(door.door_state && door.density, "A stranger opened the wireweed door by walking into it")
+
+	// Fabrykator zmienia się w montownię, a jego płytka zostaje na podłodze
+	var/turf/fabricator_turf = spot(1, 3)
+	var/obj/machinery/modular_fabricator/autolathe/fabricator = allocate(/obj/machinery/modular_fabricator/autolathe, fabricator_turf)
+	var/obj/item/circuitboard/fabricator_board = fabricator.circuit
+	TEST_ASSERT(istype(fabricator_board) && (fabricator_board in fabricator.component_parts), "The autolathe has no circuit board among its parts")
+	fabricator.AddComponent(/datum/component/machine_corruption, controller)
+	TEST_ASSERT(QDELETED(fabricator) && (locate(/obj/structure/fleshmind/structure/assembler) in fabricator_turf), "The autolathe did not turn into an assembler")
+	TEST_ASSERT(!QDELETED(fabricator_board) && fabricator_board.loc == fabricator_turf, "The circuit board of the converted autolathe was deleted")
 
 	// Mechiwer: zdrowej ofiary nie połyka, słabą tak; martwe ciało przerabia na moba, który je nosi i oddaje po śmierci
 	var/mob/living/basic/fleshmind/mechiver/mechiver = controller.spawn_mob(spot(0, 0), /mob/living/basic/fleshmind/mechiver)
@@ -141,6 +169,9 @@
 		bystander.adjustBruteLoss(10)
 	TEST_ASSERT(mechiver.try_consume(bystander) && bystander.loc == mechiver, "The Mechiver did not swallow a weak target (health [bystander.health]/[bystander.maxHealth], stat [bystander.stat], loc [bystander.loc], buckled [bystander.buckled], anchored [bystander.anchored], mechiver stat [mechiver.stat])")
 	TEST_ASSERT(!mechiver.try_consume(priest), "The Mechiver swallowed a member of the swarm")
+	for(var/i in 1 to 15) // więcej mąk niż mieści się w czasie przemiany: ofiara ma przeżyć
+		mechiver.torment_passenger()
+	TEST_ASSERT(bystander.stat != DEAD, "The Mechiver tormented its living victim to death")
 	bystander.death()
 	mechiver.release_mob()
 	var/mob/living/basic/fleshmind/carrier = bystander.loc
@@ -162,6 +193,8 @@
 	TEST_ASSERT(isnull(controller.wireweed_process()), "The wireweed grew after the core died")
 	for(var/mob/living/basic/fleshmind/swarm_mob as anything in controller.controlled_mobs.Copy())
 		TEST_ASSERT(swarm_mob.death_timer, "[swarm_mob] does not break apart after the core died")
+		swarm_mob.malfunction_reset() // usterka sprzed śmierci rdzenia nie może obudzić AI
+		TEST_ASSERT(swarm_mob.ai_controller?.ai_status != AI_STATUS_ON, "[swarm_mob] woke up after the core died")
 		swarm_mob.break_apart()
 	controller.handle_slow_decay(1000)
 	TEST_ASSERT(QDELETED(controller), "The swarm controller outlived its wireweed")

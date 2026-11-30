@@ -23,6 +23,11 @@
 	var/setup_timer
 	/// Oryginalna nazwa maszyny
 	var/original_name
+	/// Pobór prądu i światło maszyny sprzed przejęcia (mogą różnić się od initial() po ulepszeniach)
+	var/original_idle_power_usage
+	var/original_light_range
+	var/original_light_power
+	var/original_light_color
 	COOLDOWN_DECLARE(damage_response)
 
 /datum/component/machine_corruption/Initialize(datum/fleshmind_controller/incoming_controller)
@@ -57,8 +62,8 @@
 		COMSIG_ATOM_EMP_ACT,
 	))
 	if(!starting_up)
-		parent_machinery.idle_power_usage = initial(parent_machinery.idle_power_usage)
-		parent_machinery.set_light(initial(parent_machinery.light_range), initial(parent_machinery.light_power), initial(parent_machinery.light_color))
+		parent_machinery.idle_power_usage = original_idle_power_usage
+		parent_machinery.set_light(original_light_range, original_light_power, original_light_color)
 		if(original_name)
 			parent_machinery.name = original_name
 	if(!QDELETED(parent_machinery))
@@ -87,9 +92,13 @@
 	RegisterSignal(parent_machinery, COMSIG_ATOM_DESTRUCTION, PROC_REF(handle_destruction))
 	starting_up = FALSE
 	original_name = parent_machinery.name
+	original_idle_power_usage = parent_machinery.idle_power_usage
+	original_light_range = parent_machinery.light_range
+	original_light_power = parent_machinery.light_power
+	original_light_color = parent_machinery.light_color
 	parent_machinery.name = "[parent_machinery.name] w przewodach roju"
 	parent_machinery.set_light(2, 1, FLESHMIND_LIGHT_BLUE)
-	parent_machinery.idle_power_usage = initial(parent_machinery.idle_power_usage) * 2 + 100 // przejęte maszyny ssą prąd
+	parent_machinery.idle_power_usage = original_idle_power_usage * 2 + 100 // przejęte maszyny ssą prąd
 	parent_machinery.update_icon()
 
 /// Maszyna rozpada się, a z niej wychodzi Mechiwer (płytka zostaje na podłodze); FALSE, gdy rój ma komplet mobów
@@ -99,8 +108,7 @@
 	var/mob/living/basic/fleshmind/mechiver/new_mechiver = our_controller.spawn_mob(machine_turf, /mob/living/basic/fleshmind/mechiver)
 	if(!new_mechiver)
 		return FALSE
-	parent_machinery.circuit.forceMove(machine_turf)
-	parent_machinery.circuit = null
+	drop_circuit(parent_machinery, machine_turf)
 	parent_machinery.visible_message("<span class='danger'>[capitalize(parent_machinery.name)] rozpada się, a ze szczątków podnosi się [new_mechiver]!</span>")
 	notify_ghosts("[our_controller.controller_fullname] tworzy nowego Mechiwera!", source = new_mechiver, action = NOTIFY_ORBIT)
 	qdel(parent_machinery)
@@ -115,10 +123,17 @@
 	if(!incoming_controller.spawn_structure(our_turf, /obj/structure/fleshmind/structure/assembler))
 		qdel(src)
 		return
-	if(parent_machinery.circuit)
-		parent_machinery.circuit.forceMove(our_turf)
-		parent_machinery.circuit = null
+	drop_circuit(parent_machinery, our_turf)
 	qdel(parent_machinery)
+
+/// Płytka maszyny zostaje na podłodze: wypada też z component_parts, które Destroy() maszyny usuwa w całości
+/datum/component/machine_corruption/proc/drop_circuit(obj/machinery/parent_machinery, turf/drop_turf)
+	var/obj/item/circuitboard/board = parent_machinery.circuit
+	if(!istype(board))
+		return
+	parent_machinery.component_parts -= board
+	parent_machinery.circuit = null
+	board.forceMove(drop_turf)
 
 /datum/component/machine_corruption/proc/handle_overlays(atom/parent_atom, list/overlays)
 	SIGNAL_HANDLER

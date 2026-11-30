@@ -74,6 +74,8 @@
 #define FLESHMIND_MECHIVER_CONVERSION_TIME (20 SECONDS)
 #define FLESHMIND_MECHIVER_TORMENT_LOWER 20
 #define FLESHMIND_MECHIVER_TORMENT_UPPER 40
+/// Męki w Mechiwerze nie zbijają zdrowia ofiary poniżej tej wartości (stan krytyczny, daleko od śmierci)
+#define FLESHMIND_MECHIVER_TORMENT_FLOOR (HEALTH_THRESHOLD_CRIT - 30)
 
 /// Sygnał na kontrolerze: rój zmienił poziom (nowy poziom)
 #define COMSIG_FLESHMIND_LEVEL_UP "fleshmind_level_up"

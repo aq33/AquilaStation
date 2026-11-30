@@ -4,6 +4,7 @@
 // - wireweed picks its own bitmask state (our smoothing has no SMOOTH_BITMASK) and does not replace missing limbs;
 // - the core does not explode when destroyed and throws attackers 4 tiles instead of 20 (no hull damage); its retaliation
 //   builds walls only on free turfs (no mobs, doors, closed turfs) and spawns a Mechiver only within the mob limit;
+// - the wireweed door lets the swarm through and stays shut for everyone else (Bubberstation did the reverse);
 // - the assembler has no manual mob choice (Bubberstation let any non-swarm user pick it, a leftover of debugging);
 // - babbler, whisperer and screamer lines are written anew in Polish; the screamer knocks down for 5 s, not 10 s;
 // - sounds of modules we do not have (black_mesa, horrorform) are replaced with ours.
@@ -288,11 +289,13 @@
 	old_turf?.air_update_turf(TRUE)
 
 /**
- * Drzwi z przewodów: otwierają się przed obcym, który w nie wejdzie albo je pchnie
+ * Drzwi z przewodów: rój przechodzi przez nie swobodnie (kapłan może je też otworzyć ręką), a obcy musi je rozbić.
+ * Bubberstation opens them for anyone who is not of the swarm and keeps them shut for the swarm; ours do the reverse,
+ * as the wire priest builds them to guard the core.
  */
 /obj/structure/fleshmind/structure/wireweed_door
 	name = "drzwi z przewodów"
-	desc = "Drzwi splecione z mięsnych przewodów."
+	desc = "Drzwi splecione z mięsnych przewodów. Rozstępują się tylko przed rojem."
 	icon = 'aquila/icons/fleshmind/fleshmind_structures.dmi'
 	icon_state = "door_closed"
 	base_icon_state = "door"
@@ -311,15 +314,16 @@
 
 /obj/structure/fleshmind/structure/wireweed_door/attack_hand(mob/living/user)
 	. = ..()
-	if(. || fleshmind_is_ally(user))
+	if(. || !fleshmind_is_ally(user))
 		return
 	toggle_door()
 	to_chat(user, "<span class='notice'>[door_state ? "Zamykasz" : "Otwierasz"] [src]!</span>")
 
-/obj/structure/fleshmind/structure/wireweed_door/Bumped(atom/movable/bumped_atom)
+/// Rój przechodzi przez zamknięte drzwi, obcy nie
+/obj/structure/fleshmind/structure/wireweed_door/CanAllowThrough(atom/movable/mover, turf/target)
 	. = ..()
-	if(isliving(bumped_atom) && !fleshmind_is_ally(bumped_atom) && door_state)
-		toggle_door()
+	if(!. && isliving(mover) && fleshmind_is_ally(mover))
+		return TRUE
 
 /obj/structure/fleshmind/structure/wireweed_door/update_icon_state()
 	. = ..()
@@ -387,7 +391,7 @@
 	for(var/mob/living/living_thing in range(1, src))
 		if(living_thing.stat == DEAD || fleshmind_is_ally(living_thing))
 			continue
-		living_thing.adjustBruteLoss(attack_damage)
+		living_thing.apply_damage(attack_damage, BRUTE, blocked = living_thing.run_armor_check(null, "melee"))
 		living_thing.visible_message("<span class='warning'>[capitalize(src.name)] uderza [living_thing]!</span>", "<span class='userdanger'>[capitalize(src.name)] uderza cię!</span>")
 		playsound(loc, 'sound/effects/attackblob.ogg', 100, TRUE)
 		do_attack_animation(living_thing, ATTACK_EFFECT_PUNCH)

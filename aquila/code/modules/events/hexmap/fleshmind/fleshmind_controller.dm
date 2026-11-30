@@ -464,6 +464,10 @@
 		/obj/machinery/computer/telecomms,
 		/obj/machinery/computer/teleporter,
 		/obj/machinery/computer/rdconsole,
+		/obj/machinery/computer/apc_control,
+		/obj/machinery/computer/turbine_computer,
+		/obj/machinery/computer/mech_bay_power_console,
+		/obj/machinery/computer/squad_manager,
 	))
 	if(!istype(machine) || QDELETED(machine) || machine.GetComponent(/datum/component/machine_corruption))
 		return FALSE
