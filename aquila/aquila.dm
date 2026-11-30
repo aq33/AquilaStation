@@ -3412,6 +3412,12 @@
 #include "code\modules\unit_tests\aquila_filing_archive.dm"
 #include "code\modules\test_chamber\kits\pr_wybrane_postac_archiwum.dm"
 // SŁABOŚCI I ARCHIWUM: koniec
+// PRZYLOT Z MAPY (plan wybranych, etap C 10: najemnicy, ninja, szablon Skipjacka; API dla saperów i Pozaziemskich)
+#include "code\modules\overmap\antag_arrival.dm"
+#include "code\modules\antagonists\_common\antag_arrival_hooks.dm"
+#include "code\modules\unit_tests\aquila_antag_arrival.dm"
+#include "code\modules\test_chamber\kits\pr_wybrane_przylot.dm"
+// PRZYLOT Z MAPY: koniec
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"

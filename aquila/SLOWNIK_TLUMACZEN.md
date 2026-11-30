@@ -4830,3 +4830,8 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | embryo incubator | inkubator zarodków | m; nowe (maszyna nauki) |
 | xenomorph control headphones | słuchawki sterujące ksenomorfem | mn; nowe |
 | control headset (on the xenomorph) | słuchawka kontrolna | ż; nowe |
+| Mercenary (Baystation12, nuke ops) / mercenary shuttle | najemnik / prom najemników | m; nowe (u nas najemnicy = operatorzy nuklearni) |
+| arrival ship / arrival from the map | statek przylotu / przylot z mapy | m; nowe (antagoniści przylatują własnym statkiem na overmapie) |
+| Skipjack (Vox raider ship) | Skipjack | m; nowe, nazwa własna statku |
+| fuel heater (shuttle) | podgrzewacz paliwa | m; istniejące |
+| pilot station / helm (small craft) | stanowisko pilota | n; istniejące |
