@@ -20516,6 +20516,7 @@
 "<span class='warning'>[attacker] rozprasza upiorną energię z [source]!</span>": "<span class='warning'>[attacker] dispells the ghostly energy from [source]!</span>",
 "<span class='warning'>[attacker] strąca [I.name] z [wearer]!</span>": "<span class='warning'>[attacker] knocks off [wearer]'s [I.name]!</span>",
 "<span class='warning'>[attacking_item] jest pełny.</span>": "<span class='warning'>[attacking_item] is full.</span>",
+"<span class='warning'>[bag] jest mokry, nie spakujesz go w pocisk. Poczekaj, aż wyschnie.</span>": "<span class='warning'>[bag] is wet, you can't pack it into a shell. Wait until it dries.</span>",
 "<span class='warning'>[big_guy] przytula [batman] odrobinę za mocno!</span>": "<span class='warning'>[batman] gets a slightly too tight hug from [big_guy]!</span>",
 "<span class='warning'>[bin] trzęsie się i wypluwa zawartość rur!</span>": "<span class='warning'>[bin] shudders and spews out the contents of the pipes!</span>",
 "<span class='warning'>[bitcoinmining ? \"Włączasz\":\"Wyłączasz\"] funkcję wytwarzania punktów badań w [src].</span>": "<span class='warning'>You [bitcoinmining ? \"enable\":\"disable\"] the research point production feature of [src].</span>",

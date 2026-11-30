@@ -2992,6 +2992,7 @@
 #include "code\modules\unit_tests\aquila_special_warheads.dm"
 #include "code\modules\unit_tests\aquila_ammo_cookoff.dm"
 #include "code\modules\unit_tests\aquila_wet_storage.dm"
+#include "code\modules\unit_tests\aquila_fall_spine.dm"
 #include "code\modules\unit_tests\aquila_overmap_hazards.dm"
 #include "code\modules\unit_tests\aquila_damage_control.dm"
 #include "code\modules\unit_tests\aquila_overmap_click_aim.dm"

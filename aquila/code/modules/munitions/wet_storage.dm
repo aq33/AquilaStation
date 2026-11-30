@@ -1,9 +1,10 @@
 /**
  * AQUILA - mokry magazyn amunicji (wzór: mokre magazyny czołgów z II wojny, płaszcz wody wokół pocisków).
  *
- * - Amunicja i worki prochu polane wodą (gaśnica, wiadro, zraszacz: reakcja wody wywołuje extinguish()) są mokre
- *   przez AQ_WET_AMMO_DURATION: ogień ich nie zapala, a fala wybuchu odpala je o połowę rzadziej (ammo_cookoff.dm).
- * - Mokry worek prochu daje w dziale pokładowym połowę mocy.
+ * - Amunicja i worki prochu polane wodą albo pianą gaśniczą (gaśnica, wiadro, zlewka: reakcja odczynnika na przedmiocie)
+ *   są mokre przez AQ_WET_AMMO_DURATION: ogień ich nie zapala, a fala wybuchu odpala je o połowę rzadziej
+ *   (ammo_cookoff.dm). Samo extinguish() (gaszenie ręką, mroźny dym) amunicji nie moczy.
+ * - Mokry worek prochu daje w dziale pokładowym połowę mocy, a pakowarka burtówek go nie przyjmie.
  * - Stojak na amunicję (/obj/machinery/ammo_sorter z nsv13) ma płaszcz wodny: wlewa się do niego wodę pojemnikiem
  *   przy zamkniętym panelu. Dopóki jest w nim woda, zawartość jest mokra, a przy wybuchu obok połowa zawartości
  *   jest osłonięta. Każdy wybuch zużywa wodę, uszkodzenia stojaka ją wylewają.
@@ -22,15 +23,20 @@
 
 // ---------------------------------------------------------------- polanie wodą
 
-/obj/item/ship_weapon/ammunition/extinguish()
-	. = ..()
-	var/datum/component/volatile/volatile = GetComponent(/datum/component/volatile)
+/// Moczy amunicję albo worek prochu polany wodą lub pianą gaśniczą
+/proc/aquila_soak_munition(obj/O)
+	if(!istype(O, /obj/item/ship_weapon/ammunition) && !istype(O, /obj/item/powder_bag))
+		return
+	var/datum/component/volatile/volatile = O.GetComponent(/datum/component/volatile)
 	volatile?.aquila_soak(AQ_WET_AMMO_DURATION)
 
-/obj/item/powder_bag/extinguish()
+/datum/reagent/water/reaction_obj(obj/O, reac_volume)
 	. = ..()
-	var/datum/component/volatile/volatile = GetComponent(/datum/component/volatile)
-	volatile?.aquila_soak(AQ_WET_AMMO_DURATION)
+	aquila_soak_munition(O)
+
+/datum/reagent/firefighting_foam/reaction_obj(obj/O, reac_volume)
+	. = ..()
+	aquila_soak_munition(O)
 
 /obj/item/powder_bag/Initialize(mapload)
 	. = ..()
@@ -57,6 +63,15 @@
 		calculated_power -= bag_power * (1 - AQ_WET_POWDER_POWER_MULT)
 		visible_message("<span class='warning'>[src] syczy: mokry proch pali się słabo.</span>")
 
+/// Mokrego worka nie da się spakować w pocisk burtowy (pełna moc obeszłaby karę za zamoczenie)
+/obj/machinery/broadside_shell_packer/load(atom/movable/A, mob/user)
+	var/obj/item/powder_bag/bag = A
+	if(istype(bag) && bag.aquila_is_wet())
+		if(user)
+			to_chat(user, "<span class='warning'>[bag] jest mokry, nie spakujesz go w pocisk. Poczekaj, aż wyschnie.</span>")
+		return FALSE
+	return ..()
+
 // ---------------------------------------------------------------- płaszcz wodny stojaka
 
 /obj/machinery/ammo_sorter
@@ -64,7 +79,7 @@
 	var/aq_water = 0
 
 /obj/machinery/ammo_sorter/attackby(obj/item/I, mob/user, params)
-	if(!panel_open && !user.combat_mode && istype(I, /obj/item/reagent_containers) && I.reagents?.has_reagent(/datum/reagent/water))
+	if(!panel_open && !user.combat_mode && istype(I, /obj/item/reagent_containers) && I.is_drainable() && I.reagents?.has_reagent(/datum/reagent/water))
 		aquila_fill_water(I, user)
 		return TRUE
 	return ..()

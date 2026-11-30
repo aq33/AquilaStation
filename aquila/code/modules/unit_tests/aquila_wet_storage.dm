@@ -9,10 +9,16 @@
 	// niestabilność 10 daje 100% szans w każdym losowaniu
 	return bag.AddComponent(/datum/component/volatile/aquila_test_dummy, 10, TRUE)
 
+/// Polewa przedmiot wodą prawdziwą reakcją odczynnika, jak gaśnica albo zlewka
+/datum/unit_test/aquila_wet_storage/proc/splash_water(atom/target)
+	var/obj/item/reagent_containers/glass/beaker/beaker = allocate(/obj/item/reagent_containers/glass/beaker)
+	beaker.reagents.add_reagent(/datum/reagent/water, 10)
+	beaker.reagents.reaction(target, TOUCH)
+
 /datum/unit_test/aquila_wet_storage/Run()
 	var/old_window = GLOB.aquila_cookoff_chain_window_start
 	var/old_count = GLOB.aquila_cookoff_chain_count
-	var/fail = check_throw() || check_soak() || check_powder() || check_rack()
+	var/fail = check_throw() || check_soak() || check_powder() || check_packer() || check_rack()
 	GLOB.aquila_cookoff_chain_window_start = old_window
 	GLOB.aquila_cookoff_chain_count = old_count
 	if(fail)
@@ -40,7 +46,11 @@
 	// polany wodą: ogień nie zapala
 	var/datum/component/volatile/aquila_test_dummy/wet = dummy_bag()
 	var/obj/item/powder_bag/bag = wet.parent
+	// samo gaszenie (ręką w rękawicach, mroźny dym) nie moczy
 	bag.extinguish()
+	if(wet.aquila_is_wet())
+		return "Worek prochu zmókł od extinguish() bez wody"
+	splash_water(bag)
 	if(!wet.aquila_is_wet())
 		return "Worek prochu po polaniu wodą nie jest mokry"
 	var/wet_before = wet.wet_until
@@ -56,7 +66,7 @@
 	hot_bag.fire_act(T0C + 300, 100)
 	if(!hot.cooking_off)
 		return "Suchy worek prochu w ogniu nie zaczął odliczania"
-	hot_bag.extinguish()
+	splash_water(hot_bag)
 	if(hot.cooking_off || hot.cookoff_timer)
 		stop_timer(hot)
 		return "Polanie wodą nie przerwało przegrzewania od ognia"
@@ -74,13 +84,23 @@
 	if(gate.calculated_power != dry.power)
 		return "Suchy worek dał moc [gate.calculated_power] zamiast [dry.power]"
 	var/obj/item/powder_bag/wet = allocate(/obj/item/powder_bag)
-	wet.extinguish()
+	splash_water(wet)
 	wet.forceMove(powder)
 	powder.bag = wet
 	gate.calculated_power = 0
 	gate.chamber(powder)
 	if(gate.calculated_power != wet.power * 0.5)
 		return "Mokry worek dał moc [gate.calculated_power] zamiast [wet.power * 0.5]"
+
+/datum/unit_test/aquila_wet_storage/proc/check_packer()
+	var/obj/machinery/broadside_shell_packer/packer = allocate(/obj/machinery/broadside_shell_packer)
+	var/obj/item/powder_bag/wet = allocate(/obj/item/powder_bag)
+	splash_water(wet)
+	if(packer.load(wet))
+		return "Pakowarka burtówek przyjęła mokry worek prochu"
+	var/obj/item/powder_bag/dry = allocate(/obj/item/powder_bag)
+	if(!packer.load(dry))
+		return "Pakowarka burtówek nie przyjęła suchego worka prochu"
 
 /datum/unit_test/aquila_wet_storage/proc/check_rack()
 	var/obj/machinery/ammo_sorter/rack = allocate(/obj/machinery/ammo_sorter)
@@ -97,6 +117,12 @@
 		return "Stojak przyjął [rack.aq_water] j. wody z 60, w zlewce zostało [beaker.reagents.get_reagent_amount(/datum/reagent/water)]"
 	if(!stored.aquila_is_wet())
 		return "Worek w stojaku z wodą nie jest mokry"
+	// z zamkniętego pojemnika (pigułka) wody się nie przeleje
+	var/obj/item/reagent_containers/pill/pill = allocate(/obj/item/reagent_containers/pill)
+	pill.reagents.add_reagent(/datum/reagent/water, 10)
+	rack.attackby(pill, user)
+	if(rack.aq_water != 60 || !pill.reagents.has_reagent(/datum/reagent/water))
+		return "Stojak przyjął wodę z zamkniętej pigułki (woda w stojaku [rack.aq_water])"
 	// wybuch obok zużywa wodę, a osłonięta zawartość wraca na listę stojaka
 	GLOB.aquila_cookoff_chain_window_start = world.time
 	GLOB.aquila_cookoff_chain_count = 1000 // bez prawdziwych wybuchów łańcuchowych

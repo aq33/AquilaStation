@@ -13,6 +13,12 @@
 	)
 
 /datum/test_chamber_kit/pr_739/setup(list/spawned, list/turfs, turf/center, mob/user)
-	new /obj/machinery/ammo_sorter(locate(center.x + 2, center.y + 2, center.z))
+	// stojak przy Initialize wciąga amunicję ze swojego kafla, więc stawiamy go tam, gdzie zestaw niczego nie położył
+	var/turf/spot = locate(center.x + 2, center.y + 2, center.z)
+	for(var/turf/open/T in turfs)
+		if(!(locate(/obj/item) in T) && !is_blocked_turf(T, TRUE))
+			spot = T
+			break
+	new /obj/machinery/ammo_sorter(spot)
 	for(var/obj/item/reagent_containers/glass/beaker/large/beaker in spawned)
 		beaker.reagents.add_reagent(/datum/reagent/water, 100)

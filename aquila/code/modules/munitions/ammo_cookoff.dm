@@ -5,10 +5,11 @@
  * - /obj/fire_act nie wysyła COMSIG_ATOM_FIRE_ACT, więc burn_act z nsv13 nigdy nie działał. Amunicja i worki prochu
  *   przekazują teraz ogień same; liczy się dopiero pożar od AQ_COOKOFF_MIN_TEMPERATURE (200°C).
  * - wybuch (ex_act) odpala sąsiednią amunicję z szansą, z opóźnieniem i z globalnym limitem łańcucha;
- * - postrzał powyżej AQ_COOKOFF_BULLET_MIN_DAMAGE, rzut i upadek odpalają amunicję wrażliwą na uderzenia (volatile_when_hit);
+ * - postrzał powyżej AQ_COOKOFF_BULLET_MIN_DAMAGE, rzut i upadek odpalają amunicję wrażliwą na uderzenia (volatile_when_hit),
+ *   z wyjątkiem worka prochu;
  * - każdy wybuch komponentu (też z uderzenia i z nsv13) idzie przez ostrzeżenie: syk, dym, komunikat i 2–4 s zapasu.
  *   Wyjęta z ognia albo ugaszona amunicja stygnie i nie wybucha.
- * - rzut worka prochu go nie odpala (proch w worku nie reaguje na uderzenie); inna amunicja wrażliwa losuje raz na rzut
+ * - rzut ani upadek z piętra nie odpalają worka prochu (proch w worku nie reaguje na uderzenie); inna amunicja wrażliwa losuje raz na rzut
  *   (silnik rzutu woła throw_impact dwa razy przy trafieniu w cel);
  * - mokra amunicja (polana wodą albo w stojaku z płaszczem wodnym, wet_storage.dm) nie zapala się od ognia,
  *   a fala wybuchu odpala ją o połowę rzadziej.

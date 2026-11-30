@@ -202,16 +202,20 @@
 	. = ..()
 	if(getBruteLoss() <= brute_before) // landed on its feet or something softened the fall
 		return
+	var/severity = aq_fall_spine_severity(levels)
+	if(severity)
+		aq_injure_spine(severity, cervical = levels >= 3 && severity >= WOUND_SEVERITY_CRITICAL && prob(20))
+
+/// Uraz kręgosłupa po upadku z levels pięter: WOUND_SEVERITY_SEVERE (stłuczenie), WOUND_SEVERITY_CRITICAL (złamanie) albo 0.
+/// 1 piętro: 4% stłuczenia; 2 piętra: 50% urazu, z tego co czwarty to złamanie; 3+: zawsze uraz, połowa to złamania.
+/proc/aq_fall_spine_severity(levels)
 	if(levels >= 3)
-		if(prob(50))
-			aq_injure_spine(WOUND_SEVERITY_CRITICAL, cervical = prob(20))
-		else
-			aq_injure_spine(WOUND_SEVERITY_SEVERE)
-	else if(levels == 2)
-		if(prob(50))
-			aq_injure_spine(prob(25) ? WOUND_SEVERITY_CRITICAL : WOUND_SEVERITY_SEVERE)
-	else if(prob(4))
-		aq_injure_spine(WOUND_SEVERITY_SEVERE)
+		return prob(50) ? WOUND_SEVERITY_CRITICAL : WOUND_SEVERITY_SEVERE
+	if(levels == 2)
+		if(!prob(50))
+			return 0
+		return prob(25) ? WOUND_SEVERITY_CRITICAL : WOUND_SEVERITY_SEVERE
+	return prob(4) ? WOUND_SEVERITY_SEVERE : 0
 
 /mob/living/carbon/update_wound_slowdown()
 	. = ..()
