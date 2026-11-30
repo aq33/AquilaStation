@@ -5712,6 +5712,20 @@
 	},
 /turf/open/floor/durasteel/riveted,
 /area/engine/atmospherics_engine)
+"mK" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "cell1"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
+/obj/effect/turf_decal/ship/delivery/yellow,
+/obj/effect/landmark/zebra_interlock_point,
+/obj/machinery/door/firedoor/border_only{
+	dir = 1
+	},
+/obj/machinery/door/firedoor/border_only,
+/turf/open/floor/monotile/dark,
+/area/security/brig)
 "mL" = (
 /turf/closed/wall/r_wall,
 /area/maintenance/nsv/deck2/starboard)
@@ -8071,21 +8085,6 @@
 /obj/effect/spawner/lootdrop/gizmo,
 /turf/open/floor/engine,
 /area/science/explab)
-"tq" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "cell1";
-	name = "Cell 1"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
-/obj/effect/turf_decal/ship/delivery/yellow,
-/obj/effect/landmark/zebra_interlock_point,
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
-	},
-/obj/machinery/door/firedoor/border_only,
-/turf/open/floor/monotile/dark,
-/area/security/brig)
 "tr" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -8407,6 +8406,13 @@
 /obj/effect/turf_decal/tile/orange,
 /turf/open/floor/durasteel/alt,
 /area/hallway/nsv/deck2/primary)
+"uu" = (
+/obj/effect/turf_decal/tile/ship/half/police{
+	dir = 1
+	},
+/obj/machinery/gulag_teleporter/intake,
+/turf/open/floor/monotile/steel,
+/area/security/brig)
 "uw" = (
 /obj/effect/turf_decal/ship/techfloor{
 	dir = 8
@@ -11327,21 +11333,6 @@
 "Dy" = (
 /turf/closed/wall/r_wall,
 /area/quartermaster/qm)
-"Dz" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
-/obj/effect/turf_decal/ship/delivery/yellow,
-/obj/effect/landmark/zebra_interlock_point,
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "cell2";
-	name = "Cell 2"
-	},
-/turf/open/floor/monotile/dark,
-/area/security/brig)
 "DA" = (
 /obj/machinery/atmospherics/pipe/simple/cyan/visible{
 	dir = 5
@@ -11380,6 +11371,20 @@
 /obj/machinery/atmospherics/pipe/simple/orange/hidden,
 /turf/closed/wall/r_wall,
 /area/engine/engine_room)
+"DJ" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
+/obj/effect/turf_decal/ship/delivery/yellow,
+/obj/effect/landmark/zebra_interlock_point,
+/obj/machinery/door/firedoor/border_only{
+	dir = 1
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/structure/mineral_door/cell_bars{
+	id = "cell2"
+	},
+/turf/open/floor/monotile/dark,
+/area/security/brig)
 "DK" = (
 /obj/machinery/light{
 	dir = 1
@@ -13009,15 +13014,6 @@
 	},
 /turf/open/floor/monotile/steel/airless,
 /area/nsv/hanger/mining)
-"IL" = (
-/obj/machinery/computer/arcade/minesweeper,
-/obj/machinery/computer/ship/viewscreen,
-/obj/machinery/status_display/evac/west,
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/open/floor/plasteel/techmaint,
-/area/security/prison)
 "IM" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -18343,13 +18339,6 @@
 /obj/machinery/rnd/production/techfab/department/munitions,
 /turf/open/floor/carpet/red,
 /area/nsv/weapons)
-"YK" = (
-/obj/effect/turf_decal/tile/ship/half/police{
-	dir = 1
-	},
-/obj/machinery/gulag_teleporter/intake,
-/turf/open/floor/monotile/steel,
-/area/security/brig)
 "YL" = (
 /obj/effect/turf_decal/tile/ship/half/yellow/orlen,
 /obj/machinery/light,
@@ -18658,6 +18647,15 @@
 "ZA" = (
 /turf/open/space/basic,
 /area/space/nearstation)
+"ZB" = (
+/obj/machinery/computer/arcade/minesweeper,
+/obj/machinery/computer/ship/viewscreen,
+/obj/machinery/status_display/evac/west,
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/plasteel/techmaint,
+/area/security/prison)
 "ZC" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 6
@@ -53130,7 +53128,7 @@ kH
 ga
 LU
 wl
-IL
+ZB
 vO
 au
 QQ
@@ -54421,7 +54419,7 @@ Ug
 KW
 WN
 PT
-YK
+uu
 ec
 WN
 gg
@@ -54676,7 +54674,7 @@ kH
 WN
 GC
 PO
-tq
+mK
 cF
 xH
 OZ
@@ -55190,7 +55188,7 @@ bS
 WN
 OS
 rK
-Dz
+DJ
 vt
 Rg
 cR

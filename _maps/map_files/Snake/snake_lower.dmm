@@ -994,18 +994,6 @@
 /obj/machinery/airalarm/directional/south,
 /turf/open/floor/plasteel,
 /area/security/brig)
-"cl" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_3";
-	name = "Cell 3"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
-/turf/open/floor/plasteel,
-/area/security/brig)
 "cm" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/cable,
@@ -4669,6 +4657,11 @@
 	},
 /turf/open/floor/plasteel,
 /area/hallway/primary/central)
+"mu" = (
+/obj/structure/cable/yellow,
+/obj/machinery/computer/arcade/minesweeper,
+/turf/open/floor/plasteel,
+/area/security/brig)
 "mv" = (
 /turf/closed/wall/steel,
 /area/crew_quarters/heads/hor)
@@ -4843,6 +4836,14 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/nsv/crew_quarters/heads/maa)
+"mR" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_2"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/floor/plasteel,
+/area/security/brig)
 "mS" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
@@ -5189,6 +5190,14 @@
 /obj/structure/sign/ship/nosmoking,
 /turf/closed/wall/r_wall,
 /area/nsv/weapons/fore)
+"nW" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_1"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/floor/plasteel,
+/area/security/brig)
 "nX" = (
 /obj/structure/closet/secure_closet/engineering_personal,
 /obj/item/storage/belt/utility/full/engi,
@@ -5352,11 +5361,6 @@
 	dir = 1
 	},
 /area/engine/engineering)
-"ox" = (
-/obj/structure/cable/yellow,
-/obj/machinery/computer/arcade/minesweeper,
-/turf/open/floor/plasteel,
-/area/security/brig)
 "oA" = (
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "research_shutters";
@@ -5829,6 +5833,14 @@
 	},
 /turf/open/floor/wood,
 /area/crew_quarters/bar)
+"qI" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_4"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/floor/plasteel,
+/area/security/brig)
 "qJ" = (
 /turf/closed/wall/r_wall,
 /area/space/nearstation)
@@ -10092,6 +10104,17 @@
 "Hg" = (
 /turf/open/floor/engine/vacuum,
 /area/engine/atmos)
+"Hh" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_3"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/sign/poster/official/random{
+	pixel_x = 32
+	},
+/turf/open/floor/plasteel,
+/area/security/brig)
 "Hi" = (
 /obj/machinery/light{
 	dir = 8
@@ -12263,15 +12286,6 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/hallway/primary/central)
-"Pl" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_1";
-	name = "Cell 1"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel,
-/area/security/brig)
 "Pn" = (
 /obj/machinery/light/small{
 	dir = 8
@@ -12280,15 +12294,6 @@
 	id = "pw_2"
 	},
 /obj/structure/window/reinforced,
-/turf/open/floor/plasteel,
-/area/security/brig)
-"Po" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_2";
-	name = "Cell 2"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /turf/open/floor/plasteel,
 /area/security/brig)
 "Pq" = (
@@ -12556,15 +12561,6 @@
 	},
 /turf/open/floor/engine,
 /area/nsv/weapons/fore)
-"QE" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_4";
-	name = "Cell 4"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel,
-/area/security/brig)
 "QF" = (
 /obj/machinery/atmospherics/pipe/simple/yellow/visible/layer2{
 	dir = 4
@@ -53544,10 +53540,10 @@ aJ
 aJ
 aJ
 qP
-ox
+mu
 Be
 IA
-Pl
+nW
 RR
 oa
 dW
@@ -54318,7 +54314,7 @@ qP
 rs
 CB
 IU
-Po
+mR
 RR
 mp
 UP
@@ -55089,7 +55085,7 @@ qP
 rs
 CB
 IU
-cl
+Hh
 RR
 xb
 WQ
@@ -55860,7 +55856,7 @@ ly
 vG
 CB
 IU
-QE
+qI
 cK
 TH
 Wy

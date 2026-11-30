@@ -2810,6 +2810,18 @@
 	},
 /turf/open/floor/engine,
 /area/science/robotics)
+"hB" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "isolation"
+	},
+/obj/structure/cable,
+/obj/machinery/flasher{
+	id = "isolation";
+	pixel_x = -22
+	},
+/obj/machinery/light/floor,
+/turf/open/floor/carpet/police,
+/area/security/brig)
 "hD" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -3633,18 +3645,17 @@
 /obj/machinery/light/floor,
 /turf/open/floor/carpet/police,
 /area/security/brig)
-"kx" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "isolation";
-	name = "Isolation";
-	req_one_access_txt = "3;4;38;63"
-	},
+"ky" = (
 /obj/structure/cable,
-/obj/machinery/flasher{
-	id = "isolation";
-	pixel_x = -22
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 1
 	},
-/obj/machinery/light/floor,
+/obj/machinery/computer/ship/viewscreen{
+	pixel_x = 32;
+	pixel_y = -6
+	},
+/obj/machinery/gulag_teleporter/intake,
 /turf/open/floor/carpet/police,
 /area/security/brig)
 "kB" = (
@@ -4336,6 +4347,12 @@
 	},
 /turf/open/floor/plasteel/tiled/light,
 /area/science/lab)
+"mK" = (
+/obj/machinery/computer/arcade/minesweeper,
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/east,
+/turf/open/floor/carpet/police,
+/area/security/prison)
 "mM" = (
 /obj/machinery/light/floor,
 /turf/open/floor/plasteel/tiled/light,
@@ -8608,20 +8625,6 @@
 /obj/effect/turf_decal/tile/ship/blue/nfz,
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/apothecary)
-"BP" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "isolation2";
-	name = "Isolation 2";
-	req_one_access_txt = "3;4;38;63"
-	},
-/obj/structure/cable,
-/obj/machinery/flasher{
-	id = "isolation2";
-	pixel_x = 22
-	},
-/obj/machinery/light/floor,
-/turf/open/floor/carpet/police,
-/area/security/brig)
 "BT" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -10085,19 +10088,6 @@
 	},
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/chemistry)
-"Hj" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
-/obj/machinery/computer/ship/viewscreen{
-	pixel_x = 32;
-	pixel_y = -6
-	},
-/obj/machinery/gulag_teleporter/intake,
-/turf/open/floor/carpet/police,
-/area/security/brig)
 "Hl" = (
 /obj/machinery/atmospherics/pipe/simple/orange/hidden{
 	dir = 9
@@ -11491,6 +11481,18 @@
 /obj/machinery/light/floor,
 /turf/open/floor/plasteel/tiled/light,
 /area/science/lab)
+"Mq" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "isolation2"
+	},
+/obj/structure/cable,
+/obj/machinery/flasher{
+	id = "isolation2";
+	pixel_x = 22
+	},
+/obj/machinery/light/floor,
+/turf/open/floor/carpet/police,
+/area/security/brig)
 "Ms" = (
 /obj/machinery/vending/wardrobe/bar_wardrobe,
 /obj/machinery/camera/autoname,
@@ -14833,12 +14835,6 @@
 /obj/machinery/munitions_forge/arc_forge,
 /turf/open/floor/engine,
 /area/nsv/weapons/starboard)
-"Yn" = (
-/obj/machinery/computer/arcade/minesweeper,
-/obj/structure/cable,
-/obj/machinery/power/apc/auto_name/east,
-/turf/open/floor/carpet/police,
-/area/security/prison)
 "Yo" = (
 /obj/machinery/computer/iff_console,
 /obj/machinery/door/window/brigdoor/southright{
@@ -51669,7 +51665,7 @@ Te
 Te
 Nr
 zL
-kx
+hB
 sx
 Sz
 sr
@@ -52183,7 +52179,7 @@ az
 Te
 Nr
 oY
-BP
+Mq
 hD
 Iv
 zs
@@ -53985,11 +53981,11 @@ az
 yu
 yu
 gl
-Yn
+mK
 PW
 yu
 lm
-Hj
+ky
 Ks
 zk
 Zt

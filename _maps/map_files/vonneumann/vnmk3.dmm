@@ -5545,6 +5545,10 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /turf/open/floor/carpet/ship/orange_carpet,
 /area/engine/engineering/reactor_control)
+"enN" = (
+/obj/machinery/gulag_teleporter/intake,
+/turf/open/floor/carpet/police,
+/area/security/brig)
 "eog" = (
 /obj/structure/disposalpipe/segment{
 	dir = 9
@@ -10849,6 +10853,13 @@
 /obj/machinery/atmospherics/pipe/simple/orange/visible,
 /turf/open/floor/durasteel,
 /area/engine/storage)
+"ipY" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_3"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/turf/open/floor/carpet/ship,
+/area/security/brig)
 "iqd" = (
 /obj/machinery/atmospherics/components/unary/outlet_injector/atmos{
 	dir = 1;
@@ -14066,6 +14077,19 @@
 	},
 /turf/open/floor/carpet/ship,
 /area/ai_monitored/turret_protected/aisat/hallway)
+"kRY" = (
+/obj/machinery/computer/arcade/minesweeper{
+	dir = 4
+	},
+/obj/machinery/camera/autoname{
+	dir = 5
+	},
+/obj/machinery/computer/lore_terminal{
+	pixel_y = 3;
+	pixel_x = -25
+	},
+/turf/open/floor/carpet/ship,
+/area/security/brig)
 "kSM" = (
 /obj/structure/cable/yellow,
 /obj/machinery/door/firedoor/border_only{
@@ -15368,15 +15392,6 @@
 	},
 /turf/open/floor/circuit/green/anim,
 /area/nsv/weapons/port)
-"lVv" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_1";
-	name = "Cell 1";
-	req_one_access_txt = "1"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/turf/open/floor/carpet/ship,
-/area/security/brig)
 "lVx" = (
 /obj/machinery/smartfridge/extract,
 /turf/open/floor/durasteel/techfloor_grid,
@@ -20119,6 +20134,13 @@
 	},
 /turf/open/floor/carpet/ship,
 /area/hallway/upper/primary/port)
+"pSL" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_1"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/turf/open/floor/carpet/ship,
+/area/security/brig)
 "pTq" = (
 /obj/machinery/space_heater,
 /turf/open/floor/plating,
@@ -23697,19 +23719,6 @@
 /obj/machinery/vending/snack/random,
 /turf/open/floor/carpet/ship,
 /area/hallway/upper/primary/starboard)
-"sRr" = (
-/obj/machinery/computer/arcade/minesweeper{
-	dir = 4
-	},
-/obj/machinery/camera/autoname{
-	dir = 5
-	},
-/obj/machinery/computer/lore_terminal{
-	pixel_y = 3;
-	pixel_x = -25
-	},
-/turf/open/floor/carpet/ship,
-/area/security/brig)
 "sRB" = (
 /obj/machinery/light{
 	dir = 4
@@ -24707,15 +24716,6 @@
 	},
 /turf/open/floor/carpet/ship/beige_carpet,
 /area/nsv/weapons/port)
-"tCi" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_2";
-	name = "Cell 2";
-	req_one_access_txt = "1"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/turf/open/floor/carpet/ship,
-/area/security/brig)
 "tDk" = (
 /obj/effect/spawner/lootdrop/techstorage/RnD_secure,
 /obj/effect/spawner/lootdrop/techstorage/AI,
@@ -25845,6 +25845,13 @@
 	},
 /turf/open/floor/durasteel/techfloor_grid,
 /area/nsv/hanger/notkmcstupidhanger/pilot)
+"uEX" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_2"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/turf/open/floor/carpet/ship,
+/area/security/brig)
 "uFr" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
@@ -27707,10 +27714,6 @@
 	},
 /turf/open/floor/engine,
 /area/ai_monitored/turret_protected/ai_upload)
-"wbv" = (
-/obj/machinery/gulag_teleporter/intake,
-/turf/open/floor/carpet/police,
-/area/security/brig)
 "wbA" = (
 /obj/effect/landmark/latejoin,
 /obj/structure/cable,
@@ -29638,15 +29641,6 @@
 /obj/structure/cable,
 /turf/open/floor/durasteel/techfloor_grid,
 /area/engine/gravity_generator)
-"xNR" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_3";
-	name = "Cell 3";
-	req_one_access_txt = "1"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/turf/open/floor/carpet/ship,
-/area/security/brig)
 "xNW" = (
 /obj/machinery/camera/motion{
 	c_tag = "AI Core";
@@ -51600,7 +51594,7 @@ rBn
 kdT
 fVD
 bgZ
-sRr
+kRY
 eZz
 dts
 fgI
@@ -51803,10 +51797,10 @@ kdT
 fVD
 nNC
 cmi
-lVv
+pSL
 uGb
 dCz
-wbv
+enN
 hTn
 aSg
 iew
@@ -52409,7 +52403,7 @@ kdT
 fVD
 fmp
 cmi
-tCi
+uEX
 hNt
 dCz
 pcB
@@ -53015,7 +53009,7 @@ srq
 iCn
 vzV
 cmi
-xNR
+ipY
 aHl
 opx
 mSc

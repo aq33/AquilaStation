@@ -4420,19 +4420,6 @@
 /obj/item/stack/cable_coil,
 /turf/open/space/basic,
 /area/space/nearstation)
-"dzr" = (
-/obj/machinery/atmospherics/pipe/simple/general/hidden{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/ship/half/police{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 5
-	},
-/obj/machinery/computer/arcade/minesweeper,
-/turf/open/floor/monotile/steel,
-/area/security/prison)
 "dzB" = (
 /obj/structure/chair/office/light{
 	dir = 8
@@ -9539,6 +9526,19 @@
 	},
 /turf/open/floor/plasteel/techmaint,
 /area/maintenance/nsv/deck2/starboard/fore)
+"hVt" = (
+/obj/machinery/atmospherics/pipe/simple/general/hidden{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/ship/half/police{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 5
+	},
+/obj/machinery/computer/arcade/minesweeper,
+/turf/open/floor/monotile/steel,
+/area/security/prison)
 "hVN" = (
 /obj/effect/turf_decal/tile/ship/half/yellow/orlen{
 	dir = 1
@@ -9972,6 +9972,16 @@
 	dir = 4
 	},
 /turf/open/floor/durasteel/techfloor_grid,
+/area/security/brig)
+"ipJ" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_3"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/duct,
+/turf/open/floor/monotile/light,
 /area/security/brig)
 "ipK" = (
 /obj/structure/cable,
@@ -12596,18 +12606,6 @@
 	},
 /turf/open/floor/engine,
 /area/engine/stormdrive)
-"kwf" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_1";
-	name = "Cell 1";
-	req_one_access_txt = "2"
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/duct,
-/turf/open/floor/monotile/light,
-/area/security/brig)
 "kxe" = (
 /obj/machinery/light{
 	dir = 8
@@ -17008,6 +17006,16 @@
 "oaV" = (
 /turf/open/floor/monotile/steel,
 /area/hallway/secondary/exit)
+"oaW" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_2"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/duct,
+/turf/open/floor/monotile/light,
+/area/security/brig)
 "obn" = (
 /obj/machinery/space_heater,
 /turf/open/floor/plasteel/techmaint,
@@ -18283,18 +18291,6 @@
 	},
 /turf/open/floor/monotile/steel,
 /area/hallway/nsv/deck2/primary)
-"pcx" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_2";
-	name = "Cell 2";
-	req_one_access_txt = "2"
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/duct,
-/turf/open/floor/monotile/light,
-/area/security/brig)
 "pdw" = (
 /obj/machinery/atmospherics/pipe/simple/cyan/visible/layer2,
 /obj/machinery/atmospherics/components/trinary/mixer/layer4{
@@ -19183,6 +19179,13 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /turf/open/floor/carpet/ship/red_carpet,
 /area/engine/break_room)
+"pON" = (
+/obj/machinery/genpop_interface{
+	pixel_x = -26
+	},
+/obj/machinery/gulag_teleporter/intake,
+/turf/open/floor/plasteel/grid/techfloor,
+/area/security/brig)
 "pPw" = (
 /turf/open/floor/carpet/ship/red_carpet,
 /area/engine/break_room)
@@ -26147,13 +26150,6 @@
 	},
 /turf/open/floor/durasteel/techfloor_grid,
 /area/science)
-"vEW" = (
-/obj/machinery/genpop_interface{
-	pixel_x = -26
-	},
-/obj/machinery/gulag_teleporter/intake,
-/turf/open/floor/plasteel/grid/techfloor,
-/area/security/brig)
 "vFz" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -28048,6 +28044,16 @@
 	},
 /turf/open/floor/durasteel/techfloor_grid,
 /area/science)
+"xoN" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_1"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/duct,
+/turf/open/floor/monotile/light,
+/area/security/brig)
 "xoQ" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -28773,18 +28779,6 @@
 	},
 /turf/open/floor/plating,
 /area/science/mixing)
-"xQt" = (
-/obj/machinery/door/window/brigdoor/security/cell/southright{
-	id = "pw_3";
-	name = "Cell 3";
-	req_one_access_txt = "2"
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/duct,
-/turf/open/floor/monotile/light,
-/area/security/brig)
 "xQX" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/structure/cable,
@@ -59675,7 +59669,7 @@ sAZ
 wKt
 wKP
 eit
-vEW
+pON
 kKL
 ffJ
 ruD
@@ -59930,7 +59924,7 @@ aho
 eYP
 fTH
 oyb
-kwf
+xoN
 ayb
 fHh
 fmS
@@ -60953,12 +60947,12 @@ bNt
 jnG
 bjx
 bQe
-dzr
+hVt
 dtU
 alU
 fTH
 oyb
-pcx
+oaW
 nBK
 vSd
 rtq
@@ -61986,7 +61980,7 @@ psV
 alU
 fTH
 oyb
-xQt
+ipJ
 hJc
 izZ
 fmS
