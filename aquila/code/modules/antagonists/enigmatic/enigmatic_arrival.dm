@@ -1,10 +1,5 @@
-// PRZYLOT ZASTĘPCZY Tajemniczych Pozaziemskich.
-// Cały przylot jest w aq_enigmatic_arrival(): po scaleniu API „przylotu z mapy” (statek antagonistów na overmapie)
-// wystarczy podmienić ciało tej procki. Kontrakt:
-// - wejście: drużyna z gotowymi ciałami członków (stoją w poczekalni z aq_enigmatic_staging_turf()),
-// - procka przenosi ciała na miejsce, ogłasza wykrycie nieznanego obiektu i ustawia team.home_turf albo team.home_area
-//   (stąd cel „porwanie” wie, gdzie jest kapsuła/statek kosmitów),
-// - zwraca miejsce przylotu albo null, gdy się nie udało.
+// Przylot Tajemniczych Pozaziemskich: obca kapsuła w tunelach technicznych (Baystation12 nie ma dla nich modelu statku).
+// aq_enigmatic_arrival() przenosi ciała z poczekalni, ogłasza nieznany obiekt i ustawia team.home_turf (cel „porwanie”).
 
 /// Poczekalnia dla świeżych ciał przed przylotem: ta sama strefa CentCom, w której czekają kapsuły zaopatrzeniowe
 /proc/aq_enigmatic_staging_turf()
@@ -14,7 +9,7 @@
 			return T
 	return null
 
-/// Przylot zastępczy: obca kapsuła (kapsuła zaopatrzeniowa bez wybuchu) spada w tunelach technicznych statku
+/// Przylot: obca kapsuła (kapsuła zaopatrzeniowa bez wybuchu) spada w tunelach technicznych statku
 /proc/aq_enigmatic_arrival(datum/team/aq_enigmatic/team)
 	var/turf/landing = aquila_hex_maint_turf()
 	if(!landing)

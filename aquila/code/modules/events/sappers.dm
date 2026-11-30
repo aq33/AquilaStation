@@ -1,5 +1,5 @@
-// Event „Saperzy Syndykatu”: duchy zgłaszają się, gra wybiera od 2 do 4 saperów, a drużyna ląduje na okręcie.
-// Działa jako antagonista midround o średniej wadze w trybie weighted (medium_events()) i przez przejęcie eventu w dynamicu.
+// Event „Saperzy Syndykatu”: duchy zgłaszają się, gra wybiera od 2 do 4 saperów, a drużyna przylatuje Skipjackiem.
+// Wypada tylko z puli antagonistów kafla „Pole minowe” na mapie hex (hex_terrain.dm), nie z losowych eventów.
 
 /// Najmniej i najwięcej saperów w drużynie
 #define SAPPER_TEAM_MIN 2

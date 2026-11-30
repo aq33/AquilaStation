@@ -130,6 +130,7 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 		/datum/round_event_control/shadow_demon,
 		/datum/round_event_control/obsessed,
 		/datum/round_event_control/ninja,
+		/datum/round_event_control/aq_enigmatic,
 	)
 
 /datum/hex_terrain/electrical
@@ -358,6 +359,7 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 		/datum/round_event_control/portal_storm_syndicate,
 		/datum/round_event_control/aquila_hex_derelict_syndicate_cyborg,
 		/datum/round_event_control/aquila_hex_sleeper_agent,
+		/datum/round_event_control/sappers,
 	)
 
 /datum/hex_terrain/signal

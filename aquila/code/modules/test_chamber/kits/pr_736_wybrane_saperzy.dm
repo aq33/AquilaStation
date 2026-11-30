@@ -1,4 +1,4 @@
-// aq33/AquilaStation#736 - saperzy Syndykatu (antagonista midround, utrzymanie strefy)
+// aq33/AquilaStation#736 - saperzy Syndykatu (event kafla pola minowego, utrzymanie strefy)
 
 /datum/test_chamber_kit/pr_736_wybrane_saperzy
 	name = "Wybrane: saperzy Syndykatu"
@@ -8,7 +8,7 @@
 	2) Użyj znacznika strefy w ręku i potwierdź: znacznik znika, alert pokazuje procent, po najechaniu opisuje strefę i pozostały czas. \
 	3) Wyjdź ze strefy albo zgiń: licznik stoi. Wróć: licznik rośnie. Po 2 minutach przychodzi wiadomość o utrzymaniu strefy i ogłoszenie dla załogi. \
 	4) Worki z piaskiem: barykada w menu stosu. Granat barierowy, miny (wybuchowa i ogłuszająca), nadajnik wieżyczki: wieżyczka nie strzela do ciebie, strzela do innych. \
-	5) Event: admin uruchamia Syndicate Sappers (Trigger Event). Drużyna 2-4 saperów przylatuje Skipjackiem (widać go na DRADIS-ie) i sama dokuje do okrętu; gdy przylot się nie uda, ląduje kapsułą. Ogłoszenie dla załogi przychodzi po 3 minutach, ale dopiero gdy któryś saper jest już na pokładzie. \
+	5) Event: admin uruchamia Syndicate Sappers (Trigger Event); w grze wypada tylko na kaflu pola minowego. Drużyna 2-4 saperów przylatuje Skipjackiem (widać go na DRADIS-ie) i sama dokuje do okrętu; gdy przylot się nie uda, ląduje kapsułą. Ogłoszenie dla załogi przychodzi po 3 minutach, ale dopiero gdy któryś saper jest już na pokładzie. \
 	6) Przełącz język gry na angielski: komunikaty i ogłoszenia po angielsku."
 	items = list(
 		/obj/item/stack/sheet/mineral/sandbags = 15,

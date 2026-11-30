@@ -214,7 +214,6 @@
 #include "code\game\dynamic\dynamic_rulesets_midround_paradox_clone.dm"
 #include "code\game\dynamic\dynamic_rulesets_midround_pulse_demon.dm"
 #include "code\game\dynamic\dynamic_rulesets_midround_voidwalker.dm"
-#include "code\game\dynamic\dynamic_rulesets_midround_enigmatic.dm"
 #include "code\game\dynamic\dynamic_rulesets_midround_shadow_demon.dm"
 #include "code\game\dynamic\dynamic_rulesets_roundstart.dm"
 #include "code\game\effects\decals\turfdecal\markings.dm"
@@ -412,6 +411,7 @@
 #include "code\modules\antagonists\enigmatic\enigmatic_objectives.dm"
 #include "code\modules\antagonists\enigmatic\enigmatic_items.dm"
 #include "code\modules\antagonists\enigmatic\enigmatic_arrival.dm"
+#include "code\modules\events\aq_enigmatic.dm"
 #include "code\modules\antagonists\spider\spider.dm"
 #include "code\modules\antagonists\spy\spy.dm"
 #include "code\modules\antagonists\spy\spy_bounty.dm"
@@ -3404,7 +3404,7 @@
 #include "code\modules\test_chamber\kits\pr_736_wybrane_trauma.dm"
 // TRAUMA PSYCHICZNA: koniec
 
-// SAPERZY SYNDYKATU (antagonista midround, utrzymanie strefy)
+// SAPERZY SYNDYKATU (event kafla pola minowego, utrzymanie strefy)
 #include "code\modules\antagonists\sapper\sapper.dm"
 #include "code\modules\events\sappers.dm"
 #ifdef UNIT_TESTS
@@ -3445,9 +3445,8 @@
 #include "code\modules\test_chamber\kits\pr_736_wybrane_postac_archiwum.dm"
 // SŁABOŚCI I ARCHIWUM: koniec
 
-// PRZYLOT Z MAPY (plan wybranych, etap C 10: najemnicy, ninja, szablon Skipjacka; API dla saperów i Pozaziemskich)
+// PRZYLOT Z MAPY (plan wybranych, etap C 10: Skipjack saperów)
 #include "code\modules\overmap\antag_arrival.dm"
-#include "code\modules\antagonists\_common\antag_arrival_hooks.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_antag_arrival.dm"
 #endif

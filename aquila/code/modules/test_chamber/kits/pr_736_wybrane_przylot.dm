@@ -1,9 +1,9 @@
-// Przylot z mapy (plan wybranych, etap C 10): prom najemników obok okrętu graczy
+// Przylot z mapy (plan wybranych, etap C 10): Skipjack saperów obok okrętu graczy
 
 /datum/test_chamber_kit/pr_736_wybrane_przylot
-	name = "Przylot z mapy: prom najemników"
+	name = "Przylot z mapy: Skipjack"
 	pr = "aq33/AquilaStation#736"
-	description = "Przenosi cię (trzeba być człowiekiem w komorze) do promu najemników, który pojawia się na overmapie niedaleko okrętu. Sprawdź: prom widać na DRADIS-ie okrętu, przy stanowisku pilota da się nim sterować, paliwo jest w podgrzewaczach w ładowniach, wlot w kadłub okrętu w trybie dokowania otwiera kamerę lądowania, a po lądowaniu śluza po prawej burcie wyprowadza na pokład. Po starcie z kadłuba prom znów lata. Leżący człowiek to drugi członek załogi do sprawdzenia, czy obaj stoją w środku."
+	description = "Przenosi cię (trzeba być człowiekiem w komorze) do Skipjacka, statku saperów Syndykatu, który pojawia się na overmapie niedaleko okrętu. Sprawdź: prom widać na DRADIS-ie okrętu, przy stanowisku pilota da się nim sterować, paliwo jest w podgrzewaczach paliwa, wlot w kadłub okrętu w trybie dokowania otwiera kamerę lądowania, a po lądowaniu śluza wyprowadza na pokład. Po starcie z kadłuba prom znów lata. Leżący człowiek to drugi członek załogi do sprawdzenia, czy obaj stoją w środku."
 	items = list(
 		/mob/living/carbon/human = 1,
 	)
@@ -14,4 +14,4 @@
 		crew += user
 	for(var/mob/living/carbon/human/H in spawned)
 		crew += H
-	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(antag_arrival_launch), /datum/map_template/shuttle/antag_arrival/mercenary, crew)
+	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(antag_arrival_launch), /datum/map_template/shuttle/antag_arrival/skipjack, crew)

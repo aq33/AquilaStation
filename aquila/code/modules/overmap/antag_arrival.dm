@@ -4,7 +4,7 @@
 // w rezerwacji, a antagoniści sami siadają za sterem i wlatują w kadłub celu w trybie dokowania; komputer dokowania
 // pokazuje wtedy kamerę lądowania i to oni wybierają miejsce przy kadłubie, z którego wyjdą śluzą na pokład.
 //
-// API dla innych antagonistów (najemnicy, ninja, saperzy, Pozaziemscy):
+// API (dziś używają go saperzy Syndykatu, aquila/code/modules/antagonists/sapper/sapper.dm):
 //   antag_arrival_launch(template_type, crew, target, craft_name)
 // Wczytuje szablon (usypia), umieszcza załogę i wypuszcza statek na overmapę. Zwraca jednostkę overmapy albo null, gdy
 // przylot się nie udał (wtedy wywołujący zostawia antagonistów tam, gdzie wchodzili do gry do tej pory).
@@ -30,20 +30,7 @@
 /datum/map_template/shuttle/antag_arrival/New(path = null, rename = null, cache = FALSE, admin_load = null)
 	return ..(path || arrival_map, rename, cache, admin_load)
 
-/datum/map_template/shuttle/antag_arrival/mercenary
-	name = "prom najemników"
-	suffix = "mercenary"
-	arrival_map = 'aquila/_maps/shuttles/arrival/arrival_mercenary.dmm'
-	craft_name = "prom najemników"
-
-/datum/map_template/shuttle/antag_arrival/ninja
-	name = "prom ninja"
-	suffix = "ninja"
-	arrival_map = 'aquila/_maps/shuttles/arrival/arrival_ninja.dmm'
-	craft_name = "nieoznakowany prom"
-	craft_faction = "unaligned"
-
-/// Skipjack z Baya: gotowy szablon dla kolejnych antagonistów (saperzy), bez własnego antagonisty
+/// Skipjack z Baya: statek saperów Syndykatu
 /datum/map_template/shuttle/antag_arrival/skipjack
 	name = "Skipjack"
 	suffix = "skipjack"
