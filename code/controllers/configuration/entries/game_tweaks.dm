@@ -19,3 +19,15 @@
 /datum/config_entry/number/brig_timer_preset_long
 	config_entry_value = 5
 	min_val = 1
+
+// AQ EDIT START - mnoznik pensji gatunku i limity sejfu CentCom
+/datum/config_entry/flag/species_payday_modifiers
+
+/datum/config_entry/number/vault_max_credits
+	config_entry_value = 50000
+	min_val = 0
+
+/datum/config_entry/number/vault_round_withdraw_limit
+	config_entry_value = 3000
+	min_val = 0
+// AQ EDIT END

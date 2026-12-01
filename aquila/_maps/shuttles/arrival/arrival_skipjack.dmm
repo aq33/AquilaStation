@@ -1,0 +1,687 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aA" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/sabre/arrival)
+"aB" = (
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/sabre/arrival)
+"aC" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/plasteel/white,
+/area/shuttle/sabre/arrival)
+"aD" = (
+/turf/open/floor/plasteel/white,
+/area/shuttle/sabre/arrival)
+"aE" = (
+/obj/structure/table/reinforced,
+/obj/item/storage/firstaid/regular,
+/turf/open/floor/plasteel/white,
+/area/shuttle/sabre/arrival)
+"aF" = (
+/obj/machinery/sleeper{
+	dir = 8
+	},
+/turf/open/floor/plasteel/white,
+/area/shuttle/sabre/arrival)
+"aG" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plasteel/white,
+/area/shuttle/sabre/arrival)
+"aH" = (
+/obj/structure/bed,
+/obj/item/bedsheet/black,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/sabre/arrival)
+"aI" = (
+/obj/structure/table/reinforced,
+/obj/item/storage/firstaid/o2,
+/turf/open/floor/plasteel/white,
+/area/shuttle/sabre/arrival)
+"aJ" = (
+/obj/machinery/iv_drip,
+/turf/open/floor/plasteel/white,
+/area/shuttle/sabre/arrival)
+"aK" = (
+/obj/machinery/light/small{
+	dir = 2
+	},
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/sabre/arrival)
+"aL" = (
+/obj/structure/closet/crate,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/sabre/arrival)
+"aM" = (
+/obj/machinery/light/small{
+	dir = 2
+	},
+/turf/open/floor/plasteel/white,
+/area/shuttle/sabre/arrival)
+"aN" = (
+/obj/structure/closet/crate/freezer/blood,
+/turf/open/floor/plasteel/white,
+/area/shuttle/sabre/arrival)
+"aO" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/plasteel/dark,
+/area/shuttle/sabre/arrival)
+"aP" = (
+/obj/structure/bed,
+/obj/item/bedsheet/black,
+/turf/open/floor/plasteel/dark,
+/area/shuttle/sabre/arrival)
+"aQ" = (
+/obj/structure/closet/syndicate/personal,
+/turf/open/floor/plasteel/dark,
+/area/shuttle/sabre/arrival)
+"aR" = (
+/obj/machinery/atmospherics/components/unary/shuttle/heater/sabre/arrival{
+	dir = 1
+	},
+/turf/open/floor/plasteel/dark,
+/area/shuttle/sabre/arrival)
+"aS" = (
+/obj/structure/shuttle/engine/heater,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/airless,
+/area/shuttle/sabre/arrival)
+"aT" = (
+/obj/structure/shuttle/engine/propulsion/left,
+/turf/open/floor/plating/airless,
+/area/shuttle/sabre/arrival)
+"aU" = (
+/obj/structure/shuttle/engine/propulsion,
+/turf/open/floor/plating/airless,
+/area/shuttle/sabre/arrival)
+"aV" = (
+/obj/structure/shuttle/engine/propulsion/right,
+/turf/open/floor/plating/airless,
+/area/shuttle/sabre/arrival)
+"aa" = (
+/turf/closed/wall/mineral/titanium,
+/area/shuttle/sabre/arrival)
+"ab" = (
+/obj/machinery/door/airlock/external{
+	name = "Śluza dokowania"
+	},
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/sabre/arrival)
+"ac" = (
+/turf/template_noop,
+/area/template_noop)
+"ad" = (
+/obj/effect/spawner/structure/window/shuttle,
+/turf/open/floor/plating,
+/area/shuttle/sabre/arrival)
+"ae" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/plasteel/dark,
+/area/shuttle/sabre/arrival)
+"af" = (
+/turf/open/floor/carpet/red,
+/area/shuttle/sabre/arrival)
+"ag" = (
+/obj/machinery/computer/ship/dradis/console{
+	dir = 2
+	},
+/turf/open/floor/carpet/red,
+/area/shuttle/sabre/arrival)
+"ah" = (
+/obj/machinery/computer/ship/helm/console/dropship/sabre/arrival{
+	dir = 2
+	},
+/turf/open/floor/carpet/red,
+/area/shuttle/sabre/arrival)
+"ai" = (
+/obj/machinery/computer/ship/tactical/console{
+	dir = 2
+	},
+/turf/open/floor/carpet/red,
+/area/shuttle/sabre/arrival)
+"aj" = (
+/turf/open/floor/plasteel/dark,
+/area/shuttle/sabre/arrival)
+"ak" = (
+/obj/structure/chair/fancy/shuttle{
+	dir = 1
+	},
+/turf/open/floor/carpet/red,
+/area/shuttle/sabre/arrival)
+"al" = (
+/obj/machinery/door/airlock/external{
+	name = "Śluza"
+	},
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/sabre/arrival)
+"am" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/carpet/red,
+/area/shuttle/sabre/arrival)
+"an" = (
+/obj/structure/closet/emcloset,
+/turf/open/floor/plasteel/dark,
+/area/shuttle/sabre/arrival)
+"ao" = (
+/obj/structure/closet/crate,
+/turf/open/floor/carpet/red,
+/area/shuttle/sabre/arrival)
+"ap" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/plasteel/dark,
+/area/shuttle/sabre/arrival)
+"aq" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plasteel/dark,
+/area/shuttle/sabre/arrival)
+"ar" = (
+/obj/machinery/door/airlock/external{
+	name = "Śluza zewnętrzna"
+	},
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/sabre/arrival)
+"as" = (
+/obj/machinery/door/airlock/hatch,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/sabre/arrival)
+"at" = (
+/obj/effect/landmark/antag_arrival_crew,
+/turf/open/floor/carpet/red,
+/area/shuttle/sabre/arrival)
+"au" = (
+/obj/docking_port/mobile/sabre/arrival{
+	dir = 1;
+	dwidth = 10;
+	dheight = 11;
+	width = 21;
+	height = 19
+	},
+/turf/open/floor/carpet/red,
+/area/shuttle/sabre/arrival)
+"av" = (
+/obj/structure/rack,
+/obj/item/tank/internals/oxygen,
+/turf/open/floor/plasteel/dark,
+/area/shuttle/sabre/arrival)
+"aw" = (
+/obj/structure/table/reinforced,
+/turf/open/floor/carpet/red,
+/area/shuttle/sabre/arrival)
+"ax" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/carpet/red,
+/area/shuttle/sabre/arrival)
+"ay" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/carpet/red,
+/area/shuttle/sabre/arrival)
+"az" = (
+/obj/structure/toilet{
+	dir = 4
+	},
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/sabre/arrival)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ar
+ar
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+"}
+(2,1,1) = {"
+ab
+ae
+aj
+al
+an
+ap
+aj
+aj
+av
+aa
+az
+aB
+aH
+aK
+aa
+ac
+ac
+ac
+ac
+"}
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+aj
+aj
+aj
+aj
+aj
+aa
+aA
+aB
+aB
+aB
+aa
+ac
+ac
+ac
+ac
+"}
+(4,1,1) = {"
+ac
+ac
+ac
+aa
+aj
+aj
+aj
+aj
+aj
+as
+aB
+aB
+aB
+aB
+aa
+ac
+ac
+ac
+ac
+"}
+(5,1,1) = {"
+ac
+ac
+ac
+aa
+aj
+aj
+aj
+aj
+aj
+aa
+aB
+aB
+aB
+aL
+aa
+ac
+ac
+ac
+ac
+"}
+(6,1,1) = {"
+ac
+ac
+ac
+aa
+aj
+aj
+aj
+aj
+aj
+aa
+aB
+aB
+aB
+aB
+aa
+ac
+ac
+ac
+ac
+"}
+(7,1,1) = {"
+ac
+ac
+aa
+aa
+aa
+aa
+as
+aa
+aa
+aa
+aa
+as
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+"}
+(8,1,1) = {"
+aa
+aa
+aa
+am
+af
+af
+af
+af
+af
+ax
+af
+af
+af
+aa
+aO
+aP
+aR
+aa
+ac
+"}
+(9,1,1) = {"
+aa
+af
+af
+af
+ao
+af
+af
+af
+aw
+af
+af
+af
+af
+aa
+aj
+aj
+aj
+aS
+aT
+"}
+(10,1,1) = {"
+ad
+ag
+af
+af
+af
+af
+at
+at
+af
+af
+af
+at
+af
+aa
+aj
+aQ
+aj
+aS
+aU
+"}
+(11,1,1) = {"
+ad
+ah
+ak
+af
+af
+af
+at
+au
+af
+af
+af
+af
+af
+as
+aj
+aj
+aj
+aS
+aU
+"}
+(12,1,1) = {"
+ad
+ai
+af
+af
+af
+af
+at
+at
+af
+af
+af
+at
+af
+aa
+aj
+aQ
+aj
+aS
+aU
+"}
+(13,1,1) = {"
+aa
+af
+af
+af
+ao
+af
+af
+af
+aw
+af
+af
+af
+af
+aa
+aj
+aj
+aj
+aS
+aV
+"}
+(14,1,1) = {"
+aa
+aa
+aa
+am
+af
+af
+af
+af
+af
+ay
+af
+af
+af
+aa
+aO
+aP
+aR
+aa
+ac
+"}
+(15,1,1) = {"
+ac
+ac
+aa
+aa
+aa
+aa
+as
+aa
+aa
+aa
+aa
+as
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+"}
+(16,1,1) = {"
+ac
+ac
+ac
+aa
+aj
+aj
+aj
+aj
+aj
+aa
+aC
+aD
+aI
+aD
+aa
+ac
+ac
+ac
+ac
+"}
+(17,1,1) = {"
+ac
+ac
+ac
+aa
+aj
+aj
+aj
+aj
+aj
+aa
+aD
+aD
+aD
+aM
+aa
+ac
+ac
+ac
+ac
+"}
+(18,1,1) = {"
+ac
+ac
+ac
+aa
+aj
+aj
+aj
+aj
+aj
+as
+aD
+aD
+aD
+aN
+aa
+ac
+ac
+ac
+ac
+"}
+(19,1,1) = {"
+aa
+aa
+aa
+aa
+aj
+aj
+aj
+aj
+aj
+aa
+aE
+aD
+aJ
+aD
+aa
+ac
+ac
+ac
+ac
+"}
+(20,1,1) = {"
+ab
+ae
+aj
+al
+an
+aq
+aj
+aj
+av
+aa
+aF
+aG
+aD
+aD
+aa
+ac
+ac
+ac
+ac
+"}
+(21,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ar
+ar
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+"}

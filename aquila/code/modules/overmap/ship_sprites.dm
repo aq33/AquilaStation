@@ -28,18 +28,20 @@
 		return icon == overmap_sprite_icon
 	return overmap_native_sprite
 
-/// Mała jednostka: na overmapie nowy sprite, poza nią sprite z definicji typu. Hitbox idzie za klatką sprite'a.
+/// Mała jednostka: na overmapie nowy sprite, poza nią sprite pokładowy (z definicji typu albo z malowania). Hitbox idzie za klatką sprite'a.
 /obj/structure/overmap/proc/update_overmap_sprite()
 	var/on_overmap = z && SSmapping.level_trait(z, ZTRAIT_OVERMAP)
-	var/new_icon = on_overmap ? overmap_sprite_icon : initial(icon)
-	var/new_state = on_overmap ? overmap_sprite_state : initial(icon_state)
+	// ikona pokładowa z chwili wylotu: zestaw malowania podmienia ją w locie i ma zostać po powrocie
+	if(on_overmap && icon != overmap_sprite_icon)
+		deck_icon = icon
+		deck_icon_state = icon_state
+	var/new_icon = on_overmap ? overmap_sprite_icon : (deck_icon || initial(icon))
+	var/new_state = on_overmap ? overmap_sprite_state : (deck_icon ? deck_icon_state : initial(icon_state))
 	if(icon == new_icon && icon_state == new_state)
 		return
 	icon = new_icon
 	icon_state = new_state
-	var/icon/I = icon(icon, icon_state, SOUTH)
-	pixel_collision_size_x = I.Width()
-	pixel_collision_size_y = I.Height()
+	set_collision_from_icon()
 	var/obj/structure/overmap/small_craft/craft = src
 	if(istype(craft))
 		craft.update_visuals() // owiewka z ikony pokładowej; nowy sprite jej nie ma, więc na overmapie znika

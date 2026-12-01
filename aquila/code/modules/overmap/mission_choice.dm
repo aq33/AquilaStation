@@ -48,6 +48,7 @@ GLOBAL_LIST_INIT(mission_choice_names, list(
 	"planet_survey" = "Badanie planety",
 	"planet_evacuation" = "Ewakuacja kolonii",
 	"planet_drill" = "Odwiert",
+	"expedition" = "Wyprawa",
 ))
 
 /datum/controller/subsystem/overmap_mode/Initialize(start_timeofday)

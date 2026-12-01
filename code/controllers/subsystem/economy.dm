@@ -110,7 +110,7 @@ SUBSYSTEM_DEF(economy)
 	var/datum/bank_account/vip = get_dep_account(ACCOUNT_VIP)
 	vip?.adjust_money(cargo_cash)
 	// NSV13 - nor will the syndicate
-	var/datum/bank_account/syn = get_dep_account(ACCOUNT_MUN)
+	var/datum/bank_account/syn = get_dep_account(ACCOUNT_SYN) // AQ EDIT - wczesniej doladowywano drugi raz konto Uzbrojenia zamiast Syndykatu
 	syn?.adjust_money(cargo_cash)
 
 #undef VIP_BUDGET_BASE

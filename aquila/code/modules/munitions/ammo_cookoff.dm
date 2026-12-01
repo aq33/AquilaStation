@@ -5,9 +5,14 @@
  * - /obj/fire_act nie wysyła COMSIG_ATOM_FIRE_ACT, więc burn_act z nsv13 nigdy nie działał. Amunicja i worki prochu
  *   przekazują teraz ogień same; liczy się dopiero pożar od AQ_COOKOFF_MIN_TEMPERATURE (200°C).
  * - wybuch (ex_act) odpala sąsiednią amunicję z szansą, z opóźnieniem i z globalnym limitem łańcucha;
- * - postrzał powyżej AQ_COOKOFF_BULLET_MIN_DAMAGE, rzut i upadek odpalają amunicję wrażliwą na uderzenia (volatile_when_hit);
+ * - postrzał powyżej AQ_COOKOFF_BULLET_MIN_DAMAGE, rzut i upadek odpalają amunicję wrażliwą na uderzenia (volatile_when_hit),
+ *   z wyjątkiem worka prochu;
  * - każdy wybuch komponentu (też z uderzenia i z nsv13) idzie przez ostrzeżenie: syk, dym, komunikat i 2–4 s zapasu.
  *   Wyjęta z ognia albo ugaszona amunicja stygnie i nie wybucha.
+ * - rzut ani upadek z piętra nie odpalają worka prochu (proch w worku nie reaguje na uderzenie); inna amunicja wrażliwa losuje raz na rzut
+ *   (silnik rzutu woła throw_impact dwa razy przy trafieniu w cel);
+ * - mokra amunicja (polana wodą albo w stojaku z płaszczem wodnym, wet_storage.dm) nie zapala się od ognia,
+ *   a fala wybuchu odpala ją o połowę rzadziej.
  * Abstrakcyjne magazyny okrętów AI (aquila/code/modules/overmap/modules/ship_modules.dm) są osobne i tu nieruszane.
  */
 
@@ -20,6 +25,8 @@
 /// Okno i limit wybuchów łańcuchowych (od cudzego wybuchu), żeby jeden strzał nie wysadził całego statku.
 #define AQ_COOKOFF_CHAIN_WINDOW (10 SECONDS)
 #define AQ_COOKOFF_CHAIN_MAX 4
+/// O ile każdy kontakt z ogniem skraca zamoczenie (ogień suszy amunicję).
+#define AQ_COOKOFF_WET_DRY_PER_HEAT (5 SECONDS)
 
 #define AQ_COOKOFF_CAUSE_HEAT "heat"
 #define AQ_COOKOFF_CAUSE_BLAST "blast"
@@ -40,6 +47,12 @@ GLOBAL_VAR_INIT(aquila_cookoff_chain_count, 0)
 	var/last_heat_time = -INFINITY
 	/// Tick, w którym obsłużono ex_act albo fire_act. Obrażenia z tego samego ticka nie losują drugi raz przez damage_react.
 	var/handled_exposure_tick = -1
+	/// Uderzenie po rzucie odpala amunicję wrażliwą na uderzenia (worek prochu: nie).
+	var/throw_sensitive = TRUE
+	/// Tick ostatniego losowania po rzucie: jedno losowanie na rzut.
+	var/last_throw_tick = -1
+	/// Do kiedy amunicja jest mokra (polana wodą).
+	var/wet_until = 0
 
 /datum/component/volatile/Initialize(volatility = 1, volatile_when_hit = FALSE, explosion_scale = 1)
 	. = ..()
@@ -62,6 +75,8 @@ GLOBAL_VAR_INIT(aquila_cookoff_chain_count, 0)
 	. = ..()
 	if(cooking_off)
 		examine_list += "<span class='userdanger'>Syczy i dymi, zaraz wybuchnie!</span>"
+	else if(aquila_is_wet())
+		examine_list += "<span class='notice'>Jest mokry: ogień go nie zapali, a wybuch obok rzadziej.</span>"
 
 /// Zamiast natychmiastowego wybuchu: ostrzeżenie i odliczanie. Po odliczaniu finish_cookoff() wywołuje explode() ponownie.
 /datum/component/volatile/explode()
@@ -116,7 +131,8 @@ GLOBAL_VAR_INIT(aquila_cookoff_chain_count, 0)
 	var/atom/movable/bomb = parent
 	if(!istype(bomb) || QDELETED(bomb))
 		return FALSE
-	if(cookoff_cause == AQ_COOKOFF_CAUSE_HEAT && !aquila_still_heated())
+	// mokra (np. włożona do stojaka z wodą w trakcie odliczania) też stygnie
+	if(cookoff_cause == AQ_COOKOFF_CAUSE_HEAT && (aquila_is_wet() || !aquila_still_heated()))
 		cooking_off = FALSE
 		cookoff_cause = null
 		var/turf/T = get_turf(bomb)
@@ -145,6 +161,9 @@ GLOBAL_VAR_INIT(aquila_cookoff_chain_count, 0)
 	// fire_act bez temperatury (np. zapalenie bez atmosfery) traktujemy jak prawdziwy ogień
 	if(exposed_temperature && exposed_temperature < AQ_COOKOFF_MIN_TEMPERATURE)
 		return FALSE
+	if(aquila_is_wet())
+		wet_until -= AQ_COOKOFF_WET_DRY_PER_HEAT
+		return FALSE
 	last_heat_time = world.time
 	if(cooking_off)
 		return TRUE
@@ -169,6 +188,8 @@ GLOBAL_VAR_INIT(aquila_cookoff_chain_count, 0)
 			chance = volatile_when_hit ? 50 : 25
 		if(EXPLODE_LIGHT)
 			chance = volatile_when_hit ? 20 : 10
+	if(aquila_is_wet())
+		chance *= 0.5
 	if(!chance || !prob(chance))
 		return
 	if(!aquila_chain_allowed())
@@ -200,12 +221,36 @@ GLOBAL_VAR_INIT(aquila_cookoff_chain_count, 0)
 /// Rzut przez kogoś albo upadek z piętra (throw_impact bez danych rzutu). Sam się rzucający worek prochu się nie liczy.
 /datum/component/volatile/proc/on_throw_impact(datum/source, atom/hit_atom, datum/thrownthing/throwingdatum)
 	SIGNAL_HANDLER
-	if(!volatile_when_hit || cooking_off)
+	if(!volatile_when_hit || !throw_sensitive || cooking_off)
 		return
 	if(throwingdatum && !throwingdatum.thrower)
 		return
+	if(last_throw_tick == world.time) // trafienie w cel woła throw_impact drugi raz w tym samym ticku
+		return
+	last_throw_tick = world.time
 	if(prob(10))
 		start_cookoff(AQ_COOKOFF_CAUSE_HIT)
+
+/// Mokra: polana wodą niedawno albo w stojaku z płaszczem wodnym (wet_storage.dm).
+/datum/component/volatile/proc/aquila_is_wet()
+	if(world.time < wet_until)
+		return TRUE
+	var/atom/movable/bomb = parent
+	var/obj/machinery/ammo_sorter/rack = istype(bomb) ? bomb.loc : null
+	return istype(rack) && rack.aq_water > 0
+
+/// Polanie wodą: mokra na duration, gasi przegrzewanie od ognia (od uderzenia i wybuchu odliczanie trwa dalej).
+/datum/component/volatile/proc/aquila_soak(duration)
+	wet_until = max(wet_until, world.time + duration)
+	if(!cooking_off || cookoff_cause != AQ_COOKOFF_CAUSE_HEAT)
+		return
+	if(cookoff_timer)
+		deltimer(cookoff_timer)
+		cookoff_timer = null
+	cooking_off = FALSE
+	cookoff_cause = null
+	var/turf/T = get_turf(parent)
+	T?.visible_message("<span class='notice'>[parent] syczy w wodzie i przestaje dymić.</span>")
 
 // /obj/fire_act nie woła ..() z /atom, więc COMSIG_ATOM_FIRE_ACT do przedmiotów nie dochodzi. Amunicja przekazuje ogień sama.
 /obj/item/ship_weapon/ammunition/fire_act(exposed_temperature, exposed_volume)
@@ -251,3 +296,4 @@ GLOBAL_VAR_INIT(aquila_cookoff_chain_count, 0)
 #undef AQ_COOKOFF_HEAT_MEMORY
 #undef AQ_COOKOFF_CHAIN_WINDOW
 #undef AQ_COOKOFF_CHAIN_MAX
+#undef AQ_COOKOFF_WET_DRY_PER_HEAT
