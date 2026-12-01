@@ -70,3 +70,7 @@
       a za pracę w swoim dziale są niewielkie premie.
   - bugfix: Budżet Syndykatu dostaje własny przydział zamiast podwójnego przydziału
       dla Uzbrojenia.
+  - bugfix: Enzym bólu robi się z proszku swędzącego, skondensowanej kapsaicyny i
+      formaldehydu zamiast histaminy dostępnej tylko w uplinku.
+  - bugfix: Szablon z włączonymi urządzeniami gazowymi (np. silnik HFR, ruiny) wczytany
+      w trakcie rundy nie psuje już sieci rur.
