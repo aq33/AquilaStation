@@ -294,7 +294,7 @@ GLOBAL_LIST_EMPTY(aq_sdgf_cloned)
 	name = "Enzym bólu"
 	id = /datum/reagent/aq_pain_enzyme
 	results = list(/datum/reagent/aq_pain_enzyme = 2)
-	required_reagents = list(/datum/reagent/toxin/histamine = 1, /datum/reagent/consumable/condensedcapsaicin = 1, /datum/reagent/toxin/formaldehyde = 1)
+	required_reagents = list(/datum/reagent/toxin/itching_powder = 1, /datum/reagent/consumable/condensedcapsaicin = 1, /datum/reagent/toxin/formaldehyde = 1) // histaminę ma tylko zestaw z uplinku
 
 // --- E5: Sok bolących mózgów ---
 
