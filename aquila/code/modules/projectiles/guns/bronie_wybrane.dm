@@ -1,7 +1,8 @@
 // AQUILA - 10 broni wybranych z przeglądu 119 kodów (raport/bronie_pancerze_02_plan_wdrozenia.md).
 // Sprite'y i dźwięki (CC-BY-SA-3.0): TeguStation (M19C4), VOREStation (karabin antycząstkowy, P90), Quasar-13 (XM29,
 // X-41 jako wygląd disablera), Baystation12 (karabin bojowy), CEV-Eris (Atreides), Skyrat-tg (M44A),
-// Space Station 14 (AKMS, XL8, magazynki AKMS i XL8). Dźwięk P90: plik od właściciela serwera (hks1.wav). Statystyki są przeliczone na nasz balans, nie przepisane z oryginałów.
+// Space Station 14 (AKMS, XL8, magazynki AKMS i XL8). Dźwięk P90: plik od właściciela serwera (hks1.wav). Dźwięk XM29: karabin szturmowy z Fallout 3
+// (Bethesda, Wpn_rifleassaultg3_fire_2d.ogg z fallout.fandom.com), bez wolnej licencji. Statystyki są przeliczone na nasz balans, nie przepisane z oryginałów.
 
 // ---------------------------------------------------------------- energetyczne
 
@@ -369,6 +370,7 @@
 	desc = "Granatnik z przyczepionym karabinem 5,56. Nigdy nie wszedł oficjalnie na uzbrojenie, ale lubią go najemnicy. Podlufowy bęben mieści pięć granatów 40 mm, z których strzelasz prawym przyciskiem myszy."
 	icon = 'aquila/icons/obj/guns/bronie_wybrane.dmi'
 	icon_state = "xm29"
+	fire_sound = 'aquila/sound/weapons/bronie_wybrane/xm29.ogg'
 	empty_indicator = FALSE
 	w_class = WEIGHT_CLASS_BULKY
 	weapon_weight = WEAPON_HEAVY
