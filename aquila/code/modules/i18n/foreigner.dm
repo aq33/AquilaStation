@@ -9,6 +9,7 @@
 // Języki antagonistów i ras (Nar'Siański, Ksenowspólny, mowa cieni itd., aq_auto_translated_language()) tłumaczą się same, bez tłumacza:
 // obcokrajowiec mówi w nich angielskim tekstem, który polscy kultyści dostają po polsku, a polską mowę w nich słyszy po angielsku.
 // Kanały telepatyczne (kult, ul ksenomorfów, karpie, Mindlink) idą przez to_chat, więc tłumaczy je aq_to_chat_speech().
+// Wiadomości PDA tłumaczy samo PDA (pda_translation.dm).
 // Gracz z angielskim, który wszedł do ciała spoza pracy (antagonista, rola ducha, nowe ciało z nowym umysłem), zostaje obcokrajowcem
 // z wbudowanym tłumaczem. Wbudowany tłumacz siedzi w umyśle i przechodzi z nim na nowe ciało.
 

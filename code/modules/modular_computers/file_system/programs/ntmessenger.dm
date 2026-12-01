@@ -425,7 +425,7 @@
 		if(signal.data["emojis"] == TRUE)//so will not parse emojis as such from pdas that don't send emojis
 			inbound_message = emoji_parse(inbound_message)
 
-		to_chat(L, "<span class='infoplain'>[icon2html(src)] <b>Wiadomość PDA od [hrefstart][signal.data["name"]] ([signal.data["job"]])[hrefend], </b>[inbound_message] [reply]</span>")
+		aq_pda_to_chat(L, "<span class='infoplain'>[icon2html(src)] <b>Wiadomość PDA od [hrefstart][signal.data["name"]] ([signal.data["job"]])[hrefend], </b>[inbound_message] [reply]</span>", signal) // AQ EDIT - tłumaczenie obcokrajowca (aquila/code/modules/i18n/pda_translation.dm)
 
 
 	if (ringer_status)
