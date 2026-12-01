@@ -1061,11 +1061,6 @@
 /obj/machinery/door/firedoor/border_only/directional/east,
 /turf/open/floor/plasteel/dark,
 /area/maintenance/central)
-"dj" = (
-/obj/machinery/power/apc/auto_name/east,
-/obj/structure/cable,
-/turf/open/floor/wood,
-/area/crew_quarters/theatre)
 "dl" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1
@@ -3579,6 +3574,10 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/maintenance/central)
+"mx" = (
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/plasteel,
+/area/ai_monitored/security/armory)
 "my" = (
 /obj/machinery/porta_turret/ai,
 /obj/structure/cable,
@@ -4745,10 +4744,6 @@
 	},
 /turf/open/floor/plasteel,
 /area/science/mixing)
-"rE" = (
-/obj/machinery/personal_atm,
-/turf/open/floor/plating,
-/area/crew_quarters/fitness/recreation)
 "rG" = (
 /obj/machinery/atmospherics/components/unary/portables_connector/visible,
 /obj/machinery/portable_atmospherics/canister/nitrogen,
@@ -5730,6 +5725,12 @@
 /obj/machinery/airalarm/directional/east,
 /turf/open/floor/plasteel,
 /area/science/mixing)
+"wy" = (
+/obj/machinery/power/apc/auto_name/east,
+/obj/structure/cable,
+/obj/machinery/vending/donksofttoyvendor,
+/turf/open/floor/wood,
+/area/crew_quarters/theatre)
 "wA" = (
 /obj/machinery/firealarm/directional/west,
 /obj/item/food/cornchips{
@@ -7739,6 +7740,10 @@
 	},
 /turf/open/floor/carpet/police,
 /area/crew_quarters/heads/hos)
+"HF" = (
+/obj/machinery/centcom_vault,
+/turf/open/floor/carpet/red,
+/area/crew_quarters/theatre)
 "HI" = (
 /obj/machinery/camera/autoname{
 	dir = 8
@@ -8076,10 +8081,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plasteel,
 /area/maintenance/fore)
-"Jn" = (
-/obj/machinery/centcom_vault,
-/turf/open/floor/carpet/red,
-/area/crew_quarters/theatre)
 "Jp" = (
 /obj/machinery/airalarm/directional/west,
 /obj/structure/cable,
@@ -10605,10 +10606,6 @@
 /obj/machinery/light/very_dim/directional/east,
 /turf/open/floor/plasteel/techmaint,
 /area/science/robotics)
-"Vt" = (
-/obj/item/storage/aq_st580_case,
-/turf/open/floor/plasteel,
-/area/ai_monitored/security/armory)
 "Vu" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -10661,6 +10658,10 @@
 	dir = 1
 	},
 /area/ai_monitored/security/armory)
+"VF" = (
+/obj/machinery/personal_atm,
+/turf/open/floor/plating,
+/area/crew_quarters/fitness/recreation)
 "VH" = (
 /obj/structure/rack,
 /obj/item/storage/secure/briefcase,
@@ -37540,7 +37541,7 @@ aT
 dO
 fa
 eT
-rE
+VF
 UK
 Yb
 PF
@@ -52206,7 +52207,7 @@ cT
 dE
 cT
 dy
-Jn
+HF
 Hl
 zQ
 zQ
@@ -52970,7 +52971,7 @@ Hl
 lE
 gp
 KB
-dj
+wy
 cT
 dG
 du
@@ -53987,7 +53988,7 @@ yd
 gW
 Pg
 xs
-Vt
+mx
 CO
 gW
 wP
@@ -54244,7 +54245,7 @@ zQ
 gW
 oe
 xs
-Vt
+mx
 CO
 gW
 Af

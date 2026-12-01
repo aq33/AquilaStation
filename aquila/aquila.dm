@@ -377,6 +377,9 @@
 #include "code\game\world.dm"
 #include "code\modules\admin\admin.dm"
 #include "code\modules\admin\campaign_reset.dm"
+#include "code\modules\persistence\_persistence_io.dm"
+#include "code\modules\persistence\ship_persistence.dm"
+#include "code\modules\persistence\photo_persistence.dm"
 #include "code\modules\persistence\ship_structure.dm"
 #include "code\modules\persistence\ship_structure_vote.dm"
 #include "code\modules\admin\lag_switch.dm"
@@ -1185,6 +1188,7 @@
 #include "code\modules\planets\types\dwarf.dm"
 #include "code\modules\planets\planet_bombardment.dm"
 #include "code\modules\planets\water\_index.dm"
+#include "code\modules\persistence\trophies_and_fish.dm"
 #include "code\modules\planets\tactical_binoculars.dm"
 #include "code\modules\planets\drop_pod.dm"
 #include "code\modules\overmap\modules\boarding_pod.dm"
@@ -1574,6 +1578,7 @@
 // #include "code\modules\test_chamber\kits\pr_420_traitor_cele.dm"
 #include "code\modules\test_chamber\kits\test_subjects.dm"
 // Komora testowa - zestawy PR-ów niżej (usuwać razem z plikiem zestawu po przetestowaniu)
+#include "code\modules\test_chamber\kits\pr_731_trwalosc.dm"
 #include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"
 #include "code\modules\test_chamber\kits\pr_724_drobiazgi_2711.dm"
@@ -1902,6 +1907,7 @@
 #include "code\modules\wounds\cranial_fissure.dm"
 #include "code\modules\wounds\pierce.dm"
 #include "code\modules\wounds\scars.dm"
+#include "code\modules\persistence\persistent_scars.dm"
 #include "code\modules\wounds\skull.dm"
 #include "code\modules\wounds\slash.dm"
 #include "code\modules\wounds\spinal.dm"
@@ -3110,6 +3116,10 @@
 #include "code\modules\unit_tests\aquila_audyt_tlumaczenia.dm"
 #include "code\modules\unit_tests\aquila_examine_no_runtime.dm"
 #include "code\modules\unit_tests\aquila_prosthetics_organs.dm"
+#include "code\modules\unit_tests\aquila_persistence_core.dm"
+#include "code\modules\unit_tests\aquila_persistence_phase1.dm"
+#include "code\modules\unit_tests\aquila_persistence_phase2.dm"
+#include "code\modules\unit_tests\aquila_persistence_phase3.dm"
 #include "code\modules\unit_tests\aquila_ship_structure.dm"
 #include "code\modules\unit_tests\aquila_shipbreaking.dm"
 #include "code\modules\unit_tests\aquila_restaurant.dm"
@@ -3531,6 +3541,25 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_740_wytrychy.dm"
 // Żandarmeria cz. 2: wytrychy - koniec
+
+// AQUILA PERSISTENCE: Faza 2 (#7 brud/graffiti, #8 ogłoszenia/plakaty/karteczki, #10 obrazy, #13 skrytki)
+#include "code\modules\persistence\filth_persistence.dm"
+#include "code\modules\persistence\notices_persistence.dm"
+#include "code\modules\persistence\paintings_persistence.dm"
+#include "code\modules\persistence\secret_satchels.dm"
+
+// AQUILA PERSISTENCE: Faza 3 (#16 szafki/smartfridge/okazy, #12 butelki na morzu, #25 karty kolekcjonerskie)
+#include "code\modules\persistence\storage_persistence.dm"
+#include "code\modules\persistence\message_bottles.dm"
+#include "code\modules\persistence\trading_cards.dm"
+
+// AQUILA PERSISTENCE: Faza 4 (#45 Syndimatic — globalny in-game Instagram)
+#include "code\modules\persistence\syndimatic_media.dm"
+#include "code\modules\persistence\syndimatic_db.dm"
+#include "code\modules\persistence\syndimatic_program.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_persistence_phase4.dm"
+#endif
 
 // TRAUMA PSYCHICZNA (pomysł z tgstation/tgstation#54203 i tgstation/tgstation#48403)
 #include "code\modules\medical\psych_trauma.dm"
