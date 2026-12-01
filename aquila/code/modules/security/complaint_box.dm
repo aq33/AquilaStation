@@ -8,6 +8,8 @@ GLOBAL_LIST_EMPTY(aq_complaints)
 GLOBAL_VAR_INIT(aq_complaint_counter, 0)
 
 #define COMPLAINT_ANNOUNCE_COOLDOWN (30 SECONDS)
+/// Odstęp między wydrukami skarg (bez zasypywania pokoju papierem)
+#define COMPLAINT_PRINT_COOLDOWN (5 SECONDS)
 
 /obj/machinery/complaint_box
 	name = "skrzynka skarg"
@@ -20,6 +22,7 @@ GLOBAL_VAR_INIT(aq_complaint_counter, 0)
 	idle_power_usage = 2
 	max_integrity = 150
 	COOLDOWN_DECLARE(announce_cooldown)
+	COOLDOWN_DECLARE(print_cooldown)
 
 /obj/machinery/complaint_box/update_icon_state()
 	icon_state = (machine_stat & (NOPOWER|BROKEN)) ? "complaintbox0" : "complaintbox"
@@ -96,10 +99,14 @@ GLOBAL_VAR_INIT(aq_complaint_counter, 0)
 		return
 	if(action != "print" || !can_read(usr) || (machine_stat & (NOPOWER|BROKEN)))
 		return FALSE
+	if(!COOLDOWN_FINISHED(src, print_cooldown))
+		to_chat(usr, "<span class='warning'>[src] jeszcze drukuje.</span>")
+		return FALSE
 	var/number = text2num("[params["number"]]")
 	for(var/list/complaint as anything in GLOB.aq_complaints)
 		if(complaint["number"] != number)
 			continue
+		COOLDOWN_START(src, print_cooldown, COMPLAINT_PRINT_COOLDOWN)
 		var/obj/item/paper/copy = new(drop_location())
 		copy.name = "skarga nr [number] – [complaint["title"]]"
 		copy.add_raw_text("<h2>Skarga nr [number]: [complaint["title"]]</h2><i>Wpłynęła: [complaint["time"]]</i><hr>[complaint["text"]]")
@@ -135,3 +142,4 @@ GLOBAL_VAR_INIT(aq_complaint_counter, 0)
 	category = list("initial", "Construction")
 
 #undef COMPLAINT_ANNOUNCE_COOLDOWN
+#undef COMPLAINT_PRINT_COOLDOWN

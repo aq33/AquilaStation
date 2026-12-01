@@ -125,11 +125,11 @@
 		for(var/list/crime as anything in category["crimes"])
 			names += crime["name"]
 	var/list/picked = tgui_input_checkboxes(user, "Zarzuty", "Zegar celi", names, 0)
-	if(!length(picked) || !can_interact(user))
+	if(isnull(picked) || !can_interact(user)) // pusta lista (nic nie zaznaczone) czyści zarzuty
 		return FALSE
 	if(timing || !isnull(paused_left))
 		return FALSE
-	prisoner_crimes = jointext(picked, ", ")
+	prisoner_crimes = length(picked) ? jointext(picked, ", ") : null
 	set_timer(aq_sentence_for_crimes(picked)) // czas zawsze odpowiada wybranym zarzutom, także zerowy
 	return TRUE
 
@@ -149,6 +149,8 @@
 /obj/machinery/door_timer/ui_act(action, params)
 	switch(action)
 		if("start")
+			if(timing) // podwójny klik albo nieaktualne okno: bez drugiego wpisu do kartoteki
+				return FALSE
 			if(!isnull(paused_left)) // zapauzowany: wznowienie bez ponownego osadzenia i wpisu do kartoteki
 				if(machine_stat & (NOPOWER|BROKEN))
 					return FALSE

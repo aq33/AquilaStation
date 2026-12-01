@@ -139,7 +139,11 @@ export const BrigTimer = (props) => {
             <LabeledList.Item
               label="Zarzuty"
               buttons={
-                <Button icon="book" onClick={() => act('set_crimes')}>
+                <Button
+                  icon="book"
+                  disabled={locked}
+                  onClick={() => act('set_crimes')}
+                >
                   Z kodeksu
                 </Button>
               }

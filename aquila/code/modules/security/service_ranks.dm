@@ -24,6 +24,10 @@ GLOBAL_LIST_INIT(aq_rank_ladders, list(
 	/// Drabina, z której pochodzi aq_rank_index
 	var/aq_rank_job
 
+/datum/bank_account
+	/// Stopień, którego premia jest już w paycheck_amount (1 = pensja bez premii)
+	var/aq_rank_pay_index = 1
+
 /// Stopień z drabiny dla tego umysłu albo null
 /datum/mind/proc/aq_personal_rank()
 	if(isnull(aq_rank_index) || !aq_rank_job)
@@ -59,15 +63,18 @@ GLOBAL_LIST_INIT(aq_rank_ladders, list(
 	H.mind.aq_rank_index = aq_rank_index_from_stats(ladder, stats)
 	aq_apply_rank_pay(H)
 
+/// Mnożnik pensji dla stopnia (1 = najniższy)
+/proc/aq_rank_pay_multiplier(rank_index)
+	return 1 + RANK_PAY_BONUS_PER_STEP * (max(rank_index, 1) - 1)
+
+/// Przelicza pensję konta o zmianę premii za stopień. Skaluje obecną pensję, więc zmiana z konsoli kont (HoP) zostaje
 /proc/aq_apply_rank_pay(mob/living/H)
 	var/obj/item/card/id/id = H.get_idcard(FALSE)
 	var/datum/bank_account/account = id?.registered_account
-	if(!account || !H.mind?.aq_rank_index)
+	if(!account || !H.mind?.aq_rank_index || account.aq_rank_pay_index == H.mind.aq_rank_index)
 		return
-	var/datum/job/job = SSjob.GetJob(H.mind.aq_rank_job)
-	if(!job)
-		return
-	account.paycheck_amount = round(job.paycheck * (1 + RANK_PAY_BONUS_PER_STEP * (H.mind.aq_rank_index - 1)))
+	account.paycheck_amount = round(account.paycheck_amount * aq_rank_pay_multiplier(H.mind.aq_rank_index) / aq_rank_pay_multiplier(account.aq_rank_pay_index), 1)
+	account.aq_rank_pay_index = H.mind.aq_rank_index
 
 /// Awans (+1) albo degradacja (-1) z konsoli rekordów. Zwraca nowy stopień albo null
 /proc/aq_change_rank(datum/mind/target_mind, delta, author)
