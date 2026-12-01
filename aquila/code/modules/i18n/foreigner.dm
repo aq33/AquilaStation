@@ -382,16 +382,20 @@
  * Mowa obcokrajowca przetłumaczona już przy mówieniu (TRAIT_AQ_TRANSLATED_SPEECH na czas powtórki) liczy się jako polska.
  * Od razu przychodzi bełkot, a tłumaczenie podmienia go w czacie (live_translation.dm). Z pamięci tłumaczeń linijka idzie od razu
  * przetłumaczona, bez klucza API zostaje oryginał, a przy błędzie bełkot przechodzi w oryginał.
+ * cut: gdzie w html zaczyna się message, gdy linijka ma coś za treścią (PDA: link „Odpowiedz”, w którym krótka treść też by się znalazła).
+ * from_english: język treści, gdy nie wynika z mówiącego (PDA: piszący zapisany przy wysyłce).
  */
-/proc/aq_to_chat_speech(mob/target, html, message, atom/movable/speaker)
+/proc/aq_to_chat_speech(mob/target, html, message, atom/movable/speaker, cut, from_english)
 	if(!target)
 		return
-	var/from_english = FALSE
-	if(isliving(speaker))
-		var/mob/living/talker = speaker
-		from_english = talker.mind?.aq_foreigner && !HAS_TRAIT(talker, TRAIT_AQ_TRANSLATED_SPEECH)
+	if(isnull(from_english))
+		from_english = FALSE
+		if(isliving(speaker))
+			var/mob/living/talker = speaker
+			from_english = talker.mind?.aq_foreigner && !HAS_TRAIT(talker, TRAIT_AQ_TRANSLATED_SPEECH)
 	var/to_english = aq_reads_english(target)
-	var/cut = length(message) ? findlasttext(html, message) : 0
+	if(!cut)
+		cut = length(message) ? findlasttext(html, message) : 0
 	if(!from_english == !to_english || !cut)
 		to_chat(target, html)
 		return
