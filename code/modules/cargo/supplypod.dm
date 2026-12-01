@@ -334,7 +334,7 @@
 	holder.setClosed()
 	addtimer(CALLBACK(src, PROC_REF(preReturn), holder), delays[POD_LEAVING] * 0.2) //Start to leave a bit after closing for cinematic effect
 
-/obj/structure/closet/supplypod/take_contents(atom/movable/holder = src) // AQ EDIT - timer z Initialize(mapload) w closets.dm woła bez argumentu
+/obj/structure/closet/supplypod/take_contents(atom/movable/holder)
 	var/turf/turf_underneath = holder.drop_location()
 	for(var/atom_to_check in turf_underneath)
 		if(atom_to_check != src && !insert(atom_to_check, holder)) // Can't insert that
