@@ -2502,6 +2502,12 @@
 /obj/effect/decal/cleanable/oil,
 /turf/open/floor/plasteel/dark,
 /area/space)
+"ir" = (
+/obj/machinery/power/apc/auto_name/east,
+/obj/structure/cable,
+/obj/machinery/vending/donksofttoyvendor,
+/turf/open/floor/wood,
+/area/crew_quarters/theatre)
 "it" = (
 /obj/structure/disposalpipe/segment{
 	dir = 9
@@ -52966,7 +52972,7 @@ Hl
 lE
 gp
 KB
-dj
+ir
 cT
 dG
 du

@@ -5634,6 +5634,14 @@
 /obj/machinery/duct,
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/nsv/trauma)
+"rK" = (
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/vending/donksofttoyvendor,
+/turf/open/floor/grass,
+/area/crew_quarters/dorms/nsv/nature_deck)
 "rL" = (
 /obj/structure/hull_plate,
 /turf/closed/wall/r_wall/ship,
@@ -50169,7 +50177,7 @@ lo
 Zd
 Kb
 xV
-nf
+rK
 HD
 hp
 JF
