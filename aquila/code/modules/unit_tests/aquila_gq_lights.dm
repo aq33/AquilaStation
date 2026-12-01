@@ -22,9 +22,7 @@
 		TEST_ASSERT(!checked_area.redalert, "[checked_area] kept the red General Quarters lights after the alert was called off")
 
 /datum/unit_test/aquila_gq_lights/Destroy()
-	// Nothing of the test may outlive it: the pending timer would switch off the lights of a later test, pods stay unlocked
-	for(var/datum/timedevent/timer as anything in gq_light_timers())
-		qdel(timer)
+	// Nothing of the test may outlive it: the alert and the unlocked pods go back to how they were
 	if(GLOB.security_level != SEC_LEVEL_GREEN)
 		set_security_level(SEC_LEVEL_GREEN)
 	for(var/obj/machinery/computer/shuttle_flight/pod/pod as anything in pod_locks)

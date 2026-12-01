@@ -2967,6 +2967,8 @@
 #include "code\modules\unit_tests\aquila_overmap_scale.dm"
 #include "code\modules\unit_tests\aquila_syndicate_interiors.dm"
 #include "code\modules\unit_tests\aquila_overmap_visual_scale.dm"
+#include "code\modules\unit_tests\aquila_rpd_destroy.dm"
+#include "code\modules\unit_tests\aquila_nuke_warning.dm"
 #include "code\modules\unit_tests\aquila_ship_turrets.dm"
 #include "code\modules\unit_tests\aquila_ship_modules.dm"
 #include "code\modules\unit_tests\aquila_ship_module_sim.dm"
