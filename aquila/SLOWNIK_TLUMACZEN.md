@@ -1141,6 +1141,13 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | taser | paralizator | m; istniejące (8×); odrzucone: taser |
 | ion rifle | karabin jonowy | m; nowe |
 | pulse rifle | karabin pulsacyjny | m; istniejące (3×) |
+| military pulse rifle | wojskowy karabin pulsacyjny | m; nowe (M19C4) |
+| battle rifle | karabin bojowy | m; nowe |
+| anti-particle rifle | karabin antycząstkowy | m; nowe; pocisk: „drobina antymaterii” |
+| PDW (personal defense weapon) | PDW | m; skrót bez tłumaczenia („PDW P90K”) |
+| caseless round | nabój bezłuskowy | m; istniejące |
+| jam (broni) | zacięcie / broń się zacina | n; nowe |
+| fizzle (strzał) | przepalony strzał, pocisk rozpada się w powietrzu | m; nowe |
 | kinetic accelerator | kinetyczny akcelerator | m; istniejące („moduły kinetycznego akceleratora”) |
 | kinetic crusher | kinetyczny miażdżyciel | m; istniejące |
 | syringe gun | wyrzutnia strzykawek | ż; nowe |
@@ -1348,6 +1355,9 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | penlight | latarka diagnostyczna | ż; nowe |
 | seclite | latarka żandarmska | ż; istniejące |
 | flare | raca | ż; nowe |
+| extraction flare (exfiltration) | raca ewakuacyjna | ż; nowe (Paradise) |
+| extraction portal | portal ewakuacyjny | m; nowe |
+| writhing mass / Extraction Mass (changeling) | wijąca się masa / Masa ewakuacyjna | ż; nowe |
 | glowstick | świetlik chemiczny | m; nowe |
 | lantern | latarenka | ż; nowe |
 | umbrella | parasol | m; nowe |
@@ -4646,10 +4656,10 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | Psyphoza | Borowik | m; rasa (BeeStation), grzybowa; dawniej Psyfoza |
 | Diona / nymph / gestalt | Diona / nimfa / gestalt | ż / ż / m; rasa (BeeStation), l.mn. diony |
 | Sonus | Sonus | m; język borowików |
-| Pug (rasa) | Mops | m; rasa (Goonstation) |
+| Pug (rasa) | Fion | m; rasa (Goonstation), l.mn. Fiony |
 | Amphibian (rasa) | Żaba | ż; rasa (Goonstation) |
 | Sticky Tongue | Lepki język | m; akcja Żaby |
-| sleuth | węszenie | n; emotka Mopsa |
+| sleuth | węszenie | n; emotka Fiona |
 | coat | umaszczenie | n; wybór w oknie postaci |
 | Aquarian / dome | Akwarianin (l.mn. akwarianie) / klosz | m; nasza rasa (ryba w kloszu) |
 ## 25. Mechy: sloty, overclock, nowe podwozia i wyposażenie (2026-11)
@@ -4810,3 +4820,47 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | vibing scanners | skanery wajbu | m mn.; nowe |
 | task module (Secbuddy) | moduł zadań | m; nowe |
 | bot elevator | winda dla botów | ż; istniejące |
+| survey scanner | skaner pomiarowy | m; nowe (planety, shiptest-ss13/Shiptest#2103) |
+| survey point | punkt pomiarowy | m; nowe |
+| post-traumatic stress | stres pourazowy | m; nowe (licznik traumy psychicznej, analizator zdrowia) |
+| therapy session | rozmowa terapeutyczna | ż; nowe (teczka terapeuty) |
+| therapist's folder | teczka terapeuty | ż; nowe |
+| Syndicate sapper | saper Syndykatu | m; nowe (antagonista midround) |
+| sapper leader | dowódca saperów | m; nowe |
+| sapper zone | strefa saperów | ż; nowe |
+| zone marker | znacznik strefy | m; nowe |
+| Syndicate foothold | przyczółek Syndykatu | m; nowe |
+| Enigmatic Extraterrestrials | Tajemniczy Pozaziemscy | m mn.; nowe (antagonista) |
+| Enigmatic (language) | Enigmatyczny | m; nowe (język kosmitów) |
+| alien capsule | obca kapsuła | ż; nowe |
+| alien sampler | obcy próbnik | m; nowe |
+| alien gift | obcy dar | m; nowe |
+| obedient xenomorph (leashed) | posłuszny ksenomorf | m; nowe (ksenomorf na smyczy, cmss13-devs/cmss13#11199) |
+| feral xenomorph | zdziczały ksenomorf | m; nowe |
+| embryo incubator | inkubator zarodków | m; nowe (maszyna nauki) |
+| xenomorph control headphones | słuchawki sterujące ksenomorfem | mn; nowe |
+| control headset (on the xenomorph) | słuchawka kontrolna | ż; nowe |
+| arrival ship / arrival from the map | statek przylotu / przylot z mapy | m; nowe (antagoniści przylatują własnym statkiem na overmapie) |
+| Skipjack (Vox raider ship) | Skipjack | m; nowe, nazwa własna statku |
+| fuel heater (shuttle) | podgrzewacz paliwa | m; istniejące |
+| pilot station / helm (small craft) | stanowisko pilota | n; istniejące |
+| Expedition (overmap mission) | Wyprawa | ż; nowe (misja: placówki z zagadkami po kolei, skarbiec na końcu) |
+| expedition outpost | placówka wyprawy | ż; nowe |
+| security lock (puzzle) / lock released | zabezpieczenie / zabezpieczenie zwolnione | n; nowe |
+| security bolt (puzzle blast door) | rygiel zabezpieczenia | m; nowe |
+| data core | rdzeń danych | m; nowe |
+| manual terminal | terminal instrukcji | m; nowe |
+| wire panel | panel przewodów | m; nowe |
+| dial board | tablica pokręteł | ż; nowe |
+| capacitor bank | bateria kondensatorów | ż; nowe |
+| corporate vault | skarbiec korporacji | m; nowe |
+
+## Ekonomia, waluty i sejf CentCom
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| Syndicate token | żeton Syndykatu | m; waluta Syndykatu (`żet.`): przy agentach Syndykatu, wymiana w bankomacie, płatność na czarnym rynku |
+| Medical insurance (NFZ Standard / Premium) | ubezpieczenie NFZ (Standard / Premium) | n; składka na Medbay, priorytet klonowania; w EN wraca do `Medical` |
+| scratchcard | zdrapka | ż; los w automatach ShadyCigs i bankomatach |
+| CentCom vault | Sejf CentCom | m; persystentna skrytka per `ckey` |
+| department stocks | giełda działów | ż; udziały działów wypłacające kwartalne dywidendy |

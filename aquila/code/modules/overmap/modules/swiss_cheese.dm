@@ -6,6 +6,8 @@
 
 /// Poniżej tej części pancerza ćwiartki trafienie robi wyłom
 #define SWISS_CHEESE_BREACH 0.5
+/// Najgłębszy wyłom (pola), także po kumulacji dziur
+#define SWISS_CHEESE_MAX_DEPTH 6
 
 GLOBAL_LIST_EMPTY(ship_deck_bounds)
 
@@ -168,16 +170,17 @@ GLOBAL_LIST_EMPTY(ship_deck_bounds)
 		y += dir_y
 	return null
 
-/// Głębokość wejścia (pola): pełny pancerz 0, zbity do 6, stara dziura blisko celu dokłada połowę swojej głębokości
+/// Głębokość wejścia (pola): pełny pancerz 0, zbity do 4,5, stara dziura blisko celu dokłada 35% swojej głębokości,
+/// razem najwyżej SWISS_CHEESE_MAX_DEPTH
 /obj/structure/overmap/proc/deck_hole_depth(turf/target, armour)
 	var/depth = 0
 	if(armour < SWISS_CHEESE_BREACH)
-		depth = 1 + 5 * (1 - armour / SWISS_CHEESE_BREACH)
+		depth = 1 + 3.5 * (1 - armour / SWISS_CHEESE_BREACH)
 	for(var/list/hole as anything in LAZYACCESS(deck_holes, "[target.z]"))
 		if(abs(hole[1] - target.x) <= 3 && abs(hole[2] - target.y) <= 3)
-			depth += hole[3] * 0.5
+			depth += hole[3] * 0.35
 			break
-	return depth
+	return min(depth, SWISS_CHEESE_MAX_DEPTH)
 
 /obj/structure/overmap/proc/add_deck_hole(turf/target, depth)
 	LAZYINITLIST(deck_holes)
@@ -213,3 +216,4 @@ GLOBAL_LIST_EMPTY(ship_deck_bounds)
 	closest.take_damage(20 + depth * 10, BRUTE, "bomb")
 
 #undef SWISS_CHEESE_BREACH
+#undef SWISS_CHEESE_MAX_DEPTH

@@ -60,9 +60,15 @@
 	. = ..()
 	design_ids += list("ice_cream_mixer")
 
-/// Deski do krojenia (drewniane, więc nie z autolatu) i miski do mieszania w automacie z zastawą
+/// Naczynia kuchni krokowej w automacie z zastawą: deski (drewniane, więc nie z autolatu), miski, maty i naczynia do gotowania
 /obj/machinery/vending/dinnerware/Initialize(mapload)
 	products[/obj/item/reagent_containers/cooking/board] = 3
 	products[/obj/item/reagent_containers/cooking/bowl] = 2
 	products[/obj/item/reagent_containers/cooking/sushimat] = 2
+	products[/obj/item/reagent_containers/cooking/pan] = 3
+	products[/obj/item/reagent_containers/cooking/pot] = 3
+	products[/obj/item/reagent_containers/cooking/oven] = 3
+	products[/obj/item/reagent_containers/cooking/deep_basket] = 2
+	products[/obj/item/reagent_containers/cooking/grill_grate] = 2
+	products[/obj/item/reagent_containers/cooking/icecream_bowl] = 1
 	return ..()

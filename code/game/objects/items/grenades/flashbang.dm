@@ -49,7 +49,7 @@
 	if(!distance || loc == M || loc == M.loc)	//Stop allahu akbarring rooms with this.
 		M.Paralyze(100) //NSV13 - made flashbangs stronger
 		M.Knockdown(200)
-		M.soundbang_act(1, 200, 10, 15)
+		M.soundbang_act(1, 200, 20, 5) // AQ EDIT - krótsza głuchota, trwalsze uszkodzenie uszu (aquila/code/modules/mob/living/carbon/hearing_loss.dm)
 	else
 		if(distance <= 1)
 			M.Paralyze(15) //NSV13 - readded paralyze
@@ -57,7 +57,7 @@
 
 		var/distance_proportion = max(1 - (distance / flashbang_range), 0)
 		if(distance_proportion)
-			M.soundbang_act(1, 200 * distance_proportion, rand(0, 5))
+			M.soundbang_act(1, 200 * distance_proportion, rand(0, 5) + round(10 * distance_proportion), 5) // AQ EDIT - krótsza głuchota, trwalsze uszkodzenie uszu
 
 /obj/item/grenade/stingbang
 	name = "granat kulkowy"

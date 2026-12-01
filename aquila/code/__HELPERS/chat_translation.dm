@@ -11,3 +11,8 @@
 /// html: msg to HTML od wyższego admina, który nie przechodzi sanitize(), więc do tłumaczenia idzie bez znaczników
 /client/proc/aq_admin_msg_for(client/recipient, msg, sanitized = TRUE, html = FALSE)
 	return msg
+
+/// Linijka wiadomości PDA w czacie odbiorcy (AQ EDIT w ntmessenger.dm). html kończy się na "[shown] [reply]</span>", gdzie shown to
+/// wiadomość w cudzysłowie ze zdjęciem i emotkami. Moduł tłumaczy ją obcokrajowcowi i od obcokrajowca (aquila/code/modules/i18n/pda_translation.dm).
+/datum/computer_file/program/messenger/proc/aq_pda_to_chat(mob/living/reader, html, shown, reply, datum/signal/subspace/messaging/tablet_msg/signal)
+	to_chat(reader, html)

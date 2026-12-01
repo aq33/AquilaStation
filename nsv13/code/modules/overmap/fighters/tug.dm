@@ -98,7 +98,7 @@
 			continue
 		possible_crafts[craft.name] = craft
 	var/load = input(usr, "Wybierz myśliwiec do załadowania","[src]") as null|anything in possible_crafts
-	if(!possible_crafts[load] || get_dist(possible_crafts[load], src) > 3) // 3 tiles to account for the offset and the size of the vehicles
+	if(!possible_crafts[load] || bounds_dist(possible_crafts[load], src) > 2 * world.icon_size) // AQ EDIT - odstęp krawędzi zamiast rogów, bo myśliwce na pokładzie mają hitbox kadłuba (4×4, 6×6)
 		return
 	hitch(possible_crafts[load])
 
@@ -124,7 +124,7 @@
 	var/obj/structure/overmap/small_craft/craft = dropping
 	if(LAZYLEN(loaded) || !istype(craft) || craft.mag_lock)
 		return ..()
-	if(get_dist(dropping, src) > 3)
+	if(bounds_dist(dropping, src) > 2 * world.icon_size) // AQ EDIT - odstęp krawędzi, myśliwce mają hitbox kadłuba
 		to_chat(M, "<span class='warning'>[craft] jest za daleko!")
 		return
 
@@ -132,7 +132,7 @@
 	if(!do_after(M, 5 SECONDS, target = src))
 		return
 
-	if(get_dist(craft, src) > 3)
+	if(bounds_dist(craft, src) > 2 * world.icon_size) // AQ EDIT - odstęp krawędzi, myśliwce mają hitbox kadłuba
 		to_chat(M, "<span class='warning'>[craft] jest za daleko!")
 		return
 
@@ -220,6 +220,10 @@
 				break
 		if(FL)
 			targetLoc = get_turf(FL)
+		// AQ EDIT START - kadłub 4×4/6×6 stawiany rogiem na jednym polu wchodził w ściany: miejsce, gdzie mieści się cały (najpierw obok holownika)
+		else
+			targetLoc = fighter_fit_turf(targetLoc, target.bound_width, target.bound_height) || fighter_fit_turf(targetLoc, target.bound_width, target.bound_height, list(src)) || targetLoc
+		// AQ EDIT END
 		target.forceMove(targetLoc)
 		START_PROCESSING(SSphysics_processing, target)
 
