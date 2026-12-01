@@ -28,3 +28,27 @@ Bezpośrednio z repozytorium goonstation/goonstation, ta sama licencja **CC BY-N
 | `aquila/icons/mob/bots/goon_bots.dmi` (stany `buddy-*`) | `icons/obj/bots/robuddy/pr-6.dmi` | Goonstation |
 | `aquila/icons/mob/bots/goon_bots.dmi` (stany `secbuddy-face-*`) | `icons/obj/bots/robuddy/hemera-secbuddy-faces.dmi` | Goonstation |
 | `aquila/sound/voice/chefbot/dramatic.ogg` | `sound/effects/dramatic.ogg` | Goonstation |
+
+## Fauna planet (moby z Goonstation)
+
+Bezpośrednio z repozytorium goonstation/goonstation (albo przez SS14, które wzięło je z Goona), licencja **CC BY-NC-SA 3.0**. Pełna lista assetów fauny ze wszystkich źródeł: `aquila/icons/planets/fauna/ATTRIBUTION.md`.
+
+| Plik u nas | Źródło | Autor |
+|---|---|---|
+| `aquila/icons/planets/fauna/wulkan/magma_crab.dmi` | `icons/misc/critter.dmi` (lavacrab) | Goonstation |
+| `aquila/icons/planets/fauna/lod/yeti.dmi` | `icons/misc/critter.dmi` (yeti) | Goonstation |
+| `aquila/icons/planets/fauna/dzungla/dzungla_fauna.dmi` (stany `maneater*`) | `icons/misc/critter.dmi` | Goonstation |
+| `aquila/icons/planets/fauna/mglista/mglista_fauna.dmi` (stany `floateye*`, `spore`) | `icons/misc/critter.dmi` | Goonstation |
+| `aquila/icons/planets/fauna/woda/fauna_woda_goon.dmi` (foki, mors) | `icons/misc/critter.dmi` | Goonstation, foki: Bartimeus / 35 Below Project |
+| `aquila/icons/planets/fauna/pustynia/robak_skalny.dmi` | `icons/misc/critter.dmi` (rockworm) | Goonstation |
+| `aquila/icons/planets/fauna/pustynia/fretka.dmi` | SS14 `Mobs/Pets/ferret.rsi` (z Goona) | Goonstation |
+| `aquila/icons/planets/fauna/pole/drony.dmi` | `icons/obj/ship.dmi`/drone: phaser, disruptor, artillery, railgun, saw | Goonstation |
+| `aquila/icons/planets/fauna/smietnisko/diseased_rat.dmi` | `icons/mob/wraith_critters.dmi` (smallRat) | Goonstation |
+| `aquila/icons/planets/fauna/ksiezyc/space_wasp.dmi` | `icons/misc/critter.dmi` (wasp) | Goonstation |
+| `aquila/icons/planets/fauna/ksiezyc/moon_bee.dmi` | `icons/misc/bee.dmi` (petbee) | Goonstation |
+| `aquila/sound/planets/fauna/wulkan/crab_chirp.ogg` | `sound/voice/animal/` | Goonstation |
+| `aquila/sound/planets/fauna/lod/yeti_growl.ogg` | `sound/voice/animal/YetiGrowl.ogg` | Goonstation |
+| `aquila/sound/planets/fauna/dzungla/maneater_snarl.ogg` | `sound/voice/maneatersnarl.ogg` | Goonstation |
+| `aquila/sound/planets/fauna/dzungla/maneater_burp.ogg` | `sound/voice/burp_alien.ogg` | Goonstation |
+| `aquila/sound/planets/fauna/woda/sealegg.ogg`, `sealgroan.ogg` | `sound/voice/animal/` | Goonstation |
+| `aquila/sound/planets/fauna/pole/whistlebeep.ogg`, `railgun.ogg`, `mag_warp.ogg` | `sound/` | Goonstation |
