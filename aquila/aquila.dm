@@ -389,9 +389,11 @@
 #include "code\modules\antagonists\_common\antag_info.dm"
 #include "code\modules\antagonists\_common\antag_team.dm"
 #include "code\modules\antagonists\_common\antag_info_windows.dm"
+#include "code\modules\antagonists\exfiltration\exfiltration.dm"
 #include "code\modules\antagonists\ert\ert.dm"
 #include "code\modules\antagonists\revolution\revolution_conversion.dm"
 #include "code\modules\antagonists\revolution\revolution_panel.dm"
+#include "code\modules\antagonists\revolution\revolution_capture.dm"
 #include "code\modules\antagonists\gang\_gang_defines.dm"
 #include "code\game\gamemodes\gangs\dominator.dm"
 #include "code\modules\antagonists\gang\gang_war.dm"
@@ -406,11 +408,18 @@
 #include "code\modules\antagonists\salvager\salvager_magpie.dm"
 #include "code\modules\antagonists\salvager\salvager_ship.dm"
 #include "code\modules\antagonists\salvager\salvager_event.dm"
+#include "code\modules\antagonists\enigmatic\enigmatic_species.dm"
+#include "code\modules\antagonists\enigmatic\enigmatic_antag.dm"
+#include "code\modules\antagonists\enigmatic\enigmatic_objectives.dm"
+#include "code\modules\antagonists\enigmatic\enigmatic_items.dm"
+#include "code\modules\antagonists\enigmatic\enigmatic_arrival.dm"
+#include "code\modules\events\aq_enigmatic.dm"
 #include "code\modules\antagonists\spider\spider.dm"
 #include "code\modules\antagonists\spy\spy.dm"
 #include "code\modules\antagonists\spy\spy_bounty.dm"
 #include "code\modules\antagonists\spy\spy_bounty_handler.dm"
 #include "code\modules\antagonists\spy\spy_uplink.dm"
+#include "code\modules\antagonists\spy\spy_bounty_photo.dm"
 #include "code\modules\antagonists\devil\sintouched\objectives.dm"
 #include "code\modules\antagonists\hijacked_ai\hijacked_ai.dm"
 #include "code\modules\antagonists\horror\horror.dm"
@@ -481,7 +490,9 @@
 #include "code\modules\antagonists\traitor\objectives\sabotage.dm"
 #include "code\modules\antagonists\traitor\objectives\steal.dm"
 #include "code\modules\antagonists\traitor\objectives\target_opt_in.dm"
+#include "code\modules\antagonists\traitor\objectives\target_weaknesses.dm"
 #include "code\modules\antagonists\traitor\equipment\Malf_Modules.dm"
+#include "code\modules\antagonists\traitor\equipment\malf_modules_tg.dm"
 #include "code\modules\antagonists\disease\disease_abilities.dm"
 #include "code\modules\antagonists\disease\disease_datum.dm"
 #include "code\modules\antagonists\disease\disease_disease.dm"
@@ -925,6 +936,7 @@
 #include "code\modules\munitions\gauss_firing_animation.dm"
 #include "code\modules\munitions\weapon_cycle_stage.dm"
 #include "code\modules\munitions\ammo_cookoff.dm"
+#include "code\modules\munitions\wet_storage.dm"
 #include "code\modules\munitions\munitions_trolley_stack.dm"
 #include "code\modules\munitions\energy_weapon_heat.dm"
 #include "code\modules\munitions\subspace_cooling.dm"
@@ -1115,6 +1127,7 @@
 #include "code\modules\planets\planet_landing_ground.dm"
 #include "code\modules\planets\planet_cleanup_fixes.dm"
 #include "code\modules\planets\planet_spacevine_cap.dm"
+#include "code\modules\planets\survey_scanner.dm"
 #include "code\modules\planets\shiptest_flora\beach.dm"
 #include "code\modules\planets\biomes\beach.dm"
 #include "code\modules\planets\biomes\water.dm"
@@ -1358,6 +1371,7 @@
 #include "code\modules\overmap\modules\decoys.dm"
 #include "code\modules\overmap\modules\harpoon.dm"
 #include "code\modules\overmap\modules\antag_shuttles.dm"
+#include "code\modules\events\pirate_raider.dm"
 #include "code\modules\overmap\modules\ship_vfx.dm"
 #include "code\modules\overmap\modules\ship_vfx_combat.dm"
 #include "code\modules\overmap\tactical_screen.dm"
@@ -1374,6 +1388,7 @@
 #include "code\modules\overmap\dradis_window.dm"
 #include "code\modules\overmap\damage_control\dc_locker.dm"
 #include "code\modules\paperwork\contract.dm"
+#include "code\modules\paperwork\filing_archive.dm"
 #include "code\modules\monke\desk_bell.dm"
 #include "code\modules\monke\loafer.dm"
 #include "code\modules\monke\modular_bartending.dm"
@@ -1540,9 +1555,12 @@
 // #include "code\modules\test_chamber\kits\pr_420_traitor_cele.dm"
 #include "code\modules\test_chamber\kits\test_subjects.dm"
 // Komora testowa - zestawy PR-ów niżej (usuwać razem z plikiem zestawu po przetestowaniu)
+#include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
+#include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"
 #include "code\modules\test_chamber\kits\pr_724_drobiazgi_2711.dm"
 #include "code\modules\test_chamber\kits\pr_716_mapy_padalec.dm"
 #include "code\modules\test_chamber\kits\pr_720_eventy_mapy.dm"
+#include "code\modules\test_chamber\kits\pr_736_wybrane_pozaziemscy.dm"
 #include "code\modules\test_chamber\kits\pr_695_dowodztwo.dm"
 #include "code\modules\test_chamber\kits\pr_717_reagenty.dm"
 #include "code\modules\test_chamber\kits\pr_700_mikser_dzwieku.dm"
@@ -2680,6 +2698,7 @@
 #include "code\modules\unit_tests\_unit_test_weights.dm"
 
 #ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_malf_modules_tg.dm"
 #include "code\modules\unit_tests\aquila_dowodztwo_resprite.dm"
 #include "code\modules\unit_tests\aquila_cyborgi.dm"
 #include "code\modules\unit_tests\aquila_robotyka.dm"
@@ -2803,6 +2822,7 @@
 #include "code\modules\unit_tests\aquila_emotki_rewolucja_misje.dm"
 #include "code\modules\unit_tests\aquila_derelict_ruin.dm"
 #include "code\modules\unit_tests\aquila_planets.dm"
+#include "code\modules\unit_tests\aquila_survey_scanner.dm"
 #include "code\modules\unit_tests\aquila_planet_sky.dm"
 #include "code\modules\unit_tests\aquila_planet_descent.dm"
 #include "code\modules\unit_tests\aquila_planet_piaski.dm"
@@ -2915,6 +2935,7 @@
 #include "code\modules\unit_tests\aquila_latejoin_department_colors.dm"
 #include "code\modules\unit_tests\aquila_exodrone.dm"
 #include "code\modules\unit_tests\aquila_traitor_objectives.dm"
+#include "code\modules\unit_tests\aquila_exfiltration.dm"
 #include "code\modules\unit_tests\aquila_logi_rund_26_10.dm"
 #include "code\modules\unit_tests\aquila_logi_rund_6552.dm"
 #include "code\modules\unit_tests\aquila_logi_rund_6581.dm"
@@ -2922,6 +2943,7 @@
 #include "code\modules\unit_tests\aquila_runtime_6591.dm"
 #include "code\modules\unit_tests\aquila_gang_economy.dm"
 #include "code\modules\unit_tests\aquila_salvagers.dm"
+#include "code\modules\unit_tests\aquila_enigmatic.dm"
 #include "code\modules\unit_tests\aquila_logi_rund_6563.dm"
 #include "code\modules\unit_tests\aquila_ghost_polls.dm"
 #include "code\modules\unit_tests\aquila_gq_lights.dm"
@@ -2982,6 +3004,8 @@
 #include "code\modules\unit_tests\aquila_salvage_console.dm"
 #include "code\modules\unit_tests\aquila_special_warheads.dm"
 #include "code\modules\unit_tests\aquila_ammo_cookoff.dm"
+#include "code\modules\unit_tests\aquila_wet_storage.dm"
+#include "code\modules\unit_tests\aquila_fall_spine.dm"
 #include "code\modules\unit_tests\aquila_overmap_hazards.dm"
 #include "code\modules\unit_tests\aquila_damage_control.dm"
 #include "code\modules\unit_tests\aquila_overmap_click_aim.dm"
@@ -3142,6 +3166,9 @@
 #include "code\modules\unit_tests\aquila_memories.dm"
 #include "code\modules\unit_tests\aquila_zmimic.dm"
 #include "code\modules\unit_tests\aquila_zgloszenia_gracza_2511.dm"
+#include "code\modules\unit_tests\aquila_rev_capture.dm"
+#include "code\modules\unit_tests\aquila_spy_photo.dm"
+#include "code\modules\unit_tests\aquila_pirate_raider.dm"
 #endif
 
 // Heretyk z tg (osobny plik z includami)
@@ -3382,6 +3409,107 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_721_wybuch_okretu.dm"
 
+// TRAUMA PSYCHICZNA (pomysł z tgstation/tgstation#54203 i tgstation/tgstation#48403)
+#include "code\modules\medical\psych_trauma.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_psych_trauma.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_736_wybrane_trauma.dm"
+// TRAUMA PSYCHICZNA: koniec
+
+// SAPERZY SYNDYKATU (event kafla pola minowego, utrzymanie strefy)
+#include "code\modules\antagonists\sapper\sapper.dm"
+#include "code\modules\events\sappers.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_sappers.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_736_wybrane_saperzy.dm"
+// SAPERZY: koniec
+
+// KSENOMORF NA SMYCZY (pomysł cmss13-devs/cmss13#11199): inkubator zarodków w nauce, słuchawki sterujące
+#include "code\modules\mob\living\basic\alien\leashed_xeno.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_leashed_xeno.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_736_wybrane_ksenomorf.dm"
+// KSENOMORF NA SMYCZY: koniec
+
+// Wybrane pomysły, etap A: słuch, magazynki sklejone taśmą, trwałe medale
+#include "code\modules\mob\living\carbon\hearing_loss.dm"
+#include "code\modules\projectiles\boxes_magazines\taped_magazines.dm"
+#include "code\modules\clothing\medals_persistence.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_hearing_loss.dm"
+#include "code\modules\unit_tests\aquila_taped_magazines.dm"
+#include "code\modules\unit_tests\aquila_medals_persistence.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_736_wybrane_etap_a.dm"
+// Wybrane pomysły, etap A: koniec
+
+// SŁABOŚCI POSTACI I ARCHIWUM DOKUMENTÓW (etap B wybranych pomysłów)
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_target_weaknesses.dm"
+#include "code\modules\unit_tests\aquila_filing_archive.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_736_wybrane_postac_archiwum.dm"
+// SŁABOŚCI I ARCHIWUM: koniec
+
+// PRZYLOT Z MAPY (plan wybranych, etap C 10: Skipjack saperów)
+#include "code\modules\overmap\antag_arrival.dm"
+#include "code\modules\cargo\supplypod_mapload.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_antag_arrival.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_736_wybrane_przylot.dm"
+// PRZYLOT Z MAPY: koniec
+
+// WYPRAWA Z ZAGADKAMI (plan wybranych, etap D 15; pomysł z niescalonych Skyrat-SS13/Skyrat-tg#21847 i Skyrat-SS13/Skyrat-tg#15876)
+#include "code\modules\overmap\expedition\expedition_puzzles.dm"
+#include "code\modules\overmap\expedition\expedition_puzzle_types.dm"
+#include "code\modules\overmap\expedition\expedition_mission.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_expedition.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_736_wybrane_wyprawa.dm"
+// WYPRAWA: koniec
+
+// PRAWDZIWA FORMA ZMIENNOKSZTAŁTNEGO (port Goon Horror Form)
+#include "code\modules\antagonists\changeling\true_form.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_changeling_true_form.dm"
+#endif
+// PRAWDZIWA FORMA: koniec
+
+// ROZWÓJ ANTAGONISTÓW: drobne porty (porywacz, ksenomorf, pradawny horror)
+#include "code\modules\antagonists\abductor\glands_tg.dm"
+#include "code\datums\components\shrink.dm"
+#include "code\modules\antagonists\abductor\abductor_gear_tg.dm"
+#include "code\modules\mob\living\carbon\alien\resin_door.dm"
+#include "code\modules\antagonists\horror\horror_blood_chems.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_abductor_glands_tg.dm"
+#include "code\modules\unit_tests\aquila_abductor_gear_tg.dm"
+#include "code\modules\unit_tests\aquila_xeno_resin_door.dm"
+#include "code\modules\unit_tests\aquila_horror_blood_chems.dm"
+#endif
+// ROZWÓJ ANTAGONISTÓW: drobne - koniec
+// ROJOWCE: skorupa bez bramy, ochrona systemów okrętu, przekaźnik sygnału
+#include "code\modules\antagonists\swarmer\swarmer_event.dm"
+#include "code\modules\antagonists\swarmer\swarmer_protection.dm"
+#include "code\modules\antagonists\swarmer\swarmer_relay.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_swarmer.dm"
+#endif
+// ROJOWCE: koniec
+// Komora testowa: rozwój antagonistów (AQ#725)
+#include "code\modules\test_chamber\kits\pr_725_rozwoj_antagonistow.dm"
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"

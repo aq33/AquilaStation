@@ -1348,6 +1348,9 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | penlight | latarka diagnostyczna | ż; nowe |
 | seclite | latarka żandarmska | ż; istniejące |
 | flare | raca | ż; nowe |
+| extraction flare (exfiltration) | raca ewakuacyjna | ż; nowe (Paradise) |
+| extraction portal | portal ewakuacyjny | m; nowe |
+| writhing mass / Extraction Mass (changeling) | wijąca się masa / Masa ewakuacyjna | ż; nowe |
 | glowstick | świetlik chemiczny | m; nowe |
 | lantern | latarenka | ż; nowe |
 | umbrella | parasol | m; nowe |
@@ -4810,3 +4813,37 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | vibing scanners | skanery wajbu | m mn.; nowe |
 | task module (Secbuddy) | moduł zadań | m; nowe |
 | bot elevator | winda dla botów | ż; istniejące |
+| survey scanner | skaner pomiarowy | m; nowe (planety, shiptest-ss13/Shiptest#2103) |
+| survey point | punkt pomiarowy | m; nowe |
+| post-traumatic stress | stres pourazowy | m; nowe (licznik traumy psychicznej, analizator zdrowia) |
+| therapy session | rozmowa terapeutyczna | ż; nowe (teczka terapeuty) |
+| therapist's folder | teczka terapeuty | ż; nowe |
+| Syndicate sapper | saper Syndykatu | m; nowe (antagonista midround) |
+| sapper leader | dowódca saperów | m; nowe |
+| sapper zone | strefa saperów | ż; nowe |
+| zone marker | znacznik strefy | m; nowe |
+| Syndicate foothold | przyczółek Syndykatu | m; nowe |
+| Enigmatic Extraterrestrials | Tajemniczy Pozaziemscy | m mn.; nowe (antagonista) |
+| Enigmatic (language) | Enigmatyczny | m; nowe (język kosmitów) |
+| alien capsule | obca kapsuła | ż; nowe |
+| alien sampler | obcy próbnik | m; nowe |
+| alien gift | obcy dar | m; nowe |
+| obedient xenomorph (leashed) | posłuszny ksenomorf | m; nowe (ksenomorf na smyczy, cmss13-devs/cmss13#11199) |
+| feral xenomorph | zdziczały ksenomorf | m; nowe |
+| embryo incubator | inkubator zarodków | m; nowe (maszyna nauki) |
+| xenomorph control headphones | słuchawki sterujące ksenomorfem | mn; nowe |
+| control headset (on the xenomorph) | słuchawka kontrolna | ż; nowe |
+| arrival ship / arrival from the map | statek przylotu / przylot z mapy | m; nowe (antagoniści przylatują własnym statkiem na overmapie) |
+| Skipjack (Vox raider ship) | Skipjack | m; nowe, nazwa własna statku |
+| fuel heater (shuttle) | podgrzewacz paliwa | m; istniejące |
+| pilot station / helm (small craft) | stanowisko pilota | n; istniejące |
+| Expedition (overmap mission) | Wyprawa | ż; nowe (misja: placówki z zagadkami po kolei, skarbiec na końcu) |
+| expedition outpost | placówka wyprawy | ż; nowe |
+| security lock (puzzle) / lock released | zabezpieczenie / zabezpieczenie zwolnione | n; nowe |
+| security bolt (puzzle blast door) | rygiel zabezpieczenia | m; nowe |
+| data core | rdzeń danych | m; nowe |
+| manual terminal | terminal instrukcji | m; nowe |
+| wire panel | panel przewodów | m; nowe |
+| dial board | tablica pokręteł | ż; nowe |
+| capacitor bank | bateria kondensatorów | ż; nowe |
+| corporate vault | skarbiec korporacji | m; nowe |
