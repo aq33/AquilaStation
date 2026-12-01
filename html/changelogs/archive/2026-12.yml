@@ -59,3 +59,14 @@
       6×6). Katapulta, holownik i rama stawiają je tak, żeby się mieściły.
   - bugfix: Malowanie myśliwca nie znika po locie na overmapę.
   - rscdel: Z hangaru Trawnika zniknął ciężki myśliwiec, bo się w nim nie mieści.
+  - rscadd: 'Bankomat osobisty i aplikacja Bank na tabletach: przelewy, kantor Żetonów
+      Syndykatu, wymiana punktów Bitrunningu, giełda akcji działów, loteria, zdrapki,
+      ubezpieczenie NFZ i Związek Zawodowy.'
+  - rscadd: Agenci Syndykatu (drużyny, załoga Syndykatu, zdrajcy, Incursion, boty
+      abordażowe) mają przy sobie Żetony Syndykatu, a czarny rynek przyjmuje je zamiast
+      kredytów.
+  - rscadd: 'Sejf CentCom: skrytka na kredyty i pamiątki przechowywana między rundami.'
+  - balance: Pensje pomijają zmarłych w aktach, Ochrona dostaje dodatek za więźniów,
+      a za pracę w swoim dziale są niewielkie premie.
+  - bugfix: Budżet Syndykatu dostaje własny przydział zamiast podwójnego przydziału
+      dla Uzbrojenia.
