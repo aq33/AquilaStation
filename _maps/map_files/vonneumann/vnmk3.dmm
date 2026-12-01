@@ -21568,6 +21568,10 @@
 	},
 /turf/open/floor/circuit/red/anim,
 /area/nsv/weapons/fore)
+"reD" = (
+/obj/machinery/vending/donksofttoyvendor,
+/turf/open/floor/wood,
+/area/crew_quarters/cafeteria)
 "rfp" = (
 /obj/machinery/ecto_sniffer,
 /obj/structure/cable,
@@ -55652,7 +55656,7 @@ ehE
 lNs
 lNs
 erp
-lNs
+reD
 ruF
 xAu
 rSK

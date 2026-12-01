@@ -76,3 +76,9 @@
 
 /// Trwała struktura statku: ściany, okna, drzwi, kable i rury zostają między rundami (aquila/code/modules/persistence/ship_structure.dm)
 /datum/config_entry/flag/ship_structure_persistence
+
+/// Trwała pamięć statku między zmianami (moduły SSaquila_ship_persistence w data/persistence/ships/)
+/datum/config_entry/flag/aquila_ship_persistence
+
+/// Wyłącza zapisywanie trwałych danych na koniec obecnej rundy (runda niekanoniczna / event)
+/datum/config_entry/flag/aquila_persistence_non_canon

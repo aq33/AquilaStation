@@ -826,6 +826,12 @@ STARMAP_PERSISTENCE_ENABLED
 ## The save is wiped when the ship is destroyed. Admins: Server -> Ship Structure.
 SHIP_STRUCTURE_PERSISTENCE
 
+## AQ Modular ship persistence (SSaquila_ship_persistence): carries over filth, notices, trophies and cargo under data/persistence/ships/
+AQUILA_SHIP_PERSISTENCE
+
+## AQ Uncomment to mark a round as non-canon and skip saving persistent data at round end
+# AQUILA_PERSISTENCE_NON_CANON
+
 ## Uncomment to disable local bans, effectively enforcing only global bans
 DISABLE_LOCAL_BANS
 
