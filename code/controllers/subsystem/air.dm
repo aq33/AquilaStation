@@ -422,7 +422,7 @@ SUBSYSTEM_DEF(air)
 		currentrun.len--
 		if(M == null)
 			atmos_machinery.Remove(M)
-		if(!M || (!M.aq_waiting_for_pipenet() && M.process_atmos(wait / (1 SECONDS)) == PROCESS_KILL)) // AQ EDIT - urządzenie z szablonu bez zbudowanej sieci czeka (aquila/code/modules/atmospherics/machinery/pipenet_wait.dm)
+		if(!M || (M.process_atmos(wait / (1 SECONDS)) == PROCESS_KILL))
 			stop_processing_machine(M)
 		if(MC_TICK_CHECK)
 			return
@@ -492,7 +492,8 @@ SUBSYSTEM_DEF(air)
 	var/obj/machinery/atmospherics/AM
 	for(var/A in 1 to atmos_machines.len)
 		AM = atmos_machines[A]
-		AM.atmos_init() // AQ EDIT - bez CHECK_TICK: włączone urządzenie szablonu kolejkowało przebudowę, zanim sąsiedzi poznali węzły (runtime w set_pipenet)
+		AM.atmos_init()
+		CHECK_TICK
 	fix_template_node_links(atmos_machines) // AQ EDIT - jednostronne połączenia rur między szablonami
 
 	for(var/A in 1 to atmos_machines.len)
