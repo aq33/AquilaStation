@@ -74,3 +74,15 @@
       formaldehydu zamiast histaminy dostępnej tylko w uplinku.
   - bugfix: Szablon z włączonymi urządzeniami gazowymi (np. silnik HFR, ruiny) wczytany
       w trakcie rundy nie psuje już sieci rur.
+  - rscadd: 'Dziesięć nowych broni: wojskowy karabin pulsacyjny M19C4, karabin antycząstkowy,
+      AKMS, XL8, karabin bojowy, PDW P90K, PM Atreides, karabin NT M44A i SG-XM29.'
+  - rscadd: M44A i XL8 do kupienia w cargo; karabin bojowy, P90 i XM29 w uplinku;
+      AKMS i P90 u handlarza DonkCo; AKMS w sklepie złomiarzy.
+  - rscadd: 'Nowi abordażyści: Syndykat z karabinem bojowym i piraci z AKMS. Dowódca
+      okrętu Syndykatu nosi XM29, abordażysta z PM-em czasem P90.'
+  - rscadd: 'Karabin antycząstkowy w protolathe górnictwa: urabia skałę, ale poza
+      próżnią się zacina, a nawet wybucha.'
+  - tweak: ERT ochrony nosi M19C4 i disabler zamiast taktycznej broni energetycznej,
+      a gangi dostają Atreidesa zamiast Uzi w zrzucie.
+  - imageadd: Disabler wygląda jak X-41.
+  - soundadd: Dźwięki strzałów nowych broni.

@@ -65,6 +65,8 @@ GLOBAL_VAR_INIT(aq_criminal_history_saved, FALSE)
 		if(tries_left > 0) // zdjęcia do rekordu jeszcze się robią
 			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(aq_attach_criminal_history), name, player_ckey, tries_left - 1), 5 SECONDS)
 		return FALSE
+	if(findtext(record.fields["past_records"], "<b>Wyroki z poprzednich rund:</b>")) // ponowny manifest_inject tej samej postaci
+		return FALSE
 	record.fields["past_records"] = "[record.fields["past_records"]]<br><b>Wyroki z poprzednich rund:</b><br>[jointext(entries, "<br>")]"
 	return TRUE
 

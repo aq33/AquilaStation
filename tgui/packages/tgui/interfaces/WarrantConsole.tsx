@@ -256,9 +256,9 @@ const CitationManager = (props: { citation: Citation; crew_ref: string }) => {
         <LabeledList.Item label="Wystawił">{author}</LabeledList.Item>
         <LabeledList.Item label="Czas">{time}</LabeledList.Item>
         <LabeledList.Item label="Do zapłaty">
-          {fine > 0 ? `${fine} cr` : 'Wszystko spłacone'}
+          {fine > 0 ? `${fine} kr.` : 'Wszystko spłacone'}
         </LabeledList.Item>
-        <LabeledList.Item label="Wpłacono">{paid} cr</LabeledList.Item>
+        <LabeledList.Item label="Wpłacono">{paid} kr.</LabeledList.Item>
         {fine > 0 && (
           <LabeledList.Item label="Zapłać z konta">
             <RestrictedInput
@@ -322,7 +322,7 @@ const BailList = (props) => {
                 {bail.name}
                 <Box color="label">{bail.where}</Box>
               </Table.Cell>
-              <Table.Cell collapsing>{bail.amount} cr</Table.Cell>
+              <Table.Cell collapsing>{bail.amount} kr.</Table.Cell>
               <Table.Cell collapsing>
                 <Button.Confirm
                   icon="credit-card"

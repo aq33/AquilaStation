@@ -176,6 +176,21 @@
 	TEST_ASSERT_EQUAL(cell.timer_duration, aq_sentence_for_crimes(list("Drobny wandalizm")), "Planer nie ustawił wyroku")
 	cell.prisoner_name = null
 	cell.prisoner_crimes = null
+	// Czas od skucia: rozkucie go zeruje, ponowne skucie liczy od nowa
+	var/mob/living/carbon/human/cuffed = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/obj/item/restraints/handcuffs/cuffs = allocate(/obj/item/restraints/handcuffs, cuffed)
+	cuffed.handcuffed = cuffs
+	cuffed.update_handcuffed()
+	TEST_ASSERT_EQUAL(cuffed.aq_minutes_cuffed(), 0, "Skucie nie zapisało czasu")
+	cuffed.aq_cuffed_at = world.time - 30 MINUTES
+	cuffed.handcuffed = null
+	cuffed.update_handcuffed()
+	TEST_ASSERT(isnull(cuffed.aq_cuffed_at), "Rozkucie nie wyzerowało czasu skucia")
+	cuffed.handcuffed = cuffs
+	cuffed.update_handcuffed()
+	TEST_ASSERT_EQUAL(cuffed.aq_minutes_cuffed(), 0, "Ponowne skucie liczy czas od pierwszego skucia")
+	cuffed.handcuffed = null
+	cuffed.update_handcuffed()
 
 	// Kod Żandarmerii: te same słowa dają te same kody, różne słowa różne, format „10-42 Bravo”
 	var/datum/language/police_code/code = new
@@ -299,6 +314,25 @@
 	TEST_ASSERT_EQUAL(test_mind.aquila_stats["rank_up_sec"], 1, "Awans nie trafił do statystyk postaci")
 	TEST_ASSERT(isnull(aq_change_rank(test_mind, 1, "Testowy Komendant")), "Awans ponad najwyższy stopień")
 	TEST_ASSERT_EQUAL(aq_change_rank(test_mind, -1, "Testowy Komendant"), "bosm.", "Degradacja nie obniżyła stopnia")
+
+	// Premia za stopień skaluje obecną pensję, więc obniżka z konsoli kont zostaje po awansie
+	var/mob/living/carbon/human/payee = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/obj/item/card/id/pay_card = allocate(/obj/item/card/id, run_loc_floor_bottom_left)
+	var/datum/bank_account/pay_account = new("Testowy Bosman", SSjob.GetJob(JOB_NAME_ASSISTANT))
+	pay_card.registered_account = pay_account
+	payee.put_in_active_hand(pay_card)
+	payee.mind = test_mind
+	pay_account.paycheck_amount = 100
+	test_mind.aq_rank_index = 3
+	aq_apply_rank_pay(payee)
+	TEST_ASSERT_EQUAL(pay_account.paycheck_amount, 120, "Premia za stopień nie wzięła pensji z konsoli kont")
+	test_mind.aq_rank_index = 1
+	aq_apply_rank_pay(payee)
+	TEST_ASSERT_EQUAL(pay_account.paycheck_amount, 100, "Degradacja nie cofnęła samej premii")
+	test_mind.aq_rank_index = 2
+	payee.mind = null
+	pay_card.registered_account = null
+	qdel(pay_account)
 
 	// Kartoteka między rundami: wyrok od 15 minut trafia do zapisu, krótszy nie
 	SSticker.minds += test_mind

@@ -3,20 +3,19 @@
 // i przykłada planer do zegara celi: zegar dostaje osadzonego, zarzuty i wyrok. Czas od skucia tylko się pokazuje.
 
 /mob/living/carbon
-	/// world.time założenia kajdanek (najwcześniejsze, ponowne skucie nie resetuje)
+	/// world.time założenia kajdanek; zeruje się przy zdjęciu kajdanek
 	var/aq_cuffed_at
 
-/obj/item/restraints/handcuffs/apply_cuffs(mob/living/carbon/target, mob/user, dispense = 0)
-	. = ..()
-	if(target.handcuffed && !target.aq_cuffed_at)
-		target.aq_cuffed_at = world.time
+/mob/living/carbon/update_handcuffed()
+	if(!handcuffed)
+		aq_cuffed_at = null
+	else if(!aq_cuffed_at)
+		aq_cuffed_at = world.time
+	return ..()
 
 /// Minuty od skucia albo null, gdy nie jest skuty
 /mob/living/carbon/proc/aq_minutes_cuffed()
-	if(!handcuffed)
-		aq_cuffed_at = null
-		return null
-	if(!aq_cuffed_at)
+	if(!handcuffed || !aq_cuffed_at)
 		return null
 	return round((world.time - aq_cuffed_at) / (1 MINUTES))
 
@@ -57,13 +56,17 @@
 	charges = picked
 	say(length(charges) ? "Zarzuty: [jointext(charges, ", ")]. Wyrok: [DisplayTimeText(aq_sentence_for_crimes(charges), 1)]." : "Brak zarzutów.")
 
+/// Skan człowieka zamiast ciosu (bez animacji ataku i wpisu w logach walki)
+/obj/item/law_planner/attack(mob/living/target, mob/living/user, params)
+	if(!ishuman(target))
+		return ..()
+	add_fingerprint(user)
+	scan_suspect(target)
+	return TRUE
+
 /obj/item/law_planner/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	. = ..()
-	if(!proximity_flag)
-		return
-	if(ishuman(target))
-		scan_suspect(target)
-	else if(istype(target, /obj/machinery/door_timer))
+	if(proximity_flag && istype(target, /obj/machinery/door_timer))
 		load_timer(target, user)
 
 /// Skan twarzy: rekord z kartoteki, status i czas od skucia

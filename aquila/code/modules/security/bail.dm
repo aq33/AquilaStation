@@ -135,7 +135,7 @@
 			to_chat(user, "<span class='warning'>Brak środków na koncie karty (kaucja: [amount] kr).</span>")
 			playsound(src, 'sound/machines/terminal_error.ogg', 100, TRUE)
 			return FALSE
-		account.bank_card_talk("Wpłacono [amount] cr kaucji.")
+		account.bank_card_talk("Wpłacono [amount] kr. kaucji.")
 	var/payer = aq_record_author(user)
 	if(istype(target, /obj/item/card/id/prisoner))
 		aq_release_on_bail(target, payer)
@@ -146,7 +146,7 @@
 			cell.release_status = null
 			if(account)
 				account.adjust_money(amount)
-				account.bank_card_talk("Zwrócono [amount] cr kaucji.")
+				account.bank_card_talk("Zwrócono [amount] kr. kaucji.")
 			else
 				new /obj/item/holochip(drop_location(), amount)
 			to_chat(user, "<span class='warning'>Zegar celi nie zwolnił więźnia, kaucja wraca.</span>")
