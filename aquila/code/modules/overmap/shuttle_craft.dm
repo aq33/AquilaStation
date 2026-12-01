@@ -171,6 +171,17 @@
 		if(!door.density || door.operating)
 			return door
 
+/// Rygle tuż przed przeniesieniem wnętrza i druga kontrola: rezerwacja parkingu mogła oddać sterowanie, a śluza otwarta
+/// albo otwierana od pierwszej kontroli zatrzymuje start (rygle schodzą). TRUE, gdy można startować.
+/obj/structure/overmap/small_craft/transport/proc/shuttle_seal_for_launch(mob/user)
+	shuttle_seal_airlocks()
+	var/obj/machinery/door/airlock/open_door = shuttle_open_outer_airlock()
+	if(!open_door)
+		return TRUE
+	shuttle_unseal_airlocks()
+	to_chat(user, span_warning("[open_door] jest otwarta. Zamknij śluzy promu przed startem."))
+	return FALSE
+
 /obj/structure/overmap/small_craft/transport/proc/shuttle_seal_airlocks()
 	for(var/obj/machinery/door/airlock/door as anything in shuttle_outer_airlocks())
 		if(door.locked || door.protected_door)
@@ -288,12 +299,7 @@
 	var/obj/docking_port/stationary/old_port = shuttle_docked_at
 	// Rygle przed przeniesieniem wnętrza: initiate_docking() oddaje sterowanie (CHECK_TICK), a w tym czasie ktoś mógłby
 	// zacząć otwierać śluzę sprawdzoną wyżej. Zamknięte śluzy dostają rygiel od razu, bez czekania.
-	shuttle_seal_airlocks()
-	// Rezerwacja parkingu też mogła oddać sterowanie: śluza otwarta albo otwierana od pierwszej kontroli zatrzymuje start
-	open_door = shuttle_open_outer_airlock()
-	if(open_door)
-		shuttle_unseal_airlocks()
-		to_chat(user, span_warning("[open_door] jest otwarta. Zamknij śluzy promu przed startem."))
+	if(!shuttle_seal_for_launch(user))
 		return FALSE
 	var/result = shuttle_port.initiate_docking(parking)
 	if(result != DOCKING_SUCCESS)

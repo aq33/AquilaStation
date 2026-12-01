@@ -95,6 +95,18 @@
 	for(var/obj/machinery/door/airlock/door as anything in sealed)
 		if(door.locked)
 			return "[template_type]: docking didn't unbolt the outer airlock at [AREACOORD(door)]"
+	// Śluza zaczęła się otwierać między pierwszą kontrolą a ryglami (rezerwacja parkingu oddała sterowanie): start przerwany,
+	// rygle zdjęte z każdej śluzy
+	blocked_door.operating = TRUE
+	var/sealed_while_opening = craft.shuttle_seal_for_launch()
+	blocked_door.operating = FALSE
+	if(sealed_while_opening)
+		return "[template_type]: the launch went on although an outer airlock started opening before the bolts"
+	if(LAZYLEN(craft.shuttle_sealed_airlocks))
+		return "[template_type]: a stopped launch left outer airlocks marked as sealed"
+	for(var/obj/machinery/door/airlock/door as anything in sealed)
+		if(door.locked)
+			return "[template_type]: a stopped launch left the outer airlock at [AREACOORD(door)] bolted"
 	// Start rygluje zamknięte śluzy od razu (przed przeniesieniem wnętrza, które oddaje sterowanie): po tym otwarcie się nie uda
 	craft.shuttle_seal_airlocks()
 	var/opened_after_seal = blocked_door.open(TRUE)
