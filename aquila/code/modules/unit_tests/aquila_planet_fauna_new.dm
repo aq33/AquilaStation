@@ -8,3 +8,4 @@
 #include "aquila_planet_fauna_smietnisko.dm"
 #include "aquila_planet_fauna_pole.dm"
 #include "aquila_planet_fauna_ksiezyc.dm"
+#include "aquila_planet_fauna_framework.dm"
