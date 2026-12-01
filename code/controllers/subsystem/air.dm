@@ -492,8 +492,7 @@ SUBSYSTEM_DEF(air)
 	var/obj/machinery/atmospherics/AM
 	for(var/A in 1 to atmos_machines.len)
 		AM = atmos_machines[A]
-		AM.atmos_init()
-		CHECK_TICK
+		AM.atmos_init() // AQ EDIT - bez CHECK_TICK: włączone urządzenie szablonu kolejkowało przebudowę, zanim sąsiedzi poznali węzły (runtime w set_pipenet)
 	fix_template_node_links(atmos_machines) // AQ EDIT - jednostronne połączenia rur między szablonami
 
 	for(var/A in 1 to atmos_machines.len)
