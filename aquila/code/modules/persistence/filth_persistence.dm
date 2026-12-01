@@ -164,8 +164,11 @@ GLOBAL_LIST_INIT(aquila_persistent_cleanable_types, typecacheof(list(
 				var/obj/effect/decal/cleanable/blood/gibs/G = new gibs_path(T)
 				if(QDELETED(G))
 					continue
-				if(istext(entry["icon_state"]) && length(entry["icon_state"]))
+				if(istext(entry["icon_state"]) && length(entry["icon_state"]) && entry["icon_state"] != G.icon_state)
+					// Initialize dokłada nakładkę do wylosowanego stanu: wymieniamy ją razem ze stanem
+					G.cut_overlay(mutable_appearance(G.icon, "[G.icon_state]-overlay", appearance_flags = RESET_COLOR))
 					G.icon_state = entry["icon_state"]
+					G.add_overlay(mutable_appearance(G.icon, "[G.icon_state]-overlay", appearance_flags = RESET_COLOR))
 				if(istext(entry["color"]))
 					G.color = entry["color"]
 				if(isnum(entry["dir"]) && entry["dir"] > 0)

@@ -3,7 +3,10 @@
  * patronatem graczy (podnoszeniem wyceny kartą ID) oraz wytwarzalną trwałą ramą galerii.
  */
 
-#define AQUILA_PAINTINGS_FILE "[AQUILA_PERSISTENCE_GLOBAL_DIR]paintings.json"
+#define AQUILA_PAINTINGS_FILE (GLOB.aquila_paintings_file_override || "[AQUILA_PERSISTENCE_GLOBAL_DIR]paintings.json")
+
+/// Plik archiwum obrazów podmieniany w testach, żeby nie ruszały archiwum serwera
+GLOBAL_VAR(aquila_paintings_file_override)
 #define AQUILA_PAINTINGS_SCHEMA_VERSION 2
 #define AQUILA_PAINTING_BASE_VALUATION 100
 #define AQUILA_PAINTING_PATRON_STEP 50
@@ -190,9 +193,16 @@ GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
 					CRASH("Error saving persistent painting: [repair_res]")
 			entry["title"] = current_canvas.painting_name
 			entry["tags"] = tags
-			entry["patron_ckey"] = current_canvas.patron_ckey
-			entry["patron_name"] = current_canvas.patron_name
-			entry["valuation"] = current_canvas.valuation
+			// Patronat tylko rośnie: kopia płótna z niższą wyceną (druga rama z tym samym obrazem) nie cofa opłaconego patronatu
+			var/entry_valuation = isnum(entry["valuation"]) ? entry["valuation"] : 0
+			if((current_canvas.valuation || 0) >= entry_valuation)
+				entry["patron_ckey"] = current_canvas.patron_ckey
+				entry["patron_name"] = current_canvas.patron_name
+				entry["valuation"] = current_canvas.valuation
+			else
+				current_canvas.patron_ckey = entry["patron_ckey"]
+				current_canvas.patron_name = entry["patron_name"]
+				current_canvas.valuation = entry_valuation
 			entry["frame_style"] = current_canvas.aquila_frame_style || "default"
 			if(!entry["author_name"] && current_canvas.author_name)
 				entry["author_name"] = current_canvas.author_name
@@ -241,20 +251,29 @@ GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
 	if(!buyer.has_money(cost))
 		to_chat(user, "<span class='warning'>Niewystarczające środki na koncie (wymagane: [cost] kr.).</span>")
 		return FALSE
-	if(!buyer.adjust_money(-cost))
-		return FALSE
-
-	var/budget_share = round(cost / 2)
-	var/datum/bank_account/dept_acc = SSeconomy?.get_dep_account(ACCOUNT_SRV) || SSeconomy?.get_dep_account(ACCOUNT_CAR)
-	if(istype(dept_acc) && budget_share > 0)
-		dept_acc.adjust_money(budget_share)
-
+	var/old_patron_ckey = current_canvas.patron_ckey
+	var/old_patron_name = current_canvas.patron_name
+	var/old_valuation = current_canvas.valuation
 	current_canvas.patron_ckey = user.ckey
 	current_canvas.patron_name = card.registered_name || user.real_name || user.name
 	current_canvas.valuation = cost
 	if(!CONFIG_GET(flag/aquila_persistence_non_canon))
 		save_persistent()
-		aquila_save_paintings_json()
+		// Pieniądze schodzą dopiero po zapisanym patronacie, inaczej gracz płaciłby za coś, co nie wróci po restarcie
+		if(!aquila_save_paintings_json())
+			current_canvas.patron_ckey = old_patron_ckey
+			current_canvas.patron_name = old_patron_name
+			current_canvas.valuation = old_valuation
+			save_persistent()
+			to_chat(user, "<span class='warning'>Nie udało się zapisać patronatu w archiwum galerii. Spróbuj później.</span>")
+			return FALSE
+
+	if(!buyer.adjust_money(-cost))
+		return FALSE
+	var/budget_share = round(cost / 2)
+	var/datum/bank_account/dept_acc = SSeconomy?.get_dep_account(ACCOUNT_SRV) || SSeconomy?.get_dep_account(ACCOUNT_CAR)
+	if(istype(dept_acc) && budget_share > 0)
+		dept_acc.adjust_money(budget_share)
 
 	user.visible_message(
 		"<span class='notice'>[user] obejmuje patronat nad obrazem „[current_canvas.painting_name]” za [cost] kr.!</span>",
@@ -345,7 +364,8 @@ GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
 			current_canvas.forceMove(drop_location())
 			current_canvas = null
 		var/obj/item/wallframe/painting/persistent/F = new(drop_location())
-		F.persistence_id = persistence_id
+		// Rama z mapy (np. prywatna galeria) po demontażu staje się zwykłą ramą publicznej galerii
+		F.persistence_id = (persistence_id in GLOB.aquila_craftable_painting_slots) ? persistence_id : initial(F.persistence_id)
 	qdel(src)
 
 /obj/item/wallframe/painting/persistent
@@ -401,7 +421,7 @@ GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
 	var/obj/structure/sign/painting/P = O
 	if(!istype(P))
 		return
-	P.persistence_id = persistence_id
+	P.persistence_id = (persistence_id in GLOB.aquila_craftable_painting_slots) ? persistence_id : initial(persistence_id)
 	P.desc_with_canvas = "Trwałe dzieło sztuki z galerii załogi."
 	if(!P.current_canvas)
 		P.load_persistent()

@@ -4,18 +4,38 @@
 #define TEST_ASSERT_EQUAL(a, b, message) do { var/lhs = ##a; var/rhs = ##b; if (lhs != rhs) { return Fail("Expected [isnull(lhs) ? "null" : lhs] to be equal to [isnull(rhs) ? "null" : rhs].[message ? " [message]" : ""]"); } } while (FALSE)
 
 /datum/unit_test/aquila_persistence_phase1
+	// Stan globalny zapamiętany przed testem: Destroy przywraca go także po nieudanej asercji
+	var/state_saved = FALSE
+	var/old_non_canon
+	var/old_log_pictures
+	var/old_ship_enabled
+	var/list/old_saved_fishes
+	var/test_root
+
+/datum/unit_test/aquila_persistence_phase1/Destroy()
+	if(state_saved)
+		GLOB.aquila_saved_trophy_fishes = old_saved_fishes
+		CONFIG_SET(flag/aquila_persistence_non_canon, old_non_canon)
+		CONFIG_SET(flag/log_pictures, old_log_pictures)
+		CONFIG_SET(flag/aquila_ship_persistence, old_ship_enabled)
+	GLOB.aquila_photos_dir_override = null
+	if(test_root)
+		aquila_persistence_wipe_dir(test_root)
+	return ..()
 
 /datum/unit_test/aquila_persistence_phase1/Run()
 	var/runtimes_before = GLOB.total_runtimes
-	var/test_root = "[AQUILA_PERSISTENCE_ROOT]_unit_test_p1/"
+	test_root = "[AQUILA_PERSISTENCE_ROOT]_unit_test_p1/"
 	aquila_persistence_wipe_dir(test_root)
 
 	var/turf/spot = run_loc_floor_bottom_left
-	var/old_non_canon = CONFIG_GET(flag/aquila_persistence_non_canon)
-	var/old_log_pictures = CONFIG_GET(flag/log_pictures)
-	var/old_ship_enabled = CONFIG_GET(flag/aquila_ship_persistence)
-	var/old_saved_fishes = GLOB.aquila_saved_trophy_fishes.Copy()
-	var/list/cleanup_paths = list()
+	old_non_canon = CONFIG_GET(flag/aquila_persistence_non_canon)
+	old_log_pictures = CONFIG_GET(flag/log_pictures)
+	old_ship_enabled = CONFIG_GET(flag/aquila_ship_persistence)
+	old_saved_fishes = GLOB.aquila_saved_trophy_fishes.Copy()
+	state_saved = TRUE
+	// Magazyn zdjęć w katalogu testu, żeby sprzątanie nie kasowało plików serwera
+	GLOB.aquila_photos_dir_override = "[test_root]photos/"
 
 	CONFIG_SET(flag/aquila_persistence_non_canon, FALSE)
 
@@ -87,6 +107,28 @@
 	TEST_ASSERT(aquila_scars_finalize_mind(m5, null, test_scars_file), "Body-swapped mind should finalize (wipe) scars")
 	TEST_ASSERT_EQUAL(length(aquila_scars_load_for_slot("testerswap", 4, test_scars_file)), 0, "Body swap should clear original slot scars")
 
+	// Kriokomora z cudzym ciałem (umysł po zmianie ciała) czyści blizny slotu zamiast zapisać blizny tego ciała
+	TEST_ASSERT(aquila_scars_save_for_slot("testercryoswap", 6, list(list("body_zone" = BODY_ZONE_CHEST, "description" = "stara rana", "severity" = 2)), test_scars_file), "Seed cryo swap scar write should succeed")
+	var/mob/living/carbon/human/h8 = allocate(/mob/living/carbon/human, spot)
+	h8.mind_initialize()
+	h8.mind.key = "TesterCryoSwap"
+	var/datum/mind/m8 = h8.mind
+	aquila_scars_bind_character(h8, "TesterCryoSwap", 6, TRUE, test_scars_file)
+	var/mob/living/carbon/human/h9 = allocate(/mob/living/carbon/human, spot)
+	h9.get_bodypart(BODY_ZONE_L_ARM)?.add_scar("blizna cudzego ciała", WOUND_SEVERITY_SEVERE)
+	m8.transfer_to(h9)
+	TEST_ASSERT(aquila_scars_finalize_mind(m8, h9, test_scars_file), "Cryo with a swapped body should finalize")
+	TEST_ASSERT_EQUAL(length(aquila_scars_load_for_slot("testercryoswap", 6, test_scars_file)), 0, "Cryo with a swapped body must clear the slot, not save that body's scars")
+
+	// Nieczytelny plik blizn: postać nie dostaje zapisu blizn, żeby nie nadpisać slotu stanem ciała bez nałożonych blizn
+	var/broken_scars_file = "[test_root]character_scars_future.json"
+	TEST_ASSERT(aquila_persistence_write_json(broken_scars_file, list("x:1" = list()), 2), "Writing a version 2 scars file should succeed")
+	var/mob/living/carbon/human/h10 = allocate(/mob/living/carbon/human, spot)
+	h10.mind_initialize()
+	h10.mind.key = "TesterBroken"
+	TEST_ASSERT(!aquila_scars_bind_character(h10, "TesterBroken", 1, TRUE, broken_scars_file), "Binding should report a failed scars read")
+	TEST_ASSERT(!h10.mind.aquila_persistent_scars_enabled, "A failed scars read must disable saving scars for this character")
+
 	// Runda non-canon nie nadpisuje ani nie czyści blizn
 	TEST_ASSERT(aquila_scars_save_for_slot("testernoncanon", 5, list(list("body_zone" = BODY_ZONE_HEAD, "description" = "blizna kanoniczna", "severity" = 2)), test_scars_file), "Seed non-canon scar write should succeed")
 	var/mob/living/carbon/human/h7 = allocate(/mob/living/carbon/human, spot)
@@ -107,16 +149,20 @@
 	var/datum/picture/pic = new("Mostek testowy", "Pamiątkowe zdjęcie", null, null, test_img, null, 32, 32, FALSE, "Notatka na zdjęciu")
 	var/pic_id = aquila_persistence_save_picture(pic)
 	TEST_ASSERT(istext(pic_id) && copytext(pic_id, 1, 4) == "AQ_", "aquila_persistence_save_picture should return AQ_ id even with LOG_PICTURES off")
-	var/pic_hash = copytext(pic_id, 4)
-	cleanup_paths += "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/[pic_hash].png"
-	cleanup_paths += "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/[pic_hash].json"
-	cleanup_paths += "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/[pic_hash].json.bak"
 
 	var/obj/item/photo/reloaded_photo = aquila_persistence_load_photo_item(pic_id)
 	TEST_ASSERT(istype(reloaded_photo), "aquila_persistence_load_photo_item should recreate /obj/item/photo from AQ_ store")
 	TEST_ASSERT(istype(reloaded_photo.picture) && reloaded_photo.picture.picture_image, "Reloaded photo should keep image data")
 	TEST_ASSERT_EQUAL(reloaded_photo.picture.caption, "Notatka na zdjęciu", "Reloaded photo should preserve caption")
 	qdel(reloaded_photo)
+
+	// Te same piksele z innym podpisem to osobne zdjęcie: drugi zapis nie nadpisuje opisu pierwszego
+	var/datum/picture/pic_same_pixels = new("Mostek testowy", "Pamiątkowe zdjęcie", null, null, test_img, null, 32, 32, FALSE, "Inny podpis")
+	var/pic_same_id = aquila_persistence_save_picture(pic_same_pixels)
+	TEST_ASSERT(istext(pic_same_id) && pic_same_id != pic_id, "Same pixels with another caption must get their own photo id")
+	TEST_ASSERT_EQUAL(aquila_persistence_picture_png(pic_same_id), aquila_persistence_picture_png(pic_id), "Same pixels should share one PNG file")
+	var/datum/picture/first_again = aquila_persistence_load_picture(pic_id)
+	TEST_ASSERT(istype(first_again) && first_again.caption == "Notatka na zdjęciu", "Saving a same-pixel photo must not overwrite the first photo's caption")
 
 	var/test_ship_dir = "[test_root]ship_photos/"
 	var/obj/structure/sign/picture_frame/bridge/pf_src = allocate(/obj/structure/sign/picture_frame/bridge, spot)
@@ -131,6 +177,11 @@
 	alb_photo.name = "zdjęcie – Albumowe"
 	alb_photo.scribble = "Kapitan"
 	TEST_ASSERT(SEND_SIGNAL(album_src, COMSIG_TRY_STORAGE_INSERT, alb_photo, null, TRUE, TRUE), "Album should accept test photo")
+	// Drugi egzemplarz tego samego zdjęcia: po odczycie oba mają wrócić
+	var/obj/item/photo/alb_photo_copy = aquila_persistence_load_photo_item(pic_id)
+	alb_photo_copy.name = "zdjęcie – Albumowe"
+	alb_photo_copy.scribble = "Kapitan"
+	TEST_ASSERT(SEND_SIGNAL(album_src, COMSIG_TRY_STORAGE_INSERT, alb_photo_copy, null, TRUE, TRUE), "Album should accept a second copy of the photo")
 
 	var/datum/aquila_ship_persistence_module/photos/photos_mod = SSaquila_ship_persistence.get_module("photos")
 	TEST_ASSERT(istype(photos_mod), "Photos ship module should be registered")
@@ -149,6 +200,10 @@
 	var/obj/item/photo/restored_alb_photo = locate() in album_dst.contents
 	TEST_ASSERT(istype(restored_alb_photo), "Loaded album should contain restored photo")
 	TEST_ASSERT_EQUAL(restored_alb_photo.scribble, "Kapitan", "Loaded album photo should keep scribble")
+	var/restored_copies = 0
+	for(var/obj/item/photo/album_photo in album_dst.contents)
+		restored_copies++
+	TEST_ASSERT_EQUAL(restored_copies, 2, "Two copies of the same photo in an album must both be restored")
 
 	// Sprawdzenie craftowalnej trwałej ramki ściennej (preserve persistence_id on deconstruct)
 	var/obj/item/wallframe/picture/persistent/pframe_item = allocate(/obj/item/wallframe/picture/persistent, spot)
@@ -156,6 +211,8 @@
 	var/obj/structure/sign/picture_frame/pframe_wall = allocate(/obj/structure/sign/picture_frame, spot)
 	pframe_item.after_attach(pframe_wall)
 	TEST_ASSERT_EQUAL(pframe_wall.persistence_id, "science", "after_attach should copy persistence_id to wall frame")
+	// Rama wejściowa nie może udawać tej z demontażu
+	QDEL_NULL(pframe_item)
 	pframe_wall.deconstruct(TRUE)
 	var/obj/item/wallframe/picture/persistent/dropped_pframe = locate() in spot
 	TEST_ASSERT(istype(dropped_pframe), "Deconstructing a persistent frame should drop /obj/item/wallframe/picture/persistent")
@@ -223,16 +280,6 @@
 	TEST_ASSERT(aquila_load_trophy_fishes(test_fishes_file), "Loading trophy fishes should populate persistent mount")
 	TEST_ASSERT_EQUAL(persistent_mount.mounted_fish_name, "okoń", "Persistent fish mount should display loaded record species")
 	TEST_ASSERT_EQUAL(persistent_mount.added_roundstart, TRUE, "Loaded historic mount should be marked roundstart")
-
-	// --- Sprzątanie ---
-	for(var/cpath in cleanup_paths)
-		if(fexists(cpath))
-			fdel(cpath)
-	aquila_persistence_wipe_dir(test_root)
-	GLOB.aquila_saved_trophy_fishes = old_saved_fishes
-	CONFIG_SET(flag/aquila_persistence_non_canon, old_non_canon)
-	CONFIG_SET(flag/log_pictures, old_log_pictures)
-	CONFIG_SET(flag/aquila_ship_persistence, old_ship_enabled)
 
 	TEST_ASSERT_EQUAL(GLOB.total_runtimes, runtimes_before, "aquila_persistence_phase1 caused runtime errors")
 

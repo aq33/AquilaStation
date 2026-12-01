@@ -1546,8 +1546,12 @@ GLOBAL_LIST_INIT(ship_structure_wallmounts, typecacheof(list(
 	log_game("Ship structure: save [save_path] wiped ([reason])")
 
 /datum/ship_structure/proc/on_round_end()
+	// Runda niekanoniczna nie zmienia zapisu: ani nie zapisuje, ani nie kasuje po zniszczeniu
+	if(CONFIG_GET(flag/aquila_persistence_non_canon))
+		log_game("Ship structure: non-canon round, save left unchanged")
+		return
 	// Zniszczenie statku kasuje zapis także wtedy, gdy admin wyłączył zapis tej rundy
-	if(SSticker.news_report == SHIP_DESTROYED || QDELETED(SSstar_system.main_overmap))
+	if(aquila_ship_was_destroyed())
 		wipe("the ship was destroyed")
 		return
 	if(skip_save)

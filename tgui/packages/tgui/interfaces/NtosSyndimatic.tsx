@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Box,
   Button,
@@ -94,6 +94,7 @@ type Data = {
   current_campaign: string;
   status_message: string | null;
   status_is_error: BooleanLike;
+  sent_serial: number;
   is_admin: BooleanLike;
   non_canon: BooleanLike;
   my_profile: SyndimaticProfile | null;
@@ -154,6 +155,7 @@ export const NtosSyndimatic = () => {
     current_campaign,
     status_message,
     status_is_error,
+    sent_serial,
     is_admin,
     non_canon,
     my_profile,
@@ -182,6 +184,28 @@ export const NtosSyndimatic = () => {
     my_profile?.display_name || default_display_name || '',
   );
   const [bioDraft, setBioDraft] = useState(my_profile?.bio || '');
+  // Szkic znika dopiero, gdy serwer potwierdzi wysłanie (wzrost sent_serial).
+  // Po błędzie zostaje, a tekst dopisany w trakcie oczekiwania też nie ginie.
+  const [pendingSend, setPendingSend] = useState<{
+    postId: string | null;
+    text: string;
+  } | null>(null);
+  useEffect(() => {
+    if (!pendingSend) {
+      return;
+    }
+    if (pendingSend.postId === null) {
+      setCaptionDraft((draft) => (draft === pendingSend.text ? '' : draft));
+    } else {
+      const postId = pendingSend.postId;
+      setCommentDrafts((drafts) =>
+        drafts[postId] === pendingSend.text
+          ? { ...drafts, [postId]: '' }
+          : drafts,
+      );
+    }
+    setPendingSend(null);
+  }, [sent_serial]);
 
   const showFeed =
     tab === 'all' ||
@@ -229,7 +253,7 @@ export const NtosSyndimatic = () => {
                   onClick={() => act('set_tab', { tab: 'all' })}
                 >
                   <Icon name="stream" mr={1} />
-                  Feed
+                  Aktualności
                 </Tabs.Tab>
                 <Tabs.Tab
                   selected={tab === 'following'}
@@ -372,7 +396,10 @@ export const NtosSyndimatic = () => {
                               legacy_anonymous:
                                 !my_profile || legacyPostMode ? 1 : 0,
                             });
-                            setCaptionDraft('');
+                            setPendingSend({
+                              postId: null,
+                              text: captionDraft,
+                            });
                           }}
                         >
                           Opublikuj zdjęcie
@@ -549,7 +576,9 @@ export const NtosSyndimatic = () => {
                         <Stack.Item key={dp.profile_id} mr={1} mb={1}>
                           <Button
                             icon={dp.is_following ? 'check' : 'user'}
-                            selected={dp.profile_id === viewing_profile?.profile_id}
+                            selected={
+                              dp.profile_id === viewing_profile?.profile_id
+                            }
                             onClick={() =>
                               act('view_profile', {
                                 profile_id: dp.profile_id,
@@ -638,13 +667,11 @@ export const NtosSyndimatic = () => {
                             act('set_campaign_filter', { filter: '' });
                           }}
                         >
-                          Reset
+                          Wyczyść
                         </Button>
                       </Stack.Item>
                     )}
-                    <Stack.Item color="label">
-                      Wpisów: {total_posts}
-                    </Stack.Item>
+                    <Stack.Item color="label">Wpisów: {total_posts}</Stack.Item>
                   </Stack>
                 </Section>
               </Stack.Item>
@@ -911,9 +938,9 @@ export const NtosSyndimatic = () => {
                                       post_id: post.post_id,
                                       body: commentDrafts[post.post_id] || '',
                                     });
-                                    setCommentDrafts({
-                                      ...commentDrafts,
-                                      [post.post_id]: '',
+                                    setPendingSend({
+                                      postId: post.post_id,
+                                      text: commentDrafts[post.post_id] || '',
                                     });
                                   }}
                                 >

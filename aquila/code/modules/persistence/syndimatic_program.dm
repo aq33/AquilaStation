@@ -45,10 +45,15 @@
 	var/datum/picture/staged_b64_source
 	/// Miniatura przygotowanego zdjęcia (base64), liczona tylko po zmianie zdjęcia
 	var/staged_b64
+	/// Zdjęcie z pamięci PDA, które gracz wyczyścił: nie wraca samo do podglądu
+	var/datum/picture/dismissed_picture
+	/// Licznik udanych wysłań (wpis, komentarz): okno czyści szkic dopiero, gdy wzrośnie
+	var/sent_serial = 0
 
 /datum/computer_file/program/syndimatic/Destroy()
 	staged_picture = null
 	staged_b64_source = null
+	dismissed_picture = null
 	cached_view = null
 	return ..()
 
@@ -194,7 +199,7 @@
 		view_rebuilding = TRUE
 		INVOKE_ASYNC(src, PROC_REF(rebuild_view), user, is_admin)
 
-	if(!staged_picture && istype(computer?.saved_image) && !computer.saved_image.has_blueprints)
+	if(!staged_picture && istype(computer?.saved_image) && !computer.saved_image.has_blueprints && computer.saved_image != dismissed_picture)
 		staged_picture = computer.saved_image
 
 	if(staged_b64_source != staged_picture)
@@ -217,6 +222,7 @@
 	data["campaign_filter"] = campaign_filter
 	data["current_campaign"] = view ? view["current_campaign"] : ""
 	data["status_message"] = status_message
+	data["sent_serial"] = sent_serial
 	data["status_is_error"] = status_is_error
 	data["is_admin"] = is_admin
 	data["non_canon"] = !!CONFIG_GET(flag/aquila_persistence_non_canon)
@@ -288,6 +294,8 @@
 				set_status("Załadowano zdjęcie gotowe do publikacji.", FALSE)
 			return TRUE
 		if("clear_staged_photo")
+			if(staged_picture == computer?.saved_image)
+				dismissed_picture = staged_picture
 			staged_picture = null
 			set_status("Usunięto przygotowane zdjęcie.", FALSE)
 			return TRUE
@@ -321,6 +329,11 @@
 				if(load_err)
 					set_status(load_err, TRUE)
 					return TRUE
+			// Limit przed zapisem pliku: odrzucona publikacja nie zostawia zdjęcia na dysku
+			var/limit_err = svc.post_limit_error(user_ckey)
+			if(limit_err)
+				set_status(limit_err, TRUE)
+				return TRUE
 			var/media_id = media_cache.store_picture(staged_picture)
 			if(!media_id)
 				set_status("Nie udało się zapisać pliku zdjęcia do publikacji.", TRUE)
@@ -337,7 +350,10 @@
 			if(!res["ok"])
 				set_status(res["error"], TRUE)
 			else
+				if(staged_picture == computer?.saved_image)
+					dismissed_picture = staged_picture
 				staged_picture = null
+				sent_serial++
 				current_tab = "all"
 				current_page = 1
 				set_status("Opublikowano nowe zdjęcie w sieci Syndimatic!", FALSE)
@@ -352,6 +368,7 @@
 			if(!res["ok"])
 				set_status(res["error"], TRUE)
 			else
+				sent_serial++
 				set_status("Dodano komentarz.", FALSE)
 			return TRUE
 		if("vote_comment")

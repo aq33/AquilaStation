@@ -4,7 +4,10 @@
  * a stan ramek/albumów statku zapisuje atomowo pod data/persistence/ships/<map_key>/photos.json.
  */
 
-#define AQUILA_PERSISTENCE_PHOTOS_DIR "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/"
+#define AQUILA_PERSISTENCE_PHOTOS_DIR (GLOB.aquila_photos_dir_override || "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/")
+
+/// Katalog magazynu zdjęć podmieniany w testach, żeby nie ruszały wspólnego magazynu serwera
+GLOBAL_VAR(aquila_photos_dir_override)
 #define AQUILA_MAX_PERSISTENT_ALBUM_PHOTOS 21
 
 /// Stała biała lista nazwanych gniazd trwałych ramek ściennych (persistence_id -> etykieta w menu)
@@ -19,13 +22,26 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 	"science" = "Nauka",
 ))
 
-/// Zapisuje /datum/picture do współdzielonego magazynu media/photos/<md5>.png + .json i zwraca "AQ_<md5>".
+/// Ścieżka PNG zdjęcia o ID "AQ_<id>". Opis leży w <id>.json i wskazuje wspólny obraz ("png" = md5 pikseli). Starsze opisy nie mają tego pola i obraz ma ten sam hash co ID.
+/proc/aquila_persistence_picture_png(photo_id)
+	if(!istext(photo_id) || copytext(photo_id, 1, 4) != "AQ_")
+		return null
+	var/meta_id = copytext(photo_id, 4)
+	if(!length(meta_id) || ckey(meta_id) != meta_id)
+		return null
+	var/png_hash = meta_id
+	var/list/meta = aquila_persistence_read_json("[AQUILA_PERSISTENCE_PHOTOS_DIR][meta_id].json", 1, quarantine_on_error = FALSE)
+	if(islist(meta) && istext(meta["png"]) && length(meta["png"]) && ckey(meta["png"]) == meta["png"])
+		png_hash = meta["png"]
+	return "[AQUILA_PERSISTENCE_PHOTOS_DIR][png_hash].png"
+
+/// Zapisuje /datum/picture do współdzielonego magazynu media/photos/ (obraz <md5 pikseli>.png, opis <md5 obrazu i opisu>.json) i zwraca "AQ_<id opisu>".
 /proc/aquila_persistence_save_picture(datum/picture/P)
 	if(!istype(P) || !P.picture_image)
 		return null
 	if(istext(P.id) && copytext(P.id, 1, 4) == "AQ_")
 		var/existing_hash = copytext(P.id, 4)
-		if(length(existing_hash) && ckey(existing_hash) == existing_hash && fexists("[AQUILA_PERSISTENCE_PHOTOS_DIR][existing_hash].png") && fexists("[AQUILA_PERSISTENCE_PHOTOS_DIR][existing_hash].json"))
+		if(length(existing_hash) && ckey(existing_hash) == existing_hash && fexists("[AQUILA_PERSISTENCE_PHOTOS_DIR][existing_hash].json") && fexists(aquila_persistence_picture_png(P.id)))
 			return P.id
 
 	var/tmp_png = "[AQUILA_PERSISTENCE_PHOTOS_DIR]_tmp_[rand(1000, 999999)].png"
@@ -46,10 +62,13 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 	if(!fexists(png_path))
 		return null
 
-	P.id = "AQ_[hash]"
+	// Te same piksele z innym podpisem lub opisem to osobne zdjęcie: wspólny PNG, osobny opis
+	var/meta_id = md5("[hash]|[P.picture_name]|[P.picture_desc]|[P.caption]|[P.psize_x]|[P.psize_y]|[!!P.has_blueprints]")
+	P.id = "AQ_[meta_id]"
 	P.logpath = png_path
 	var/list/meta = list(
 		"id" = P.id,
+		"png" = hash,
 		"name" = P.picture_name,
 		"desc" = P.picture_desc,
 		"caption" = P.caption,
@@ -58,7 +77,7 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 		"blueprints" = !!P.has_blueprints,
 		"logpath" = png_path,
 	)
-	if(!aquila_persistence_write_json("[AQUILA_PERSISTENCE_PHOTOS_DIR][hash].json", meta, 1))
+	if(!aquila_persistence_write_json("[AQUILA_PERSISTENCE_PHOTOS_DIR][meta_id].json", meta, 1))
 		return null
 	return P.id
 
@@ -70,11 +89,11 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 		var/hash = copytext(photo_id, 4)
 		if(!length(hash) || ckey(hash) != hash)
 			return null
-		var/png_path = "[AQUILA_PERSISTENCE_PHOTOS_DIR][hash].png"
-		if(!fexists(png_path))
-			return null
 		var/list/meta = aquila_persistence_read_json("[AQUILA_PERSISTENCE_PHOTOS_DIR][hash].json", 1)
 		if(!islist(meta))
+			return null
+		var/png_path = aquila_persistence_picture_png(photo_id)
+		if(!png_path || !fexists(png_path))
 			return null
 		var/datum/picture/P = new()
 		P.picture_image = icon(file(png_path))
@@ -218,18 +237,22 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 			var/list/entries = albums_data[album.persistence_id]
 			if(!islist(entries) || !length(entries))
 				continue
-			var/list/current_ids = album.get_picture_id_list() || list()
+			// Liczymy egzemplarze, nie same ID: dwa takie same zdjęcia w albumie to dwa wpisy
+			var/list/already_inside = list()
+			for(var/existing_id in album.get_picture_id_list())
+				already_inside[existing_id] = (already_inside[existing_id] || 0) + 1
 			for(var/entry in entries)
 				var/eid = islist(entry) ? entry["photo_id"] : entry
-				if(!istext(eid) || (eid in current_ids))
+				if(!istext(eid))
+					continue
+				if(already_inside[eid])
+					already_inside[eid]--
 					continue
 				var/obj/item/photo/P = aquila_photo_spawn_entry(entry)
 				if(!istype(P))
 					continue
 				if(!SEND_SIGNAL(album, COMSIG_TRY_STORAGE_INSERT, P, null, TRUE, TRUE))
 					qdel(P)
-				else
-					current_ids |= eid
 
 	// Stare pliki upstreamu czytamy tylko raz: od razu zapisujemy je do katalogu okrętu i odkładamy na bok,
 	// inaczej każdy nowy okręt (po wipe) wczytywałby znowu zdjęcia sprzed wdrożenia trwałości.
@@ -268,6 +291,7 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 		if(!istype(album) || !album.persistence_id)
 			continue
 		var/list/saved_album = list()
+		var/export_failed = FALSE
 		for(var/obj/item/photo/P in album.contents)
 			if(length(saved_album) >= AQUILA_MAX_PERSISTENT_ALBUM_PHOTOS)
 				break
@@ -275,12 +299,16 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 				continue
 			var/pid = aquila_persistence_save_picture(P.picture)
 			if(!pid)
-				continue
+				export_failed = TRUE
+				break
 			saved_album += list(list(
 				"photo_id" = pid,
 				"scribble" = P.scribble,
 				"name" = P.name,
 			))
+		if(export_failed)
+			// Błąd zapisu obrazu to nie pusty album: zostaje poprzedni wpis
+			continue
 		if(length(saved_album))
 			albums_data[album.persistence_id] = saved_album
 		else

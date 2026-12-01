@@ -5,7 +5,6 @@
  */
 
 #define SYNDIMATIC_MEDIA_CACHE_SIZE 16
-#define SYNDIMATIC_PHOTOS_DIR "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/"
 
 GLOBAL_DATUM(syndimatic_media_cache, /datum/syndimatic_media_cache)
 
@@ -48,9 +47,8 @@ GLOBAL_DATUM(syndimatic_media_cache, /datum/syndimatic_media_cache)
 		entries[media_id] = cached
 		return cached
 
-	var/hash = copytext(media_id, 4)
-	var/png_path = "[SYNDIMATIC_PHOTOS_DIR][hash].png"
-	if(!fexists(png_path))
+	var/png_path = aquila_persistence_picture_png(media_id)
+	if(!png_path || !fexists(png_path))
 		return null
 
 	var/icon/I

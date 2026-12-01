@@ -14,6 +14,8 @@ GLOBAL_VAR_INIT(aquila_cards_table_ready, FALSE)
 GLOBAL_LIST_EMPTY(aquila_card_binders_issued)
 /// Rejestr kolekcji na zmianę: "[plik]|ckey:slot" -> lista kart, wspólna dla wszystkich klaserów tej postaci.
 GLOBAL_LIST_EMPTY(aquila_card_ledgers)
+/// Rejestry kart w trakcie zapisu (klucz jak w aquila_card_ledgers). Zapytania SQL usypiają prockę, więc dwa zapisy mogłyby się wyprzedzić
+GLOBAL_LIST_EMPTY(aquila_card_ledgers_saving)
 GLOBAL_LIST_INIT(aquila_trading_card_catalog, aquila_init_trading_card_catalog())
 GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 /// Pluszaki do kolekcji: identyfikator „plush:<ścieżka>” -> typ pluszaka
@@ -133,7 +135,7 @@ GLOBAL_LIST_INIT(aquila_plush_catalog, aquila_init_plush_catalog())
 	GLOB.aquila_cards_table_ready = ok
 	return ok
 
-/// Wczytuje talię kart przypisaną do pary (ckey, slot) z SQL albo pliku JSON.
+/// Wczytuje talię kart przypisaną do pary (ckey, slot) z SQL albo pliku JSON. Null, gdy odczyt się nie udał (to nie to samo co pusta kolekcja).
 /proc/aquila_cards_load_for_slot(player_ckey, slot, fallback_file = AQUILA_CARDS_FALLBACK_FILE)
 	if(!istext(player_ckey) || !length(player_ckey) || IS_GUEST_KEY(player_ckey) || !isnum(slot) || slot <= 0)
 		return list()
@@ -146,22 +148,26 @@ GLOBAL_LIST_INIT(aquila_plush_catalog, aquila_init_plush_catalog())
 			"SELECT card_id, foil, quantity FROM [format_table_name("character_cards")] WHERE ckey=:ckey AND slot=:slot ORDER BY card_id ASC, foil ASC",
 			list("ckey" = norm_ckey, "slot" = slot_num)
 		)
-		if(query.Execute())
-			while(query.NextRow())
-				var/cid = query.item[1]
-				if(!aquila_collection_is_valid(cid))
-					continue
-				rows += list(list(
-					"card_id" = cid,
-					"foil" = !!text2num(query.item[2]),
-					"quantity" = clamp(text2num(query.item[3]) || 1, 1, AQUILA_CARD_MAX_STACK),
-				))
+		if(!query.Execute())
+			qdel(query)
+			return null
+		while(query.NextRow())
+			var/cid = query.item[1]
+			if(!aquila_collection_is_valid(cid))
+				continue
+			rows += list(list(
+				"card_id" = cid,
+				"foil" = !!text2num(query.item[2]),
+				"quantity" = clamp(text2num(query.item[3]) || 1, 1, AQUILA_CARD_MAX_STACK),
+			))
 		qdel(query)
 		return rows
 
+	if(!fexists(fallback_file) && !fexists("[fallback_file].bak"))
+		return list()
 	var/list/all_data = aquila_persistence_read_json(fallback_file, 1, quarantine_on_error = FALSE)
 	if(!islist(all_data))
-		return list()
+		return null
 	var/list/saved = all_data["[norm_ckey]:[slot_num]"]
 	return islist(saved) ? saved : list()
 
@@ -335,6 +341,10 @@ GLOBAL_LIST_INIT(aquila_plush_catalog, aquila_init_plush_catalog())
 	var/owner_name
 	var/list/card_ledger = list()
 	var/fallback_file_override
+	/// Klucz wspólnego rejestru postaci w GLOB.aquila_card_ledgers
+	var/registry_key
+	/// Kolekcji nie udało się odczytać: klaser nic nie przyjmuje ani nie wydaje, żeby nie nadpisać zapisu pustym stanem
+	var/ledger_load_failed = FALSE
 
 /// Wiąże klaser z właścicielem (ckey, slot) i opcjonalnie ładuje zapisaną kolekcję.
 /obj/item/aquila_card_binder/proc/bind_owner(ckey_val, slot_val, display_name, load_existing = TRUE)
@@ -348,11 +358,16 @@ GLOBAL_LIST_INIT(aquila_plush_catalog, aquila_init_plush_catalog())
 	if(load_existing)
 		var/target_file = fallback_file_override || AQUILA_CARDS_FALLBACK_FILE
 		// Wszystkie klasery tej postaci dzielą jeden rejestr. Osobne kopie pozwalały wyjąć tę samą kartę z każdego klasera
-		var/registry_key = "[target_file]|[owner_ckey]:[owner_slot]"
+		registry_key = "[target_file]|[owner_ckey]:[owner_slot]"
 		var/list/shared = GLOB.aquila_card_ledgers[registry_key]
 		if(!islist(shared))
+			var/list/loaded_rows = aquila_cards_load_for_slot(owner_ckey, owner_slot, target_file)
+			if(!islist(loaded_rows))
+				ledger_load_failed = TRUE
+				card_ledger = list()
+				return FALSE
 			shared = list()
-			for(var/list/row as anything in aquila_cards_load_for_slot(owner_ckey, owner_slot, target_file))
+			for(var/list/row as anything in loaded_rows)
 				if(!islist(row) || !aquila_collection_is_valid(row["card_id"]))
 					continue
 				var/qty = isnum(row["quantity"]) ? clamp(round(row["quantity"]), 1, AQUILA_CARD_MAX_STACK) : 1
@@ -360,7 +375,30 @@ GLOBAL_LIST_INIT(aquila_plush_catalog, aquila_init_plush_catalog())
 				shared[ckey_entry] = qty
 			GLOB.aquila_card_ledgers[registry_key] = shared
 		card_ledger = shared
+		ledger_load_failed = FALSE
 	return TRUE
+
+/// Czy klaser może teraz zmienić kolekcję. Wypisuje graczowi powód odmowy.
+/obj/item/aquila_card_binder/proc/ledger_ready(mob/user)
+	if(ledger_load_failed)
+		if(user)
+			to_chat(user, "<span class='warning'>Rejestr kolekcji jest chwilowo niedostępny. Spróbuj w następnej zmianie.</span>")
+		return FALSE
+	if(registry_key && GLOB.aquila_card_ledgers_saving[registry_key])
+		if(user)
+			to_chat(user, "<span class='warning'>Klaser jeszcze zapisuje poprzednią zmianę. Spróbuj za chwilę.</span>")
+		return FALSE
+	return TRUE
+
+/// Zapisuje rejestr i mówi, czy zmianę można uznać za trwałą. W rundzie niekanonicznej nic nie jest zapisywane, więc zmiana zostaje tylko w tej rundzie.
+/obj/item/aquila_card_binder/proc/commit_ledger()
+	if(!owner_ckey || owner_slot <= 0 || CONFIG_GET(flag/aquila_persistence_non_canon))
+		return TRUE
+	if(registry_key)
+		GLOB.aquila_card_ledgers_saving[registry_key] = TRUE
+	. = persist_ledger()
+	if(registry_key)
+		GLOB.aquila_card_ledgers_saving -= registry_key
 
 /// Zapisuje natychmiast aktualny stan rejestru kart do SQL lub JSON (antyduplikacja).
 /obj/item/aquila_card_binder/proc/persist_ledger()
@@ -427,6 +465,8 @@ GLOBAL_LIST_INIT(aquila_plush_catalog, aquila_init_plush_catalog())
 		if(user)
 			to_chat(user, "<span class='warning'>Możesz dokładać zbiory wyłącznie do własnego klasera.</span>")
 		return FALSE
+	if(!ledger_ready(user))
+		return FALSE
 
 	if(get_total_count() >= AQUILA_CARD_BINDER_MAX_CARDS)
 		if(user)
@@ -440,9 +480,17 @@ GLOBAL_LIST_INIT(aquila_plush_catalog, aquila_init_plush_catalog())
 		return FALSE
 
 	card_ledger[card_key] = cur_qty + 1
+	if(!commit_ledger())
+		// Bez zapisu przedmiot zostaje w świecie, a rejestr wraca do stanu sprzed włożenia
+		if(cur_qty)
+			card_ledger[card_key] = cur_qty
+		else
+			card_ledger -= card_key
+		if(user)
+			to_chat(user, "<span class='warning'>Nie udało się zapisać kolekcji. Spróbuj jeszcze raz.</span>")
+		return FALSE
 	var/item_name = source.name
 	qdel(source)
-	persist_ledger()
 	if(user)
 		to_chat(user, "<span class='notice'>Chowasz <b>[item_name]</b> do klasera i synchronizujesz rejestr.</span>")
 	return TRUE
@@ -457,6 +505,8 @@ GLOBAL_LIST_INIT(aquila_plush_catalog, aquila_init_plush_catalog())
 		if(user)
 			to_chat(user, "<span class='warning'>Tylko właściciel może wyjmować karty z tego klasera.</span>")
 		return null
+	if(!ledger_ready(user))
+		return null
 
 	var/qty = card_ledger[card_key]
 	if(!isnum(qty) || qty <= 0)
@@ -469,7 +519,11 @@ GLOBAL_LIST_INIT(aquila_plush_catalog, aquila_init_plush_catalog())
 		card_ledger -= card_key
 	else
 		card_ledger[card_key] = qty - 1
-	persist_ledger()
+	if(!commit_ledger())
+		card_ledger[card_key] = qty
+		if(user)
+			to_chat(user, "<span class='warning'>Nie udało się zapisać kolekcji. Spróbuj jeszcze raz.</span>")
+		return null
 
 	var/atom/dest = target_loc || user?.drop_location() || drop_location()
 	var/obj/item/withdrawn
@@ -645,7 +699,7 @@ GLOBAL_LIST_INIT(aquila_plush_catalog, aquila_init_plush_catalog())
 		binder.bind_owner(norm_ckey, p_slot, H.real_name || H.name, TRUE)
 		GLOB.aquila_card_binders_issued[issue_key] = TRUE
 	aq_cialo_give_item(binder)
-	if(!length(binder.card_ledger))
+	if(!length(binder.card_ledger) && !binder.ledger_load_failed)
 		var/obj/item/aquila_card_pack/starter = new(get_turf(H))
 		aq_cialo_give_item(starter)
 

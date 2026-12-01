@@ -37324,5 +37324,20 @@
 "Który rekordowy okaz z archiwum wywiesić? Tabliczka muzealna zostaje na stałe.": "Which record catch from the archive should be hung? The museum plaque stays for good.",
 "Deska trofeów": "Trophy board",
 "<span class='notice'>Wywieszasz na desce rekordowy okaz z archiwum: [mounted_fish_name].</span>": "<span class='notice'>You hang a record catch from the archive on the board: [mounted_fish_name].</span>",
-"<span class='notice'>Kliknij pustą deskę, aby wywiesić rekordowy okaz z archiwum poprzednich zmian.</span>": "<span class='notice'>Click the empty board to hang a record catch from the archive of past shifts.</span>"
+"<span class='notice'>Kliknij pustą deskę, aby wywiesić rekordowy okaz z archiwum poprzednich zmian.</span>": "<span class='notice'>Click the empty board to hang a record catch from the archive of past shifts.</span>",
+"Aquila persistence: failed to quarantine [path] to [broken_path] ([reason]), file left in place": "Aquila persistence: failed to quarantine [path] to [broken_path] ([reason]), file left in place",
+"Aquila persistence: failed to save the satchel pool after drawing, restored satchels rolled back.": "Aquila persistence: failed to save the satchel pool after drawing, restored satchels rolled back.",
+"<span class='warning'>Fale wyrzucają butelkę z powrotem: [I.name] nie nadaje się do wysłania.</span>": "<span class='warning'>The waves throw the bottle back: [I.name] cannot be sent.</span>",
+"<span class='warning'>Fale wyrzucają butelkę z powrotem. Spróbuj jeszcze raz.</span>": "<span class='warning'>The waves throw the bottle back. Try again.</span>",
+"<span class='warning'>Nie udało się zapisać patronatu w archiwum galerii. Spróbuj później.</span>": "<span class='warning'>The patronage could not be saved in the gallery archive. Try again later.</span>",
+"Baza danych Syndimatic jest chwilowo niedostępna. Spróbuj później.": "The Syndimatic database is temporarily unavailable. Try again later.",
+"Nie udało się przestać obserwować profilu.": "Could not unfollow the profile.",
+"Nie udało się odblokować profilu.": "Could not unblock the profile.",
+"Nie udało się zablokować profilu.": "Could not block the profile.",
+"Nie udało się zapisać zmiany.": "Could not save the change.",
+"Ten wpis już wygasł i nie wróci do kanału.": "This post has already expired and will not return to the feed.",
+"<span class='warning'>Rejestr kolekcji jest chwilowo niedostępny. Spróbuj w następnej zmianie.</span>": "<span class='warning'>The collection register is temporarily unavailable. Try again next shift.</span>",
+"<span class='warning'>Klaser jeszcze zapisuje poprzednią zmianę. Spróbuj za chwilę.</span>": "<span class='warning'>The binder is still saving the previous change. Try again in a moment.</span>",
+"<span class='warning'>Nie udało się zapisać kolekcji. Spróbuj jeszcze raz.</span>": "<span class='warning'>The collection could not be saved. Try again.</span>",
+"Aktualności": "Feed"
 }

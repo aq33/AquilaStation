@@ -163,8 +163,16 @@ SUBSYSTEM_DEF(aquila_ship_persistence)
 	log_game("Aquila ship persistence: all ships wiped ([reason])")
 	return TRUE
 
+/// Czy główny okręt został w tej rundzie zniszczony (jego zapis trzeba skasować).
+/proc/aquila_ship_was_destroyed()
+	return SSticker.news_report == SHIP_DESTROYED || QDELETED(SSstar_system.main_overmap)
+
 /datum/controller/subsystem/persistence/CollectData()
 	. = ..()
+	// Kasowanie po zniszczeniu robimy tutaj, a nie tylko w trwałej strukturze statku, bo ta może być wyłączona w configu
+	if(CONFIG_GET(flag/aquila_ship_persistence) && !CONFIG_GET(flag/aquila_persistence_non_canon) && aquila_ship_was_destroyed())
+		SSaquila_ship_persistence?.wipe_ship(SSaquila_ship_persistence.active_map_key, "the ship was destroyed")
+		return
 	SSaquila_ship_persistence?.save_all()
 
 /// Sprawdza, czy wskazany turf należy do właściwego obszaru statku i nie podlega pomijaniu (np. prom/klatka).

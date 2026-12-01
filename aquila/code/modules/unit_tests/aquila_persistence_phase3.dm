@@ -334,6 +334,16 @@
 	TEST_ASSERT(isnull(twin_b.withdraw_card(twin_key, collector_next, floor_a)), "The second binder must not give out a card already taken from the first one")
 	TEST_ASSERT_EQUAL(length(aquila_cards_load_for_slot("cardcollector", 2, test_cards_file)), 0, "Saved collection should be empty after withdrawing the last card")
 
+	// Nieczytelny plik kolekcji: klaser nic nie przyjmuje, żeby nie zastąpić zapisu pustym rejestrem
+	var/broken_cards_file = "[test_root]character_cards_future.json"
+	TEST_ASSERT(aquila_persistence_write_json(broken_cards_file, list("brokencollector:1" = list()), 2), "Writing a version 2 cards file should succeed")
+	TEST_ASSERT(isnull(aquila_cards_load_for_slot("brokencollector", 1, broken_cards_file)), "A failed cards read must differ from an empty collection")
+	var/obj/item/aquila_card_binder/broken_binder = allocate(/obj/item/aquila_card_binder, floor_a)
+	broken_binder.fallback_file_override = broken_cards_file
+	TEST_ASSERT(!broken_binder.bind_owner("brokencollector", 1, "Pechowiec", TRUE), "Binding should report a failed collection read")
+	TEST_ASSERT(broken_binder.ledger_load_failed && !broken_binder.ledger_ready(null), "A binder with an unreadable collection must refuse changes")
+	TEST_ASSERT(islist(aquila_persistence_read_json(broken_cards_file, 2)), "The unreadable cards file must stay untouched")
+
 	// Quirk Kolekcjoner Kart: obecny w SSquirks, ma ikonę, koszt 0, wydaje klaser najwyżej raz na (ckey, slot)
 	var/datum/quirk/card_collector/quirk_type = SSquirks.quirks["Kolekcjoner Kart"]
 	TEST_ASSERT_EQUAL(quirk_type, /datum/quirk/card_collector, "Kolekcjoner Kart quirk should be registered in SSquirks")

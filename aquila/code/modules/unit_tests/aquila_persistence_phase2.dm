@@ -12,8 +12,6 @@
 	var/turf/test_wall_turf
 	var/old_wall_type
 	var/old_paintings_entry
-	var/old_paintings_file_existed = FALSE
-	var/old_paintings_raw
 	var/datum/bank_account/test_bank_account
 	var/datum/bank_account/dept_account_ref
 	var/old_dept_balance = 0
@@ -52,13 +50,8 @@
 		else
 			SSpersistence.paintings["ut_gallery_test"] = old_paintings_entry
 
-	var/paintings_file = "[AQUILA_PERSISTENCE_GLOBAL_DIR]paintings.json"
-	if(old_paintings_file_existed)
-		fdel(paintings_file)
-		rustg_file_write(old_paintings_raw, paintings_file)
-		fdel("[paintings_file].bak")
-	else
-		aquila_persistence_wipe_file(paintings_file)
+	GLOB.aquila_paintings_file_override = null
+	GLOB.aquila_photos_dir_override = null
 
 	if(islist(cleanup_paths))
 		for(var/p in cleanup_paths)
@@ -88,6 +81,9 @@
 /datum/unit_test/aquila_persistence_phase2/Run()
 	var/runtimes_before = GLOB.total_runtimes
 	test_ship_dir = "[AQUILA_PERSISTENCE_SHIP_DIR]__ut_phase2__/"
+	// Archiwum obrazów i magazyn zdjęć w katalogu testu: sprzątanie nie dotyka plików serwera
+	GLOB.aquila_paintings_file_override = "[test_ship_dir]paintings.json"
+	GLOB.aquila_photos_dir_override = "[test_ship_dir]photos/"
 	cleanup_paths = list()
 	before_satchels = GLOB.aquila_flat_satchels.Copy()
 
@@ -197,10 +193,6 @@
 	var/obj/item/photo/board_photo = new(board, pic)
 	board_photo.scribble = "Tablica Mostka"
 	board.notices++
-	if(pic.id && copytext(pic.id, 1, 4) == "AQ_")
-		var/pic_hash = copytext(pic.id, 4)
-		cleanup_paths |= "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/[pic_hash].png"
-		cleanup_paths |= "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/[pic_hash].json"
 
 	var/obj/structure/sign/poster/official/nanotrasen_logo/poster = new(test_wall_turf)
 	TEST_ASSERT(istype(poster) && !poster.ruined, "Test poster should spawn unruined")
@@ -220,20 +212,16 @@
 	TEST_ASSERT(wall_st2.peel_off(null) && wall_st3.peel_off(null), "Peeling extra sticky notes should clean up wall slots")
 
 	TEST_ASSERT(notices_mod.save_to_dir(test_ship_dir), "Notices save_to_dir should succeed")
+	// Tablica zbudowana przez gracza (nie z mapy) znika razem z kartkami i ma wrócić po odczycie
 	for(var/obj/item/I in board.contents)
-		if(istype(I, /obj/item/photo))
-			var/obj/item/photo/ph_ref = I
-			if(ph_ref.picture?.id && copytext(ph_ref.picture.id, 1, 4) == "AQ_")
-				var/ph_hash = copytext(ph_ref.picture.id, 4)
-				cleanup_paths |= "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/[ph_hash].png"
-				cleanup_paths |= "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/[ph_hash].json"
 		qdel(I)
-	board.notices = 0
-	board.icon_state = "nboard00"
+	qdel(board)
 	qdel(poster)
 	qdel(wall_st1)
 
 	TEST_ASSERT(notices_mod.load_from_dir(test_ship_dir), "Notices load_from_dir should succeed")
+	board = locate(/obj/structure/noticeboard) in floor_a
+	TEST_ASSERT(istype(board), "A player-built noticeboard should be rebuilt before its notices are restored")
 	TEST_ASSERT_EQUAL(board.notices, 2, "Noticeboard should restore 2 pinned entries")
 	var/obj/item/paper/restored_note = locate() in board.contents
 	var/obj/item/photo/restored_bphoto = locate() in board.contents
@@ -247,10 +235,6 @@
 	TEST_ASSERT(findtext(restored_wall_st.stored_note.get_raw_text(), "Klucz pod wycieraczką"), "Restored sticky note should keep written text")
 
 	// --- 3. #10 Trwałe obrazy na płótnach z galerią i patronatem ---
-	var/paintings_file = "[AQUILA_PERSISTENCE_GLOBAL_DIR]paintings.json"
-	if(fexists(paintings_file))
-		old_paintings_file_existed = TRUE
-		old_paintings_raw = rustg_file_read(paintings_file)
 	if(islist(SSpersistence.paintings))
 		old_paintings_entry = SSpersistence.paintings["ut_gallery_test"]
 		SSpersistence.paintings -= "ut_gallery_test"
@@ -289,6 +273,15 @@
 	TEST_ASSERT_EQUAL(test_bank_account.account_balance, 350, "Patronage cost (150) should be deducted from buyer account")
 	TEST_ASSERT_EQUAL(frame.current_canvas.valuation, 150, "Painting valuation should increase to 150")
 	TEST_ASSERT_EQUAL(frame.current_canvas.patron_name, "Hrabia Mecenas", "Patron name should be recorded")
+
+	// Starsza kopia płótna (druga rama z tym samym obrazem) nie cofa opłaconego patronatu
+	frame.current_canvas.valuation = 100
+	frame.current_canvas.patron_name = "Stary Mecenas"
+	frame.save_persistent()
+	var/list/patron_entry = SSpersistence.paintings["ut_gallery_test"][1]
+	TEST_ASSERT_EQUAL(patron_entry["valuation"], 150, "Stale canvas copy must not lower the saved valuation")
+	TEST_ASSERT_EQUAL(patron_entry["patron_name"], "Hrabia Mecenas", "Stale canvas copy must not overwrite the paying patron")
+	TEST_ASSERT_EQUAL(frame.current_canvas.patron_name, "Hrabia Mecenas", "Stale canvas should take the patron from the archive")
 
 	test_bank_account.account_balance = 10
 	TEST_ASSERT(!frame.try_patronage(patron_card, artist), "Patronage must reject buyer with insufficient credits")
@@ -329,10 +322,26 @@
 	var/obj/structure/sign/painting/pframe_wall = allocate(/obj/structure/sign/painting, floor_b)
 	pframe_item.after_attach(pframe_wall)
 	TEST_ASSERT_EQUAL(pframe_wall.persistence_id, "bar_gallery", "after_attach should copy gallery persistence_id")
+	// Rama wejściowa nie może udawać tej z demontażu
+	QDEL_NULL(pframe_item)
 	pframe_wall.deconstruct(TRUE)
 	var/obj/item/wallframe/painting/persistent/dropped_painting_frame = locate() in floor_b
 	TEST_ASSERT(istype(dropped_painting_frame), "Deconstructing persistent painting frame should drop wallframe item")
 	TEST_ASSERT_EQUAL(dropped_painting_frame.persistence_id, "bar_gallery", "Deconstructed painting frame should keep persistence_id")
+	qdel(dropped_painting_frame)
+
+	// Rama prywatnej galerii z mapy po demontażu nie zabiera prywatnego gniazda w inne miejsce
+	var/obj/structure/sign/painting/private_wall = allocate(/obj/structure/sign/painting, floor_b)
+	private_wall.persistence_id = "library_private"
+	private_wall.deconstruct(TRUE)
+	var/obj/item/wallframe/painting/persistent/private_dropped = locate() in floor_b
+	TEST_ASSERT(istype(private_dropped), "Deconstructing private gallery frame should drop wallframe item")
+	TEST_ASSERT_EQUAL(private_dropped.persistence_id, "library", "Private gallery slot must not travel with a deconstructed frame")
+	private_dropped.persistence_id = "library_private"
+	var/obj/structure/sign/painting/forged_wall = allocate(/obj/structure/sign/painting, floor_b)
+	private_dropped.after_attach(forged_wall)
+	TEST_ASSERT_EQUAL(forged_wall.persistence_id, "library", "Hung player frame must not read the private gallery")
+	qdel(private_dropped)
 
 	// --- 4. #13 Zakopywane pod podłogą skrytki przemytników ---
 	var/datum/aquila_ship_persistence_module/secret_satchels/satchel_mod = SSaquila_ship_persistence.get_module("secret_satchels")

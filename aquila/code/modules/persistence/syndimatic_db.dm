@@ -70,7 +70,13 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 /datum/syndimatic_service/proc/non_canon_error()
 	if(CONFIG_GET(flag/aquila_persistence_non_canon))
 		return list("ok" = FALSE, "error" = "Tryb non-canon jest aktywny — zmiany w Syndimatic nie są zapisywane.")
+	if(sql_lost())
+		return list("ok" = FALSE, "error" = "Baza danych Syndimatic jest chwilowo niedostępna. Spróbuj później.")
 	return null
+
+/// Baza działała w tej rundzie, a teraz nie ma połączenia. Zapis do pliku zapasowego rozjechałby się z bazą, więc zmiany czekają.
+/datum/syndimatic_service/proc/sql_lost()
+	return fallback_file == SYNDIMATIC_FALLBACK_FILE && GLOB.aquila_syndimatic_tables_ready && !SSdbcore.IsConnected()
 
 /// Zwraca bieżącą nazwę kampanii/mapy do oznaczania i filtrowania wpisów.
 /datum/syndimatic_service/proc/get_campaign_tag()
@@ -175,8 +181,26 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 		"},
 	)
 
-	for(var/sql_text in ddl_queries)
-		var/datum/DBQuery/Q = SSdbcore.NewQuery(sql_text)
+	var/list/table_names = list("syndimatic_profiles", "syndimatic_posts", "syndimatic_comments", "syndimatic_follows", "syndimatic_blocks", "syndimatic_likes", "syndimatic_comment_votes")
+	var/list/existing = list()
+	var/list/params = list()
+	var/list/full_names = list()
+	for(var/table in table_names)
+		full_names += format_table_name(table)
+	var/in_list = _sql_in_list(full_names, "t", params)
+	var/datum/DBQuery/Q_exist = SSdbcore.NewQuery(
+		"SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN ([in_list])",
+		params
+	)
+	if(Q_exist.Execute())
+		while(Q_exist.NextRow())
+			existing["[Q_exist.item[1]]"] = TRUE
+	qdel(Q_exist)
+
+	for(var/i in 1 to length(ddl_queries))
+		if(existing[full_names[i]])
+			continue
+		var/datum/DBQuery/Q = SSdbcore.NewQuery(ddl_queries[i])
 		var/ok = Q.Execute()
 		qdel(Q)
 		if(!ok)
@@ -207,13 +231,12 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 	text_val = bad_chars.Replace(text_val, "_")
 	var/static/regex/multi_under = regex(@"_+", "g")
 	text_val = multi_under.Replace(text_val, "_")
-	text_val = trim(text_val, SYNDIMATIC_MAX_HANDLE_LEN)
 	while(length(text_val) && copytext(text_val, 1, 2) == "_")
 		text_val = copytext(text_val, 2)
-	while(length(text_val) && copytext(text_val, length(text_val)) == "_")
-		text_val = copytext(text_val, 1, length(text_val))
 	if(length(text_val) > SYNDIMATIC_MAX_HANDLE_LEN)
 		text_val = copytext(text_val, 1, SYNDIMATIC_MAX_HANDLE_LEN + 1)
+	while(length(text_val) && copytext(text_val, length(text_val)) == "_")
+		text_val = copytext(text_val, 1, length(text_val))
 	if(length(text_val) < 3)
 		return null
 	return text_val
@@ -234,6 +257,7 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 /datum/syndimatic_service/proc/_load_json_state()
 	var/list/payload = aquila_persistence_read_json(fallback_file, 1, quarantine_on_error = FALSE)
 	var/list/state = islist(payload) ? payload : list()
+	var/load_failed = !islist(payload) && (fexists(fallback_file) || fexists("[fallback_file].bak"))
 	var/list/raw_profiles = state["profiles"]
 	var/list/raw_posts = state["posts"]
 	var/list/raw_comments = state["comments"]
@@ -251,6 +275,7 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 		"comment_votes" = islist(raw_votes) ? raw_votes.Copy() : list(),
 		"next_comment_id" = isnum(state["next_comment_id"]) ? max(1, round(state["next_comment_id"])) : 1,
 		"round_counter" = isnum(state["round_counter"]) ? max(0, round(state["round_counter"])) : 0,
+		"load_failed" = load_failed,
 	)
 
 /// Buduje listę miejsc na parametry zapytania IN (:prefix1, :prefix2...) i dopisuje wartości do params.
@@ -315,7 +340,11 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 /datum/syndimatic_service/proc/_save_json_state(list/state)
 	if(CONFIG_GET(flag/aquila_persistence_non_canon))
 		return FALSE
-	return aquila_persistence_write_json(fallback_file, state, 1)
+	if(state["load_failed"])
+		return FALSE
+	var/list/to_save = state.Copy()
+	to_save -= "load_failed"
+	return aquila_persistence_write_json(fallback_file, to_save, 1)
 
 /// Konwertuje wiersz profilu SQL lub JSON do ujednoliconego słownika.
 /datum/syndimatic_service/proc/_normalize_profile(list/raw)
@@ -406,6 +435,9 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 /datum/syndimatic_service/proc/upsert_profile(user_ckey, slot, raw_handle, raw_display_name, raw_bio = "", avatar_media_id = null)
 	if(CONFIG_GET(flag/aquila_persistence_non_canon))
 		return list("ok" = FALSE, "error" = "Tryb non-canon jest aktywny — zmiany profili są zablokowane.")
+	var/list/write_blocked = non_canon_error()
+	if(write_blocked)
+		return write_blocked
 	var/norm_ckey = ckey(user_ckey)
 	var/norm_slot = isnum(slot) ? max(0, round(slot)) : 0
 	var/pid = make_profile_id(norm_ckey, norm_slot)
@@ -434,32 +466,26 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 		if(taken)
 			return list("ok" = FALSE, "error" = "Wybrany uchwyt @[clean_handle] jest już zajęty przez inny profil.")
 
-		var/datum/DBQuery/Q_up = SSdbcore.NewQuery(
-			{"
-				INSERT INTO [format_table_name("syndimatic_profiles")]
-					(profile_id, ckey, slot, handle, display_name, avatar_media_id, bio)
-				VALUES
-					(:pid, :ckey, :slot, :handle, :dname, :avatar, :bio)
-				ON DUPLICATE KEY UPDATE
-					handle=:handle2,
-					display_name=:dname2,
-					avatar_media_id=COALESCE(:avatar2, avatar_media_id),
-					bio=:bio2
-			"},
-			list(
-				"pid" = pid,
-				"ckey" = norm_ckey,
-				"slot" = norm_slot,
-				"handle" = clean_handle,
-				"dname" = clean_name,
-				"avatar" = valid_avatar,
-				"bio" = clean_bio,
-				"handle2" = clean_handle,
-				"dname2" = clean_name,
-				"avatar2" = valid_avatar,
-				"bio2" = clean_bio,
+		// Osobno INSERT i UPDATE po profile_id: ON DUPLICATE KEY łapał też UNIQUE(handle) i nadpisywał cudzy profil
+		var/datum/DBQuery/Q_up
+		if(islist(get_profile_by_id(pid)))
+			Q_up = SSdbcore.NewQuery(
+				"UPDATE [format_table_name("syndimatic_profiles")] SET handle=:handle, display_name=:dname, avatar_media_id=COALESCE(:avatar, avatar_media_id), bio=:bio WHERE profile_id=:pid",
+				list("pid" = pid, "handle" = clean_handle, "dname" = clean_name, "avatar" = valid_avatar, "bio" = clean_bio)
 			)
-		)
+		else
+			Q_up = SSdbcore.NewQuery(
+				"INSERT INTO [format_table_name("syndimatic_profiles")] (profile_id, ckey, slot, handle, display_name, avatar_media_id, bio) VALUES (:pid, :ckey, :slot, :handle, :dname, :avatar, :bio)",
+				list(
+					"pid" = pid,
+					"ckey" = norm_ckey,
+					"slot" = norm_slot,
+					"handle" = clean_handle,
+					"dname" = clean_name,
+					"avatar" = valid_avatar,
+					"bio" = clean_bio,
+				)
+			)
 		var/ok = Q_up.Execute()
 		qdel(Q_up)
 		if(!ok)
@@ -506,10 +532,25 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 	var/used = GLOB.syndimatic_round_posts_by_ckey[norm_ckey] || 0
 	return max(0, SYNDIMATIC_MAX_POSTS_PER_ROUND - used)
 
+/// Komunikat, gdy gracz wyczerpał limit publikacji w rundzie albo nie odczekał przerwy. Null, gdy może publikować.
+/datum/syndimatic_service/proc/post_limit_error(user_ckey)
+	var/norm_ckey = ckey(user_ckey)
+	var/used = GLOB.syndimatic_round_posts_by_ckey[norm_ckey] || 0
+	if(used >= SYNDIMATIC_MAX_POSTS_PER_ROUND)
+		return "Osiągnięto limit publikacji w tej rundzie ([SYNDIMATIC_MAX_POSTS_PER_ROUND])."
+	var/last_time = GLOB.syndimatic_last_post_time_by_ckey[norm_ckey]
+	if(isnum(last_time) && (world.time - last_time) < SYNDIMATIC_POST_COOLDOWN)
+		var/secs_left = max(1, round((SYNDIMATIC_POST_COOLDOWN - (world.time - last_time)) / 10))
+		return "Odczekaj jeszcze [secs_left] s przed kolejną publikacją."
+	return null
+
 /// Tworzy nowy wpis Syndimatic z opcjonalnym trybem bez konta (wygasającym po 5 rundach).
 /datum/syndimatic_service/proc/create_post(user_ckey, profile_id, media_id, raw_caption, campaign_tag = null, legacy_anonymous = FALSE, bypass_limits = FALSE)
 	if(CONFIG_GET(flag/aquila_persistence_non_canon))
 		return list("ok" = FALSE, "error" = "Tryb non-canon jest aktywny — publikacja wpisów jest zablokowana.")
+	var/list/write_blocked = non_canon_error()
+	if(write_blocked)
+		return write_blocked
 	var/norm_ckey = ckey(user_ckey)
 	if(!length(norm_ckey))
 		return list("ok" = FALSE, "error" = "Brak poprawnego klucza autora.")
@@ -524,12 +565,12 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 
 	var/used = GLOB.syndimatic_round_posts_by_ckey[norm_ckey] || 0
 	if(!bypass_limits)
-		if(used >= SYNDIMATIC_MAX_POSTS_PER_ROUND)
-			return list("ok" = FALSE, "error" = "Osiągnięto limit publikacji w tej rundzie ([SYNDIMATIC_MAX_POSTS_PER_ROUND]).")
-		var/last_time = GLOB.syndimatic_last_post_time_by_ckey[norm_ckey]
-		if(isnum(last_time) && (world.time - last_time) < SYNDIMATIC_POST_COOLDOWN)
-			var/secs_left = max(1, round((SYNDIMATIC_POST_COOLDOWN - (world.time - last_time)) / 10))
-			return list("ok" = FALSE, "error" = "Odczekaj jeszcze [secs_left] s przed kolejną publikacją.")
+		var/limit_err = post_limit_error(norm_ckey)
+		if(limit_err)
+			return list("ok" = FALSE, "error" = limit_err)
+		// Rezerwacja przed zapytaniami: drugie żądanie w trakcie zapisu widzi już zajęty limit
+		GLOB.syndimatic_round_posts_by_ckey[norm_ckey] = used + 1
+		GLOB.syndimatic_last_post_time_by_ckey[norm_ckey] = world.time
 
 	var/resolved_profile_id = ""
 	if(!legacy_anonymous && istext(profile_id) && length(profile_id))
@@ -565,6 +606,7 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 		var/ok = Q_ins.Execute()
 		qdel(Q_ins)
 		if(!ok)
+			release_post_reservation(norm_ckey, bypass_limits)
 			return list("ok" = FALSE, "error" = "Błąd zapisu wpisu w bazie danych.")
 	else
 		var/list/state = _load_json_state()
@@ -586,13 +628,17 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 		if(length(posts) > SYNDIMATIC_MAX_JSON_POSTS)
 			posts.Cut(1, length(posts) - SYNDIMATIC_MAX_JSON_POSTS + 1)
 		if(!_save_json_state(state))
+			release_post_reservation(norm_ckey, bypass_limits)
 			return list("ok" = FALSE, "error" = "Nie udało się zapisać wpisu do pliku.")
 
-	if(!bypass_limits)
-		GLOB.syndimatic_round_posts_by_ckey[norm_ckey] = used + 1
-		GLOB.syndimatic_last_post_time_by_ckey[norm_ckey] = world.time
-
 	return list("ok" = TRUE, "post_id" = post_id, "expires_round" = expires_round)
+
+/// Oddaje miejsce w limicie publikacji po nieudanym zapisie wpisu.
+/datum/syndimatic_service/proc/release_post_reservation(norm_ckey, bypass_limits)
+	if(bypass_limits)
+		return
+	GLOB.syndimatic_round_posts_by_ckey[norm_ckey] = max(0, (GLOB.syndimatic_round_posts_by_ckey[norm_ckey] || 1) - 1)
+	GLOB.syndimatic_last_post_time_by_ckey -= norm_ckey
 
 /// Oznacza jako wygasłe wpisy bez profilu, których expires_round <= bieżąca runda.
 /datum/syndimatic_service/proc/purge_expired_posts()
@@ -811,6 +857,9 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 /datum/syndimatic_service/proc/add_comment(user_ckey, profile_id, post_id, raw_body)
 	if(CONFIG_GET(flag/aquila_persistence_non_canon))
 		return list("ok" = FALSE, "error" = "Tryb non-canon jest aktywny — komentarze są zablokowane.")
+	var/list/write_blocked = non_canon_error()
+	if(write_blocked)
+		return write_blocked
 	var/norm_ckey = ckey(user_ckey)
 	var/list/author_prof = get_profile_by_id(profile_id)
 	if(!islist(author_prof) || author_prof["ckey"] != norm_ckey)
@@ -961,8 +1010,10 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 				"DELETE FROM [format_table_name("syndimatic_follows")] WHERE follower_profile_id=:fid AND target_profile_id=:tid",
 				list("fid" = follower_profile_id, "tid" = target_profile_id)
 			)
-			Q_del.Execute()
+			var/del_ok = Q_del.Execute()
 			qdel(Q_del)
+			if(!del_ok)
+				return list("ok" = FALSE, "error" = "Nie udało się przestać obserwować profilu.")
 			return list("ok" = TRUE, "following" = FALSE)
 		var/datum/DBQuery/Q_ins = SSdbcore.NewQuery(
 			"INSERT INTO [format_table_name("syndimatic_follows")] (follower_profile_id, target_profile_id, notify_mode) VALUES (:fid, :tid, 1)",
@@ -978,7 +1029,8 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 		var/list/entry = follows[i]
 		if(islist(entry) && entry["follower_profile_id"] == follower_profile_id && entry["target_profile_id"] == target_profile_id)
 			follows.Cut(i, i + 1)
-			_save_json_state(state)
+			if(!_save_json_state(state))
+				return list("ok" = FALSE, "error" = "Nie udało się przestać obserwować profilu.")
 			return list("ok" = TRUE, "following" = FALSE)
 	follows += list(list(
 		"follower_profile_id" = follower_profile_id,
@@ -1013,8 +1065,10 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 				"DELETE FROM [format_table_name("syndimatic_blocks")] WHERE blocker_ckey=:bckey AND target_profile_id=:tid",
 				list("bckey" = norm_ckey, "tid" = target_profile_id)
 			)
-			Q_del.Execute()
+			var/del_ok = Q_del.Execute()
 			qdel(Q_del)
+			if(!del_ok)
+				return list("ok" = FALSE, "error" = "Nie udało się odblokować profilu.")
 			return list("ok" = TRUE, "blocked" = FALSE)
 
 		var/datum/DBQuery/Q_ins = SSdbcore.NewQuery(
@@ -1032,8 +1086,17 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 				"},
 				list("bckey" = norm_ckey, "tid" = target_profile_id)
 			)
-			Q_unfol.Execute()
+			var/unfol_ok = Q_unfol.Execute()
 			qdel(Q_unfol)
+			if(!unfol_ok)
+				// Blokada bez usuniętej obserwacji: wycofujemy ją, żeby ponowienie znowu blokowało, a nie odblokowywało
+				var/datum/DBQuery/Q_undo = SSdbcore.NewQuery(
+					"DELETE FROM [format_table_name("syndimatic_blocks")] WHERE blocker_ckey=:bckey AND target_profile_id=:tid",
+					list("bckey" = norm_ckey, "tid" = target_profile_id)
+				)
+				Q_undo.Execute()
+				qdel(Q_undo)
+				return list("ok" = FALSE, "error" = "Nie udało się zablokować profilu.")
 		return list("ok" = ok, "blocked" = ok)
 
 	var/list/state = _load_json_state()
@@ -1042,7 +1105,8 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 		var/list/entry = blocks[i]
 		if(islist(entry) && ckey(entry["blocker_ckey"]) == norm_ckey && entry["target_profile_id"] == target_profile_id)
 			blocks.Cut(i, i + 1)
-			_save_json_state(state)
+			if(!_save_json_state(state))
+				return list("ok" = FALSE, "error" = "Nie udało się odblokować profilu.")
 			return list("ok" = TRUE, "blocked" = FALSE)
 
 	blocks += list(list(
@@ -1098,7 +1162,8 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 		if(!is_admin && ckey(post["ckey"]) != norm_ckey)
 			return list("ok" = FALSE, "error" = "Brak uprawnień do usunięcia tego wpisu.")
 		post["is_deleted"] = TRUE
-		_save_json_state(state)
+		if(!_save_json_state(state))
+			return list("ok" = FALSE, "error" = "Nie udało się zapisać zmiany.")
 		return list("ok" = TRUE)
 	return list("ok" = FALSE, "error" = "Nie znaleziono wpisu.")
 
@@ -1111,7 +1176,20 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 		return list("ok" = FALSE, "error" = "Przywracanie wpisów wymaga uprawnień administratora.")
 	if(!istext(post_id) || !length(post_id))
 		return list("ok" = FALSE, "error" = "Nieprawidłowy identyfikator wpisu.")
+	var/curr_round = get_current_round()
+	var/expired_error = list("ok" = FALSE, "error" = "Ten wpis już wygasł i nie wróci do kanału.")
 	if(use_sql())
+		var/datum/DBQuery/Q_get = SSdbcore.NewQuery(
+			"SELECT expires_round FROM [format_table_name("syndimatic_posts")] WHERE post_id=:pid LIMIT 1",
+			list("pid" = post_id)
+		)
+		if(!Q_get.Execute() || !Q_get.NextRow())
+			qdel(Q_get)
+			return list("ok" = FALSE, "error" = "Nie znaleziono wpisu.")
+		var/sql_exp = text2num("[Q_get.item[1]]")
+		qdel(Q_get)
+		if(isnum(sql_exp) && sql_exp > 0 && sql_exp <= curr_round)
+			return expired_error
 		var/datum/DBQuery/Q = SSdbcore.NewQuery(
 			"UPDATE [format_table_name("syndimatic_posts")] SET is_deleted=0 WHERE post_id=:pid",
 			list("pid" = post_id)
@@ -1122,10 +1200,15 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 
 	var/list/state = _load_json_state()
 	for(var/list/post in state["posts"])
-		if(islist(post) && post["post_id"] == post_id)
-			post["is_deleted"] = FALSE
-			_save_json_state(state)
-			return list("ok" = TRUE)
+		if(!islist(post) || post["post_id"] != post_id)
+			continue
+		var/exp_r = text2num("[post["expires_round"]]")
+		if(isnum(exp_r) && exp_r > 0 && exp_r <= curr_round)
+			return expired_error
+		post["is_deleted"] = FALSE
+		if(!_save_json_state(state))
+			return list("ok" = FALSE, "error" = "Nie udało się zapisać zmiany.")
+		return list("ok" = TRUE)
 	return list("ok" = FALSE, "error" = "Nie znaleziono wpisu.")
 
 /// Miękko usuwa komentarz (dozwolone dla autora komentarza lub moderatora/admina).
@@ -1166,7 +1249,8 @@ GLOBAL_LIST_EMPTY(syndimatic_last_post_time_by_ckey)
 		if(!is_admin && (!islist(author_prof) || author_prof["ckey"] != norm_ckey))
 			return list("ok" = FALSE, "error" = "Brak uprawnień do usunięcia komentarza.")
 		comment["is_deleted"] = TRUE
-		_save_json_state(state)
+		if(!_save_json_state(state))
+			return list("ok" = FALSE, "error" = "Nie udało się zapisać zmiany.")
 		return list("ok" = TRUE)
 	return list("ok" = FALSE, "error" = "Nie znaleziono komentarza.")
 

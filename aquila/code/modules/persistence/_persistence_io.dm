@@ -83,6 +83,8 @@
 		fdel(temp_path)
 		log_game("Aquila persistence: verification mismatch after writing [temp_path]")
 		return FALSE
+	// BYOND nie ma atomowej podmiany pliku. Gdy serwer padnie w trakcie fcopy, plik główny może być ucięty:
+	// odczyt odłoży go wtedy do .broken i weźmie .bak, więc tracimy najwyżej ten jeden zapis.
 	if(fexists(path))
 		fcopy(path, "[path].bak")
 	var/copied = fcopy(temp_path, path)
@@ -126,10 +128,13 @@
 	if(!istext(path) || !length(path) || !fexists(path))
 		return FALSE
 	var/broken_path = "[path].broken"
-	var/copied = fcopy(path, broken_path)
+	// Źródło kasujemy dopiero, gdy kopia w kwarantannie naprawdę powstała
+	if(!fcopy(path, broken_path) || !fexists(broken_path))
+		log_game("Aquila persistence: failed to quarantine [path] to [broken_path] ([reason]), file left in place")
+		return FALSE
 	var/deleted = fdel(path)
 	log_game("Aquila persistence: quarantined [path] to [broken_path] ([reason])")
-	return copied && deleted
+	return deleted
 
 /// Usuwa plik danych oraz jego pliki towarzyszące (.bak, .tmp).
 /proc/aquila_persistence_wipe_file(path)

@@ -62,6 +62,8 @@ GLOBAL_VAR_INIT(aquila_scars_table_ready, FALSE)
 	var/aquila_persistent_scars_enabled = FALSE
 	/// Krytyczne: trzymane na mind (nie na human), bo kriokapsuła kasuje ciało przed końcem rundy
 	var/aquila_scars_finalized = FALSE
+	/// Blizny zebrane przy nieudanym zapisie, do ponowienia na końcu rundy (ciało mogło już zniknąć)
+	var/list/aquila_scars_pending_rows
 
 /// Tworzy tabelę blizn, jeśli jeszcze nie istnieje w bazie (jak w SQL/aquila_persistence_v1.sql).
 /proc/aquila_scars_ensure_table()
@@ -121,30 +123,34 @@ GLOBAL_VAR_INIT(aquila_scars_table_ready, FALSE)
 		applied++
 	return applied
 
-/// Wczytuje blizny postaci dla (ckey, slot) z SQL albo pliku zapasowego JSON.
+/// Wczytuje blizny postaci dla (ckey, slot) z SQL albo pliku zapasowego JSON. Null, gdy odczyt się nie udał (to nie to samo co brak blizn).
 /proc/aquila_scars_load_for_slot(player_ckey, slot, fallback_file = AQUILA_SCARS_FALLBACK_FILE)
 	if(!istext(player_ckey) || !length(player_ckey) || IS_GUEST_KEY(player_ckey) || !isnum(slot) || slot <= 0)
 		return list()
 	var/norm_ckey = ckey(player_ckey)
-	if(SSdbcore.IsConnected() && aquila_scars_ensure_table())
+	if(fallback_file == AQUILA_SCARS_FALLBACK_FILE && SSdbcore.IsConnected() && aquila_scars_ensure_table())
 		var/list/rows = list()
 		var/datum/DBQuery/query = SSdbcore.NewQuery(
 			"SELECT body_zone, description, severity FROM [format_table_name("character_scars")] WHERE ckey=:ckey AND slot=:slot ORDER BY id ASC",
 			list("ckey" = norm_ckey, "slot" = round(slot))
 		)
-		if(query.Execute())
-			while(query.NextRow())
-				rows += list(list(
-					"body_zone" = query.item[1],
-					"description" = query.item[2],
-					"severity" = text2num(query.item[3]) || WOUND_SEVERITY_SEVERE,
-				))
+		if(!query.Execute())
+			qdel(query)
+			return null
+		while(query.NextRow())
+			rows += list(list(
+				"body_zone" = query.item[1],
+				"description" = query.item[2],
+				"severity" = text2num(query.item[3]) || WOUND_SEVERITY_SEVERE,
+			))
 		qdel(query)
 		return rows
 
+	if(!fexists(fallback_file) && !fexists("[fallback_file].bak"))
+		return list()
 	var/list/all_data = aquila_persistence_read_json(fallback_file, 1)
 	if(!islist(all_data))
-		return list()
+		return null
 	var/list/saved = all_data["[norm_ckey]:[round(slot)]"]
 	return islist(saved) ? saved : list()
 
@@ -156,7 +162,7 @@ GLOBAL_VAR_INIT(aquila_scars_table_ready, FALSE)
 	var/slot_num = round(slot)
 	var/list/rows = islist(scar_rows) ? scar_rows : list()
 
-	if(SSdbcore.IsConnected() && aquila_scars_ensure_table())
+	if(fallback_file == AQUILA_SCARS_FALLBACK_FILE && SSdbcore.IsConnected() && aquila_scars_ensure_table())
 		var/datum/DBQuery/query_del = SSdbcore.NewQuery(
 			"DELETE FROM [format_table_name("character_scars")] WHERE ckey=:ckey AND slot=:slot",
 			list("ckey" = norm_ckey, "slot" = slot_num)
@@ -198,7 +204,7 @@ GLOBAL_VAR_INIT(aquila_scars_table_ready, FALSE)
 	var/norm_ckey = ckey(player_ckey)
 	var/slot_num = round(slot)
 
-	if(SSdbcore.IsConnected() && aquila_scars_ensure_table())
+	if(fallback_file == AQUILA_SCARS_FALLBACK_FILE && SSdbcore.IsConnected() && aquila_scars_ensure_table())
 		var/datum/DBQuery/query_del = SSdbcore.NewQuery(
 			"DELETE FROM [format_table_name("character_scars")] WHERE ckey=:ckey AND slot=:slot",
 			list("ckey" = norm_ckey, "slot" = slot_num)
@@ -235,6 +241,12 @@ GLOBAL_VAR_INIT(aquila_scars_table_ready, FALSE)
 	if(!enabled)
 		return TRUE
 	var/list/saved_scars = aquila_scars_load_for_slot(norm_ckey, slot_num, fallback_file)
+	if(!islist(saved_scars))
+		// Nie wiemy, jakie blizny ma slot: koniec rundy nie może ich nadpisać stanem tego ciała
+		H.aquila_persistent_scars_enabled = FALSE
+		if(H.mind)
+			H.mind.aquila_persistent_scars_enabled = FALSE
+		return FALSE
 	aquila_scars_apply_list(H, saved_scars)
 	return TRUE
 
@@ -242,12 +254,25 @@ GLOBAL_VAR_INIT(aquila_scars_table_ready, FALSE)
 /proc/aquila_scars_finalize_mind(datum/mind/M, mob/living/carbon/human/forced_body, fallback_file = AQUILA_SCARS_FALLBACK_FILE)
 	if(CONFIG_GET(flag/aquila_persistence_non_canon) || !M?.key || !M.aquila_persistence_slot || !M.aquila_persistent_scars_enabled || M.aquila_scars_finalized)
 		return FALSE
-	M.aquila_scars_finalized = TRUE
 	var/player_ckey = ckey(M.key)
-	var/mob/living/carbon/human/original = forced_body || M.aquila_original_body_ref?.resolve()
-	if(istype(original) && !QDELETED(original) && original.stat != DEAD && (forced_body || M.current == original))
-		return aquila_scars_save_for_slot(player_ckey, M.aquila_persistence_slot, aquila_scars_collect_from_human(original), fallback_file)
-	return aquila_scars_clear_for_slot(player_ckey, M.aquila_persistence_slot, fallback_file)
+	. = FALSE
+	if(islist(M.aquila_scars_pending_rows))
+		// Poprzedni zapis (np. z kriokomory) się nie udał, a ciała już nie ma: ponawiamy zebrane wtedy blizny
+		. = aquila_scars_save_for_slot(player_ckey, M.aquila_persistence_slot, M.aquila_scars_pending_rows, fallback_file)
+	else
+		var/mob/living/carbon/human/original = M.aquila_original_body_ref?.resolve()
+		// Kriokomora podaje ciało, które zaraz zniknie, ale liczy się tylko oryginalne ciało slotu
+		var/body_ok = forced_body ? (forced_body == original) : (M.current == original)
+		if(istype(original) && !QDELETED(original) && original.stat != DEAD && body_ok)
+			var/list/rows = aquila_scars_collect_from_human(original)
+			. = aquila_scars_save_for_slot(player_ckey, M.aquila_persistence_slot, rows, fallback_file)
+			if(!.)
+				M.aquila_scars_pending_rows = rows
+		else
+			. = aquila_scars_clear_for_slot(player_ckey, M.aquila_persistence_slot, fallback_file)
+	if(.)
+		M.aquila_scars_finalized = TRUE
+		M.aquila_scars_pending_rows = null
 
 /mob/dead/new_player/create_character(transfer_after)
 	var/client/player_client = client

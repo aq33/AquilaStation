@@ -51,7 +51,10 @@ GLOBAL_LIST_EMPTY(aquila_message_bottle_counts)
 		return null
 	var/list/bottles = raw_bottles.Copy()
 	var/list/chosen = pick_n_take(bottles)
-	if(!CONFIG_GET(flag/aquila_persistence_non_canon) && aquila_persistence_write_json(file_path, list("bottles" = bottles), 1))
+	if(!CONFIG_GET(flag/aquila_persistence_non_canon))
+		// Bez zapisanego usunięcia wpis zostałby w pliku i dało by się go wyłowić drugi raz
+		if(!aquila_persistence_write_json(file_path, list("bottles" = bottles), 1))
+			return null
 		GLOB.aquila_message_bottle_counts[file_path] = length(bottles)
 	return islist(chosen) ? chosen : null
 
@@ -272,20 +275,27 @@ GLOBAL_LIST_EMPTY(aquila_message_bottle_counts)
 /obj/item/message_bottle/proc/launch_into_water(turf/water_turf, mob/user, file_path = AQUILA_MESSAGE_BOTTLES_FILE)
 	if(QDELETED(src) || !sealed || !length(stored_items) || !is_water_turf(water_turf))
 		return FALSE
-	var/list/saved_items = list()
-	for(var/obj/item/I as anything in stored_items)
-		var/list/serialized = aquila_message_bottle_serialize_item(I)
-		if(islist(serialized))
+	var/non_canon = CONFIG_GET(flag/aquila_persistence_non_canon)
+	if(!non_canon)
+		var/list/saved_items = list()
+		for(var/obj/item/I as anything in stored_items)
+			var/list/serialized = aquila_message_bottle_serialize_item(I)
+			// Butelka odpływa tylko w całości: inaczej niezapisany przedmiot zniknąłby razem z nią
+			if(!islist(serialized))
+				if(user)
+					to_chat(user, "<span class='warning'>Fale wyrzucają butelkę z powrotem: [I.name] nie nadaje się do wysłania.</span>")
+				return FALSE
 			saved_items += list(serialized)
-	if(!length(saved_items))
-		return FALSE
 
-	var/list/entry = list(
-		"sender" = sender_name || user?.real_name || "Nieznany",
-		"round_id" = origin_round_id || GLOB.round_id,
-		"items" = saved_items,
-	)
-	aquila_message_bottles_add(entry, file_path)
+		var/list/entry = list(
+			"sender" = sender_name || user?.real_name || "Nieznany",
+			"round_id" = origin_round_id || GLOB.round_id,
+			"items" = saved_items,
+		)
+		if(!aquila_message_bottles_add(entry, file_path))
+			if(user)
+				to_chat(user, "<span class='warning'>Fale wyrzucają butelkę z powrotem. Spróbuj jeszcze raz.</span>")
+			return FALSE
 	playsound(water_turf, 'aquila/sound/effects/fishing/bigsplash.ogg', 65, TRUE)
 	if(user)
 		to_chat(user, "<span class='notice'>Butelka z wiadomością unosi się na falach i znika w oddali...</span>")

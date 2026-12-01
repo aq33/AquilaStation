@@ -20,6 +20,7 @@
 	CONFIG_SET(flag/aquila_persistence_non_canon, FALSE)
 
 	var/test_file = "[AQUILA_PERSISTENCE_GLOBAL_DIR]_ut_syndimatic.json"
+	GLOB.aquila_photos_dir_override = "[AQUILA_PERSISTENCE_GLOBAL_DIR]_ut_syndimatic_photos/"
 	cleanup_files += test_file
 	cleanup_files += "[test_file].bak"
 
@@ -44,12 +45,6 @@
 	TEST_ASSERT(cache.is_valid_media_id(id_a), "Stored picture A should yield valid AQ_ media id")
 	TEST_ASSERT(cache.is_valid_media_id(id_b), "Stored picture B should yield valid AQ_ media id")
 	TEST_ASSERT(cache.is_valid_media_id(id_c), "Stored picture C should yield valid AQ_ media id")
-
-	for(var/mid in list(id_a, id_b, id_c))
-		var/mhash = copytext(mid, 4)
-		cleanup_files += "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/[mhash].png"
-		cleanup_files += "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/[mhash].json"
-		cleanup_files += "[AQUILA_PERSISTENCE_MEDIA_DIR]photos/[mhash].json.bak"
 
 	TEST_ASSERT(istext(cache.get_thumbnail_base64(id_a)), "Thumbnail A should load as base64")
 	TEST_ASSERT(istext(cache.get_thumbnail_base64(id_b)), "Thumbnail B should load as base64")
@@ -166,6 +161,24 @@
 	TEST_ASSERT_EQUAL(feed_mod["total"], 4, "Moderation feed with include_deleted must show all posts including expired/hidden")
 	TEST_ASSERT(svc.restore_post("ut_mod", target_pid, TRUE)["ok"], "Admin restore_post should succeed")
 	TEST_ASSERT_EQUAL(svc.get_feed("ut_bob", bob_pid, "all")["total"], 3, "Restored post must be visible again")
+	TEST_ASSERT(!svc.restore_post("ut_mod", post_leg["post_id"], TRUE)["ok"], "Restoring an expired post must be refused, it would not return to the feed")
+
+	// Uchwyt o pełnej długości (32 znaki) zachowuje ostatni znak
+	var/long_handle = svc.sanitize_handle("[repeat_string(31, "a")]b")
+	TEST_ASSERT_EQUAL(long_handle, "[repeat_string(31, "a")]b", "A valid 32-character handle must keep its last character")
+
+	// Limit sprawdzany przed zapisem zdjęcia (Alice ma już 3 wpisy w tej rundzie)
+	TEST_ASSERT(istext(svc.post_limit_error("ut_alice")), "post_limit_error should report the used up round limit before the photo is stored")
+
+	// Plik stanu, którego nie da się odczytać (np. nowsza wersja), nie może zostać nadpisany pustym stanem
+	var/future_file = "[AQUILA_PERSISTENCE_GLOBAL_DIR]_ut_syndimatic_future.json"
+	cleanup_files += future_file
+	cleanup_files += "[future_file].bak"
+	TEST_ASSERT(aquila_persistence_write_json(future_file, list("posts" = list()), 2), "Writing a version 2 state file should succeed")
+	var/datum/syndimatic_service/svc_future = new()
+	svc_future.fallback_file = future_file
+	TEST_ASSERT(!svc_future.upsert_profile("ut_carol", 1, "carol_nsv", "Carol")["ok"], "An unreadable state file must refuse writes")
+	TEST_ASSERT(islist(aquila_persistence_read_json(future_file, 2)), "The unreadable (version 2) state file must stay untouched")
 
 	// --- 6b. Bez bazy (brak GLOB.round_id) rundy liczy plik stanu, więc wpisy bez profilu wygasają ---
 	var/rounds_file = "[AQUILA_PERSISTENCE_GLOBAL_DIR]_ut_syndimatic_rounds.json"
@@ -202,6 +215,9 @@
 		GLOB.syndimatic_last_post_time_by_ckey -= k
 	for(var/path in cleanup_files)
 		fdel(path)
+	if(GLOB.aquila_photos_dir_override)
+		aquila_persistence_wipe_dir(GLOB.aquila_photos_dir_override)
+		GLOB.aquila_photos_dir_override = null
 	return ..()
 
 #undef TEST_ASSERT

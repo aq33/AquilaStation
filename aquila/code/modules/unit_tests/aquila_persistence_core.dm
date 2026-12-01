@@ -106,6 +106,35 @@
 	mock_structure.save_path = "data/ship_structure/[test_ship_key].json"
 	SSship_structure.structure = mock_structure
 
+	var/global_sentinel = "[AQUILA_PERSISTENCE_GLOBAL_DIR]_unit_test_sentinel.json"
+	// Sprawdzenia w osobnej procedurze: nieudana asercja kończy tylko ją, a sprzątanie poniżej i tak przywraca stan serwera
+	check_ship_persistence(probe, mock_structure, test_ship_key, test_ship_dir, global_sentinel)
+
+	// Sprzątanie stanu i plików testowych
+	probe.probe_active = FALSE
+	aquila_persistence_wipe_file(global_sentinel)
+	aquila_persistence_wipe_dir(test_ship_dir)
+	aquila_persistence_wipe_dir(test_root)
+
+	mock_structure.save_path = old_mock_save_path
+	mock_structure.skip_save = old_struct_skip
+	mock_structure.saved_this_round = old_struct_saved
+	mock_structure.heavy_damage = old_struct_heavy
+	if(old_structure != mock_structure)
+		SSship_structure.structure = old_structure
+		qdel(mock_structure)
+
+	CONFIG_SET(flag/aquila_ship_persistence, old_enabled)
+	CONFIG_SET(flag/aquila_persistence_non_canon, old_non_canon)
+	SSaquila_ship_persistence.skip_save = old_skip_save
+	SSaquila_ship_persistence.active_ship_dir = old_active_dir
+	SSaquila_ship_persistence.active_map_key = old_active_key
+	SSaquila_ship_persistence.saved_this_round = old_saved_round
+
+	TEST_ASSERT_EQUAL(GLOB.total_runtimes, runtimes_before, "aquila_persistence_core caused runtime errors")
+
+/// Część testu na żywym SSaquila_ship_persistence. Wywołujący przywraca stan niezależnie od wyniku.
+/datum/unit_test/aquila_persistence_core/proc/check_ship_persistence(datum/aquila_ship_persistence_module/unit_test_probe/probe, datum/ship_structure/mock_structure, test_ship_key, test_ship_dir, global_sentinel)
 	TEST_ASSERT_EQUAL(mock_structure.ship_map_key(), test_ship_key, "ship_map_key should strip dir prefix and .json suffix")
 
 	probe.probe_active = TRUE
@@ -149,7 +178,6 @@
 	TEST_ASSERT_EQUAL(probe.last_loaded_value, "round_saved", "load_all should read back token saved by save_all")
 
 	// Kasowanie statku przez ship_structure.wipe() kasuje też pliki modułów w ships/<test_ship_key>/
-	var/global_sentinel = "[AQUILA_PERSISTENCE_GLOBAL_DIR]_unit_test_sentinel.json"
 	TEST_ASSERT(aquila_persistence_write_json(global_sentinel, list("keep" = TRUE), 1), "Global sentinel write should succeed")
 
 	mock_structure.wipe("unit test wipe")
@@ -167,29 +195,6 @@
 	mock_structure.heavy_damage = TRUE
 	mock_structure.apply_vote()
 	TEST_ASSERT(!fexists(probe.get_save_path(test_ship_dir)), "apply_vote losing keep vote on heavy damage should wipe ship persistence")
-
-	// Sprzątanie stanu i plików testowych
-	probe.probe_active = FALSE
-	aquila_persistence_wipe_file(global_sentinel)
-	aquila_persistence_wipe_dir(test_ship_dir)
-	aquila_persistence_wipe_dir(test_root)
-
-	mock_structure.save_path = old_mock_save_path
-	mock_structure.skip_save = old_struct_skip
-	mock_structure.saved_this_round = old_struct_saved
-	mock_structure.heavy_damage = old_struct_heavy
-	if(old_structure != mock_structure)
-		SSship_structure.structure = old_structure
-		qdel(mock_structure)
-
-	CONFIG_SET(flag/aquila_ship_persistence, old_enabled)
-	CONFIG_SET(flag/aquila_persistence_non_canon, old_non_canon)
-	SSaquila_ship_persistence.skip_save = old_skip_save
-	SSaquila_ship_persistence.active_ship_dir = old_active_dir
-	SSaquila_ship_persistence.active_map_key = old_active_key
-	SSaquila_ship_persistence.saved_this_round = old_saved_round
-
-	TEST_ASSERT_EQUAL(GLOB.total_runtimes, runtimes_before, "aquila_persistence_core caused runtime errors")
 
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

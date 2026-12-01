@@ -265,6 +265,7 @@ GLOBAL_LIST_INIT(aquila_secret_satchel_blacklist, typecacheof(list(
 	var/initial_pool_len = length(pool)
 	var/list/suitable_turfs = find_satchel_suitable_turfs()
 	var/spawned_persisted = 0
+	var/list/spawned_satchels = list()
 
 	if(length(pool) >= AQUILA_SECRET_SATCHEL_MIN_POOL)
 		var/attempts = 0
@@ -300,9 +301,15 @@ GLOBAL_LIST_INIT(aquila_secret_satchel_blacklist, typecacheof(list(
 			S.hide(intact = TRUE)
 			S.aquila_player_hidden = FALSE
 			spawned_persisted++
+			spawned_satchels += S
 
 		if(!CONFIG_GET(flag/aquila_persistence_non_canon) && (spawned_persisted > 0 || length(pool) != initial_pool_len))
-			aquila_persistence_write_json(get_save_path(ship_dir), list("satchels" = pool), schema_version)
+			// Bez zapisanej mniejszej puli te same skrytki wróciłyby w następnej rundzie drugi raz
+			if(!aquila_persistence_write_json(get_save_path(ship_dir), list("satchels" = pool), schema_version))
+				log_world("Aquila persistence: failed to save the satchel pool after drawing, restored satchels rolled back.")
+				for(var/obj/item/storage/backpack/satchel/flat/S as anything in spawned_satchels)
+					qdel(S)
+				spawned_persisted = 0
 
 	aquila_place_default_satchels(max(0, AQUILA_SECRET_SATCHEL_SPAWN_COUNT - spawned_persisted), suitable_turfs)
 	return TRUE

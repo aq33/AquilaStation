@@ -35,6 +35,15 @@
 	if(mapload)
 		aquila_from_map = TRUE
 
+/obj/structure/noticeboard
+	/// Tablica z mapy wraca co rundę sama. Zbudowaną przez gracza odtwarza moduł ogłoszeń
+	var/aquila_from_map = FALSE
+
+/obj/structure/noticeboard/Initialize(mapload)
+	. = ..()
+	if(mapload)
+		aquila_from_map = TRUE
+
 /obj/structure/sign/poster
 	var/aquila_persistence_age = 0
 
@@ -284,6 +293,8 @@
 	if(P.loc != src)
 		P.forceMove(src)
 	stored_note = P
+	// Ponownie przyklejona karteczka nie odmładza się
+	aquila_persistence_age = max(aquila_persistence_age, P.aquila_persistence_age)
 	sync_appearance()
 	return TRUE
 
@@ -372,6 +383,23 @@
 	var/list/payload = aquila_persistence_read_json(get_save_path(ship_dir), schema_version)
 	if(!islist(payload))
 		return TRUE
+
+	// 0. Tablice zbudowane przez graczy (tych z mapy nie trzeba odtwarzać)
+	var/list/built_boards = payload["built_boards"]
+	if(islist(built_boards))
+		for(var/key in built_boards)
+			var/turf/T = aquila_ship_turf_from_key(key)
+			if(!aquila_ship_is_valid_turf(T) || locate(/obj/structure/noticeboard) in T)
+				continue
+			var/list/board_info = built_boards[key]
+			var/obj/structure/noticeboard/NB = new(T)
+			if(islist(board_info))
+				if(board_info["dir"] in GLOB.cardinals)
+					NB.setDir(board_info["dir"])
+				if(isnum(board_info["pixel_x"]))
+					NB.pixel_x = clamp(board_info["pixel_x"], -32, 32)
+				if(isnum(board_info["pixel_y"]))
+					NB.pixel_y = clamp(board_info["pixel_y"], -32, 32)
 
 	// 1. Tablice ogłoszeń
 	var/list/boards = payload["boards"]
@@ -512,6 +540,7 @@
 
 /datum/aquila_ship_persistence_module/notices/save_to_dir(ship_dir)
 	var/list/boards = list()
+	var/list/built_boards = list()
 	var/list/posters = list()
 	var/list/sticky_notes = list()
 
@@ -525,6 +554,8 @@
 		if(length(boards) < AQUILA_MAX_PERSISTENT_NOTICEBOARDS)
 			var/obj/structure/noticeboard/NB = locate(/obj/structure/noticeboard) in T
 			if(istype(NB) && !QDELETED(NB) && NB.anchored)
+				if(!NB.aquila_from_map)
+					built_boards[key] = list("dir" = NB.dir, "pixel_x" = NB.pixel_x, "pixel_y" = NB.pixel_y)
 				var/list/board_entries = list()
 				for(var/obj/item/I in NB.contents)
 					if(length(board_entries) >= AQUILA_NOTICEBOARD_MAX_NOTICES)
@@ -626,6 +657,7 @@
 
 	return aquila_persistence_write_json(get_save_path(ship_dir), list(
 		"boards" = boards,
+		"built_boards" = built_boards,
 		"posters" = posters,
 		"sticky_notes" = sticky_notes,
 	), schema_version)
