@@ -81718,6 +81718,7 @@
 "[on ? \"Włączasz\" : \"Wyłączasz\"] [src].": "[on ? \"You switch on\" : \"You switch off\"] [src].",
 "[on ? \"Włączasz\" : \"Wyłączasz\"] wykrywacz.": "You turn the sniffer [on ? \"on\" : \"off\"].",
 "[open ? \"zamykanie\" : \"otwieranie\"] pokrywy...": "[open ? \"closing\" : \"opening\"] the cover...",
+"[open_door] jest otwarta. Zamknij śluzy promu przed startem.": "[open_door] is open. Close the shuttle's airlocks before launch.",
 "[organ.name]: <b>uszkodzenia [CEILING(organ.damage, 1)]</b><br>": "[organ.name]: <b>damage [CEILING(organ.damage, 1)]</b><br>",
 "[organ] opada bez ruchu na ziemię.": "[organ] falls motionless to the ground.",
 "[organ] unosi się złowieszczo w powietrze, pulsując nienaturalną siłą!": "[organ] hovers ominously into the air, pulsating with unnatural vigour!",

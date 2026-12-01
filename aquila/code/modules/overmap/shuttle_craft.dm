@@ -147,7 +147,9 @@
 
 /// W locie za śluzą zewnętrzną jest próżnia parkingu w rezerwacji, a nie okręt: śluzy w obrysie kadłuba dostają rygle,
 /// a wysiada się dopiero po zadokowaniu (exit() i shuttle_leave()). Rygle zdejmuje tylko z drzwi, które sam zaryglował.
-/obj/structure/overmap/small_craft/transport/proc/shuttle_seal_airlocks()
+/// Śluzy na brzegu kadłuba (pole śluzy sąsiaduje z polem spoza promu)
+/obj/structure/overmap/small_craft/transport/proc/shuttle_outer_airlocks()
+	. = list()
 	if(!shuttle_port)
 		return
 	var/list/hull = list()
@@ -155,15 +157,23 @@
 		hull[T] = TRUE
 	for(var/turf/T as anything in hull)
 		var/obj/machinery/door/airlock/door = locate() in T
-		if(!door || door.locked || door.protected_door)
+		if(!door)
 			continue
-		var/outer = FALSE
 		for(var/direction in GLOB.cardinals)
 			var/turf/neighbour = get_step(T, direction)
 			if(!neighbour || !hull[neighbour])
-				outer = TRUE
+				. += door
 				break
-		if(!outer)
+
+/// Otwarta śluza na brzegu kadłuba albo null
+/obj/structure/overmap/small_craft/transport/proc/shuttle_open_outer_airlock()
+	for(var/obj/machinery/door/airlock/door as anything in shuttle_outer_airlocks())
+		if(!door.density)
+			return door
+
+/obj/structure/overmap/small_craft/transport/proc/shuttle_seal_airlocks()
+	for(var/obj/machinery/door/airlock/door as anything in shuttle_outer_airlocks())
+		if(door.locked || door.protected_door)
 			continue
 		var/datum/weakref/door_ref = WEAKREF(door)
 		LAZYADD(shuttle_sealed_airlocks, door_ref)
@@ -251,6 +261,11 @@
 /// Start: wnętrze na parking, jednostka na overmapę obok gospodarza
 /obj/structure/overmap/small_craft/transport/proc/shuttle_launch(mob/user)
 	if(!shuttle_docked_at || !shuttle_port)
+		return FALSE
+	// W locie za śluzą jest próżnia: otwartej śluzy nie da się zaryglować, więc start czeka na jej zamknięcie
+	var/obj/machinery/door/airlock/open_door = shuttle_open_outer_airlock()
+	if(open_door)
+		to_chat(user, span_warning("[open_door] jest otwarta. Zamknij śluzy promu przed startem."))
 		return FALSE
 	var/obj/structure/overmap/host = get_overmap()
 	if(!host?.current_system)

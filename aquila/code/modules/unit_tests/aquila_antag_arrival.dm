@@ -59,11 +59,20 @@
 	var/mob/living/carbon/human/doorway = new(get_turf(blocked_door))
 	craft.shuttle_seal_airlock(blocked_door, blocked_ref)
 	var/bolted_open = blocked_door.locked
+	// Start z otwartą śluzą jest odrzucany (inaczej przez otwarte drzwi wychodzi się w próżnię parkingu)
+	var/obj/docking_port/stationary/real_dock = craft.shuttle_docked_at
+	craft.shuttle_docked_at = craft.shuttle_parking
+	var/launched_open = craft.shuttle_launch()
+	craft.shuttle_docked_at = real_dock
 	qdel(doorway)
 	blocked_door.density = TRUE
 	blocked_door.bolt()
 	if(bolted_open)
 		return "[template_type]: an open outer airlock got bolted with someone in the doorway"
+	if(launched_open)
+		return "[template_type]: the craft launched with an outer airlock open"
+	if(craft.shuttle_open_outer_airlock())
+		return "[template_type]: an outer airlock still counts as open after closing"
 	craft.shuttle_unseal_airlocks()
 	for(var/obj/machinery/door/airlock/door as anything in sealed)
 		if(door.locked)
