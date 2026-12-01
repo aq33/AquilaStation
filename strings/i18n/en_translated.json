@@ -37120,7 +37120,7 @@
 "<span class='warning'>Na tej desce wisi już trofeum!</span>": "<span class='warning'>A trophy is already mounted on this plaque!</span>",
 "<span class='notice'>Montujesz okaz ([fish_label]) na desce trofeów.</span>": "<span class='notice'>You mount the specimen ([fish_label]) onto the trophy plaque.</span>",
 "<span class='notice'>Gatunek: <b>[mounted_fish_name]</b> | Rozmiar: <b>[mounted_size] cm</b> | Waga: <b>[aquila_fish_format_weight(mounted_weight)]</b>.</span>": "<span class='notice'>Species: <b>[mounted_fish_name]</b> | Size: <b>[mounted_size] cm</b> | Weight: <b>[aquila_fish_format_weight(mounted_weight)]</b>.</span>",
-"<span class='notice'>Wędkarz: <b>[mounted_angler]</b>[mounted_round_id ? \" (zmiana #[mounted_round_id])\" : \"\"].</span>": "<span class='notice'>Angler: <b>[mounted_angler]</b>[mounted_round_id ? \" (zmiana #[mounted_round_id])\" : \"\"].</span>",
+"<span class='notice'>Wędkarz: <b>[mounted_angler]</b>[mounted_round_id ? \" (zmiana #[mounted_round_id])\" : \"\"].</span>": "<span class='notice'>Angler: <b>[mounted_angler]</b>[mounted_round_id ? \" (shift #[mounted_round_id])\" : \"\"].</span>",
 " (zmiana #[mounted_round_id])": " (shift #[mounted_round_id])",
 "Trwałe blizny postaci": "Persistent Character Scars",
 "Zachowuje blizny po ciężkich ranach z przeżytych zmian dla tego samego slotu postaci. Śmierć lub zmiana ciała czyści blizny.": "Preserves scars from serious injuries across survived shifts for the same character slot. Death or changing bodies clears scars.",
