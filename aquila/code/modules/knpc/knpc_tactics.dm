@@ -463,6 +463,11 @@
 		gear += /obj/item/grenade/frag
 	for(var/gear_type in gear)
 		aq_knpc_stash(gear_type)
+	// Strój daje broń w r_hand, a aktywna jest lewa ręka: engage_targets strzela tylko z aktywnej, a acquire_weapon
+	// uznaje broń w drugiej ręce za wystarczającą, więc bez zmiany ręki KNPC nigdy nie strzelał
+	var/obj/item/gun/held_gun = get_inactive_held_item()
+	if(istype(held_gun) && !istype(get_active_held_item(), /obj/item/gun))
+		swap_hand(get_held_index_of_item(held_gun))
 	addtimer(CALLBACK(src, PROC_REF(aq_knpc_elite_bonus)), 1 SECONDS)
 
 // Przy krytycznym zdrowiu medipen idzie przed walką
