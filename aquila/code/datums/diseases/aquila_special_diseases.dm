@@ -71,7 +71,7 @@
 
 /datum/disease/vastantes_carnes
 	name = "Vastantes Carnes"
-	agent = "nekrotyczne priody"
+	agent = "nekrotyczne priony"
 	desc = "Tajemnicza choroba trawiąca ciało od środka, ukryta przed zwykłym HUD medycznym."
 	form = "Choroba prionowa"
 	max_stages = 5
@@ -307,7 +307,7 @@
 	var/turf/open/floor/floor_loc = food.loc
 	if(!istype(floor_loc))
 		return
-	if((locate(/obj/structure/table) in floor_loc) || (locate(/obj/item/storage/bag/tray) in floor_loc) || (locate(/obj/item/plate) in floor_loc))
+	if(locate(/obj/structure/table) in floor_loc) // jedzenie na tacy albo talerzu ma loc w nich, nie na kaflu
 		return
 	if(locate(/obj/effect/decal/cleanable) in floor_loc)
 		floor_contaminated = TRUE

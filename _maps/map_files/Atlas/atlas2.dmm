@@ -11701,6 +11701,15 @@
 /obj/structure/closet/l3closet,
 /turf/open/floor/plating,
 /area/maintenance/nsv/deck1/port)
+"LH" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 8
+	},
+/obj/machinery/power/apc/auto_name/east,
+/obj/structure/cable,
+/obj/machinery/vending/donksofttoyvendor,
+/turf/open/floor/wood,
+/area/crew_quarters/theatre)
 "LI" = (
 /obj/item/trash/pistachios,
 /turf/open/floor/plating,
@@ -52960,7 +52969,7 @@ FC
 rN
 Nh
 rN
-KT
+LH
 YA
 Na
 Mg

@@ -47,6 +47,7 @@
 	for(var/path in list(save_path, "[save_path].bak"))
 		if(fexists(path))
 			fdel(path)
+	SSaquila_ship_persistence?.wipe_ship(ship_map_key(), "vote: new ship")
 	log_game("Ship structure: [heavy_damage && counts["reset"] == counts["keep"] ? "the ship is heavily damaged and nobody outvoted a new ship" : "players voted for a new ship"], [save_path] deleted")
 
 /datum/controller/subsystem/vote/ui_data(mob/user)

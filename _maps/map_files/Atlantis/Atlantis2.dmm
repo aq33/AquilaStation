@@ -12266,6 +12266,11 @@
 	},
 /turf/open/floor/monotile/steel,
 /area/crew_quarters/heads/xo)
+"lME" = (
+/obj/effect/turf_decal/tile/green,
+/obj/machinery/vending/donksofttoyvendor,
+/turf/open/floor/monotile/steel,
+/area/crew_quarters/cafeteria)
 "lNg" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
 	dir = 8
@@ -52035,7 +52040,7 @@ wet
 sux
 rlh
 iSk
-jqP
+lME
 nSJ
 gwc
 ehR

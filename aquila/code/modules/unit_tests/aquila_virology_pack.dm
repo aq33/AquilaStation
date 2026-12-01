@@ -470,11 +470,18 @@
 
 /// Mata skanująca oraz skup szczepionek i cele Cargo
 /datum/unit_test/aquila_viro_devices_and_cargo
+	/// Liczniki skupu sprzed testu, przywracane w Destroy() także po nieudanej asercji
+	var/list/old_exported
+
+/datum/unit_test/aquila_viro_devices_and_cargo/Destroy()
+	if(old_exported)
+		GLOB.aquila_exported_vaccine_counts = old_exported
+	return ..()
 
 /datum/unit_test/aquila_viro_devices_and_cargo/Run()
 	var/turf/spot = run_loc_floor_bottom_left
 	var/list/baseline = spot.contents.Copy()
-	var/list/old_exported = GLOB.aquila_exported_vaccine_counts.Copy()
+	old_exported = GLOB.aquila_exported_vaccine_counts.Copy()
 
 	// Zarejestruj testowego wirusa w archiwum SSdisease
 	var/datum/disease/advance/strain = new()
@@ -525,7 +532,6 @@
 	qdel(b_ben)
 
 	// Sprzątanie globalnych liczników testowych
-	GLOB.aquila_exported_vaccine_counts = old_exported
 	qdel(strain)
 	aquila_viro_test_cleanup_turf(spot, baseline)
 

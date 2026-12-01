@@ -31,12 +31,12 @@
 	// AQ EDIT START - cecha leczenia upojeniem przy Resistance >= 8
 	if(A.resistance >= 8 && A.affected_mob)
 		drunk_heal = TRUE
-		ADD_TRAIT(A.affected_mob, TRAIT_DRUNK_HEALING, DISEASE_TRAIT)
+		ADD_TRAIT(A.affected_mob, TRAIT_DRUNK_HEALING, REF(src)) // źródło osobne dla każdego szczepu
 	// AQ EDIT END
 
 /datum/symptom/alcohol/End(datum/disease/advance/A)
 	if(drunk_heal && A.affected_mob)
-		REMOVE_TRAIT(A.affected_mob, TRAIT_DRUNK_HEALING, DISEASE_TRAIT)
+		REMOVE_TRAIT(A.affected_mob, TRAIT_DRUNK_HEALING, REF(src))
 	return ..()
 
 /datum/symptom/alcohol/Activate(datum/disease/advance/A)

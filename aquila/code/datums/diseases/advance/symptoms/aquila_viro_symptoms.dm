@@ -26,6 +26,8 @@
 	bodies = list("Genome")
 	threshold_desc = "<b>Odporność 8:</b> przyspiesza regenerację kondycji z każdym stadium.<br><b>Ukrycie 5:</b> nadana mutacja utrzymuje się po wyleczeniu."
 	var/given_mutation_type = null
+	/// Nadana instancja mutacji: przy wyleczeniu nie usuwamy tej samej mutacji zdobytej później inną drogą
+	var/datum/weakref/given_mutation
 	var/keep_mutation = FALSE
 
 /datum/symptom/genetic_template/Start(datum/disease/advance/A)
@@ -49,8 +51,10 @@
 		for(var/datum/mutation/candidate as anything in pool)
 			if(!M.dna.get_mutation(candidate.type))
 				M.dna.add_mutation(candidate, MUT_OTHER)
-				if(M.dna.get_mutation(candidate.type))
+				var/datum/mutation/granted = M.dna.get_mutation(candidate.type)
+				if(granted)
 					given_mutation_type = candidate.type
+					given_mutation = WEAKREF(granted)
 					to_chat(M, "<span class='notice'>Czujesz nagłą przebudowę swojego kodu genetycznego!</span>")
 					break
 	var/stam_heal = 3 * A.stage * power
@@ -62,8 +66,11 @@
 		return
 	var/mob/living/carbon/M = A.affected_mob
 	if(!keep_mutation && given_mutation_type && M?.has_dna())
-		M.dna.remove_mutation(given_mutation_type)
+		var/datum/mutation/current = M.dna.get_mutation(given_mutation_type)
+		if(current && current == given_mutation?.resolve())
+			M.dna.remove_mutation(given_mutation_type)
 	given_mutation_type = null
+	given_mutation = null
 
 // ---------------------------------------------------------------------------
 // 2. Necrotic Resurrection (Martwicze wskrzeszenie)
@@ -158,10 +165,11 @@
 		return
 	var/epi_vol = M.reagents.get_reagent_amount(/datum/reagent/medicine/epinephrine)
 	if(M.health <= HEALTH_THRESHOLD_CRIT && epi_vol < 20) // sam objaw nigdy nie przekracza progu szkodliwego dla serca
-		var/dose = min(5, 20 - epi_vol)
-		M.reagents.add_reagent(/datum/reagent/medicine/epinephrine, dose)
-		to_chat(M, "<span class='notice'>Czujesz gwałtowne uderzenie adrenaliny podtrzymujące pracę serca!</span>")
-		epi_vol += dose
+		M.reagents.add_reagent(/datum/reagent/medicine/epinephrine, min(5, 20 - epi_vol))
+		var/new_vol = M.reagents.get_reagent_amount(/datum/reagent/medicine/epinephrine) // pełny organizm mógł nie przyjąć dawki
+		if(new_vol > epi_vol)
+			to_chat(M, "<span class='notice'>Czujesz gwałtowne uderzenie adrenaliny podtrzymujące pracę serca!</span>")
+		epi_vol = new_vol
 	if(epi_vol > 20)
 		M.adjustOrganLoss(ORGAN_SLOT_HEART, 6)
 		to_chat(M, "<span class='userdanger'>Przeciążone epinefryną serce kłuje rozdzierającym bólem!</span>")
@@ -229,12 +237,12 @@
 	if(!..())
 		return FALSE
 	if(A.affected_mob)
-		ADD_TRAIT(A.affected_mob, TRAIT_VIRO_PARANOIA, DISEASE_TRAIT)
+		ADD_TRAIT(A.affected_mob, TRAIT_VIRO_PARANOIA, REF(src)) // źródło osobne dla każdego szczepu
 	return TRUE
 
 /datum/symptom/paranoia/End(datum/disease/advance/A)
 	if(A.affected_mob)
-		REMOVE_TRAIT(A.affected_mob, TRAIT_VIRO_PARANOIA, DISEASE_TRAIT)
+		REMOVE_TRAIT(A.affected_mob, TRAIT_VIRO_PARANOIA, REF(src))
 	return ..()
 
 /datum/symptom/paranoia/Activate(datum/disease/advance/A)

@@ -101,7 +101,7 @@ GLOBAL_LIST_EMPTY(aquila_pathogen_clouds)
 			to_mix += existing_adv
 
 	for(var/datum/disease/D in incoming)
-		if(!istype(D) || (D.spread_flags & (DISEASE_SPREAD_NON_CONTAGIOUS | DISEASE_SPREAD_FALTERED)))
+		if(!istype(D) || (D.spread_flags & (DISEASE_SPREAD_SPECIAL | DISEASE_SPREAD_NON_CONTAGIOUS | DISEASE_SPREAD_FALTERED)))
 			continue
 		var/duplicate = FALSE
 		for(var/datum/disease/own in diseases)
@@ -208,13 +208,11 @@ GLOBAL_LIST_EMPTY(aquila_pathogen_clouds)
 			existing.tint = tint
 		existing.update_appearance_from_strains()
 		return existing
-	if(length(GLOB.aquila_pathogen_clouds) >= AQUILA_MAX_PATHOGEN_CLOUDS)
-		var/obj/effect/pathogen_cloud/oldest = GLOB.aquila_pathogen_clouds[1]
-		if(oldest)
-			qdel(oldest)
 	var/obj/effect/pathogen_cloud/cloud = new(T, payload, strength)
-	if(QDELETED(cloud))
+	if(QDELETED(cloud)) // żaden szczep się nie nadawał: stan chmur bez zmian
 		return null
+	if(length(GLOB.aquila_pathogen_clouds) > AQUILA_MAX_PATHOGEN_CLOUDS)
+		qdel(GLOB.aquila_pathogen_clouds[1]) // najstarsza; nowa jest na końcu listy
 	if(tint)
 		cloud.tint = tint
 		cloud.update_appearance_from_strains()
