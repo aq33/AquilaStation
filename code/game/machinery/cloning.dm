@@ -330,6 +330,8 @@
 				connected_message("Wyrzucono klona: brak konta bankowego.")
 				if(internal_radio)
 					SPEAK("Klonowanie [mob_occupant.real_name] zostało przerwane, bo nie ma konta bankowego, z którego można by pobrać opłatę.")
+			else if(current_insurance.aquila_has_nfz_cloning_coverage()) // AQ EDIT - pakiet NFZ pokrywa koszt klonowania
+				connected_message("Klonowanie pokryte przez ubezpieczenie NFZ ([current_insurance.insurance_tier]).")
 			else if(!current_insurance.adjust_money(-fair_market_price))
 				go_out()
 				log_cloning("[key_name(mob_occupant)] ejected from [src] at [AREACOORD(src)] due to insufficient funds.")
