@@ -35,3 +35,5 @@
   - admin: Verb Toggle Xeno Incubation wyłącza hodowlę ksenomorfów.
   - rscadd: 'Nowa misja Wyprawa: placówki z zagadkami (przewody, pokrętła, kondensatory,
       hasła) prowadzą do skarbca korporacji.'
+  - bugfix: Wiadomości PDA są tłumaczone dla obcokrajowca i od obcokrajowca, w czacie
+      i w historii PDA.
