@@ -190,6 +190,7 @@
 		/mob/living/simple_animal/hostile/spider/giant/tarantula = 1,
 		/mob/living/basic/maneater = 1,
 		/mob/living/basic/frog/crazy = 1,
+		/mob/living/basic/snake/banded = 1,
 	)
 	feature_spawn_chance = 0.3
 	feature_spawn_list = list(

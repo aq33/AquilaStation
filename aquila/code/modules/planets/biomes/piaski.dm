@@ -31,17 +31,37 @@
 	/mob/living/basic/migo = 20,\
 	/mob/living/basic/mining/goliath/rockplanet = 30,\
 	/mob/living/simple_animal/hostile/asteroid/elite/broodmother_child/rockplanet = 50,\
+	/mob/living/basic/mining/rockworm = 15,\
+	/mob/living/basic/ore_crab/iron = 10,\
+	/mob/living/basic/ore_crab/coal = 8,\
+	/mob/living/basic/ore_crab/silver = 4,\
+	/mob/living/basic/ore_crab/gold = 3,\
+	/mob/living/basic/ore_crab/uranium = 2,\
+	/mob/living/basic/ore_crab/bananium = 1,\
 )
 #define PLANET_SAND_FAUNA list(\
 	/mob/living/basic/mining/goliath/whitesands/random = 50,\
 	/mob/living/basic/mining/basilisk/whitesands = 40,\
 	/mob/living/basic/mining/legion/random = 30,\
 	/obj/effect/spawner/lootdrop/planet_hermit = 25,\
+	/mob/living/basic/mining/scorpion = 15,\
+	/mob/living/basic/pet/fox/fennec = 10,\
+	/mob/living/basic/ore_crab/quartz = 10,\
+	/mob/living/basic/trooper/looter = 4,\
+	/mob/living/basic/trooper/looter/crusher = 2,\
 )
 #define PLANET_DESERT_FAUNA list(\
 	/mob/living/basic/mining/antlion = 100,\
 	/mob/living/basic/lizard = 20,\
 	/mob/living/basic/mining/antlion/mega = 10,\
+	/mob/living/basic/mining/scorpion = 25,\
+	/mob/living/basic/mutant_lizard = 8,\
+	/mob/living/basic/pet/fox/fennec = 15,\
+	/mob/living/basic/pet/ferret = 8,\
+	/mob/living/basic/trooper/looter = 6,\
+	/mob/living/basic/trooper/looter/big = 3,\
+	/mob/living/basic/trooper/looter/axe = 4,\
+	/mob/living/basic/trooper/looter/ranged = 3,\
 )
 
 // Planeta skalista
@@ -205,6 +225,12 @@
 		/mob/living/basic/mining/goliath/rockplanet = 30,
 		/mob/living/simple_animal/hostile/asteroid/elite/broodmother_child/rockplanet = 50,
 		/mob/living/basic/mining/goldgrub = 20,
+		/mob/living/basic/mining/rockworm = 20,
+		/mob/living/basic/ore_crab/iron = 10,
+		/mob/living/basic/ore_crab/quartz = 8,
+		/mob/living/basic/ore_crab/coal = 6,
+		/mob/living/basic/ore_crab/gold = 2,
+		/mob/living/basic/ore_crab/uranium = 2,
 	)
 
 /datum/planet_biome/cave/rock/wet
@@ -429,6 +455,10 @@
 		/mob/living/basic/mining/basilisk/whitesands = 40,
 		/mob/living/basic/mining/legion/random = 30,
 		/mob/living/basic/mining/goldgrub = 10,
+		/mob/living/basic/mining/rockworm = 20,
+		/mob/living/basic/ore_crab/quartz = 8,
+		/mob/living/basic/ore_crab/iron = 6,
+		/mob/living/basic/ore_crab/gold = 2,
 	)
 
 /datum/planet_biome/cave/sand/deep

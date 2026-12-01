@@ -223,6 +223,8 @@
 		/obj/effect/spawner/lootdrop/jungle_chicken_flock = 1,
 		/mob/living/basic/frog/crazy = 3,
 		/mob/living/basic/frog/crazy/rare = 1,
+		/mob/living/basic/snake/banded = 2,
+		/mob/living/basic/snake/banded/harmless = 2,
 	)
 
 /// Jaskinie plaży (Shiptest: /datum/biome/cave/beach)

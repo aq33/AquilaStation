@@ -33,6 +33,16 @@
 	/mob/living/basic/automaton/quadrotor/cybersun/waste = 15,\
 	/mob/living/basic/automaton/quadrotor/makosso/waste = 15,\
 	/mob/living/basic/automaton/walkmine/waste = 15,\
+	/mob/living/basic/cockroach/glockroach = 10,\
+	/mob/living/basic/cockroach/glockroach/mobroach = 4,\
+	/mob/living/basic/cockroach/bloodroach = 8,\
+	/mob/living/basic/smietnisko_diseased_rat = 10,\
+	/mob/living/basic/mouse/smietnisko_cancer = 5,\
+	/mob/living/basic/hivebot/polaris/ranged = 15,\
+	/mob/living/basic/hivebot/polaris/laser = 8,\
+	/mob/living/basic/hivebot/polaris/ion = 5,\
+	/mob/living/basic/hivebot/polaris/ember = 5,\
+	/mob/living/basic/smietnisko_military_robot = 3,\
 )
 
 /// Obiekty: promieniowanie tła, gejzery, anomalie, żyły
@@ -230,6 +240,12 @@
 		/mob/living/basic/automaton/quadrotor/makosso/waste = 15,
 		/mob/living/basic/automaton/walkmine/waste = 15,
 		/obj/structure/spawner/hivebot = 15,
+		/mob/living/basic/hivebot/polaris/armored = 8,
+		/mob/living/basic/hivebot/polaris/armored/riot = 6,
+		/mob/living/basic/hivebot/polaris/commander = 3,
+		/mob/living/basic/hivebot/polaris/guard = 6,
+		/mob/living/basic/hivebot/polaris/rapid = 15,
+		/mob/living/basic/smietnisko_military_robot = 4,
 	)
 	mob_spawn_chance = 2
 
@@ -269,6 +285,11 @@
 		/mob/living/basic/automaton/quadrotor/cybersun/waste = 15,
 		/mob/living/basic/automaton/quadrotor/makosso/waste = 15,
 		/mob/living/basic/automaton/walkmine/waste = 15,
+		/mob/living/basic/cockroach/glockroach/gang = 6,
+		/mob/living/basic/cockroach/glockroach = 8,
+		/mob/living/basic/smietnisko_diseased_rat = 15,
+		/mob/living/basic/mouse/smietnisko_cancer = 8,
+		/mob/living/basic/cockroach/bloodroach = 10,
 	)
 	flora_spawn_chance = 30
 	feature_spawn_chance = 4
