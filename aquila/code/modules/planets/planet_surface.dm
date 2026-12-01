@@ -244,6 +244,8 @@
 	phase_times["air"] = REALTIMEOFDAY - phase_start
 	if(QDELETED(src))
 		return FALSE
+	// Punkty pomiarowe dla skanera naukowców (survey_scanner.dm): przy żyłach, anomaliach i ruinach
+	place_survey_points(inner)
 	state = PLANET_SURFACE_READY
 	schedule_weather()
 	var/list/phase_text = list()

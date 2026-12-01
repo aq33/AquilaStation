@@ -5,6 +5,9 @@
 // wyjście z promu wychodziło na pokład. Wszystko działa tylko przy ustawionym shuttle_port; zwykłe promy desantowe
 // z wnętrzem w rezerwacji zachowują się po staremu.
 
+/// Start promu: parking gotowy, wnętrze jeszcze nie przeniesione (rezerwacja mogła oddać sterowanie). Bez argumentów.
+#define COMSIG_AQ_SHUTTLE_PARKING_READY "aq_shuttle_parking_ready"
+
 /// Maksymalna odległość (w polach) szukania miejsca do lądowania od środka wnętrza celu
 #define SHUTTLE_CRAFT_SEARCH_RANGE 60
 /// Jak długo komputer dokowania czeka na wczytanie wnętrza asteroidy
@@ -28,6 +31,8 @@
 	var/obj/docking_port/stationary/shuttle_home_port
 	/// Prywatny port w rezerwacji, na którym czeka wnętrze w locie
 	var/obj/docking_port/stationary/shuttle_craft_spot/shuttle_parking
+	/// Śluzy w obrysie kadłuba zaryglowane na czas lotu (wnętrze stoi wtedy na parkingu w próżni rezerwacji), jako weakrefy
+	var/list/shuttle_sealed_airlocks
 	var/datum/turf_reservation/shuttle_parking_reservation
 	/// Przesunięcia pól wnętrza względem mobilnego portu (do szukania miejsca do lądowania)
 	var/list/hull_offsets
@@ -133,6 +138,7 @@
 	var/turf/T = shuttle_anchor_turf()
 	if(T)
 		forceMove(T)
+	shuttle_unseal_airlocks()
 
 /obj/structure/overmap/small_craft/transport/proc/shuttle_unhide()
 	shuttle_docked_at = null
@@ -140,6 +146,73 @@
 	mouse_opacity = initial(mouse_opacity)
 	invisibility = initial(invisibility)
 	resistance_flags = initial(resistance_flags)
+	shuttle_seal_airlocks()
+
+/// W locie za śluzą zewnętrzną jest próżnia parkingu w rezerwacji, a nie okręt: śluzy w obrysie kadłuba dostają rygle,
+/// a wysiada się dopiero po zadokowaniu (exit() i shuttle_leave()). Rygle zdejmuje tylko z drzwi, które sam zaryglował.
+/// Śluzy na brzegu kadłuba (pole śluzy sąsiaduje z polem spoza promu)
+/obj/structure/overmap/small_craft/transport/proc/shuttle_outer_airlocks()
+	. = list()
+	if(!shuttle_port)
+		return
+	var/list/hull = list()
+	for(var/turf/T as anything in shuttle_hull_turfs(shuttle_port))
+		hull[T] = TRUE
+	for(var/turf/T as anything in hull)
+		var/obj/machinery/door/airlock/door = locate() in T
+		if(!door)
+			continue
+		for(var/direction in GLOB.cardinals)
+			var/turf/neighbour = get_step(T, direction)
+			if(!neighbour || !hull[neighbour])
+				. += door
+				break
+
+/// Otwarta albo właśnie otwierana lub zamykana śluza na brzegu kadłuba, albo null
+/obj/structure/overmap/small_craft/transport/proc/shuttle_open_outer_airlock()
+	for(var/obj/machinery/door/airlock/door as anything in shuttle_outer_airlocks())
+		if(!door.density || door.operating)
+			return door
+
+/// Rygle tuż przed przeniesieniem wnętrza i druga kontrola: rezerwacja parkingu mogła oddać sterowanie, a śluza otwarta
+/// albo otwierana od pierwszej kontroli zatrzymuje start (rygle schodzą). TRUE, gdy można startować.
+/obj/structure/overmap/small_craft/transport/proc/shuttle_seal_for_launch(mob/user)
+	shuttle_seal_airlocks()
+	var/obj/machinery/door/airlock/open_door = shuttle_open_outer_airlock()
+	if(!open_door)
+		return TRUE
+	shuttle_unseal_airlocks()
+	to_chat(user, span_warning("[open_door] jest otwarta. Zamknij śluzy promu przed startem."))
+	return FALSE
+
+/obj/structure/overmap/small_craft/transport/proc/shuttle_seal_airlocks()
+	for(var/obj/machinery/door/airlock/door as anything in shuttle_outer_airlocks())
+		if(door.locked || door.protected_door)
+			continue
+		var/datum/weakref/door_ref = WEAKREF(door)
+		LAZYADD(shuttle_sealed_airlocks, door_ref)
+		INVOKE_ASYNC(src, PROC_REF(shuttle_seal_airlock), door, door_ref)
+
+/obj/structure/overmap/small_craft/transport/proc/shuttle_seal_airlock(obj/machinery/door/airlock/door, datum/weakref/door_ref)
+	// Prom mógł zadokować, zanim drzwi się domknęły
+	if(QDELETED(door) || !(door_ref in shuttle_sealed_airlocks))
+		return
+	if(!door.density && !door.operating)
+		door.close(TRUE) // bez sprawdzania zasilania; przeszkoda w drzwiach dalej je zatrzymuje
+	if(QDELETED(door) || !(door_ref in shuttle_sealed_airlocks))
+		return
+	// Ktoś stoi w otwartej śluzie albo drzwi są w ruchu (open() kończy się po rygielu i zostawia je otwarte):
+	// rygiel dopiero na zamkniętych i nieruchomych, próba co 2 sekundy
+	if(!door.density || door.operating)
+		addtimer(CALLBACK(src, PROC_REF(shuttle_seal_airlock), door, door_ref), 2 SECONDS, TIMER_DELETE_ME)
+		return
+	door.bolt()
+
+/obj/structure/overmap/small_craft/transport/proc/shuttle_unseal_airlocks()
+	for(var/datum/weakref/door_ref as anything in shuttle_sealed_airlocks)
+		var/obj/machinery/door/airlock/door = door_ref.resolve()
+		door?.unbolt()
+	shuttle_sealed_airlocks = null
 
 /obj/structure/overmap/small_craft/transport/can_move()
 	if(shuttle_docked_at)
@@ -204,6 +277,11 @@
 /obj/structure/overmap/small_craft/transport/proc/shuttle_launch(mob/user)
 	if(!shuttle_docked_at || !shuttle_port)
 		return FALSE
+	// W locie za śluzą jest próżnia: otwartej śluzy nie da się zaryglować, więc start czeka na jej zamknięcie
+	var/obj/machinery/door/airlock/open_door = shuttle_open_outer_airlock()
+	if(open_door)
+		to_chat(user, span_warning("[open_door] jest otwarta. Zamknij śluzy promu przed startem."))
+		return FALSE
 	var/obj/structure/overmap/host = get_overmap()
 	if(!host?.current_system)
 		to_chat(user, span_warning("Nie można wystartować: [host ? host : "port"] nie jest teraz w żadnym układzie."))
@@ -222,8 +300,14 @@
 		message_admins("[src] nie zdołał zarezerwować miejsca na wnętrze w locie.")
 		return FALSE
 	var/obj/docking_port/stationary/old_port = shuttle_docked_at
+	SEND_SIGNAL(src, COMSIG_AQ_SHUTTLE_PARKING_READY)
+	// Rygle przed przeniesieniem wnętrza: initiate_docking() oddaje sterowanie (CHECK_TICK), a w tym czasie ktoś mógłby
+	// zacząć otwierać śluzę sprawdzoną wyżej. Zamknięte śluzy dostają rygiel od razu, bez czekania.
+	if(!shuttle_seal_for_launch(user))
+		return FALSE
 	var/result = shuttle_port.initiate_docking(parking)
 	if(result != DOCKING_SUCCESS)
+		shuttle_unseal_airlocks()
 		to_chat(user, span_warning("Zaczepy dokowania [src] się nie zwolniły."))
 		message_admins("[src] nie wystartował z [old_port] (błąd [result]).")
 		return FALSE
