@@ -54,7 +54,8 @@
 	var/research_before = SSresearch.science_tech.research_points[TECHWEB_POINT_TYPE_GENERIC] || 0
 	TEST_ASSERT_EQUAL(scanner.hand_in(scientist, FALSE), value, "Handing in for research paid the wrong amount")
 	var/research_after = SSresearch.science_tech.research_points[TECHWEB_POINT_TYPE_GENERIC] || 0
-	TEST_ASSERT_EQUAL(research_after - research_before, value, "Handing in for research didn't add the research points")
+	// Punkty badań to liczby zmiennoprzecinkowe: różnica dwóch dużych sum bywa o ułamek inna niż wartość (np. 1950 vs 1949.9999)
+	TEST_ASSERT(abs((research_after - research_before) - value) < 0.01, "Handing in for research didn't add the research points (got [research_after - research_before], expected [value])")
 	TEST_ASSERT_EQUAL(scanner.stored_research, 0, "The scanner kept its data after handing it in")
 	TEST_ASSERT_EQUAL(scanner.hand_in(scientist, FALSE), 0, "The same data was handed in twice")
 

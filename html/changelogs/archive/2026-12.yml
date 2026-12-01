@@ -86,3 +86,30 @@
       a gangi dostają Atreidesa zamiast Uzi w zrzucie.
   - imageadd: Disabler wygląda jak X-41.
   - soundadd: Dźwięki strzałów nowych broni.
+  - rscadd: 'Dodano modułową trwałość pokładu między zmianami: wygasające ślady walki/krwi/graffiti,
+      tablice ogłoszeń, plakaty, samoprzylepne karteczki, ukryte skrytki pod podłogą,
+      wybrane szafki/smartfridge oraz szafki i słoiki na okazy badawcze. Szafki i
+      lodówki przechodzą tylko na okręcie zachowanym między rundami; nowy okręt zaczyna
+      z pustymi.'
+  - rscadd: Dodano trwałe ramki zdjęć, albumy fotograficzne, ulepszoną galerię obrazów
+      z patronatem za kredyty, gabloty trofeów oraz wagi/rozmiary ryb z ściennymi
+      deskami trofeów i rejestrem połowów.
+  - rscadd: Dodano wiadomości w butelkach wrzucanych do wody (i losowe dryfujące notatki/zdjęcia
+      z szansą 0,2%) wyławiane podczas wędkowania między kampaniami.
+  - rscadd: Dodano trwałe blizny bojowe/operacyjne z przełącznikiem w preferencjach
+      postaci (resetowane po śmierci lub zmianie ciała).
+  - rscadd: Dodano kolekcjonerskie karty Floty Aquila, paczki boosterów, osobisty
+      klaser oraz quirk Kolekcjoner Kart z zapisem talii bez utraty po śmierci postaci.
+  - rscadd: Dodano Syndimatic — preinstalowaną w PDA i komputerach trwałą sieć fotograficzną
+      działającą między kampaniami z profilami, polubieniami, komentarzami, obserwowaniem,
+      blokadami i moderacją.
+  - rscadd: Dodano kulki z losowym pluszakiem (automat Donksoft, skrzynia w cargo);
+      pluszaki można wkładać do klasera kolekcji razem z kartami.
+  - rscadd: Automat Donksoft z kartami, kulkami i klaserami stoi teraz na każdym okręcie
+      w rotacji (teatr, stołówka albo pokład przyrodniczy).
+  - config: Dodano flagi konfiguracji AQUILA_SHIP_PERSISTENCE oraz AQUILA_PERSISTENCE_NON_CANON.
+  - server: Dodano schemat migracji SQL w SQL/aquila_persistence_v1.sql (tabele SS13_character_scars,
+      SS13_character_cards, SS13_fish_progress oraz SS13_syndimatic_*; moduły używają
+      również fallbacku JSON i tworzą tabele przez CREATE TABLE IF NOT EXISTS).
+  - server: Dodano tabele SS13_syndimatic_likes i SS13_syndimatic_comment_votes (trwałe
+      polubienia i głosy na komentarze w Syndimatic).
