@@ -17873,15 +17873,6 @@
 	},
 /turf/open/floor/monotile/steel,
 /area/hallway/nsv/deck2/primary)
-"WI" = (
-/obj/structure/cable,
-/obj/machinery/power/apc/auto_name/east,
-/obj/machinery/computer/order_console/cook{
-	dir = 8
-	},
-/obj/machinery/sheetifier,
-/turf/open/floor/plasteel/freezer,
-/area/crew_quarters/kitchen/coldroom)
 "WK" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /turf/open/floor/monotile/dark,

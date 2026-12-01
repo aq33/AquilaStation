@@ -8965,6 +8965,14 @@
 /obj/effect/landmark/zebra_interlock_point,
 /turf/open/floor/plasteel/techmaint,
 /area/hallway/secondary/exit)
+"De" = (
+/obj/structure/filingcabinet/filingcabinet,
+/obj/machinery/status_display/ai/north,
+/obj/structure/detectiveboard{
+	pixel_x = 32
+	},
+/turf/open/floor/wood,
+/area/security/detectives_office)
 "Df" = (
 /obj/machinery/camera/autoname{
 	dir = 1
@@ -11134,17 +11142,6 @@
 /obj/effect/turf_decal/tile/ship/blue/nfz,
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/apothecary)
-"KI" = (
-/obj/machinery/computer/ship/viewscreen{
-	pixel_x = 32;
-	pixel_y = -6
-	},
-/obj/effect/landmark/start/detective,
-/obj/structure/detectiveboard{
-	pixel_x = 32
-	},
-/turf/open/floor/wood,
-/area/security/detectives_office)
 "KJ" = (
 /obj/machinery/atmospherics/components/binary/dp_vent_pump/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -51269,8 +51266,8 @@ az
 Te
 Te
 aJ
-Hq
-KI
+De
+Dc
 Pd
 kq
 Qb
