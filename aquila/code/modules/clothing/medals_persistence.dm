@@ -42,6 +42,12 @@ GLOBAL_PROTECT(aq_medal_save_dir)
 	if(!medal_file)
 		return FALSE
 	var/pending_file = file("[medal_file].new")
+	// Po przerwanym zapisie jedyna kopia historii jest w .new: najpierw wraca do pliku głównego, dopiero potem .new znika
+	if(fexists(pending_file) && !rustg_json_is_valid(fexists(medal_file) ? file2text(medal_file) : null))
+		var/pending_text = file2text(pending_file)
+		if(rustg_json_is_valid(pending_text))
+			fdel(medal_file)
+			WRITE_FILE(medal_file, pending_text)
 	fdel(pending_file)
 	if(!length(entries))
 		fdel(medal_file)

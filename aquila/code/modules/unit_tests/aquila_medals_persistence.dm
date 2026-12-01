@@ -76,6 +76,12 @@
 	fcopy("[AQ_MEDAL_TEST_DIR]aqmedaltest.json", "[AQ_MEDAL_TEST_DIR]aqmedaltest.json.new")
 	fdel("[AQ_MEDAL_TEST_DIR]aqmedaltest.json")
 	TEST_ASSERT_EQUAL(length(aq_load_medals("aqmedaltest")), 49, "An interrupted save lost the medal history")
+	// Kolejny zapis po takim odzyskaniu najpierw przywraca plik główny, więc .new nie jest już jedyną kopią
+	aq_write_medals("aqmedalother", list())
+	var/list/recovered = aq_load_medals("aqmedaltest")
+	aq_write_medals("aqmedaltest", recovered)
+	TEST_ASSERT(fexists("[AQ_MEDAL_TEST_DIR]aqmedaltest.json"), "Saving after a recovery left no main medal file")
+	TEST_ASSERT_EQUAL(length(aq_load_medals("aqmedaltest")), 49, "Saving after a recovery lost the medal history")
 
 /datum/unit_test/aquila_medals_persistence/Destroy()
 	fdel(AQ_MEDAL_TEST_DIR)

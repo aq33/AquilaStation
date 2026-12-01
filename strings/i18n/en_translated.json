@@ -36492,5 +36492,8 @@
 "Próbka od kogoś z własnej grupy nic nie wnosi.": "A sample from a member of your own group adds nothing.",
 "<span class='warning'>[patient] właśnie skończył rozmowę z kimś innym.</span>": "<span class='warning'>[patient] has just finished talking with someone else.</span>",
 "Wyprawa: placówka [stop_index + 1] z [length(stop_templates)]. Dowództwo floty szuka jeszcze układu z jej współrzędnymi; odprawa zmieni się, gdy go znajdzie.": "Expedition: outpost [stop_index + 1] of [length(stop_templates)]. Fleet command is still looking for a system matching its coordinates; the briefing will change once it finds one.",
-"[open_door] jest otwarta. Zamknij śluzy promu przed startem.": "[open_door] is open. Close the shuttle's airlocks before launch."
+"[open_door] jest otwarta. Zamknij śluzy promu przed startem.": "[open_door] is open. Close the shuttle's airlocks before launch.",
+"Twoja grupa ma już próbkę od [donor].": "Your group already has a sample from [donor].",
+"Dowództwo floty ustaliło współrzędne placówki [stop_index] z [length(stop_templates)]: [site_name] w układzie [target_system].": "Fleet command has determined the coordinates of outpost [stop_index] of [length(stop_templates)]: [site_name] in the [target_system] system.",
+"Uszkodzona": "Uszkodzona"
 }

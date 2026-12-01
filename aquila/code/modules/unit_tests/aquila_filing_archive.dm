@@ -72,6 +72,12 @@
 	TEST_ASSERT(map_blank.loc == restored, "A blank paper from the map was removed by the archive")
 	TEST_ASSERT(map_stamp.loc == restored, "A non-document item from the map was removed by the archive")
 
+	// Uszkodzony zapis z pustym polem nie przerywa odtwarzania kartki (wcześniej field[1] na pustej liście)
+	var/obj/item/paper/broken_fields = filing_archive_make_paper(list("name" = "Uszkodzona", "fields" = list(list(), list("0"))), T)
+	TEST_ASSERT(istype(broken_fields) && broken_fields.name == "Uszkodzona", "A saved paper with an empty field was not restored")
+	TEST_ASSERT(!LAZYLEN(broken_fields.raw_field_input_data), "A broken field was restored")
+	qdel(broken_fields)
+
 	var/list/obj/item/paper/papers = list()
 	var/obj/item/folder/restored_folder
 	for(var/obj/item/thing in restored)

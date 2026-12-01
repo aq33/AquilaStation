@@ -14,11 +14,14 @@
 	// Ciało i język: kosmita mówi tylko po Enigmatycznemu, a Wspólny tylko rozumie
 	var/mob/living/carbon/human/first = allocate(/mob/living/carbon/human, corner)
 	first.mind_initialize()
+	first.grant_language(/datum/language/narsie, TRUE, TRUE, LANGUAGE_CULTIST) // język z innego źródła niż umysł
 	aq_enigmatic_transform(first)
 	TEST_ASSERT(istype(first.dna.species, /datum/species/abductor/aq_enigmatic), "The alien should get the alien body")
 	TEST_ASSERT(first.can_speak_language(/datum/language/aq_enigmatic), "The alien should speak its own language")
 	TEST_ASSERT(!first.can_speak_language(/datum/language/common), "The alien must not speak Common")
 	TEST_ASSERT(first.has_language(/datum/language/common), "The alien should understand Common")
+	TEST_ASSERT(!first.can_speak_language(/datum/language/narsie), "The alien still speaks a language granted by its earlier role")
+	TEST_ASSERT(first.has_language(/datum/language/narsie), "The alien should still understand a language granted by its earlier role")
 	TEST_ASSERT_EQUAL(first.get_selected_language(), /datum/language/aq_enigmatic, "The alien should talk in its own language by default")
 	TEST_ASSERT(locate(/obj/item/aq_enigmatic_sampler) in first.GetAllContents(), "The alien should carry the sampler")
 	TEST_ASSERT(locate(/obj/item/aq_enigmatic_gift) in first.GetAllContents(), "The alien should carry the gift")
@@ -94,7 +97,7 @@
 	samples.team = team
 	samples.target_amount = 2
 	TEST_ASSERT(team.add_sample(listener.mind), "A crew sample should count")
-	team.add_sample(listener.mind)
+	TEST_ASSERT(!team.add_sample(listener.mind), "A second sample from the same donor should not count as new")
 	TEST_ASSERT(!team.add_sample(second.mind), "An alien sample must not count")
 	TEST_ASSERT_EQUAL(length(team.sample_donors), 1, "The same donor counts once")
 	TEST_ASSERT(!samples.check_completion(), "One donor is not enough for two")

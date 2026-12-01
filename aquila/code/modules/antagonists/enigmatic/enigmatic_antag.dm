@@ -167,10 +167,11 @@
 /datum/team/aq_enigmatic/proc/has_sample_from(datum/mind/donor)
 	return (donor in sample_donors)
 
+/// TRUE tylko przy nowej próbce (druga od tego samego dawcy nic nie dodaje)
 /datum/team/aq_enigmatic/proc/add_sample(datum/mind/donor)
-	if(!donor || (donor in members))
+	if(!donor || (donor in members) || (donor in sample_donors))
 		return FALSE
-	sample_donors |= donor
+	sample_donors += donor
 	return TRUE
 
 /datum/team/aq_enigmatic/roundend_report()

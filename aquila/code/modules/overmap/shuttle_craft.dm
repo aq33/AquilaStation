@@ -165,10 +165,10 @@
 				. += door
 				break
 
-/// Otwarta śluza na brzegu kadłuba albo null
+/// Otwarta albo właśnie otwierana lub zamykana śluza na brzegu kadłuba, albo null
 /obj/structure/overmap/small_craft/transport/proc/shuttle_open_outer_airlock()
 	for(var/obj/machinery/door/airlock/door as anything in shuttle_outer_airlocks())
-		if(!door.density)
+		if(!door.density || door.operating)
 			return door
 
 /obj/structure/overmap/small_craft/transport/proc/shuttle_seal_airlocks()
@@ -183,12 +183,13 @@
 	// Prom mógł zadokować, zanim drzwi się domknęły
 	if(QDELETED(door) || !(door_ref in shuttle_sealed_airlocks))
 		return
-	if(!door.density)
+	if(!door.density && !door.operating)
 		door.close(TRUE) // bez sprawdzania zasilania; przeszkoda w drzwiach dalej je zatrzymuje
 	if(QDELETED(door) || !(door_ref in shuttle_sealed_airlocks))
 		return
-	// Ktoś stoi w otwartej śluzie: rygiel na otwartych drzwiach nic nie da, więc próba co 2 sekundy aż do zamknięcia
-	if(!door.density)
+	// Ktoś stoi w otwartej śluzie albo drzwi są w ruchu (open() kończy się po rygielu i zostawia je otwarte):
+	// rygiel dopiero na zamkniętych i nieruchomych, próba co 2 sekundy
+	if(!door.density || door.operating)
 		addtimer(CALLBACK(src, PROC_REF(shuttle_seal_airlock), door, door_ref), 2 SECONDS, TIMER_DELETE_ME)
 		return
 	door.bolt()

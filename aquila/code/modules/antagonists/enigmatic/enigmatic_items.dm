@@ -50,6 +50,8 @@ GLOBAL_LIST_EMPTY(aq_enigmatic_gifts)
 	w_class = WEIGHT_CLASS_SMALL
 	/// Ktoś właśnie odpowiada na prośbę o próbkę
 	var/asking = FALSE
+	/// Numer bieżącej prośby: odpowiedź na prośbę, która już wygasła, nic nie zmienia
+	var/request_id = 0
 
 /obj/item/aq_enigmatic_sampler/examine(mob/user)
 	. = ..()
@@ -81,9 +83,16 @@ GLOBAL_LIST_EMPTY(aq_enigmatic_gifts)
 
 /obj/item/aq_enigmatic_sampler/proc/ask_consent(mob/living/user, mob/living/carbon/human/donor, datum/antagonist/aq_enigmatic/alien)
 	asking = TRUE
+	var/request = ++request_id
+	// Próbka należy do umysłu, który się zgodził (ciało mogło zmienić właściciela w trakcie)
+	var/datum/mind/donor_mind = donor.mind
+	// Natywne alert() (gracz bez okien TGUI) nie ma limitu czasu, więc prośba wygasa niezależnie od okna
+	addtimer(CALLBACK(src, PROC_REF(expire_request), request), 20 SECONDS, TIMER_DELETE_ME)
 	var/answer = tgui_alert(donor, "[user] wyciąga w twoją stronę dziwne urządzenie z igłą i wskazuje na twoją rękę. Pozwalasz pobrać kroplę krwi?", "Prośba o próbkę", list("Tak", "Nie"), 20 SECONDS)
+	if(QDELETED(src) || request != request_id || !asking)
+		return
 	asking = FALSE
-	if(QDELETED(src) || QDELETED(user) || QDELETED(donor))
+	if(QDELETED(user) || QDELETED(donor))
 		return
 	if(answer != "Tak")
 		to_chat(user, span_warning("[donor] się nie zgadza."))
@@ -93,7 +102,16 @@ GLOBAL_LIST_EMPTY(aq_enigmatic_gifts)
 		return
 	if(!do_after(user, 2 SECONDS, target = donor))
 		return
-	if(!alien.team?.add_sample(donor.mind))
+	if(donor.mind != donor_mind)
+		return
+	if(!alien.team?.add_sample(donor_mind))
+		to_chat(user, span_notice("Twoja grupa ma już próbkę od [donor]."))
 		return
 	user.visible_message(span_notice("[user] przykłada [src] do ręki [donor]. Urządzenie cicho piszczy."), span_notice("Próbka od [donor] zapisana."))
 	to_chat(donor, span_notice("Czujesz lekkie ukłucie."))
+
+/// Prośba bez odpowiedzi po 20 s wygasa: próbnik przyjmuje kolejne, a spóźniona odpowiedź nic nie zmienia
+/obj/item/aq_enigmatic_sampler/proc/expire_request(request)
+	if(request == request_id)
+		asking = FALSE
+		request_id++

@@ -75,7 +75,7 @@ GLOBAL_LIST_EMPTY(expedition_missions)
 
 /// Wyznacza kolejną placówkę: układ na mapie hex, stację na overmapie i mapę na nowym poziomie Z.
 /// Bez wolnego układu nie kończy misji, tylko ponawia szukanie co retry_delay. Zwraca TRUE, gdy placówka powstała.
-/datum/overmap_objective/expedition/proc/next_stop(datum/star_system/previous)
+/datum/overmap_objective/expedition/proc/next_stop(datum/star_system/previous, retried = FALSE)
 	if(status != STATUS_INPROGRESS || stop_index >= length(stop_templates))
 		return FALSE
 	var/datum/map_template/expedition_ruin/template_type = stop_templates[stop_index + 1]
@@ -84,15 +84,16 @@ GLOBAL_LIST_EMPTY(expedition_missions)
 		// Załoga widzi w odprawie, że czeka na współrzędne, a nie dawną placówkę
 		brief = "Wyprawa: placówka [stop_index + 1] z [length(stop_templates)]. Dowództwo floty szuka jeszcze układu z jej współrzędnymi; odprawa zmieni się, gdy go znajdzie."
 		message_admins("Cel [name] nie znajduje układu dla placówki [stop_index + 1], ponowi szukanie za [DisplayTimeText(retry_delay)].")
-		addtimer(CALLBACK(src, PROC_REF(next_stop), previous), retry_delay)
+		addtimer(CALLBACK(src, PROC_REF(next_stop), previous, TRUE), retry_delay)
 		return FALSE
 	stop_index++
 	site_z = null
 	site_name = initial(template_type.site_name)
 	target_system = found
 	update_brief()
-	if(previous)
-		priority_announce("Odczytano rdzeń danych w układzie [previous]. Współrzędne kolejnej placówki: [site_name] w układzie [target_system].", "Dowództwo floty")
+	var/announcement = stop_announcement(previous, retried)
+	if(announcement)
+		priority_announce(announcement, "Dowództwo floty")
 	if(!generate_sites)
 		return TRUE
 	target_site = instance_overmap(/obj/structure/overmap/derelict_ruin/expedition)
@@ -101,6 +102,14 @@ GLOBAL_LIST_EMPTY(expedition_missions)
 	target_system.objective_sector = TRUE
 	INVOKE_ASYNC(src, PROC_REF(generate_site), template_type)
 	return TRUE
+
+/// Ogłoszenie współrzędnych nowej placówki: po rdzeniu danych z poprzedniej albo po udanym ponownym szukaniu układu
+/// (także dla pierwszej placówki, której odprawa do tej pory mówiła tylko o szukaniu). Null przy pierwszej od razu znalezionej.
+/datum/overmap_objective/expedition/proc/stop_announcement(datum/star_system/previous, retried)
+	if(previous)
+		return "Odczytano rdzeń danych w układzie [previous]. Współrzędne kolejnej placówki: [site_name] w układzie [target_system]."
+	if(retried)
+		return "Dowództwo floty ustaliło współrzędne placówki [stop_index] z [length(stop_templates)]: [site_name] w układzie [target_system]."
 
 /datum/overmap_objective/expedition/proc/update_brief()
 	brief = "Wyprawa, placówka [stop_index] z [length(stop_templates)]: [site_name] w układzie [target_system]. Dolećcie promem desantowym albo myśliwcem z napędem FTL i komputerem dokowania (śluza jest od zachodu). Zwolnijcie zabezpieczenia według terminala instrukcji i odczytajcie rdzeń danych. Nagroda za całą wyprawę: [payout] kr i [research_payout] punktów badań."

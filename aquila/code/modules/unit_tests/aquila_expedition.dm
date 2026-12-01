@@ -173,8 +173,11 @@
 	TEST_ASSERT_EQUAL(mission.status, 0, "The expedition completed without a star system for its first stop")
 	TEST_ASSERT_EQUAL(mission.stop_index, 0, "The expedition set up a stop without a star system")
 	mission.systems_available = TRUE
-	TEST_ASSERT(mission.next_stop(), "The retry didn't set up the stop once a star system was free")
+	TEST_ASSERT(mission.next_stop(null, TRUE), "The retry didn't set up the stop once a star system was free")
 	TEST_ASSERT_EQUAL(mission.stop_index, 1, "The retry didn't move to the first stop")
+	// Pierwsza placówka znaleziona dopiero przy ponowieniu też jest ogłaszana (odprawa mówiła wcześniej tylko o szukaniu)
+	TEST_ASSERT(mission.stop_announcement(null, TRUE), "The first stop found on a retry is not announced")
+	TEST_ASSERT(!mission.stop_announcement(null, FALSE), "The first stop found right away should not be announced")
 	qdel(mission)
 
 #undef TEST_ASSERT

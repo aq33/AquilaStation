@@ -73,6 +73,18 @@
 		return "[template_type]: the craft launched with an outer airlock open"
 	if(craft.shuttle_open_outer_airlock())
 		return "[template_type]: an outer airlock still counts as open after closing"
+	// Śluza w trakcie otwierania jest jeszcze gęsta, ale open() ją zaraz otworzy: start czeka, rygiel też
+	blocked_door.unbolt()
+	blocked_door.operating = TRUE
+	var/opening_counts = craft.shuttle_open_outer_airlock() == blocked_door
+	craft.shuttle_seal_airlock(blocked_door, blocked_ref)
+	var/bolted_opening = blocked_door.locked
+	blocked_door.operating = FALSE
+	blocked_door.bolt()
+	if(!opening_counts)
+		return "[template_type]: an opening outer airlock doesn't stop the launch"
+	if(bolted_opening)
+		return "[template_type]: an outer airlock got bolted in the middle of opening"
 	craft.shuttle_unseal_airlocks()
 	for(var/obj/machinery/door/airlock/door as anything in sealed)
 		if(door.locked)
