@@ -83,6 +83,10 @@
 	TEST_ASSERT(fexists("[AQ_MEDAL_TEST_DIR]aqmedaltest.json"), "Saving after a recovery left no main medal file")
 	TEST_ASSERT_EQUAL(length(aq_load_medals("aqmedaltest")), 49, "Saving after a recovery lost the medal history")
 	TEST_ASSERT(!aq_medal_file_text("[AQ_MEDAL_TEST_DIR]aqmedalmissing.json"), "A missing medal file counts as a good copy")
+	// Odebranie ostatniego medalu usuwa plik i dopiero wtedy zgłasza sukces
+	aq_write_medals("aqmedalempty", list(list("character" = "Ktoś")))
+	TEST_ASSERT(aq_write_medals("aqmedalempty", list()), "Clearing the last medal didn't report success")
+	TEST_ASSERT(!fexists("[AQ_MEDAL_TEST_DIR]aqmedalempty.json"), "Clearing the last medal left the medal file")
 	// Stary, poprawny plik główny nie udaje nowego zapisu: liczy się treść, nie sam poprawny JSON
 	var/main_path = "[AQ_MEDAL_TEST_DIR]aqmedaltest.json"
 	TEST_ASSERT(!aq_medal_file_holds(main_path, json_encode(list("entries" = list()))), "An older valid medal file counts as the new save")

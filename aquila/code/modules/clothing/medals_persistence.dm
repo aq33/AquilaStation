@@ -63,7 +63,8 @@ GLOBAL_PROTECT(aq_medal_save_dir)
 	fdel(pending_file)
 	if(!length(entries))
 		fdel(medal_file)
-		return TRUE
+		// Nieudane usunięcie: medal wróciłby przy następnym wejściu, więc wywołujący dostaje FALSE
+		return !fexists(medal_file) && !fexists(pending_file)
 	if(length(entries) > AQ_MEDALS_PER_CKEY)
 		entries = entries.Copy(length(entries) - AQ_MEDALS_PER_CKEY + 1)
 	// Najpierw pełna nowa treść obok, dopiero potem podmiana pliku głównego
