@@ -17235,6 +17235,7 @@
 "<span class='warning'>KONTROLA STROJU NIEUDANA.</span>": "<span class='warning'>SUIT CHECK FAILED.</span>",
 "<span class='warning'>KONTROLA STRZELNICY NIEUDANA.</span>": "<span class='warning'>TEST RANGE CHECK FAILED.</span>",
 "<span class='warning'>Kable możesz kłaść tylko na zewnętrznych pomostach i poszyciu!</span>": "<span class='warning'>You can only lay cables on top of exterior catwalks and plating!</span>",
+"<span class='warning'>Kadłub nie zmieści się w tym miejscu. Przesuń ramę na wolną przestrzeń hangaru.</span>": "<span class='warning'>The hull will not fit here. Move the frame to open hangar space.</span>",
 "<span class='warning'>Kalibracja nieudana!</span>": "<span class='warning'>Recalibration failed!</span>",
 "<span class='warning'>Kanister jest pusty!</span>": "<span class='warning'>The canister is empty!</span>",
 "<span class='warning'>Kapelusz chroni cię przed kwasem.</span>": "<span class='warning'>Your hat protects you from the acid.</span>",

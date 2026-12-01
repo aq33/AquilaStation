@@ -8758,12 +8758,6 @@
 	},
 /turf/closed/wall/r_wall,
 /area/security)
-"iwP" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
-/turf/open/floor/monotile/light,
-/area/crew_quarters/kitchen)
 "ixm" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -20911,6 +20905,14 @@
 /obj/machinery/duct,
 /turf/open/floor/monotile/dark,
 /area/science)
+"uAZ" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/stripes/line{
+	dir = 9
+	},
+/obj/structure/overmap/small_craft/combat/light,
+/turf/open/floor/engine/airless,
+/area/space/nearstation)
 "uBW" = (
 /obj/effect/turf_decal/tile/blue/nfz{
 	dir = 8
@@ -69272,7 +69274,7 @@ uyj
 pgd
 uyj
 uyj
-uyj
+oxG
 wUg
 cic
 tBR
@@ -69528,7 +69530,7 @@ uyj
 uyj
 uyj
 uyj
-oxG
+uyj
 uyj
 npv
 cic
@@ -70299,8 +70301,8 @@ uyj
 uyj
 uyj
 uyj
-oxG
 uyj
+oxG
 pBJ
 cic
 tBR
@@ -71070,7 +71072,7 @@ uyj
 uyj
 uyj
 uyj
-oxG
+uyj
 uyj
 sOr
 cic
@@ -71328,7 +71330,7 @@ uyj
 uyj
 uyj
 uyj
-uyj
+oxG
 lph
 cic
 aWp
@@ -71810,19 +71812,19 @@ cic
 qmO
 cic
 cic
-cic
+hiW
 cic
 qmO
 cic
 cic
 cic
-cic
+hiW
 qmO
 uRD
 fPi
 diQ
 diQ
-uRD
+uAZ
 tny
 diQ
 diQ
@@ -72066,19 +72068,19 @@ cic
 cic
 cic
 cic
-hiW
 cic
 cic
 cic
 cic
 cic
-hiW
+cic
+cic
 cic
 cic
 tBR
 crh
 cic
-hiW
+cic
 tBR
 crh
 cic
