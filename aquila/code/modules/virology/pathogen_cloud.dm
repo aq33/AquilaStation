@@ -154,6 +154,8 @@ GLOBAL_LIST_EMPTY(aquila_pathogen_clouds)
 /obj/effect/pathogen_cloud/proc/expose_mob(mob/living/target)
 	if(QDELETED(target) || target.stat == DEAD)
 		return
+	if(!target.CanSpreadAirborneDisease()) // zakryte usta (maska, hełm) chronią przed wdychaniem tak samo, jak blokują rozsiewanie
+		return
 	for(var/datum/disease/D as anything in diseases)
 		if(prob(clamp(round(strength * 0.5), 10, 60)))
 			target.AirborneContractDisease(D, TRUE)

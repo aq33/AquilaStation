@@ -92,7 +92,19 @@
 		coughed.strength = 120
 		coughed.expose_mob(neighbour)
 	TEST_ASSERT(length(neighbour.diseases), "Chmura nie zaraziła osoby, która w niej stała")
+	// Maska chroni zdrowego przed chmurą
+	var/mob/living/carbon/human/masked = allocate(/mob/living/carbon/human)
+	masked.equip_to_slot_or_del(new /obj/item/clothing/mask/surgical(masked), ITEM_SLOT_MASK)
+	for(var/i in 1 to 60)
+		coughed.strength = 120
+		coughed.expose_mob(masked)
+	TEST_ASSERT(!length(masked.diseases), "Osoba w masce zaraziła się od chmury")
 	qdel(coughed)
+	// Maska na chorym blokuje chmurę także przy kichaniu (spread z zasięgiem)
+	cougher.equip_to_slot_or_del(new /obj/item/clothing/mask/surgical(cougher), ITEM_SLOT_MASK)
+	for(var/i in 1 to 20)
+		flu_bug.spread(4)
+	TEST_ASSERT(!(locate(/obj/effect/pathogen_cloud) in far_spot), "Chory w masce wypuścił chmurę")
 
 	// Krew z chorobą, która nie przenosi się powietrzem, nie robi chmury
 	var/datum/disease/crab_cancer/blood_only = new()
@@ -495,6 +507,10 @@
 	TEST_ASSERT(first_price >= 1800, "Cena eksportu szczepionki jest zbyt niska ([first_price])")
 	GLOB.aquila_exported_vaccine_counts[strain_id] = 4
 	TEST_ASSERT(!vac_export.applies_to(vac_bottle), "Skup przyjął piątą butelkę szczepionki na ten sam szczep")
+	// Mieszanka z innym szczepem na pierwszym miejscu nie obchodzi limitu
+	var/obj/item/reagent_containers/glass/bottle/mix_bottle = allocate(/obj/item/reagent_containers/glass/bottle)
+	mix_bottle.reagents.add_reagent(/datum/reagent/vaccine, 15, list("aq_test_other_strain", strain_id))
+	TEST_ASSERT(!vac_export.applies_to(mix_bottle), "Skup przyjął mieszankę ze szczepem ponad limit")
 	GLOB.aquila_exported_vaccine_counts[strain_id] = 0
 	qdel(vac_export)
 

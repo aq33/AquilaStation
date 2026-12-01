@@ -67,7 +67,7 @@
 	update_appearance()
 
 /obj/machinery/vitals_scanning_pad/update_icon_state()
-	icon_state = powered() ? "pad-idle" : "pad-idle-o"
+	icon_state = panel_open ? "pad-idle-o" : "pad-idle"
 	return ..()
 
 /obj/machinery/vitals_scanning_pad/examine(mob/user)

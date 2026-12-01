@@ -3439,6 +3439,7 @@
 #include "code\datums\diseases\advance\symptoms\aquila_viro_symptoms.dm"
 #include "code\datums\diseases\aquila_special_diseases.dm"
 #include "code\modules\virology\virology_devices.dm"
+// Komora testowa
 #include "code\modules\test_chamber\kits\pr_733_wirusologia.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_virology_pack.dm"

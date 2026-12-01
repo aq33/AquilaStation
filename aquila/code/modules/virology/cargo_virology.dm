@@ -20,18 +20,23 @@ GLOBAL_LIST_EMPTY(aquila_exported_vaccine_counts)
 	var/datum/reagent/vaccine/vac = locate() in container.reagents.reagent_list
 	if(!istype(vac) || !islist(vac.data) || !length(vac.data))
 		return FALSE
-	return (GLOB.aquila_exported_vaccine_counts[vac.data[1]] || 0) < AQUILA_VACCINE_EXPORT_CAP // ponad limit Centrala już nie kupuje
+	return aq_sold_count(vac.data) < AQUILA_VACCINE_EXPORT_CAP // ponad limit Centrala już nie kupuje
+
+/// Ile butelek sprzedano już na najczęściej sprzedany ze szczepów tej szczepionki (mieszanka nie obchodzi limitu)
+/datum/export/vaccine/proc/aq_sold_count(list/ids)
+	. = 0
+	for(var/id in ids)
+		. = max(., GLOB.aquila_exported_vaccine_counts[id] || 0)
 
 /datum/export/vaccine/get_cost(obj/O, allowed_categories = EXPORT_CARGO, apply_elastic = TRUE)
 	var/obj/item/reagent_containers/glass/container = O
 	var/datum/reagent/vaccine/vac = locate() in container.reagents?.reagent_list
 	if(!istype(vac) || !islist(vac.data) || !length(vac.data))
 		return 0
-	var/id = vac.data[1]
-	var/sold_so_far = GLOB.aquila_exported_vaccine_counts[id] || 0
+	var/sold_so_far = aq_sold_count(vac.data)
 	if(sold_so_far >= AQUILA_VACCINE_EXPORT_CAP)
 		return 0
-	var/datum/disease/D = SSdisease.archive_diseases[id]
+	var/datum/disease/D = SSdisease.archive_diseases[vac.data[1]]
 	var/base_value = cost
 	if(istype(D, /datum/disease/advance))
 		var/datum/disease/advance/A = D
@@ -44,8 +49,8 @@ GLOBAL_LIST_EMPTY(aquila_exported_vaccine_counts)
 		var/obj/item/reagent_containers/glass/container = O
 		var/datum/reagent/vaccine/vac = locate() in container.reagents?.reagent_list
 		if(istype(vac) && islist(vac.data) && length(vac.data))
-			var/id = vac.data[1]
-			GLOB.aquila_exported_vaccine_counts[id] = (GLOB.aquila_exported_vaccine_counts[id] || 0) + 1
+			for(var/id in vac.data)
+				GLOB.aquila_exported_vaccine_counts[id] = (GLOB.aquila_exported_vaccine_counts[id] || 0) + 1
 
 /// Cel Cargo: dostarczenie gotowej szczepionki dla zarchiwizowanego patogenu
 /datum/bounty/virus/vaccine_goal
@@ -53,6 +58,7 @@ GLOBAL_LIST_EMPTY(aquila_exported_vaccine_counts)
 
 /datum/bounty/virus/vaccine_goal/New()
 	..()
+	stat_value = 0 // stała wartość: compatible_with() nie dopuści drugiego takiego samego zlecenia
 	name = "Szczepionka przeciwwirusowa"
 	description = "Dział Badań Nanotrasen skupuje próbki gotowych szczepionek. Wyślijcie szczepionkę przeciwko dowolnej chorobie zaawansowanej lub epidemicznej."
 

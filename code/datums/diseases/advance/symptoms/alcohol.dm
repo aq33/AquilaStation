@@ -43,8 +43,8 @@
 	if(!..())
 		return
 	var/mob/living/carbon/M = A.affected_mob
-	// AQ EDIT START - endogenna fermentacja zwykłych odczynników w etanol
-	if(A.stage >= 3 && M.reagents?.total_volume)
+	// AQ EDIT START - endogenna fermentacja zwykłych odczynników w etanol (tylko z progiem Odporność 8)
+	if(drunk_heal && A.stage >= 3 && M.reagents?.total_volume)
 		var/fermented = 0
 		for(var/datum/reagent/R as anything in M.reagents.reagent_list.Copy())
 			if(fermented >= 2)

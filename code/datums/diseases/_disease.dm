@@ -119,8 +119,8 @@
 
 	var/turf/T = affected_mob.loc
 	if(istype(T))
-		// AQ EDIT START - zamiast losowania zarażenia w zasięgu nosiciel wypuszcza dryfującą chmurę patogenów (aquila/code/modules/virology/pathogen_cloud.dm); większy zasięg = gęstsza chmura
-		if(force_spread || affected_mob.CanSpreadAirborneDisease())
+		// AQ EDIT START - zamiast losowania zarażenia w zasięgu nosiciel wypuszcza dryfującą chmurę patogenów (aquila/code/modules/virology/pathogen_cloud.dm); większy zasięg = gęstsza chmura, zakryte usta nie wypuszczają nic (także przy kichaniu)
+		if(affected_mob.CanSpreadAirborneDisease())
 			aquila_spawn_pathogen_cloud(T, list(src), clamp(35 + spread_range * 10, 55, 110))
 		// AQ EDIT END
 
