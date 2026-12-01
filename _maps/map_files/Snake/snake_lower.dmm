@@ -8298,6 +8298,12 @@
 	},
 /turf/closed/wall/r_wall,
 /area/engine/engineering/reactor_control)
+"BI" = (
+/obj/machinery/computer/order_console/cook{
+	dir = 8
+	},
+/turf/open/floor/plasteel,
+/area/crew_quarters/kitchen)
 "BO" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
@@ -39287,7 +39293,7 @@ aJ
 aJ
 aJ
 aJ
-vl
+aJ
 aj
 aj
 aj
@@ -48547,7 +48553,7 @@ GV
 Rn
 cP
 ti
-ze
+BI
 bm
 GV
 fP

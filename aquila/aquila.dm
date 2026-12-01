@@ -326,6 +326,7 @@
 #include "code\game\objects\items\implants\implant_infiltrator.dm"
 #include "code\game\objects\items\implants\implant_security.dm"
 #include "code\game\objects\items\inducer.dm"
+#include "code\game\objects\items\rpd_destroy.dm"
 #include "code\game\objects\items\item_scatter.dm"
 #include "code\game\objects\items\throw_from_hand.dm"
 #include "code\game\objects\items\manuals.dm"
@@ -1822,7 +1823,6 @@
 #include "code\modules\squads\squad_console.dm"
 #include "code\modules\squads\squad_pager_ui.dm"
 #include "code\modules\squads\squad_gear_ping.dm"
-#include "code\modules\squads\squad_echo.dm"
 #include "code\modules\surgery\autopsy.dm"
 #include "code\modules\surgery\bodyparts\bodyparts.dm"
 #include "code\modules\surgery\bodyparts\human_sprites.dm"
@@ -2812,6 +2812,7 @@
 #include "code\modules\unit_tests\aquila_needs.dm"
 #include "code\modules\unit_tests\aquila_poprawki_0911.dm"
 #include "code\modules\unit_tests\aquila_foreigner.dm"
+#include "code\modules\unit_tests\aquila_foreigner_pda.dm"
 #include "code\modules\unit_tests\aquila_live_translation.dm"
 #include "code\modules\unit_tests\aquila_hey_emote.dm"
 #include "code\modules\unit_tests\aquila_disease2_symptoms.dm"
@@ -2868,7 +2869,6 @@
 #include "code\modules\unit_tests\aquila_ftl_calibration.dm"
 #include "code\modules\unit_tests\aquila_supermatter_low_gas.dm"
 #include "code\modules\unit_tests\aquila_missile_design.dm"
-#include "code\modules\unit_tests\aquila_squad_echo.dm"
 #include "code\modules\unit_tests\aquila_station_contracts.dm"
 #include "code\modules\unit_tests\aquila_trader_reputation.dm"
 #include "code\modules\unit_tests\aquila_trader_missions.dm"
@@ -2996,6 +2996,8 @@
 #include "code\modules\unit_tests\aquila_overmap_scale.dm"
 #include "code\modules\unit_tests\aquila_syndicate_interiors.dm"
 #include "code\modules\unit_tests\aquila_overmap_visual_scale.dm"
+#include "code\modules\unit_tests\aquila_rpd_destroy.dm"
+#include "code\modules\unit_tests\aquila_nuke_warning.dm"
 #include "code\modules\unit_tests\aquila_ship_turrets.dm"
 #include "code\modules\unit_tests\aquila_ship_modules.dm"
 #include "code\modules\unit_tests\aquila_ship_module_sim.dm"
@@ -3191,7 +3193,7 @@
 #include "bloodcult.dm"
 
 // Wersja angielska (aquila/code/modules/i18n/): same nadpisania procedur, dołączane na samym końcu,
-// żeby szły po oryginałach. Odpięcie: usunąć ten blok, testy aquila_game_language, aquila_foreigner i aquila_squad_order_translation w bloku UNIT_TESTS
+// żeby szły po oryginałach. Odpięcie: usunąć ten blok, testy aquila_game_language, aquila_foreigner, aquila_foreigner_pda i aquila_squad_order_translation w bloku UNIT_TESTS
 // i loader i18n-jsx.cjs z tgui/webpack.config.js (definicje w code/__DEFINES/i18n.dm mogą zostać).
 #include "code\modules\i18n\game_language.dm"
 #include "code\modules\i18n\translate.dm"
@@ -3201,6 +3203,7 @@
 #include "code\modules\i18n\translation_api.dm"
 #include "code\modules\i18n\live_translation.dm"
 #include "code\modules\i18n\foreigner.dm"
+#include "code\modules\i18n\pda_translation.dm"
 #include "code\modules\i18n\translator_item.dm"
 #include "code\modules\i18n\translator_implant.dm"
 #include "code\modules\i18n\translator_chip.dm"

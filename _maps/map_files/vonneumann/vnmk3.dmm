@@ -2864,13 +2864,6 @@
 	name = "nanoweave carpet (puce)"
 	},
 /area/nsv/weapons)
-"ccz" = (
-/obj/effect/spawner/lootdrop/fighter{
-	loot = list(/obj/structure/overmap/small_craft/combat/light = 1, /obj/structure/overmap/small_craft/transport/sabre = 1, /obj/structure/overmap/small_craft/combat/heavy = 1, /obj/structure/fighter_frame = 1, /obj/structure/fighter_frame/heavy = 1, /obj/structure/fighter_frame/utility = 1)
-	},
-/obj/structure/cable,
-/turf/open/floor/engine/airless,
-/area/nsv/hanger)
 "cdE" = (
 /obj/machinery/atmospherics/pipe/manifold/orange/visible{
 	dir = 4
@@ -5519,13 +5512,6 @@
 /obj/machinery/digital_clock/directional/north,
 /turf/open/floor/carpet/ship,
 /area/hallway/upper/primary/starboard)
-"elY" = (
-/mob/living/basic/goat,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
-	dir = 4
-	},
-/turf/open/floor/plasteel/cafeteria,
-/area/crew_quarters/kitchen)
 "emJ" = (
 /obj/effect/turf_decal/delivery,
 /obj/structure/extinguisher_cabinet/south,
@@ -8226,11 +8212,6 @@
 /obj/machinery/light,
 /turf/open/floor/plasteel,
 /area/cargo/lobby)
-"goe" = (
-/obj/machinery/light/floor,
-/obj/structure/overmap/small_craft/combat/light,
-/turf/open/floor/engine/airless,
-/area/nsv/hanger)
 "goz" = (
 /turf/open/floor/engine,
 /area/maintenance/nsv/bunker)
@@ -9226,6 +9207,12 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /turf/open/floor/plating,
 /area/ai_monitored/turret_protected/aisat/hallway)
+"hgs" = (
+/obj/effect/spawner/lootdrop/fighter{
+	loot = list(/obj/structure/overmap/small_craft/combat/light = 1, /obj/structure/overmap/small_craft/transport/sabre = 1, /obj/structure/overmap/small_craft/combat/heavy = 1, /obj/structure/fighter_frame = 1, /obj/structure/fighter_frame/heavy = 1, /obj/structure/fighter_frame/utility = 1)
+	},
+/turf/open/floor/engine/airless,
+/area/nsv/hanger)
 "hgV" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -14950,6 +14937,15 @@
 /obj/item/banner/security,
 /turf/open/floor/carpet/police,
 /area/security/brig)
+"lzP" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 4
+	},
+/obj/machinery/computer/order_console/cook{
+	dir = 4
+	},
+/turf/open/floor/plasteel/cafeteria,
+/area/crew_quarters/kitchen)
 "lAp" = (
 /obj/machinery/porta_turret/ai,
 /obj/item/radio/intercom/directional/north,
@@ -17233,6 +17229,15 @@
 	},
 /turf/open/floor/engine/airless,
 /area/nsv/hanger)
+"ntn" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 10
+	},
+/obj/machinery/duct,
+/mob/living/basic/goat,
+/turf/open/floor/plasteel/cafeteria,
+/area/crew_quarters/kitchen)
 "ntx" = (
 /obj/machinery/light{
 	dir = 8
@@ -24779,14 +24784,6 @@
 	},
 /turf/open/floor/carpet/ship/purple_carpet,
 /area/science/lab)
-"tFT" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 10
-	},
-/obj/machinery/duct,
-/turf/open/floor/plasteel/cafeteria,
-/area/crew_quarters/kitchen)
 "tGr" = (
 /obj/structure/extinguisher_cabinet/west,
 /turf/open/floor/carpet/ship,
@@ -54842,7 +54839,7 @@ erP
 nin
 noU
 ues
-elY
+lzP
 kcr
 vZd
 nHl
@@ -55044,7 +55041,7 @@ hBR
 orm
 vUB
 ctm
-tFT
+ntn
 hCm
 dnb
 jMf
@@ -58878,11 +58875,11 @@ vcm
 vcm
 fDn
 oLI
-ccz
+eWn
 gOF
 eWn
 oLI
-oLI
+hgs
 pfn
 eAq
 sWv
@@ -59890,7 +59887,7 @@ uAt
 oLI
 oLI
 oLI
-goe
+aZh
 oLI
 oLI
 oLI
@@ -60093,7 +60090,7 @@ oLI
 oLI
 oLI
 oLI
-oLI
+exz
 oLI
 oLI
 vcm
@@ -60900,7 +60897,7 @@ jCR
 oLI
 oLI
 oLI
-exz
+oLI
 oLI
 oLI
 dqF
@@ -61103,7 +61100,7 @@ aZh
 oLI
 oLI
 oLI
-oLI
+exz
 oLI
 oLI
 vcm
