@@ -11189,6 +11189,13 @@
 /obj/machinery/light/floor,
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/nsv/trauma)
+"Lg" = (
+/obj/machinery/duct,
+/obj/machinery/computer/order_console/cook{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/crew_quarters/kitchen)
 "Lk" = (
 /obj/item/toy/plush/moth,
 /obj/structure/falsewall/durasteel{
@@ -43980,7 +43987,7 @@ tx
 yD
 gN
 bP
-ih
+Lg
 bN
 Ax
 JO

@@ -1,7 +1,7 @@
 // The upstream assert macros are #undef'd at the end of code/modules/unit_tests/_unit_tests.dm, so this modular test carries its own copies
 #define TEST_ASSERT(assertion, reason) if (!(assertion)) { return Fail("Assertion failed: [reason || "No reason"]") }
 
-/// AQUILA - General Quarters turns the ship lights red only for a while, not for the whole alert (they looked like a fire alarm everywhere)
+/// AQUILA - General Quarters (and Zebra, same code path) keeps the red lights for the whole alert; calling it off switches them off
 /datum/unit_test/aquila_gq_lights
 	/// Escape pod consoles and their admin lock before the test (set_security_level unlocks them)
 	var/list/pod_locks = list()
@@ -10,31 +10,19 @@
 	for(var/obj/machinery/computer/shuttle_flight/pod/pod in GLOB.machines)
 		pod_locks[pod] = pod.admin_controlled
 	set_security_level(SEC_LEVEL_GREEN)
-
-	set_security_level(SEC_LEVEL_RED)
 	var/area/ship_area = GLOB.teleportlocs[GLOB.teleportlocs[1]]
-	TEST_ASSERT(ship_area?.redalert, "General Quarters did not turn the red lights on")
-	var/list/timers = gq_light_timers()
-	TEST_ASSERT(length(timers) == 1, "General Quarters must leave exactly one timer that switches the red lights off, got [length(timers)]")
-	var/datum/timedevent/timer = timers[1]
-	TEST_ASSERT(abs(timer.timeToRun - world.time - 45 SECONDS) <= 1 SECONDS, "The red lights go off after [(timer.timeToRun - world.time) / 10] s instead of 45 s")
 
-	// A new alert restarts the timer instead of adding one, so an old timer can't switch off the lights of a new alert
-	set_security_level(SEC_LEVEL_GREEN)
 	set_security_level(SEC_LEVEL_RED)
-	timers = gq_light_timers()
-	TEST_ASSERT(length(timers) == 1, "A second General Quarters left [length(timers)] red light timers")
+	TEST_ASSERT(ship_area?.redalert, "General Quarters did not turn the red lights on")
+	TEST_ASSERT(!length(gq_light_timers()), "General Quarters left a timer that switches its red lights off")
 
-	timer = timers[1]
-	timer.callBack.Invoke()
+	set_security_level(SEC_LEVEL_GREEN)
 	for(var/key in GLOB.teleportlocs)
 		var/area/checked_area = GLOB.teleportlocs[key]
-		TEST_ASSERT(!checked_area.redalert, "[checked_area] kept the red General Quarters lights after the timer ran")
+		TEST_ASSERT(!checked_area.redalert, "[checked_area] kept the red General Quarters lights after the alert was called off")
 
 /datum/unit_test/aquila_gq_lights/Destroy()
-	// Nothing of the test may outlive it: the pending timer would switch off the lights of a later test, pods stay unlocked
-	for(var/datum/timedevent/timer as anything in gq_light_timers())
-		qdel(timer)
+	// Nothing of the test may outlive it: the alert and the unlocked pods go back to how they were
 	if(GLOB.security_level != SEC_LEVEL_GREEN)
 		set_security_level(SEC_LEVEL_GREEN)
 	for(var/obj/machinery/computer/shuttle_flight/pod/pod as anything in pod_locks)
