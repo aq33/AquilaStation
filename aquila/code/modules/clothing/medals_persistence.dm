@@ -100,8 +100,13 @@ GLOBAL_PROTECT(aq_medal_save_dir)
 	// Ciało, z którego gracz wyszedł jako duch (także pośmiertny medal), nie ma ckey, ale umysł zna klucz gracza
 	recipient_ckey = recipient_ckey || recipient?.ckey || ckey(recipient?.mind?.key)
 	if(!recipient_ckey || !reason)
-		return
-	aq_save_medal(recipient_ckey, recipient.real_name, src, reason, commender?.real_name)
+		return FALSE
+	if(aq_save_medal(recipient_ckey, recipient.real_name, src, reason, commender?.real_name))
+		return TRUE
+	// Medal zostaje nadany w tej rundzie, ale nie wróci w następnej: dowódca i admini o tym wiedzą
+	to_chat(commender, span_warning("Nie udało się zapisać medalu [recipient.real_name] między rundami. W tej rundzie medal jest nadany."))
+	message_admins("Zapis medalu [recipient_ckey] ([recipient.real_name], [name]) między rundami się nie udał.")
+	return FALSE
 
 /// Medale zapisane dla tej postaci gracza, od najstarszego
 /proc/aq_medals_for_character(ckey, character)
@@ -198,7 +203,9 @@ GLOBAL_PROTECT(aq_medal_save_dir)
 		to_chat(usr, "<span class='warning'>Ten medal zniknął już z pliku.</span>")
 		return
 	entries.Cut(index, index + 1)
-	aq_write_medals(target_ckey, entries)
+	if(!aq_write_medals(target_ckey, entries))
+		to_chat(usr, "<span class='warning'>Zapis pliku medali [target_ckey] nie został potwierdzony: medal może dalej być zapisany. Spróbuj ponownie.</span>")
+		return
 	log_admin("[key_name(usr)] revoked saved medal of [target_ckey]: [chosen["character"]], [chosen["medal"]], [chosen["reason"]]")
 	message_admins("[key_name_admin(usr)] odbiera zapisany medal [target_ckey]: [chosen["character"]], [chosen["name"]].")
 

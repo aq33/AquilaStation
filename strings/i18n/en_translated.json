@@ -36495,5 +36495,8 @@
 "[open_door] jest otwarta. Zamknij śluzy promu przed startem.": "[open_door] is open. Close the shuttle's airlocks before launch.",
 "Twoja grupa ma już próbkę od [donor].": "Your group already has a sample from [donor].",
 "Dowództwo floty ustaliło współrzędne placówki [stop_index] z [length(stop_templates)]: [site_name] w układzie [target_system].": "Fleet command has determined the coordinates of outpost [stop_index] of [length(stop_templates)]: [site_name] in the [target_system] system.",
-"Uszkodzona": "Uszkodzona"
+"Uszkodzona": "Uszkodzona",
+"Nie udało się zapisać medalu [recipient.real_name] między rundami. W tej rundzie medal jest nadany.": "The medal for [recipient.real_name] could not be saved between rounds. It is still awarded this round.",
+"Zapis medalu [recipient_ckey] ([recipient.real_name], [name]) między rundami się nie udał.": "Saving the medal of [recipient_ckey] ([recipient.real_name], [name]) between rounds failed.",
+"<span class='warning'>Zapis pliku medali [target_ckey] nie został potwierdzony: medal może dalej być zapisany. Spróbuj ponownie.</span>": "<span class='warning'>The medal file of [target_ckey] was not confirmed as saved: the medal may still be stored. Try again.</span>"
 }

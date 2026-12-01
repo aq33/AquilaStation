@@ -62,14 +62,20 @@
 	// Start z otwartą śluzą jest odrzucany (inaczej przez otwarte drzwi wychodzi się w próżnię parkingu)
 	var/obj/docking_port/stationary/real_dock = craft.shuttle_docked_at
 	craft.shuttle_docked_at = craft.shuttle_parking
+	// Odmowa ma wynikać ze śluzy: kontrola ją widzi i zatrzymuje start, zanim prom w ogóle ruszy wnętrze
+	var/sees_open_door = craft.shuttle_open_outer_airlock() == blocked_door
+	var/obj/docking_port/stationary/parking_before = craft.shuttle_port.docked
 	var/launched_open = craft.shuttle_launch()
+	var/interior_moved = craft.shuttle_port.docked != parking_before
 	craft.shuttle_docked_at = real_dock
 	qdel(doorway)
 	blocked_door.density = TRUE
 	blocked_door.bolt()
 	if(bolted_open)
 		return "[template_type]: an open outer airlock got bolted with someone in the doorway"
-	if(launched_open)
+	if(!sees_open_door)
+		return "[template_type]: the launch check doesn't see an open outer airlock"
+	if(launched_open || interior_moved)
 		return "[template_type]: the craft launched with an outer airlock open"
 	if(craft.shuttle_open_outer_airlock())
 		return "[template_type]: an outer airlock still counts as open after closing"
