@@ -1,0 +1,12 @@
+'2026-12-01':
+  Joker66613:
+  - balance: 'Upadek z piętra rzadziej uszkadza kręgosłup: z dwóch pięter złamanie
+      zdarza się rzadko, z trzech w połowie przypadków.'
+  - balance: Trafienia w okręt gracza robią płytsze wyłomy, a seria w jedno miejsce
+      nie przebija go głębiej niż na 6 pól.
+  - bugfix: Rzucony albo zrzucony z piętra worek prochu nie zaczyna się przegrzewać.
+  - rscadd: 'Amunicja polana wodą albo pianą jest przez 3 minuty mokra: ogień jej
+      nie zapala, a wybuch obok rzadziej. Mokry proch daje w dziale połowę mocy i
+      nie da się go spakować w burtówkę.'
+  - rscadd: 'Stojak na amunicję ma płaszcz wodny: wlej do niego wodę, żeby chronić
+      zawartość przed ogniem i wybuchami.'
