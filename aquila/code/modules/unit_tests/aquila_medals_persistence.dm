@@ -82,7 +82,13 @@
 	aq_write_medals("aqmedaltest", recovered)
 	TEST_ASSERT(fexists("[AQ_MEDAL_TEST_DIR]aqmedaltest.json"), "Saving after a recovery left no main medal file")
 	TEST_ASSERT_EQUAL(length(aq_load_medals("aqmedaltest")), 49, "Saving after a recovery lost the medal history")
-	TEST_ASSERT(!aq_medal_file_valid("[AQ_MEDAL_TEST_DIR]aqmedalmissing.json"), "A missing medal file counts as a good copy")
+	TEST_ASSERT(!aq_medal_file_text("[AQ_MEDAL_TEST_DIR]aqmedalmissing.json"), "A missing medal file counts as a good copy")
+	// Stary, poprawny plik główny nie udaje nowego zapisu: liczy się treść, nie sam poprawny JSON
+	var/main_path = "[AQ_MEDAL_TEST_DIR]aqmedaltest.json"
+	TEST_ASSERT(!aq_medal_file_holds(main_path, json_encode(list("entries" = list()))), "An older valid medal file counts as the new save")
+	// Nieudana podmiana pliku głównego: nowsza treść w .new wygrywa przy odczycie ze starym plikiem głównym
+	text2file(json_encode(list("version" = 1, "entries" = list(list("character" = "Nowsza"), list("character" = "Treść")))), "[main_path].new")
+	TEST_ASSERT_EQUAL(length(aq_load_medals("aqmedaltest")), 2, "An older main medal file won over the newer pending save")
 
 /datum/unit_test/aquila_medals_persistence/Destroy()
 	fdel(AQ_MEDAL_TEST_DIR)

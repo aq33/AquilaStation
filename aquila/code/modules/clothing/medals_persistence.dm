@@ -26,52 +26,56 @@ GLOBAL_PROTECT(aq_medal_save_dir)
 	var/medal_file = aq_medal_file(ckey)
 	if(!medal_file)
 		return list()
-	var/json_text = fexists(medal_file) ? file2text(medal_file) : null
-	if(!rustg_json_is_valid(json_text))
-		// Zapis przerwany między usunięciem starego pliku a skopiowaniem nowego: nowa treść czeka w pliku .new
-		var/pending_file = file("[medal_file].new")
-		json_text = fexists(pending_file) ? file2text(pending_file) : null
-		if(!rustg_json_is_valid(json_text))
-			return list()
+	// Poprawny .new to zapis, który nie zdążył (albo nie zdołał) podmienić pliku głównego, więc jest nowszy od niego
+	var/json_text = aq_medal_file_text(file("[medal_file].new")) || aq_medal_file_text(medal_file)
+	if(!json_text)
+		return list()
 	var/list/json = json_decode(json_text)
 	var/list/entries = json?["entries"]
 	return islist(entries) ? entries : list()
 
-/// Plik istnieje i ma poprawny JSON (sprawdzenie zapisu przed usunięciem kopii)
-/proc/aq_medal_file_valid(medal_file)
-	return fexists(medal_file) && rustg_json_is_valid(file2text(medal_file))
+/// Treść pliku, gdy istnieje i ma poprawny JSON, inaczej null
+/proc/aq_medal_file_text(medal_file)
+	if(!fexists(medal_file))
+		return null
+	var/json_text = file2text(medal_file)
+	return rustg_json_is_valid(json_text) ? json_text : null
 
+/// Plik ma dokładnie tę treść: zapis się udał, a nie został w nim stary, też poprawny JSON
+/proc/aq_medal_file_holds(medal_file, expected)
+	var/json_text = aq_medal_file_text(medal_file)
+	return json_text && trim(json_text) == trim(expected)
+
+/// Każdy krok usuwa kopię dopiero po sprawdzeniu, że następna ma oczekiwaną treść. Przy błędzie zostaje .new
+/// (czytany przez aq_load_medals przed plikiem głównym) albo nietknięty plik główny, a wynik to FALSE.
 /proc/aq_write_medals(ckey, list/entries)
 	var/medal_file = aq_medal_file(ckey)
 	if(!medal_file)
 		return FALSE
 	var/pending_file = file("[medal_file].new")
-	// Po przerwanym zapisie jedyna kopia historii jest w .new: najpierw wraca do pliku głównego, dopiero potem .new znika
-	if(fexists(pending_file) && !rustg_json_is_valid(fexists(medal_file) ? file2text(medal_file) : null))
-		var/pending_text = file2text(pending_file)
-		if(rustg_json_is_valid(pending_text))
-			fdel(medal_file)
-			WRITE_FILE(medal_file, pending_text)
-			// Nieudane przywrócenie: .new zostaje jedyną kopią, a nowy zapis czeka (odczyt dalej bierze .new)
-			if(!aq_medal_file_valid(medal_file))
-				return FALSE
+	// Po przerwanym zapisie najnowsza kopia historii jest w .new: najpierw wraca do pliku głównego, dopiero potem .new znika
+	var/pending_text = aq_medal_file_text(pending_file)
+	if(pending_text)
+		fdel(medal_file)
+		WRITE_FILE(medal_file, pending_text)
+		if(!aq_medal_file_holds(medal_file, pending_text))
+			return FALSE
 	fdel(pending_file)
 	if(!length(entries))
 		fdel(medal_file)
 		return TRUE
 	if(length(entries) > AQ_MEDALS_PER_CKEY)
 		entries = entries.Copy(length(entries) - AQ_MEDALS_PER_CKEY + 1)
-	// Najpierw pełna nowa treść obok, dopiero potem podmiana: przerwany zapis nie kasuje historii (aq_load_medals czyta .new)
+	// Najpierw pełna nowa treść obok, dopiero potem podmiana pliku głównego
 	var/json_text = json_encode(list("version" = AQ_MEDAL_PERSISTENCE_VERSION, "entries" = entries))
 	WRITE_FILE(pending_file, json_text)
-	// Nieudany zapis kopii: plik główny zostaje nietknięty
-	if(!aq_medal_file_valid(pending_file))
-		fdel(pending_file)
+	if(!aq_medal_file_holds(pending_file, json_text))
+		fdel(pending_file) // nieudana kopia; plik główny zostaje nietknięty
 		return FALSE
 	fdel(medal_file)
 	WRITE_FILE(medal_file, json_text)
-	if(!aq_medal_file_valid(medal_file))
-		return FALSE // pełna treść czeka w .new
+	if(!aq_medal_file_holds(medal_file, json_text))
+		return FALSE // pełna nowa treść czeka w .new
 	fdel(pending_file)
 	return TRUE
 
