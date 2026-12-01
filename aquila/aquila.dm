@@ -2797,6 +2797,7 @@
 #include "code\modules\unit_tests\aquila_needs.dm"
 #include "code\modules\unit_tests\aquila_poprawki_0911.dm"
 #include "code\modules\unit_tests\aquila_foreigner.dm"
+#include "code\modules\unit_tests\aquila_foreigner_pda.dm"
 #include "code\modules\unit_tests\aquila_live_translation.dm"
 #include "code\modules\unit_tests\aquila_hey_emote.dm"
 #include "code\modules\unit_tests\aquila_disease2_symptoms.dm"
@@ -3176,7 +3177,7 @@
 #include "bloodcult.dm"
 
 // Wersja angielska (aquila/code/modules/i18n/): same nadpisania procedur, dołączane na samym końcu,
-// żeby szły po oryginałach. Odpięcie: usunąć ten blok, testy aquila_game_language, aquila_foreigner i aquila_squad_order_translation w bloku UNIT_TESTS
+// żeby szły po oryginałach. Odpięcie: usunąć ten blok, testy aquila_game_language, aquila_foreigner, aquila_foreigner_pda i aquila_squad_order_translation w bloku UNIT_TESTS
 // i loader i18n-jsx.cjs z tgui/webpack.config.js (definicje w code/__DEFINES/i18n.dm mogą zostać).
 #include "code\modules\i18n\game_language.dm"
 #include "code\modules\i18n\translate.dm"
@@ -3186,6 +3187,7 @@
 #include "code\modules\i18n\translation_api.dm"
 #include "code\modules\i18n\live_translation.dm"
 #include "code\modules\i18n\foreigner.dm"
+#include "code\modules\i18n\pda_translation.dm"
 #include "code\modules\i18n\translator_item.dm"
 #include "code\modules\i18n\translator_implant.dm"
 #include "code\modules\i18n\translator_chip.dm"
