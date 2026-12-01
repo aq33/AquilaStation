@@ -19,6 +19,15 @@
 		if(failure)
 			return Fail(failure)
 
+/// Śluza, która zaczyna się otwierać w czasie przygotowania parkingu (między kontrolami startu)
+/datum/unit_test/antag_arrival/var/obj/machinery/door/airlock/opening_door
+/datum/unit_test/antag_arrival/var/parking_signal_seen = FALSE
+
+/datum/unit_test/antag_arrival/proc/start_opening_door()
+	SIGNAL_HANDLER
+	parking_signal_seen = TRUE
+	opening_door?.operating = TRUE
+
 /// Opis porażki albo null
 /datum/unit_test/antag_arrival/proc/check_craft(obj/structure/overmap/small_craft/transport/sabre/shuttle/arrival/craft, obj/structure/overmap/host, mob/living/carbon/human/crewman, template_type)
 	var/datum/map_template/shuttle/antag_arrival/template = template_type
@@ -107,6 +116,30 @@
 	for(var/obj/machinery/door/airlock/door as anything in sealed)
 		if(door.locked)
 			return "[template_type]: a stopped launch left the outer airlock at [AREACOORD(door)] bolted"
+	// Cały start: śluza zaczyna się otwierać po pierwszej kontroli, w czasie przygotowania parkingu. Start przerwany,
+	// wnętrze na miejscu, rygle zdjęte.
+	opening_door = blocked_door
+	parking_signal_seen = FALSE
+	RegisterSignal(craft, COMSIG_AQ_SHUTTLE_PARKING_READY, PROC_REF(start_opening_door))
+	// W doku jednostka stoi przy wnętrzu (shuttle_anchor_turf), więc gospodarzem startu jest okręt, do którego należy to miejsce
+	var/atom/flight_loc = craft.loc
+	craft.shuttle_docked_at = craft.shuttle_parking
+	craft.doMove(get_turf(blocked_door))
+	var/obj/docking_port/stationary/port_before_launch = craft.shuttle_port.docked
+	var/launched_while_opening = craft.shuttle_launch()
+	var/moved_while_opening = craft.shuttle_port.docked != port_before_launch
+	craft.doMove(flight_loc)
+	craft.shuttle_docked_at = real_dock
+	UnregisterSignal(craft, COMSIG_AQ_SHUTTLE_PARKING_READY)
+	blocked_door.operating = FALSE
+	opening_door = null
+	if(!parking_signal_seen)
+		return "[template_type]: the launch didn't get past its first airlock check with every airlock closed"
+	if(launched_while_opening || moved_while_opening)
+		return "[template_type]: the craft launched although an outer airlock started opening while the parking spot was prepared"
+	for(var/obj/machinery/door/airlock/door as anything in sealed)
+		if(door.locked)
+			return "[template_type]: a launch stopped at the second airlock check left the airlock at [AREACOORD(door)] bolted"
 	// Start rygluje zamknięte śluzy od razu (przed przeniesieniem wnętrza, które oddaje sterowanie): po tym otwarcie się nie uda
 	craft.shuttle_seal_airlocks()
 	var/opened_after_seal = blocked_door.open(TRUE)

@@ -5,6 +5,9 @@
 // wyjście z promu wychodziło na pokład. Wszystko działa tylko przy ustawionym shuttle_port; zwykłe promy desantowe
 // z wnętrzem w rezerwacji zachowują się po staremu.
 
+/// Start promu: parking gotowy, wnętrze jeszcze nie przeniesione (rezerwacja mogła oddać sterowanie). Bez argumentów.
+#define COMSIG_AQ_SHUTTLE_PARKING_READY "aq_shuttle_parking_ready"
+
 /// Maksymalna odległość (w polach) szukania miejsca do lądowania od środka wnętrza celu
 #define SHUTTLE_CRAFT_SEARCH_RANGE 60
 /// Jak długo komputer dokowania czeka na wczytanie wnętrza asteroidy
@@ -297,6 +300,7 @@
 		message_admins("[src] nie zdołał zarezerwować miejsca na wnętrze w locie.")
 		return FALSE
 	var/obj/docking_port/stationary/old_port = shuttle_docked_at
+	SEND_SIGNAL(src, COMSIG_AQ_SHUTTLE_PARKING_READY)
 	// Rygle przed przeniesieniem wnętrza: initiate_docking() oddaje sterowanie (CHECK_TICK), a w tym czasie ktoś mógłby
 	// zacząć otwierać śluzę sprawdzoną wyżej. Zamknięte śluzy dostają rygiel od razu, bez czekania.
 	if(!shuttle_seal_for_launch(user))
