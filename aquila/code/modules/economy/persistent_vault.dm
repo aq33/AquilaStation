@@ -141,13 +141,15 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 	if(fexists(bak_path))
 		// Plik główny jest zmieniany dopiero po sprawdzeniu kopii, więc nieczytelna kopia to urwany zapis samej kopii:
 		// plik główny ma wtedy ostatni zatwierdzony stan, a kopię można usunąć. Czytelna kopia blokuje sejf do przywrócenia.
-		var/list/bak_decoded
+		// Pusty wynik może być błędem odczytu poprawnej kopii, więc też blokuje: usuwamy tylko kopię odczytaną i nieczytelną jako JSON.
 		var/bak_raw = rustg_file_read(bak_path)
-		if(bak_raw)
-			try
-				bak_decoded = json_decode(bak_raw)
-			catch
-				bak_decoded = null
+		if(!bak_raw)
+			return null
+		var/list/bak_decoded
+		try
+			bak_decoded = json_decode(bak_raw)
+		catch
+			bak_decoded = null
 		if(islist(bak_decoded))
 			return null
 		fdel(bak_path)

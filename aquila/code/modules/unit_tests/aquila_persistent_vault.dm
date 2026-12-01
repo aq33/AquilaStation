@@ -153,6 +153,15 @@
 		TEST_ASSERT_EQUAL(acc.account_balance, bal_before_bak - 100, "Deposit after a broken backup must take the credits")
 		TEST_ASSERT(!fexists("[test_path].bak"), "Broken backup must be removed")
 
+		// Kopia, z której odczyt nic nie zwraca, może być poprawna (błąd odczytu): sejf zostaje zablokowany, a kopia nietknięta
+		rustg_file_write("", "[test_path].bak")
+		var/bal_before_empty = acc.account_balance
+		var/list/empty_bak_dep = aquila_vault_deposit_credits(test_ckey, acc, 100)
+		TEST_ASSERT(!empty_bak_dep["ok"], "A backup that reads as empty must block the vault")
+		TEST_ASSERT_EQUAL(acc.account_balance, bal_before_empty, "Blocked deposit must not take money")
+		TEST_ASSERT(fexists("[test_path].bak"), "A backup that cannot be read must not be removed")
+		fdel("[test_path].bak")
+
 		rustg_file_write("{uszkodzony", test_path)
 		var/bal_before = acc.account_balance
 		var/list/corrupt_dep = aquila_vault_deposit_credits(test_ckey, acc, 100)
