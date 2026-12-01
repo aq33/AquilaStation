@@ -13,3 +13,11 @@
 		lazy_template_load_finished()
 		throw error
 	lazy_template_load_finished()
+
+/// Samo can_fire = FALSE nie wystarcza: Master wznawia w RunQueue() podsystem, który był już w kolejce albo wstrzymany
+/// w połowie przebiegu, bez ponownego sprawdzenia flagi. Taki przebieg czeka do końca ładowania (pause zachowuje miejsce).
+/datum/controller/subsystem/air/fire(resumed = 0)
+	if(GLOB.lazy_template_loads)
+		pause()
+		return
+	return ..()
