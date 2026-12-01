@@ -34,6 +34,9 @@
 
 	GLOB.aquila_card_binders_issued -= "cardcollector:2"
 	GLOB.aquila_card_binders_issued -= "quirkcollector:4"
+	for(var/ledger_key in GLOB.aquila_card_ledgers.Copy())
+		if(findtext(ledger_key, "|cardcollector:") || findtext(ledger_key, "|quirkcollector:"))
+			GLOB.aquila_card_ledgers -= ledger_key
 
 	if(islist(cleanup_paths))
 		for(var/p in cleanup_paths)
@@ -105,6 +108,14 @@
 	TEST_ASSERT(jar.catalog_from_item(perch_sample, researcher), "Specimen jar should catalog item sample")
 	jar.specimen_notes = "Próbka z planety wodnej"
 	var/obj/item/gun/energy/laser/blocked_gun = new(spec_closet)
+	// Wpis zapisuje typ, więc stos musi pamiętać ilość, a zużyte rzeczy nie mogą wracać pełne
+	var/obj/item/stack/sheet/iron/fifty/one_sheet = new(spec_closet)
+	one_sheet.use(49)
+	var/obj/item/reagent_containers/food/drinks/bottle/vodka/empty_vodka = new(spec_closet)
+	empty_vodka.reagents.clear_reagents()
+	var/obj/item/stock_parts/cell/high/drained_cell = new(spec_closet)
+	drained_cell.charge = 0
+	new /obj/item/stock_parts/cell/high(spec_closet)
 	TEST_ASSERT(!aquila_is_storage_item_allowed(blocked_gun), "Combat weapon must be rejected by storage persistence")
 
 	TEST_ASSERT(storage_mod.save_to_dir(test_ship_dir), "Storage save_to_dir should succeed")
@@ -112,6 +123,8 @@
 		if(!(old_item in fridge.component_parts))
 			qdel(old_item)
 	qdel(spec_closet)
+	// Skrzynia postawiona na polu zniszczonej trwałej szafy nie może zablokować jej powrotu
+	allocate(/obj/structure/closet/crate, floor_b)
 
 	// Nowy okręt (struktura bez wczytanego zapisu): szafki i lodówki zaczynają puste
 	mock_structure.rounds = 0
@@ -138,6 +151,15 @@
 	TEST_ASSERT_EQUAL(restored_jar.specimen_notes, "Próbka z planety wodnej", "Specimen should retain research notes")
 	TEST_ASSERT_EQUAL(restored_jar.cataloger_name, "Dr Badacz", "Specimen should retain cataloger name")
 	TEST_ASSERT(!(locate(/obj/item/gun/energy/laser) in restored_closet.contents), "Blocked weapon must not be restored in closet")
+	var/obj/item/stack/sheet/iron/restored_sheets = locate() in restored_closet.contents
+	TEST_ASSERT(istype(restored_sheets), "Iron sheets should be restored in closet")
+	TEST_ASSERT_EQUAL(restored_sheets.amount, 1, "A stack must come back with its saved amount, not the default 50")
+	TEST_ASSERT(!(locate(/obj/item/reagent_containers/food/drinks/bottle/vodka) in restored_closet.contents), "An empty bottle must not come back full")
+	var/restored_cells = 0
+	for(var/obj/item/stock_parts/cell/high/restored_cell in restored_closet.contents)
+		restored_cells++
+		TEST_ASSERT_EQUAL(restored_cell.charge, restored_cell.maxcharge, "Only the full cell should be restored")
+	TEST_ASSERT_EQUAL(restored_cells, 1, "A drained cell must not come back charged")
 
 	// Sprawdzenie go_missing_chance = 100
 	fridge.aquila_go_missing_chance = 100
@@ -176,6 +198,8 @@
 	var/obj/item/message_bottle/fished = aquila_message_bottles_spawn_fished(floor_a, angler, test_bottles_file)
 	TEST_ASSERT(istype(fished), "Fished bottle should spawn from DB")
 	TEST_ASSERT_EQUAL(aquila_message_bottles_count(test_bottles_file), 0, "Fishing a bottle must remove it atomically (one-shot)")
+	var/list/bottles_on_disk = aquila_persistence_read_json(test_bottles_file, 1)
+	TEST_ASSERT(islist(bottles_on_disk) && !length(bottles_on_disk["bottles"]), "Cached bottle count must match the file")
 	fished.attack_self(angler)
 	var/obj/item/paper/fished_paper = locate() in (angler.contents + floor_a.contents)
 	var/obj/item/holochip/fished_chip = locate() in (angler.contents + floor_a.contents)
@@ -292,6 +316,23 @@
 	TEST_ASSERT(istype(plush_back, prize_type), "Withdrawing should give back the same plushie type")
 	qdel(plush_back)
 	TEST_ASSERT_EQUAL(plush_reload.get_total_count(), 1, "Only the card should remain after withdrawing the plushie")
+
+	// Dwa klasery jednej postaci dzielą kolekcję: karta wyjęta z jednego znika też z drugiego
+	var/obj/item/aquila_card_binder/twin_a = allocate(/obj/item/aquila_card_binder, floor_a)
+	twin_a.fallback_file_override = test_cards_file
+	twin_a.bind_owner("cardcollector", 2, "Zbieracz", TRUE)
+	var/obj/item/aquila_card_binder/twin_b = allocate(/obj/item/aquila_card_binder, floor_a)
+	twin_b.fallback_file_override = test_cards_file
+	twin_b.bind_owner("cardcollector", 2, "Zbieracz", TRUE)
+	var/twin_key
+	for(var/k in twin_a.card_ledger)
+		twin_key = k
+		break
+	var/obj/item/twin_card = twin_a.withdraw_card(twin_key, collector_next, floor_a)
+	TEST_ASSERT(istype(twin_card), "Owner should withdraw the last card from the first binder")
+	qdel(twin_card)
+	TEST_ASSERT(isnull(twin_b.withdraw_card(twin_key, collector_next, floor_a)), "The second binder must not give out a card already taken from the first one")
+	TEST_ASSERT_EQUAL(length(aquila_cards_load_for_slot("cardcollector", 2, test_cards_file)), 0, "Saved collection should be empty after withdrawing the last card")
 
 	// Quirk Kolekcjoner Kart: obecny w SSquirks, ma ikonę, koszt 0, wydaje klaser najwyżej raz na (ckey, slot)
 	var/datum/quirk/card_collector/quirk_type = SSquirks.quirks["Kolekcjoner Kart"]

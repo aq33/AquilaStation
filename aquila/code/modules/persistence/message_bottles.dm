@@ -12,11 +12,18 @@
 #define AQUILA_MESSAGE_BOTTLE_STRAY_CHANCE 0.2
 #define AQUILA_MESSAGE_BOTTLE_MAX_STRAY_PER_ROUND 2
 
+/// Liczba butelek w pliku (ścieżka -> liczba). Losowanie połowu pyta o nią przy każdym rzucie, więc nie czytamy pliku za każdym razem.
+GLOBAL_LIST_EMPTY(aquila_message_bottle_counts)
+
 /// Zwraca liczbę dostępnych butelek w globalnej bazie dryfujących wiadomości.
 /proc/aquila_message_bottles_count(file_path = AQUILA_MESSAGE_BOTTLES_FILE)
+	var/cached = GLOB.aquila_message_bottle_counts[file_path]
+	if(isnum(cached))
+		return cached
 	var/list/payload = aquila_persistence_read_json(file_path, 1, quarantine_on_error = FALSE)
 	var/list/bottles = islist(payload) ? payload["bottles"] : null
-	return islist(bottles) ? length(bottles) : 0
+	. = islist(bottles) ? length(bottles) : 0
+	GLOB.aquila_message_bottle_counts[file_path] = .
 
 /// Dopisuje nowy wpis butelki do globalnej bazy JSON z limitem FIFO.
 /proc/aquila_message_bottles_add(list/bottle_entry, file_path = AQUILA_MESSAGE_BOTTLES_FILE)
@@ -32,7 +39,9 @@
 	bottles += list(bottle_entry)
 	if(length(bottles) > AQUILA_MAX_MESSAGE_BOTTLES)
 		bottles.Cut(1, length(bottles) - AQUILA_MAX_MESSAGE_BOTTLES + 1)
-	return aquila_persistence_write_json(file_path, list("bottles" = bottles), 1)
+	. = aquila_persistence_write_json(file_path, list("bottles" = bottles), 1)
+	if(.)
+		GLOB.aquila_message_bottle_counts[file_path] = length(bottles)
 
 /// Jednorazowo losuje i usuwa jedną butelkę z bazy JSON (zapobiega duplikacji znalezisk).
 /proc/aquila_message_bottles_pick_and_take(file_path = AQUILA_MESSAGE_BOTTLES_FILE)
@@ -42,8 +51,8 @@
 		return null
 	var/list/bottles = raw_bottles.Copy()
 	var/list/chosen = pick_n_take(bottles)
-	if(!CONFIG_GET(flag/aquila_persistence_non_canon))
-		aquila_persistence_write_json(file_path, list("bottles" = bottles), 1)
+	if(!CONFIG_GET(flag/aquila_persistence_non_canon) && aquila_persistence_write_json(file_path, list("bottles" = bottles), 1))
+		GLOB.aquila_message_bottle_counts[file_path] = length(bottles)
 	return islist(chosen) ? chosen : null
 
 /// Serializuje pojedynczy dozwolony przedmiot wkładany do butelki (notatka, zdjęcie lub drobne).

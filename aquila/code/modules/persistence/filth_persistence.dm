@@ -10,12 +10,50 @@
 
 /obj/effect/decal/cleanable
 	var/aquila_persistence_age = 0
+	/// Postawione przez mapę: mapa i tak tworzy je w każdej rundzie, więc zapis zrobiłby kopię
+	var/aquila_from_map = FALSE
+
+/obj/effect/decal/cleanable/Initialize(mapload, list/datum/disease/diseases)
+	. = ..()
+	if(mapload)
+		aquila_from_map = TRUE
 
 /obj/item/ammo_casing
 	var/aquila_persistence_age = 0
+	var/aquila_from_map = FALSE
+
+/obj/item/ammo_casing/Initialize(mapload)
+	. = ..()
+	if(mapload)
+		aquila_from_map = TRUE
 
 /obj/item/trash
 	var/aquila_persistence_age = 0
+	var/aquila_from_map = FALSE
+
+/obj/item/trash/Initialize(mapload)
+	. = ..()
+	if(mapload)
+		aquila_from_map = TRUE
+
+/// Czy obiekt postawiła mapa (nie zapisujemy go, bo mapa odtworzy go sama).
+/proc/aquila_persistence_from_map(atom/movable/AM)
+	if(istype(AM, /obj/effect/decal/cleanable))
+		var/obj/effect/decal/cleanable/CL = AM
+		return CL.aquila_from_map
+	if(istype(AM, /obj/item/ammo_casing))
+		var/obj/item/ammo_casing/C = AM
+		return C.aquila_from_map
+	if(istype(AM, /obj/item/trash))
+		var/obj/item/trash/TR = AM
+		return TR.aquila_from_map
+	if(istype(AM, /obj/item/paper))
+		var/obj/item/paper/P = AM
+		return P.aquila_from_map
+	if(istype(AM, /obj/item/photo))
+		var/obj/item/photo/PH = AM
+		return PH.aquila_from_map
+	return FALSE
 
 /// Bezpieczna biała lista pozostałych plam i zabrudzeń przenoszonych między zmianami (bez toksyn/promieniowania).
 GLOBAL_LIST_INIT(aquila_persistent_cleanable_types, typecacheof(list(
@@ -262,7 +300,7 @@ GLOBAL_LIST_INIT(aquila_persistent_cleanable_types, typecacheof(list(
 		for(var/atom/movable/AM in T)
 			if(turf_count >= AQUILA_FILTH_MAX_PER_TURF)
 				break
-			if(QDELETED(AM) || AM.loc != T)
+			if(QDELETED(AM) || AM.loc != T || aquila_persistence_from_map(AM))
 				continue
 
 			if(istype(AM, /obj/effect/decal/cleanable/crayon))

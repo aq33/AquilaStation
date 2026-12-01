@@ -12,6 +12,8 @@
 GLOBAL_VAR_INIT(aquila_cards_table_ready, FALSE)
 /// Strażnik antyduplikacji: najwyżej 1 wydanie trwałego klasera na parę (ckey:slot) w danej rundzie.
 GLOBAL_LIST_EMPTY(aquila_card_binders_issued)
+/// Rejestr kolekcji na zmianę: "[plik]|ckey:slot" -> lista kart, wspólna dla wszystkich klaserów tej postaci.
+GLOBAL_LIST_EMPTY(aquila_card_ledgers)
 GLOBAL_LIST_INIT(aquila_trading_card_catalog, aquila_init_trading_card_catalog())
 GLOBAL_LIST_INIT(aquila_cards_by_rarity, aquila_init_cards_by_rarity())
 /// Pluszaki do kolekcji: identyfikator „plush:<ścieżka>” -> typ pluszaka
@@ -344,14 +346,20 @@ GLOBAL_LIST_INIT(aquila_plush_catalog, aquila_init_plush_catalog())
 	name = "klaser kart – [owner_name]"
 
 	if(load_existing)
-		card_ledger = list()
 		var/target_file = fallback_file_override || AQUILA_CARDS_FALLBACK_FILE
-		for(var/list/row as anything in aquila_cards_load_for_slot(owner_ckey, owner_slot, target_file))
-			if(!islist(row) || !aquila_collection_is_valid(row["card_id"]))
-				continue
-			var/qty = isnum(row["quantity"]) ? clamp(round(row["quantity"]), 1, AQUILA_CARD_MAX_STACK) : 1
-			var/ckey_entry = "[row["card_id"]]|[row["foil"] ? 1 : 0]"
-			card_ledger[ckey_entry] = qty
+		// Wszystkie klasery tej postaci dzielą jeden rejestr. Osobne kopie pozwalały wyjąć tę samą kartę z każdego klasera
+		var/registry_key = "[target_file]|[owner_ckey]:[owner_slot]"
+		var/list/shared = GLOB.aquila_card_ledgers[registry_key]
+		if(!islist(shared))
+			shared = list()
+			for(var/list/row as anything in aquila_cards_load_for_slot(owner_ckey, owner_slot, target_file))
+				if(!islist(row) || !aquila_collection_is_valid(row["card_id"]))
+					continue
+				var/qty = isnum(row["quantity"]) ? clamp(round(row["quantity"]), 1, AQUILA_CARD_MAX_STACK) : 1
+				var/ckey_entry = "[row["card_id"]]|[row["foil"] ? 1 : 0]"
+				shared[ckey_entry] = qty
+			GLOB.aquila_card_ledgers[registry_key] = shared
+		card_ledger = shared
 	return TRUE
 
 /// Zapisuje natychmiast aktualny stan rejestru kart do SQL lub JSON (antyduplikacja).

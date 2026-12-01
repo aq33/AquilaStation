@@ -130,6 +130,9 @@
 	var/obj/item/ammo_casing/c10mm/live_round = new(floor_c)
 	TEST_ASSERT(istype(live_round.BB), "Live 10mm round should start with a bullet")
 	new /obj/item/trash/chips(floor_b)
+	// Śmieć postawiony przez mapę: mapa tworzy go co rundę, więc zapis zrobiłby kopię
+	var/obj/item/trash/candy/mapped_trash = new(floor_c)
+	mapped_trash.aquila_from_map = TRUE
 
 	TEST_ASSERT(filth_mod.save_to_dir(test_ship_dir), "Filth save_to_dir (cycle 1) should succeed")
 	clear_block_movable(mock_structure.get_turfs())
@@ -147,6 +150,7 @@
 	TEST_ASSERT(istype(restored_spent) && !restored_spent.BB, "Spent casing should be restored without bullet")
 	TEST_ASSERT(!(locate(/obj/item/ammo_casing/c10mm) in floor_c), "Live ammo must never be persisted as filth")
 	TEST_ASSERT(istype(restored_trash), "Trash item should be restored")
+	TEST_ASSERT(!(locate(/obj/item/trash/candy) in floor_c), "Trash placed by the map must not be saved (the map spawns it again)")
 
 	// Cykl 2 -> wiek 2 (decay)
 	TEST_ASSERT(filth_mod.save_to_dir(test_ship_dir), "Filth save_to_dir (cycle 2) should succeed")
@@ -181,6 +185,10 @@
 	note.add_raw_text("Sprawdzić reaktor przed wylotem.")
 	note.add_stamp("stamp_ok", 10, 10, 0, "ok")
 	note.update_appearance()
+	board.notices++
+	var/obj/item/paper/map_note = new(board)
+	map_note.name = "kartka – Procedury z mapy"
+	map_note.aquila_from_map = TRUE
 	board.notices++
 
 	var/datum/picture/pic = new()
@@ -276,6 +284,7 @@
 	patron_card.registered_name = "Hrabia Mecenas"
 	patron_card.registered_account = test_bank_account
 
+	TEST_ASSERT(!("library_private" in GLOB.aquila_craftable_painting_slots) && !("library_secure" in GLOB.aquila_craftable_painting_slots), "Crafted gallery frames must not offer the private or curator gallery")
 	TEST_ASSERT(frame.try_patronage(patron_card, artist), "Patronage should succeed with sufficient funds")
 	TEST_ASSERT_EQUAL(test_bank_account.account_balance, 350, "Patronage cost (150) should be deducted from buyer account")
 	TEST_ASSERT_EQUAL(frame.current_canvas.valuation, 150, "Painting valuation should increase to 150")
@@ -355,8 +364,10 @@
 
 	var/obj/item/storage/backpack/satchel/flat/empty/roundstart_satchel = allocate(/obj/item/storage/backpack/satchel/flat/empty, floor_b)
 	good_crowbar.forceMove(roundstart_satchel)
+	roundstart_satchel.aquila_default_loot = TRUE
 	roundstart_satchel.hide(intact = TRUE)
-	roundstart_satchel.aquila_player_hidden = FALSE
+	// Gracz zdjął i położył płytkę nad domyślną skrytką: dalej nie jest to jego skrytka
+	roundstart_satchel.mark_player_hidden()
 
 	TEST_ASSERT(satchel_mod.save_to_dir(test_ship_dir), "Secret satchels save_to_dir should succeed")
 	var/list/saved_pool_payload = aquila_persistence_read_json(satchel_mod.get_save_path(test_ship_dir), satchel_mod.schema_version)

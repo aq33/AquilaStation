@@ -36412,5 +36412,17 @@
 "Trwałość: kolekcja, kulki z pluszakami, trwałe szafy": "Persistence: collection, plushie capsules, persistent closets",
 "Otwórz paczkę kart i kulki z pluszakami (w ręce, 2,5 s). Włóż karty i pluszaki do klasera (pierwsze włożenie przypisuje klaser do postaci), obejrzyj postęp kolekcji, wyjmij coś z klasera. Pluszak z granatem w środku i pluszowa Nar'Sie nie wchodzą. Zbuduj trwałą szafę albo postaw zrzuconą, włóż zapasy i słoik z okazem (kliknij słoik dowolnym przedmiotem). Szafy i lodówki wracają tylko wtedy, gdy załoga zachowa okręt w głosowaniu po rundzie; nowy okręt zaczyna z pustymi.": "Open the card pack and the plushie capsules (in hand, 2.5 s). Put cards and plushies into the binder (the first insert binds it to the character), check the collection progress and take something out. A plushie with a grenade inside and the Nar'Sie plushie are refused. Build a persistent closet or use the dropped one, put supplies and a specimen jar inside (click the jar with any item). Closets and smartfridges carry over only if the crew keeps the ship in the end-of-round vote; a new ship starts with them empty.",
 "Przestań obserwować": "Unfollow",
-"Obserwuj": "Follow"
+"Obserwuj": "Follow",
+"Objąć patronat nad obrazem „[current_canvas.painting_name]” za [cost] kr.?": "Become the patron of “[current_canvas.painting_name]” for [cost] cr.?",
+"Patronat": "Patronage",
+"<span class='warning'>Wycena obrazu zmieniła się w międzyczasie. Spróbuj jeszcze raz.</span>": "<span class='warning'>The painting's valuation changed in the meantime. Try again.</span>",
+"<span class='notice'>Ramka nie ma jeszcze gniazda archiwum. Użyj jej w ręce, aby je wybrać.</span>": "<span class='notice'>The frame has no archive slot yet. Use it in hand to choose one.</span>",
+"<span class='warning'>Wszystkie gniazda archiwum mają już swoje ramki.</span>": "<span class='warning'>Every archive slot already has its frame.</span>",
+"<span class='warning'>Gniazdo archiwum tej ramki ma już inna ramka, więc ta nie zapamięta zdjęcia.</span>": "<span class='warning'>Another frame already uses this frame's archive slot, so this one will not remember its photo.</span>",
+"Tryb non-canon jest aktywny — zmiany w Syndimatic nie są zapisywane.": "Non-canon mode is active: changes in Syndimatic are not saved.",
+"[record[\"name\"] || \"ryba\"]: [record[\"size\"] || \"?\"] cm, [aquila_fish_format_weight(record[\"weight\"] || 0)] ([record[\"angler\"] || \"Dawny wędkarz\"])": "[record[\"name\"] || \"fish\"]: [record[\"size\"] || \"?\"] cm, [aquila_fish_format_weight(record[\"weight\"] || 0)] ([record[\"angler\"] || \"Old angler\"])",
+"Który rekordowy okaz z archiwum wywiesić? Tabliczka muzealna zostaje na stałe.": "Which record catch from the archive should be hung? The museum plaque stays for good.",
+"Deska trofeów": "Trophy board",
+"<span class='notice'>Wywieszasz na desce rekordowy okaz z archiwum: [mounted_fish_name].</span>": "<span class='notice'>You hang a record catch from the archive on the board: [mounted_fish_name].</span>",
+"<span class='notice'>Kliknij pustą deskę, aby wywiesić rekordowy okaz z archiwum poprzednich zmian.</span>": "<span class='notice'>Click the empty board to hang a record catch from the archive of past shifts.</span>"
 }

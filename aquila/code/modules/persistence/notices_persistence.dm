@@ -18,9 +18,22 @@
 
 /obj/item/paper
 	var/aquila_persistence_age = 0
+	/// Kartka z mapy (np. procedury na tablicy): mapa odtwarza ją co rundę, więc jej nie zapisujemy
+	var/aquila_from_map = FALSE
+
+/obj/item/paper/Initialize(mapload)
+	. = ..()
+	if(mapload)
+		aquila_from_map = TRUE
 
 /obj/item/photo
 	var/aquila_persistence_age = 0
+	var/aquila_from_map = FALSE
+
+/obj/item/photo/Initialize(mapload, datum/picture/P, datum_name = TRUE, datum_desc = TRUE)
+	. = ..()
+	if(mapload)
+		aquila_from_map = TRUE
 
 /obj/structure/sign/poster
 	var/aquila_persistence_age = 0
@@ -516,6 +529,8 @@
 				for(var/obj/item/I in NB.contents)
 					if(length(board_entries) >= AQUILA_NOTICEBOARD_MAX_NOTICES)
 						break
+					if(aquila_persistence_from_map(I))
+						continue
 					if(istype(I, /obj/item/paper))
 						var/obj/item/paper/P = I
 						var/next_age = P.aquila_persistence_age + 1

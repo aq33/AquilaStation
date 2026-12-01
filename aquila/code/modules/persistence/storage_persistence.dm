@@ -230,13 +230,7 @@
 				var/amt = isnum(entry["amount"]) ? clamp(round(entry["amount"]), 1, 5) : 1
 				spawned = new cash_path(target_loc, amt, FALSE)
 		if("item")
-			var/item_path = istext(entry["path"]) ? text2path(entry["path"]) : null
-			if(aquila_is_satchel_path_allowed(item_path) && item_path != /obj/item)
-				spawned = new item_path(target_loc)
-				if(istype(spawned, /obj/item/ammo_casing))
-					var/obj/item/ammo_casing/casing = spawned
-					QDEL_NULL(casing.BB)
-					casing.update_icon()
+			spawned = aquila_persistence_spawn_item_entry(entry, target_loc)
 
 	if(!istype(spawned) || QDELETED(spawned))
 		return null
@@ -301,7 +295,7 @@
 				loaded_containers++
 
 			if("closet")
-				var/obj/structure/closet/C = locate(/obj/structure/closet) in T
+				var/obj/structure/closet/C = locate(/obj/structure/closet/aquila_persistent) in T
 				if(!istype(C))
 					if(!entry["spawn_if_missing"] || !isfloorturf(T))
 						continue
@@ -369,7 +363,7 @@
 				if(length(containers) >= AQUILA_MAX_PERSISTENT_CONTAINERS)
 					break
 
-		var/obj/structure/closet/C = locate(/obj/structure/closet) in T
+		var/obj/structure/closet/C = locate(/obj/structure/closet/aquila_persistent) in T
 		if(istype(C) && !QDELETED(C) && C.loc == T && C.aquila_persist_contents && !C.broken)
 			var/list/saved_closet_items = list()
 			var/limit = min(C.aquila_max_storage, C.storage_capacity, AQUILA_STORAGE_MAX_ITEMS_HARD_CAP)

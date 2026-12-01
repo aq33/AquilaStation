@@ -17,6 +17,13 @@ GLOBAL_LIST_INIT(aquila_persistent_painting_slots, list(
 	"library_private" = "Galeria Prywatna",
 ))
 
+/// Gniazda do wyboru dla ramy z rzemiosła. Prywatna i kuratorska galeria zostają przy ramach z mapy.
+GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
+	"library",
+	"bar_gallery",
+	"bridge_gallery",
+))
+
 /// Upewnia się, że katalog docelowy dla PNG obrazów istnieje na dysku przed wywołaniem rustg_dmi_create_png.
 /proc/aquila_ensure_painting_dir(dir_path)
 	if(!istext(dir_path) || !length(dir_path) || fexists(dir_path))
@@ -257,9 +264,22 @@ GLOBAL_LIST_INIT(aquila_persistent_painting_slots, list(
 
 /obj/structure/sign/painting/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/card/id) && current_canvas && persistence_id)
-		try_patronage(I, user)
+		INVOKE_ASYNC(src, PROC_REF(confirm_patronage), I, user)
 		return
 	return ..()
+
+/// Pyta o zgodę na zapłatę przed patronatem, żeby przypadkowe kliknięcie kartą nie zabierało kredytów.
+/obj/structure/sign/painting/proc/confirm_patronage(obj/item/card/id/card, mob/user)
+	if(!istype(current_canvas) || !istype(user))
+		return FALSE
+	var/cost = get_patronage_cost()
+	var/answer = tgui_alert(user, "Objąć patronat nad obrazem „[current_canvas.painting_name]” za [cost] kr.?", "Patronat", list("Zapłać", "Anuluj"))
+	if(answer != "Zapłać" || QDELETED(src) || QDELETED(card) || !user.canUseTopic(src, BE_CLOSE) || !user.is_holding(card))
+		return FALSE
+	if(get_patronage_cost() != cost)
+		to_chat(user, "<span class='warning'>Wycena obrazu zmieniła się w międzyczasie. Spróbuj jeszcze raz.</span>")
+		return FALSE
+	return try_patronage(card, user)
 
 /obj/structure/sign/painting/examine(mob/user)
 	. = ..()
@@ -353,7 +373,7 @@ GLOBAL_LIST_INIT(aquila_persistent_painting_slots, list(
 	if(!istype(user) || !user.canUseTopic(src, BE_CLOSE))
 		return FALSE
 	var/list/choices = list()
-	for(var/slot_id in GLOB.aquila_persistent_painting_slots)
+	for(var/slot_id in GLOB.aquila_craftable_painting_slots)
 		choices[GLOB.aquila_persistent_painting_slots[slot_id]] = slot_id
 	var/picked_label = tgui_input_list(user, "Wybierz kategorię galerii dla tej ramy:", "Trwała rama galerii", choices)
 	if(!picked_label || QDELETED(src) || !user.canUseTopic(src, BE_CLOSE))

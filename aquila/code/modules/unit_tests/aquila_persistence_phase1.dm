@@ -161,6 +161,20 @@
 	TEST_ASSERT(istype(dropped_pframe), "Deconstructing a persistent frame should drop /obj/item/wallframe/picture/persistent")
 	TEST_ASSERT_EQUAL(dropped_pframe.persistence_id, "science", "Deconstructed persistent frame should retain persistence_id")
 
+	// Pusta rama z tym samym gniazdem nie kasuje zdjęcia innej ramy, a drugiej ramy nie da się przypisać do zajętego gniazda
+	var/obj/structure/sign/picture_frame/empty_dup = allocate(/obj/structure/sign/picture_frame, spot)
+	empty_dup.persistence_id = "bridge"
+	TEST_ASSERT(photos_mod.save_to_dir(test_ship_dir), "Photos module save with an empty duplicate frame should succeed")
+	var/list/frames_payload = aquila_persistence_read_json(photos_mod.get_save_path(test_ship_dir), photos_mod.schema_version)
+	TEST_ASSERT(islist(frames_payload) && islist(frames_payload["frames"]) && islist(frames_payload["frames"]["bridge"]), "An empty frame must not erase the photo saved by another frame with the same slot")
+	empty_dup.persistence_id = null
+	var/obj/item/wallframe/picture/persistent/dup_item = allocate(/obj/item/wallframe/picture/persistent, spot)
+	TEST_ASSERT(isnull(dup_item.persistence_id), "A crafted persistent frame should start without a slot")
+	dup_item.persistence_id = "bridge"
+	var/obj/structure/sign/picture_frame/dup_wall = allocate(/obj/structure/sign/picture_frame, spot)
+	dup_item.after_attach(dup_wall)
+	TEST_ASSERT(isnull(dup_wall.persistence_id), "A second frame must not take a slot that another hanging frame already uses")
+
 	// --- 3. #14 Gablota trofeów (czarna lista), metryki ryb, deska trofeów i Fish-dex ---
 	var/obj/item/gun/energy/laser/laser_gun = allocate(/obj/item/gun/energy/laser, spot)
 	var/obj/item/disk/nuclear/nuke_disk = allocate(/obj/item/disk/nuclear, spot)

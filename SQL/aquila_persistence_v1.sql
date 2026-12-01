@@ -96,3 +96,19 @@ CREATE TABLE IF NOT EXISTS `SS13_syndimatic_blocks` (
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`blocker_ckey`, `target_profile_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE='utf8mb4_general_ci';
+
+CREATE TABLE IF NOT EXISTS `SS13_syndimatic_likes` (
+  `post_id` CHAR(36) NOT NULL,
+  `ckey` VARCHAR(64) NOT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`post_id`, `ckey`),
+  INDEX `idx_syndimatic_likes_ckey` (`ckey`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE='utf8mb4_general_ci';
+
+CREATE TABLE IF NOT EXISTS `SS13_syndimatic_comment_votes` (
+  `comment_id` BIGINT(20) UNSIGNED NOT NULL,
+  `ckey` VARCHAR(64) NOT NULL,
+  `vote` TINYINT(4) NOT NULL,
+  PRIMARY KEY (`comment_id`, `ckey`),
+  INDEX `idx_syndimatic_votes_ckey` (`ckey`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE='utf8mb4_general_ci';

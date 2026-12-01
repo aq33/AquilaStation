@@ -33,6 +33,8 @@ GLOBAL_LIST_INIT(aquila_secret_satchel_blacklist, typecacheof(list(
 
 /obj/item/storage/backpack/satchel/flat
 	var/aquila_player_hidden = FALSE
+	/// Skrytka rozstawiona losowo na starcie zmiany: jej łup nigdy nie trafia do puli graczy, nawet po ponownym zakryciu.
+	var/aquila_default_loot = FALSE
 
 /obj/item/storage/backpack/satchel/flat/Initialize(mapload)
 	. = ..()
@@ -67,6 +69,47 @@ GLOBAL_LIST_INIT(aquila_secret_satchel_blacklist, typecacheof(list(
 	if(istype(I, /obj/item/ammo_casing))
 		var/obj/item/ammo_casing/C = I
 		if(C.BB)
+			return FALSE
+	return TRUE
+
+/// Pełny magazynek: tyle żywych naboi, ile dostaje nowy egzemplarz tego typu.
+/proc/aquila_persistence_ammo_box_full(obj/item/ammo_box/box)
+	if(!istype(box))
+		return TRUE
+	var/live = 0
+	for(var/obj/item/ammo_casing/casing in box.stored_ammo)
+		if(casing.BB)
+			live++
+	return live >= (box.start_empty ? 0 : box.max_ammo)
+
+/**
+ * Wpis "item" zapisuje tylko typ, więc odtworzony przedmiot jest nowy. Przepuszczamy tylko przedmioty,
+ * które wyglądają jak nowe: pojemnik z domyślnymi odczynnikami, pełny magazynek, naładowane ogniwo.
+ * Inaczej pusta butelka czy rozładowane ogniwo wracałyby w kolejnej zmianie pełne.
+ */
+/proc/aquila_persistence_item_like_new(obj/item/I)
+	if(istype(I, /obj/item/reagent_containers))
+		var/obj/item/reagent_containers/RC = I
+		var/list/defaults = RC.list_reagents || list()
+		var/list/present = RC.reagents ? RC.reagents.reagent_list : list()
+		if(length(present) != length(defaults))
+			return FALSE
+		for(var/datum/reagent/R as anything in present)
+			if(!(R.type in defaults) || abs(R.volume - defaults[R.type]) > 0.1)
+				return FALSE
+	if(istype(I, /obj/item/ammo_box) && !aquila_persistence_ammo_box_full(I))
+		return FALSE
+	if(istype(I, /obj/item/stock_parts/cell))
+		var/obj/item/stock_parts/cell/cell = I
+		if(cell.charge < cell.maxcharge)
+			return FALSE
+	if(istype(I, /obj/item/gun/energy))
+		var/obj/item/gun/energy/energy_gun = I
+		if(!energy_gun.cell || energy_gun.cell.charge < energy_gun.cell.maxcharge)
+			return FALSE
+	if(istype(I, /obj/item/gun/ballistic))
+		var/obj/item/gun/ballistic/ballistic_gun = I
+		if(!ballistic_gun.magazine || !aquila_persistence_ammo_box_full(ballistic_gun.magazine))
 			return FALSE
 	return TRUE
 
@@ -123,10 +166,38 @@ GLOBAL_LIST_INIT(aquila_secret_satchel_blacklist, typecacheof(list(
 			"path" = "[SC.type]",
 			"amount" = clamp(round(SC.amount), 1, AQUILA_SECRET_SATCHEL_MAX_CASH_STACK),
 		)
+	if(istype(I, /obj/item/stack))
+		var/obj/item/stack/ST = I
+		return list(
+			"kind" = "item",
+			"path" = "[I.type]",
+			"amount" = max(1, round(ST.amount)),
+		)
+	if(!aquila_persistence_item_like_new(I))
+		return null
 	return list(
 		"kind" = "item",
 		"path" = "[I.type]",
 	)
+
+/// Tworzy przedmiot z wpisu "item": stos dostaje zapisaną ilość (nie domyślną), łuska jest pusta.
+/proc/aquila_persistence_spawn_item_entry(list/entry, atom/target_loc)
+	var/item_path = istext(entry["path"]) ? text2path(entry["path"]) : null
+	if(!aquila_is_satchel_path_allowed(item_path) || item_path == /obj/item)
+		return null
+	var/obj/item/spawned
+	if(ispath(item_path, /obj/item/stack))
+		var/obj/item/stack/stack_path = item_path
+		var/amount = isnum(entry["amount"]) ? round(entry["amount"]) : initial(stack_path.amount)
+		amount = clamp(amount, 1, initial(stack_path.max_amount))
+		spawned = new item_path(target_loc, amount, FALSE)
+	else
+		spawned = new item_path(target_loc)
+	if(istype(spawned, /obj/item/ammo_casing))
+		var/obj/item/ammo_casing/C = spawned
+		QDEL_NULL(C.BB)
+		C.update_icon()
+	return spawned
 
 /// Odtwarza przedmiot z wpisu JSON i próbuje włożyć go do skrytki. Zwraca odtworzony przedmiot albo null.
 /proc/aquila_deserialize_satchel_item(list/entry, obj/item/storage/backpack/satchel/flat/S)
@@ -151,13 +222,7 @@ GLOBAL_LIST_INIT(aquila_secret_satchel_blacklist, typecacheof(list(
 				var/amt = isnum(entry["amount"]) ? clamp(round(entry["amount"]), 1, AQUILA_SECRET_SATCHEL_MAX_CASH_STACK) : 1
 				spawned = new cash_path(null, amt, FALSE)
 		if("item")
-			var/item_path = istext(entry["path"]) ? text2path(entry["path"]) : null
-			if(aquila_is_satchel_path_allowed(item_path) && item_path != /obj/item)
-				spawned = new item_path(null)
-				if(istype(spawned, /obj/item/ammo_casing))
-					var/obj/item/ammo_casing/C = spawned
-					QDEL_NULL(C.BB)
-					C.update_icon()
+			spawned = aquila_persistence_spawn_item_entry(entry, null)
 
 	if(!istype(spawned) || QDELETED(spawned))
 		return null
@@ -175,6 +240,7 @@ GLOBAL_LIST_INIT(aquila_secret_satchel_blacklist, typecacheof(list(
 	while(length(turfs) && amount > 0)
 		var/turf/T = pick_n_take(turfs)
 		var/obj/item/storage/backpack/satchel/flat/S = new(T)
+		S.aquila_default_loot = TRUE
 		S.hide(intact = TRUE)
 		S.aquila_player_hidden = FALSE
 		amount--
@@ -247,7 +313,7 @@ GLOBAL_LIST_INIT(aquila_secret_satchel_blacklist, typecacheof(list(
 	var/list/pool = islist(raw_satchels) ? raw_satchels.Copy() : list()
 
 	for(var/obj/item/storage/backpack/satchel/flat/S as anything in GLOB.aquila_flat_satchels)
-		if(QDELETED(S) || !S.aquila_player_hidden || !S.anchored || S.invisibility != INVISIBILITY_OBSERVER)
+		if(QDELETED(S) || S.aquila_default_loot || !S.aquila_player_hidden || !S.anchored || S.invisibility != INVISIBILITY_OBSERVER)
 			continue
 		if(!isturf(S.loc) || !isfloorturf(S.loc) || isplatingturf(S.loc) || !aquila_ship_is_valid_turf(S.loc))
 			continue

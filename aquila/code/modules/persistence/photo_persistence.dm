@@ -186,6 +186,7 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 	var/list/payload = aquila_persistence_read_json(get_save_path(ship_dir), schema_version)
 	var/list/frames_data
 	var/list/albums_data
+	var/migrated_legacy = FALSE
 	if(islist(payload))
 		frames_data = payload["frames"]
 		albums_data = payload["albums"]
@@ -201,6 +202,7 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 				albums_data = json_decode(rustg_file_read("data/photo_albums.json"))
 			catch
 				albums_data = null
+		migrated_legacy = islist(frames_data) || islist(albums_data)
 
 	if(islist(frames_data) && length(frames_data))
 		for(var/obj/structure/sign/picture_frame/PF as anything in SSpersistence.photo_frames)
@@ -228,6 +230,13 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 					qdel(P)
 				else
 					current_ids |= eid
+
+	// Stare pliki upstreamu czytamy tylko raz: od razu zapisujemy je do katalogu okrętu i odkładamy na bok,
+	// inaczej każdy nowy okręt (po wipe) wczytywałby znowu zdjęcia sprzed wdrożenia trwałości.
+	if(migrated_legacy && !CONFIG_GET(flag/aquila_persistence_non_canon) && save_to_dir(ship_dir))
+		for(var/legacy_file in list("data/photo_frames.json", "data/photo_albums.json"))
+			if(fexists(legacy_file) && fcopy(legacy_file, "[legacy_file].migrated"))
+				fdel(legacy_file)
 	return TRUE
 
 /datum/aquila_ship_persistence_module/photos/save_to_dir(ship_dir)
@@ -235,12 +244,16 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 	var/list/frames_data = islist(existing) && islist(existing["frames"]) ? existing["frames"] : list()
 	var/list/albums_data = islist(existing) && islist(existing["albums"]) ? existing["albums"] : list()
 
+	// Pustą ramę liczymy dopiero na końcu: gniazdo kasujemy tylko wtedy, gdy żadna inna rama z nim nie ma zdjęcia
+	var/list/empty_slots = list()
+	var/list/filled_slots = list()
 	for(var/obj/structure/sign/picture_frame/PF as anything in SSpersistence.photo_frames)
-		if(!istype(PF) || !PF.persistence_id)
+		if(!istype(PF) || QDELETED(PF) || !PF.persistence_id)
 			continue
 		if(!istype(PF.framed) || !istype(PF.framed.picture))
-			frames_data -= PF.persistence_id
+			empty_slots |= PF.persistence_id
 			continue
+		filled_slots |= PF.persistence_id
 		var/pid = aquila_persistence_save_picture(PF.framed.picture)
 		if(!pid)
 			continue
@@ -249,6 +262,7 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 			"scribble" = PF.framed.scribble,
 			"name" = PF.framed.name,
 		)
+	frames_data -= (empty_slots - filled_slots)
 
 	for(var/obj/item/storage/photo_album/album as anything in SSpersistence.photo_albums)
 		if(!istype(album) || !album.persistence_id)
@@ -328,7 +342,8 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 /obj/item/wallframe/picture/persistent
 	name = "trwała ramka na zdjęcie"
 	desc = "Drewniana ramka z mosiężną tabliczką archiwalną. Przypisane do niej gniazdo pamięta zdjęcie między zmianami."
-	var/persistence_id = "bridge"
+	/// Gniazdo archiwum. Bez wybranego gniazda rama jest zwykłą ramą.
+	var/persistence_id
 
 /obj/item/wallframe/picture/persistent/Initialize(mapload)
 	. = ..()
@@ -342,15 +357,32 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 	. = ..()
 	if(!islist(.) || !length(.))
 		return .
+	if(!persistence_id)
+		. += "<span class='notice'>Ramka nie ma jeszcze gniazda archiwum. Użyj jej w ręce, aby je wybrać.</span>"
+		return .
 	var/slot_label = GLOB.aquila_persistent_frame_slots[persistence_id] || persistence_id
 	. += "<span class='notice'>Przypisane gniazdo archiwum: <b>[slot_label]</b>.</span>"
+
+/// Czy gniazdo archiwum ma już inna zawieszona rama (dwie ramy z jednym gniazdem nadpisywałyby sobie zdjęcie).
+/proc/aquila_frame_slot_taken(slot_id, obj/structure/sign/picture_frame/exclude)
+	if(!slot_id)
+		return FALSE
+	for(var/obj/structure/sign/picture_frame/PF as anything in SSpersistence.photo_frames)
+		if(istype(PF) && !QDELETED(PF) && PF != exclude && PF.persistence_id == slot_id)
+			return TRUE
+	return FALSE
 
 /obj/item/wallframe/picture/persistent/proc/choose_persistence_slot(mob/user)
 	if(!istype(user) || !user.canUseTopic(src, BE_CLOSE))
 		return FALSE
 	var/list/choices = list()
 	for(var/slot_id in GLOB.aquila_persistent_frame_slots)
+		if(aquila_frame_slot_taken(slot_id))
+			continue
 		choices[GLOB.aquila_persistent_frame_slots[slot_id]] = slot_id
+	if(!length(choices))
+		to_chat(user, "<span class='warning'>Wszystkie gniazda archiwum mają już swoje ramki.</span>")
+		return FALSE
 	var/picked_label = tgui_input_list(user, "Wybierz przypisane gniazdo archiwalne dla tej ramki:", "Trwała ramka", choices)
 	if(!picked_label || QDELETED(src) || !user.canUseTopic(src, BE_CLOSE))
 		return FALSE
@@ -379,6 +411,11 @@ GLOBAL_LIST_INIT(aquila_persistent_frame_slots, list(
 	..()
 	var/obj/structure/sign/picture_frame/PF = O
 	if(!istype(PF))
+		return
+	if(!persistence_id)
+		return
+	if(aquila_frame_slot_taken(persistence_id, PF))
+		PF.visible_message("<span class='warning'>Gniazdo archiwum tej ramki ma już inna ramka, więc ta nie zapamięta zdjęcia.</span>")
 		return
 	PF.persistence_id = persistence_id
 	if(!PF.framed)

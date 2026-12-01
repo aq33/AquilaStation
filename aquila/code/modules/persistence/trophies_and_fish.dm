@@ -64,6 +64,7 @@ GLOBAL_LIST_INIT(aquila_trophy_blacklist, typecacheof(list(
 
 /datum/controller/subsystem/persistence/LoadTrophies()
 	var/list/loaded = aquila_persistence_read_json(AQUILA_TROPHY_ITEMS_FILE, 1)
+	var/migrated_sav = FALSE
 	if(!islist(loaded))
 		if(fexists("data/npc_saves/TrophyItems.json"))
 			try
@@ -79,7 +80,7 @@ GLOBAL_LIST_INIT(aquila_trophy_blacklist, typecacheof(list(
 				S >> saved_json
 				if(saved_json)
 					loaded = json_decode(saved_json)
-				fdel("data/npc_saves/TrophyItems.sav")
+				migrated_sav = islist(loaded)
 			catch
 				loaded = null
 
@@ -93,6 +94,10 @@ GLOBAL_LIST_INIT(aquila_trophy_blacklist, typecacheof(list(
 		if(!trophy_path || aquila_is_trophy_path_blacklisted(trophy_path))
 			continue
 		saved_trophies += list(entry)
+	// Stary .sav kasujemy dopiero, gdy jego treść leży już w nowym pliku. Runda niekanoniczna albo padnięcie serwera
+	// przed końcem rundy nie może zgubić trofeów
+	if(migrated_sav && !CONFIG_GET(flag/aquila_persistence_non_canon) && aquila_persistence_write_json(AQUILA_TROPHY_ITEMS_FILE, saved_trophies, 1))
+		fdel("data/npc_saves/TrophyItems.sav")
 	SetUpTrophies(saved_trophies.Copy())
 
 /datum/controller/subsystem/persistence/CollectTrophies()
@@ -402,8 +407,38 @@ GLOBAL_LIST_INIT(aquila_trophy_blacklist, typecacheof(list(
 		return TRUE
 	return ..()
 
+/obj/structure/fish_mount/attack_hand(mob/user, list/modifiers)
+	. = ..()
+	if(. || mounted_fish_name || !length(GLOB.aquila_saved_trophy_fishes))
+		return
+	INVOKE_ASYNC(src, PROC_REF(choose_archive_record), user)
+	return TRUE
+
+/// Pusta deska może pokazać rekord z archiwum wędkarzy z poprzednich zmian (tabliczka muzealna, na stałe).
+/obj/structure/fish_mount/proc/choose_archive_record(mob/user)
+	if(!istype(user) || mounted_fish_name)
+		return FALSE
+	var/list/choices = list()
+	for(var/list/record as anything in GLOB.aquila_saved_trophy_fishes)
+		if(!islist(record) || !istext(record["fish_type"]))
+			continue
+		var/label = "[record["name"] || "ryba"]: [record["size"] || "?"] cm, [aquila_fish_format_weight(record["weight"] || 0)] ([record["angler"] || "Dawny wędkarz"])"
+		if(!(label in choices))
+			choices[label] = record
+	if(!length(choices))
+		return FALSE
+	var/picked = tgui_input_list(user, "Który rekordowy okaz z archiwum wywiesić? Tabliczka muzealna zostaje na stałe.", "Deska trofeów", choices)
+	if(!picked || QDELETED(src) || mounted_fish_name || !user.canUseTopic(src, BE_CLOSE))
+		return FALSE
+	if(!apply_trophy_record(choices[picked]))
+		return FALSE
+	to_chat(user, "<span class='notice'>Wywieszasz na desce rekordowy okaz z archiwum: [mounted_fish_name].</span>")
+	return TRUE
+
 /obj/structure/fish_mount/examine(mob/user)
 	. = ..()
+	if(!mounted_fish_name && length(GLOB.aquila_saved_trophy_fishes))
+		. += "<span class='notice'>Kliknij pustą deskę, aby wywiesić rekordowy okaz z archiwum poprzednich zmian.</span>"
 	if(mounted_fish_name)
 		. += "<span class='notice'>Gatunek: <b>[mounted_fish_name]</b> | Rozmiar: <b>[mounted_size] cm</b> | Waga: <b>[aquila_fish_format_weight(mounted_weight)]</b>.</span>"
 		. += "<span class='notice'>Wędkarz: <b>[mounted_angler]</b>[mounted_round_id ? " (zmiana #[mounted_round_id])" : ""].</span>"

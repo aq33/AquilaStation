@@ -129,6 +129,26 @@
 	TEST_ASSERT_EQUAL(feed_follow["total"], 3, "Following tab should show Alice's 3 active posts")
 	var/list/top_post = feed_follow["posts"][length(feed_follow["posts"])]
 	TEST_ASSERT_EQUAL(top_post["comments"][1]["body"], "Komentarz top", "Higher-scored comment (+1) must rank above negative (-1) comment")
+	TEST_ASSERT(top_post["liked_by_me"], "Feed should show the post as liked by Bob")
+
+	// Polubienie i głos są trwałe: w nowej rundzie (nowy serwis) drugi klik cofa je zamiast dodawać kolejne
+	var/datum/syndimatic_service/svc_next_round = new()
+	svc_next_round.fallback_file = test_file
+	svc_next_round.current_round_override = 106
+	var/list/relike = svc_next_round.toggle_like("ut_bob", target_pid)
+	TEST_ASSERT(relike["ok"] && !relike["liked"], "A like must persist across rounds: clicking again next round removes it")
+	var/list/feed_after_unlike = svc_next_round.get_feed("ut_bob", bob_pid, "following")
+	TEST_ASSERT_EQUAL(feed_after_unlike["posts"][length(feed_after_unlike["posts"])]["likes_count"], 0, "Like count must not grow by re-liking in a new round")
+	var/list/revote = svc_next_round.vote_comment("ut_alice", c_high["comment_id"], 1)
+	TEST_ASSERT(revote["ok"] && revote["my_vote"] == 0, "A comment vote must persist across rounds: voting again next round removes it")
+
+	// Runda niekanoniczna: polubienia, głosy, obserwacje i blokady nie zapisują się
+	CONFIG_SET(flag/aquila_persistence_non_canon, TRUE)
+	TEST_ASSERT(!svc.toggle_like("ut_alice", target_pid)["ok"], "Likes must be blocked in a non-canon round")
+	TEST_ASSERT(!svc.vote_comment("ut_bob", c_high["comment_id"], 1)["ok"], "Comment votes must be blocked in a non-canon round")
+	TEST_ASSERT(!svc.toggle_follow(alice_pid, bob_pid)["ok"], "Follows must be blocked in a non-canon round")
+	TEST_ASSERT(!svc.toggle_block("ut_alice", bob_pid)["ok"], "Blocks must be blocked in a non-canon round")
+	CONFIG_SET(flag/aquila_persistence_non_canon, FALSE)
 
 	// Blokowanie Alice przez Boba ukrywa posty Alice i usuwa follow
 	TEST_ASSERT(svc.toggle_block("ut_bob", alice_pid, "Test blokady")["blocked"], "Bob blocking Alice should succeed")
@@ -146,6 +166,21 @@
 	TEST_ASSERT_EQUAL(feed_mod["total"], 4, "Moderation feed with include_deleted must show all posts including expired/hidden")
 	TEST_ASSERT(svc.restore_post("ut_mod", target_pid, TRUE)["ok"], "Admin restore_post should succeed")
 	TEST_ASSERT_EQUAL(svc.get_feed("ut_bob", bob_pid, "all")["total"], 3, "Restored post must be visible again")
+
+	// --- 6b. Bez bazy (brak GLOB.round_id) rundy liczy plik stanu, więc wpisy bez profilu wygasają ---
+	var/rounds_file = "[AQUILA_PERSISTENCE_GLOBAL_DIR]_ut_syndimatic_rounds.json"
+	cleanup_files += rounds_file
+	cleanup_files += "[rounds_file].bak"
+	var/datum/syndimatic_service/svc_rounds = new()
+	svc_rounds.fallback_file = rounds_file
+	if(svc_rounds.uses_json_round_counter())
+		var/list/anon_post = svc_rounds.create_post("ut_anon", null, id_a, "Anonim bez bazy", "Atlas", TRUE, TRUE)
+		TEST_ASSERT(anon_post["ok"], "Anonymous post without a database should succeed")
+		for(var/i in 1 to SYNDIMATIC_LEGACY_POST_LIFETIME - 1)
+			svc_rounds.purge_expired_posts()
+		TEST_ASSERT_EQUAL(svc_rounds.get_feed("ut_bob", null, "all")["total"], 1, "Anonymous post should stay visible before its lifetime ends")
+		svc_rounds.purge_expired_posts()
+		TEST_ASSERT_EQUAL(svc_rounds.get_feed("ut_bob", null, "all")["total"], 0, "Anonymous post must expire after SYNDIMATIC_LEGACY_POST_LIFETIME rounds without a database")
 
 	// --- 7. Preinstalacja programu PDA Syndimatic ---
 	var/obj/item/modular_computer/tablet/pda/test_pda = allocate(/obj/item/modular_computer/tablet/pda, run_loc_floor_bottom_left)
@@ -165,16 +200,6 @@
 	for(var/k in ut_ckeys)
 		GLOB.syndimatic_round_posts_by_ckey -= k
 		GLOB.syndimatic_last_post_time_by_ckey -= k
-	for(var/lk in GLOB.syndimatic_liked_posts_by_ckey.Copy())
-		for(var/k in ut_ckeys)
-			if(findtext(lk, "[k]:") == 1)
-				GLOB.syndimatic_liked_posts_by_ckey -= lk
-				break
-	for(var/vk in GLOB.syndimatic_comment_votes_by_ckey.Copy())
-		for(var/k in ut_ckeys)
-			if(findtext(vk, "[k]:") == 1)
-				GLOB.syndimatic_comment_votes_by_ckey -= vk
-				break
 	for(var/path in cleanup_files)
 		fdel(path)
 	return ..()

@@ -29,10 +29,103 @@
 	var/status_message = null
 	/// Czy ostatni komunikat ma charakter błędu.
 	var/status_is_error = FALSE
+	/// Gotowe dane feedu, profili i katalogu. Zapytania do bazy idą w osobnym wywołaniu, nie w każdym ui_data
+	var/list/cached_view
+	/// ckey gracza, dla którego policzono cached_view
+	var/cached_view_ckey
+	/// Kiedy ostatnio policzono cached_view (world.time)
+	var/cached_view_time = 0
+	/// Numer zmiany stanu: każda akcja go zwiększa, a przebudowa sprawdza, czy po niej nic się nie zmieniło
+	var/view_generation = 1
+	/// Numer zmiany, dla którego policzono cached_view
+	var/cached_view_generation = 0
+	/// Czy przebudowa danych właśnie trwa
+	var/view_rebuilding = FALSE
+	/// Zdjęcie, dla którego policzono staged_b64
+	var/datum/picture/staged_b64_source
+	/// Miniatura przygotowanego zdjęcia (base64), liczona tylko po zmianie zdjęcia
+	var/staged_b64
 
 /datum/computer_file/program/syndimatic/Destroy()
 	staged_picture = null
+	staged_b64_source = null
+	cached_view = null
 	return ..()
+
+#define SYNDIMATIC_VIEW_REFRESH (30 SECONDS)
+
+/// Oznacza dane okna do przeliczenia (po akcji gracza).
+/datum/computer_file/program/syndimatic/proc/invalidate_view()
+	view_generation++
+
+/// Liczy feed, profile, katalog i blokady (zapytania do bazy) i odświeża okno, gdy skończy.
+/datum/computer_file/program/syndimatic/proc/rebuild_view(mob/user, is_admin)
+	var/generation = view_generation
+	var/datum/syndimatic_service/svc = aquila_syndimatic_service()
+	var/user_ckey = user?.ckey ? ckey(user.ckey) : ""
+	var/user_slot = get_user_slot(user)
+
+	var/list/raw_my_profile = length(user_ckey) ? svc.get_profile_by_ckey(user_ckey, user_slot) : null
+	var/my_pid = islist(raw_my_profile) ? raw_my_profile["profile_id"] : null
+	var/list/my_following_ids = my_pid ? svc.get_following_ids(my_pid) : list()
+
+	var/target_pid = viewing_profile_id || my_pid
+	var/list/raw_viewed_prof = target_pid ? svc.get_profile_by_id(target_pid) : null
+
+	var/feed_mode = "all"
+	var/include_del = FALSE
+	if(current_tab == "following")
+		feed_mode = "following"
+	else if(current_tab == "profile")
+		feed_mode = "profile"
+	else if(current_tab == "moderation" && is_admin)
+		feed_mode = "moderation"
+		include_del = TRUE
+
+	var/list/feed_payload = svc.get_feed(
+		viewer_ckey = user_ckey,
+		viewer_profile_id = my_pid,
+		tab = feed_mode,
+		target_profile_id = (feed_mode == "profile") ? target_pid : null,
+		campaign_filter = campaign_filter,
+		page = current_page,
+		page_size = SYNDIMATIC_FEED_PAGE_SIZE,
+		include_deleted = include_del,
+	)
+
+	var/list/directory = list()
+	for(var/list/prof_entry in svc.list_profiles(20))
+		directory += list(list(
+			"profile_id" = prof_entry["profile_id"],
+			"handle" = prof_entry["handle"],
+			"display_name" = prof_entry["display_name"],
+			"is_following" = (prof_entry["profile_id"] in my_following_ids),
+			"is_own" = (prof_entry["profile_id"] == my_pid),
+		))
+
+	var/list/view = list(
+		"page" = feed_payload["page"],
+		"pages" = feed_payload["pages"],
+		"total_posts" = feed_payload["total"],
+		"posts" = feed_payload["posts"],
+		"current_campaign" = svc.get_campaign_tag(),
+		"my_profile" = decorate_profile(raw_my_profile, my_following_ids, user_ckey, my_pid),
+		"viewing_profile" = decorate_profile(raw_viewed_prof, my_following_ids, user_ckey, my_pid),
+		"blocked_profiles" = length(user_ckey) ? svc.get_blocked_profiles(user_ckey) : list(),
+		"directory_profiles" = directory,
+	)
+	view_rebuilding = FALSE
+	if(QDELETED(src))
+		return
+	cached_view = view
+	cached_view_ckey = user_ckey
+	cached_view_time = world.time
+	cached_view_generation = generation
+	if(computer)
+		SStgui.update_uis(computer)
+
+/datum/computer_file/program/syndimatic/proc/view_outdated(user_ckey)
+	return !cached_view || cached_view_ckey != user_ckey || cached_view_generation != view_generation || (world.time - cached_view_time) > SYNDIMATIC_VIEW_REFRESH
 
 /// Wyznacza numer slotu postaci użytkownika (albo 0 dla ról bez zapisu slotu).
 /datum/computer_file/program/syndimatic/proc/get_user_slot(mob/user)
@@ -95,71 +188,40 @@
 	var/datum/syndimatic_service/svc = aquila_syndimatic_service()
 	var/user_ckey = user?.ckey ? ckey(user.ckey) : ""
 	var/user_slot = get_user_slot(user)
+	var/is_admin = user?.client ? !!check_rights_for(user.client, R_ADMIN) : FALSE
+
+	if(!view_rebuilding && view_outdated(user_ckey))
+		view_rebuilding = TRUE
+		INVOKE_ASYNC(src, PROC_REF(rebuild_view), user, is_admin)
 
 	if(!staged_picture && istype(computer?.saved_image) && !computer.saved_image.has_blueprints)
 		staged_picture = computer.saved_image
 
-	var/list/raw_my_profile = length(user_ckey) ? svc.get_profile_by_ckey(user_ckey, user_slot) : null
-	var/my_pid = islist(raw_my_profile) ? raw_my_profile["profile_id"] : null
-	var/list/my_following_ids = my_pid ? svc.get_following_ids(my_pid) : list()
-	var/is_admin = user?.client ? !!check_rights_for(user.client, R_ADMIN) : FALSE
+	if(staged_b64_source != staged_picture)
+		staged_b64_source = staged_picture
+		staged_b64 = null
+		if(istype(staged_picture) && isicon(staged_picture.picture_image))
+			var/raw_b64 = icon2base64(staged_picture.picture_image)
+			if(istext(raw_b64) && length(raw_b64))
+				staged_b64 = raw_b64
 
-	var/staged_b64 = null
-	if(istype(staged_picture) && isicon(staged_picture.picture_image))
-		var/raw_b64 = icon2base64(staged_picture.picture_image)
-		if(istext(raw_b64) && length(raw_b64))
-			staged_b64 = raw_b64
-
-	var/target_pid = viewing_profile_id || my_pid
-	var/list/raw_viewed_prof = target_pid ? svc.get_profile_by_id(target_pid) : null
-
-	var/feed_mode = "all"
-	var/include_del = FALSE
-	if(current_tab == "following")
-		feed_mode = "following"
-	else if(current_tab == "profile")
-		feed_mode = "profile"
-	else if(current_tab == "moderation" && is_admin)
-		feed_mode = "moderation"
-		include_del = TRUE
-
-	var/list/feed_payload = svc.get_feed(
-		viewer_ckey = user_ckey,
-		viewer_profile_id = my_pid,
-		tab = feed_mode,
-		target_profile_id = (feed_mode == "profile") ? target_pid : null,
-		campaign_filter = campaign_filter,
-		page = current_page,
-		page_size = SYNDIMATIC_FEED_PAGE_SIZE,
-		include_deleted = include_del,
-	)
-
-	var/list/directory = list()
-	for(var/list/prof_entry in svc.list_profiles(20))
-		directory += list(list(
-			"profile_id" = prof_entry["profile_id"],
-			"handle" = prof_entry["handle"],
-			"display_name" = prof_entry["display_name"],
-			"is_following" = (prof_entry["profile_id"] in my_following_ids),
-			"is_own" = (prof_entry["profile_id"] == my_pid),
-		))
-
+	var/list/view = (cached_view_ckey == user_ckey) ? cached_view : null
 	var/fallback_name = user?.real_name || user?.name || "Załogant"
 	var/fallback_handle = svc.sanitize_handle(fallback_name) || "zalogant_[user_slot || 1]"
 
 	data["tab"] = current_tab
-	data["page"] = feed_payload["page"]
-	data["pages"] = feed_payload["pages"]
-	data["total_posts"] = feed_payload["total"]
-	data["posts"] = feed_payload["posts"]
+	data["page"] = view ? view["page"] : current_page
+	data["pages"] = view ? view["pages"] : 1
+	data["total_posts"] = view ? view["total_posts"] : 0
+	data["posts"] = view ? view["posts"] : list()
 	data["campaign_filter"] = campaign_filter
-	data["current_campaign"] = svc.get_campaign_tag()
+	data["current_campaign"] = view ? view["current_campaign"] : ""
 	data["status_message"] = status_message
 	data["status_is_error"] = status_is_error
 	data["is_admin"] = is_admin
 	data["non_canon"] = !!CONFIG_GET(flag/aquila_persistence_non_canon)
-	data["my_profile"] = decorate_profile(raw_my_profile, my_following_ids, user_ckey, my_pid)
-	data["viewing_profile"] = decorate_profile(raw_viewed_prof, my_following_ids, user_ckey, my_pid)
+	data["my_profile"] = view ? view["my_profile"] : null
+	data["viewing_profile"] = view ? view["viewing_profile"] : null
 	data["default_display_name"] = svc.sanitize_plain(fallback_name, SYNDIMATIC_MAX_DISPLAY_LEN)
 	data["default_handle"] = fallback_handle
 	data["has_staged_photo"] = !!staged_b64
@@ -167,8 +229,8 @@
 	data["posts_left_this_round"] = length(user_ckey) ? svc.get_remaining_posts(user_ckey) : 0
 	data["max_posts_per_round"] = SYNDIMATIC_MAX_POSTS_PER_ROUND
 	data["legacy_lifetime"] = SYNDIMATIC_LEGACY_POST_LIFETIME
-	data["blocked_profiles"] = length(user_ckey) ? svc.get_blocked_profiles(user_ckey) : list()
-	data["directory_profiles"] = directory
+	data["blocked_profiles"] = view ? view["blocked_profiles"] : list()
+	data["directory_profiles"] = view ? view["directory_profiles"] : list()
 	return data
 
 /datum/computer_file/program/syndimatic/ui_act(action, list/params, datum/tgui/ui)
@@ -186,6 +248,7 @@
 	var/list/my_profile = svc.get_profile_by_ckey(user_ckey, user_slot)
 	var/my_pid = islist(my_profile) ? my_profile["profile_id"] : null
 	var/is_admin = user.client ? !!check_rights_for(user.client, R_ADMIN) : FALSE
+	invalidate_view()
 
 	switch(action)
 		if("clear_status")
@@ -332,6 +395,8 @@
 			else
 				set_status("Usunięto komentarz.", FALSE)
 			return TRUE
+
+#undef SYNDIMATIC_VIEW_REFRESH
 
 /obj/item/computer_hardware/hard_drive/small/pda/install_default_programs()
 	. = ..()
