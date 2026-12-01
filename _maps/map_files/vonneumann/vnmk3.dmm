@@ -2864,13 +2864,6 @@
 	name = "nanoweave carpet (puce)"
 	},
 /area/nsv/weapons)
-"ccz" = (
-/obj/effect/spawner/lootdrop/fighter{
-	loot = list(/obj/structure/overmap/small_craft/combat/light = 1, /obj/structure/overmap/small_craft/transport/sabre = 1, /obj/structure/overmap/small_craft/combat/heavy = 1, /obj/structure/fighter_frame = 1, /obj/structure/fighter_frame/heavy = 1, /obj/structure/fighter_frame/utility = 1)
-	},
-/obj/structure/cable,
-/turf/open/floor/engine/airless,
-/area/nsv/hanger)
 "cdE" = (
 /obj/machinery/atmospherics/pipe/manifold/orange/visible{
 	dir = 4
@@ -5519,13 +5512,6 @@
 /obj/machinery/digital_clock/directional/north,
 /turf/open/floor/carpet/ship,
 /area/hallway/upper/primary/starboard)
-"elY" = (
-/mob/living/basic/goat,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
-	dir = 4
-	},
-/turf/open/floor/plasteel/cafeteria,
-/area/crew_quarters/kitchen)
 "emJ" = (
 /obj/effect/turf_decal/delivery,
 /obj/structure/extinguisher_cabinet/south,
@@ -6013,20 +5999,6 @@
 	name = "nanoweave carpet (puce)"
 	},
 /area/nsv/weapons/fore)
-"eHo" = (
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment,
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/blue/nfz{
-	dir = 4
-	},
-/turf/open/floor/monotile/light,
-/area/medical/medbay)
 "eIp" = (
 /obj/machinery/atmospherics/pipe/simple/yellow/visible,
 /obj/structure/sign/poster/official/moth4{
@@ -8143,6 +8115,21 @@
 	},
 /turf/open/floor/engine,
 /area/engine/shield_generator)
+"glq" = (
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment,
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/blue/nfz{
+	dir = 4
+	},
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/monotile/light,
+/area/medical/medbay)
 "glG" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -8226,11 +8213,6 @@
 /obj/machinery/light,
 /turf/open/floor/plasteel,
 /area/cargo/lobby)
-"goe" = (
-/obj/machinery/light/floor,
-/obj/structure/overmap/small_craft/combat/light,
-/turf/open/floor/engine/airless,
-/area/nsv/hanger)
 "goz" = (
 /turf/open/floor/engine,
 /area/maintenance/nsv/bunker)
@@ -8955,14 +8937,6 @@
 	},
 /turf/open/floor/durasteel/techfloor_grid,
 /area/science/robotics)
-"gUo" = (
-/obj/structure/table/glass,
-/obj/item/book/manual/wiki/sop/medical,
-/obj/effect/turf_decal/tile/blue/flat_side/nfz{
-	dir = 8
-	},
-/turf/open/floor/monotile/light,
-/area/medical/medbay)
 "gUp" = (
 /obj/machinery/power/terminal,
 /obj/structure/cable/yellow,
@@ -9226,6 +9200,12 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /turf/open/floor/plating,
 /area/ai_monitored/turret_protected/aisat/hallway)
+"hgs" = (
+/obj/effect/spawner/lootdrop/fighter{
+	loot = list(/obj/structure/overmap/small_craft/combat/light = 1, /obj/structure/overmap/small_craft/transport/sabre = 1, /obj/structure/overmap/small_craft/combat/heavy = 1, /obj/structure/fighter_frame = 1, /obj/structure/fighter_frame/heavy = 1, /obj/structure/fighter_frame/utility = 1)
+	},
+/turf/open/floor/engine/airless,
+/area/nsv/hanger)
 "hgV" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -14950,6 +14930,15 @@
 /obj/item/banner/security,
 /turf/open/floor/carpet/police,
 /area/security/brig)
+"lzP" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 4
+	},
+/obj/machinery/computer/order_console/cook{
+	dir = 4
+	},
+/turf/open/floor/plasteel/cafeteria,
+/area/crew_quarters/kitchen)
 "lAp" = (
 /obj/machinery/porta_turret/ai,
 /obj/item/radio/intercom/directional/north,
@@ -15250,18 +15239,6 @@
 /obj/machinery/power/apc/auto_name/north,
 /turf/open/floor/carpet/ship,
 /area/hallway/nsv/deck1/frame2/port)
-"lSq" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 1
-	},
-/obj/structure/disposalpipe/junction/flip{
-	dir = 1
-	},
-/obj/structure/cable,
-/obj/machinery/antibody_analyser,
-/turf/open/floor/monotile/light,
-/area/medical/medbay)
 "lSt" = (
 /obj/effect/turf_decal/tile/purple/tile_side{
 	dir = 8
@@ -17245,6 +17222,15 @@
 	},
 /turf/open/floor/engine/airless,
 /area/nsv/hanger)
+"ntn" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 10
+	},
+/obj/machinery/duct,
+/mob/living/basic/goat,
+/turf/open/floor/plasteel/cafeteria,
+/area/crew_quarters/kitchen)
 "ntx" = (
 /obj/machinery/light{
 	dir = 8
@@ -18170,21 +18156,6 @@
 	},
 /turf/open/floor/carpet/ship/orange_carpet,
 /area/engine/atmos/port_atmos)
-"ojj" = (
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment,
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/blue/nfz{
-	dir = 4
-	},
-/obj/machinery/vitals_scanning_pad,
-/turf/open/floor/monotile/light,
-/area/medical/medbay)
 "ojs" = (
 /obj/structure/table,
 /obj/item/flashlight/flare,
@@ -22132,10 +22103,6 @@
 /obj/effect/spawner/structure/window/reinforced/ship,
 /turf/open/floor/plating,
 /area/maintenance/port/fore)
-"rBy" = (
-/obj/machinery/antibody_extractor,
-/turf/open/floor/monotile/light,
-/area/medical/medbay)
 "rCa" = (
 /obj/machinery/modular_computer/console/preset/engineering{
 	dir = 8
@@ -24810,14 +24777,6 @@
 	},
 /turf/open/floor/carpet/ship/purple_carpet,
 /area/science/lab)
-"tFT" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 10
-	},
-/obj/machinery/duct,
-/turf/open/floor/plasteel/cafeteria,
-/area/crew_quarters/kitchen)
 "tGr" = (
 /obj/structure/extinguisher_cabinet/west,
 /turf/open/floor/carpet/ship,
@@ -26352,6 +26311,15 @@
 	},
 /turf/open/floor/plasteel,
 /area/quartermaster/miningoffice)
+"vaG" = (
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table/glass,
+/obj/item/book/manual/wiki/sop/medical,
+/obj/effect/turf_decal/tile/blue/flat_side/nfz{
+	dir = 8
+	},
+/turf/open/floor/monotile/light,
+/area/medical/medbay)
 "vaJ" = (
 /obj/structure/curtain,
 /obj/machinery/duct,
@@ -27305,15 +27273,6 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/ai_monitored/security/armory)
-"vIZ" = (
-/obj/item/clothing/glasses/hud/health/pathology,
-/obj/structure/table/glass,
-/obj/item/book/manual/wiki/sop/medical,
-/obj/effect/turf_decal/tile/blue/flat_side/nfz{
-	dir = 8
-	},
-/turf/open/floor/monotile/light,
-/area/medical/medbay)
 "vJc" = (
 /obj/structure/flora/junglebush/large,
 /turf/open/floor/grass,
@@ -44971,7 +44930,7 @@ huD
 dWf
 bAb
 cjt
-vIZ
+vaG
 mkq
 dKK
 scZ
@@ -45171,7 +45130,7 @@ vqz
 oDV
 rUK
 oDV
-rBy
+oDV
 oDV
 oDV
 cDx
@@ -45571,7 +45530,7 @@ jfJ
 qCQ
 nhT
 sYL
-lSq
+sTy
 mUV
 bdL
 iGj
@@ -46996,7 +46955,7 @@ xmd
 pIh
 nbY
 kYU
-ojj
+glq
 vBi
 tsq
 ucW
@@ -54874,7 +54833,7 @@ erP
 nin
 noU
 ues
-elY
+lzP
 kcr
 vZd
 nHl
@@ -55076,7 +55035,7 @@ hBR
 orm
 vUB
 ctm
-tFT
+ntn
 hCm
 dnb
 jMf
@@ -58910,11 +58869,11 @@ vcm
 vcm
 fDn
 oLI
-ccz
+eWn
 gOF
 eWn
 oLI
-oLI
+hgs
 pfn
 eAq
 sWv
@@ -59922,7 +59881,7 @@ uAt
 oLI
 oLI
 oLI
-goe
+aZh
 oLI
 oLI
 oLI
@@ -60125,7 +60084,7 @@ oLI
 oLI
 oLI
 oLI
-oLI
+exz
 oLI
 oLI
 vcm
@@ -60932,7 +60891,7 @@ jCR
 oLI
 oLI
 oLI
-exz
+oLI
 oLI
 oLI
 dqF
@@ -61135,7 +61094,7 @@ aZh
 oLI
 oLI
 oLI
-oLI
+exz
 oLI
 oLI
 vcm

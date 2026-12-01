@@ -1776,14 +1776,6 @@
 	},
 /turf/open/floor/plating,
 /area/engine/storage)
-"hR" = (
-/obj/machinery/atmospherics/pipe/simple/supply/visible/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/cable/green,
-/obj/structure/disposalpipe/segment,
-/obj/machinery/antibody_extractor,
-/turf/open/floor/plating/rusty_techgrid,
-/area/medical/storage)
 "hV" = (
 /turf/open/floor/durasteel/alt,
 /area/engine/storage)
@@ -2886,15 +2878,6 @@
 /obj/structure/cable/green,
 /turf/open/floor/plating/rusty_techgrid,
 /area/medical/storage)
-"nl" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 9
-	},
-/obj/structure/cable/green,
-/obj/machinery/power/apc/auto_name/east,
-/obj/machinery/antibody_analyser,
-/turf/open/floor/plating/rusty_techgrid,
-/area/medical/chemistry)
 "nm" = (
 /obj/machinery/flasher{
 	id = "armoury_flash";
@@ -4463,31 +4446,6 @@
 "uc" = (
 /turf/closed/wall/ship,
 /area/maintenance/department/crew_quarters/dorms)
-"ud" = (
-/obj/item/reagent_containers/dropper{
-	pixel_x = 5;
-	pixel_y = -2
-	},
-/obj/structure/table/glass,
-/obj/item/book/manual/wiki/chemistry{
-	pixel_x = 5;
-	pixel_y = 5
-	},
-/obj/item/storage/box/syringes{
-	pixel_x = -7;
-	pixel_y = 3
-	},
-/obj/item/storage/box/beakers/large_mix{
-	pixel_x = -10
-	},
-/obj/item/reagent_containers/dropper{
-	pixel_x = 5
-	},
-/obj/machinery/duct,
-/turf/open/floor/plasteel/white/corner{
-	dir = 8
-	},
-/area/medical/storage)
 "uf" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -5754,15 +5712,6 @@
 	lighting_colour_night = "#c1e1ff";
 	lighting_colour_tube = "#c1e1ff"
 	})
-"zj" = (
-/obj/machinery/atmospherics/pipe/simple/supply/visible/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/cable/green,
-/obj/structure/disposalpipe/segment,
-/obj/machinery/duct,
-/obj/machinery/vitals_scanning_pad,
-/turf/open/floor/plating/rusty_techgrid,
-/area/medical/storage)
 "zn" = (
 /obj/structure/lattice/catwalk,
 /obj/effect/landmark/start/station_engineer,
@@ -7423,32 +7372,6 @@
 /obj/machinery/door/firedoor/border_only/directional/west,
 /turf/open/floor/plating/rusty_techgrid,
 /area/ai_monitored/turret_protected/ai_upload)
-"GI" = (
-/obj/item/reagent_containers/dropper{
-	pixel_x = 5;
-	pixel_y = -2
-	},
-/obj/item/clothing/glasses/hud/health/pathology,
-/obj/structure/table/glass,
-/obj/item/book/manual/wiki/chemistry{
-	pixel_x = 5;
-	pixel_y = 5
-	},
-/obj/item/storage/box/syringes{
-	pixel_x = -7;
-	pixel_y = 3
-	},
-/obj/item/storage/box/beakers/large_mix{
-	pixel_x = -10
-	},
-/obj/item/reagent_containers/dropper{
-	pixel_x = 5
-	},
-/obj/machinery/duct,
-/turf/open/floor/plasteel/white/corner{
-	dir = 8
-	},
-/area/medical/storage)
 "GN" = (
 /turf/open/floor/plating,
 /area/engine/armour_pump)
@@ -8258,6 +8181,32 @@
 	lighting_colour_night = "#c1e1ff";
 	lighting_colour_tube = "#c1e1ff"
 	})
+"Kd" = (
+/obj/item/reagent_containers/dropper{
+	pixel_x = 5;
+	pixel_y = -2
+	},
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table/glass,
+/obj/item/book/manual/wiki/chemistry{
+	pixel_x = 5;
+	pixel_y = 5
+	},
+/obj/item/storage/box/syringes{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/obj/item/storage/box/beakers/large_mix{
+	pixel_x = -10
+	},
+/obj/item/reagent_containers/dropper{
+	pixel_x = 5
+	},
+/obj/machinery/duct,
+/turf/open/floor/plasteel/white/corner{
+	dir = 8
+	},
+/area/medical/storage)
 "Kl" = (
 /turf/closed/wall/ship,
 /area/tcommsat/server)
@@ -8570,6 +8519,15 @@
 	},
 /turf/open/floor/monotile/dark/airless,
 /area/space/nearstation)
+"LK" = (
+/obj/machinery/atmospherics/pipe/simple/supply/visible/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/cable/green,
+/obj/structure/disposalpipe/segment,
+/obj/machinery/duct,
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/plating/rusty_techgrid,
+/area/medical/storage)
 "LL" = (
 /obj/machinery/telecomms/server/presets/service,
 /turf/open/floor/circuit/telecomms/mainframe,
@@ -42038,7 +41996,7 @@ VB
 gt
 AX
 xg
-GI
+Kd
 vE
 WV
 JZ
@@ -42295,7 +42253,7 @@ vE
 OG
 sw
 Dx
-zj
+LK
 ND
 uF
 RE
@@ -42550,7 +42508,7 @@ zM
 QZ
 xN
 bX
-hR
+Py
 DS
 ro
 vE
@@ -42803,7 +42761,7 @@ hy
 am
 DX
 qk
-nl
+jQ
 Gy
 VB
 VB

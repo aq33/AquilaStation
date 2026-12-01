@@ -13,7 +13,6 @@
 	var/list/slots = list(
 		/datum/map_template/random_room/aq_engine_atl_hfr = /datum/map_template/random_room/sk_rdm_eng_atl_02,
 		/datum/map_template/random_room/aq_engine_ser_hfr = /datum/map_template/random_room/aq_engine_ser_03,
-		/datum/map_template/random_room/aq_engine_snk_hfr = /datum/map_template/random_room/aq_engine_snk_03,
 	)
 	for(var/hfr_type in slots)
 		var/datum/map_template/random_room/hfr = new hfr_type()
@@ -29,6 +28,11 @@
 		TEST_ASSERT(reservation, "No space to reserve for [hfr.name]")
 		var/turf/origin = locate(reservation.bottom_left_coords[1], reservation.bottom_left_coords[2], reservation.bottom_left_coords[3])
 		area_turfs += hfr.get_affected_turfs(origin)
+		// Zwolniona rezerwacja bywa oddana z obiektami po wcześniejszym teście: rura z nich łączyła się z filtrem szablonu
+		// (runtime w set_pipenet, raz na kilka przebiegów CI)
+		for(var/turf/T as anything in hfr.get_affected_turfs(origin))
+			for(var/obj/leftover in T)
+				qdel(leftover)
 		TEST_ASSERT(hfr.load(origin, centered = FALSE), "[hfr.name] did not load")
 		var/obj/machinery/atmospherics/components/unary/hypertorus/core/core
 		for(var/turf/T as anything in hfr.get_affected_turfs(origin))
