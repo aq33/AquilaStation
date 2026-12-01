@@ -289,6 +289,12 @@
 	// Rygle przed przeniesieniem wnętrza: initiate_docking() oddaje sterowanie (CHECK_TICK), a w tym czasie ktoś mógłby
 	// zacząć otwierać śluzę sprawdzoną wyżej. Zamknięte śluzy dostają rygiel od razu, bez czekania.
 	shuttle_seal_airlocks()
+	// Rezerwacja parkingu też mogła oddać sterowanie: śluza otwarta albo otwierana od pierwszej kontroli zatrzymuje start
+	open_door = shuttle_open_outer_airlock()
+	if(open_door)
+		shuttle_unseal_airlocks()
+		to_chat(user, span_warning("[open_door] jest otwarta. Zamknij śluzy promu przed startem."))
+		return FALSE
 	var/result = shuttle_port.initiate_docking(parking)
 	if(result != DOCKING_SUCCESS)
 		shuttle_unseal_airlocks()
