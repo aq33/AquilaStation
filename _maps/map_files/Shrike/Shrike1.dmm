@@ -12290,6 +12290,34 @@
 /turf/open/floor/plating,
 /area/engine/storage)
 
+"yl" = (
+/obj/machinery/personal_atm,
+/obj/effect/turf_decal/guideline/guideline_out/blue,
+/obj/effect/turf_decal/guideline/guideline_in/red,
+/turf/open/floor/monofloor{
+	dir = 1
+	},
+/area/hallway/nsv/deck1/frame1/central{
+	lighting_colour_bulb = "#c1e1ff";
+	lighting_colour_night = "#c1e1ff";
+	lighting_colour_tube = "#c1e1ff"
+	})
+"nM" = (
+/obj/machinery/centcom_vault,
+/obj/effect/turf_decal/guideline/guideline_in/red{
+	dir = 8
+	},
+/obj/effect/turf_decal/guideline/guideline_out/blue{
+	dir = 8
+	},
+/turf/open/floor/monofloor{
+	dir = 4
+	},
+/area/hallway/nsv/deck1/frame1/central{
+	lighting_colour_bulb = "#c1e1ff";
+	lighting_colour_night = "#c1e1ff";
+	lighting_colour_tube = "#c1e1ff"
+	})
 (1,1,1) = {"
 IH
 IH
@@ -46091,7 +46119,7 @@ Wf
 Km
 Wf
 Wf
-Wf
+nM
 SU
 uD
 Dq
@@ -46349,7 +46377,7 @@ tV
 tV
 sR
 ZD
-oX
+yl
 vn
 kd
 dS

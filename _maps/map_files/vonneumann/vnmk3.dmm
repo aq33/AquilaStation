@@ -30094,6 +30094,14 @@
 /turf/open/floor/monotile/light,
 /area/medical/medbay)
 
+"qdW" = (
+/obj/machinery/personal_atm,
+/turf/open/floor/carpet/ship,
+/area/hallway/primary/starboard)
+"xyt" = (
+/obj/machinery/centcom_vault,
+/turf/open/floor/carpet/ship,
+/area/hallway/primary/starboard)
 (1,1,1) = {"
 lfF
 lfF
@@ -44150,7 +44158,7 @@ jkL
 mmp
 xXX
 dSh
-dSh
+xyt
 ssH
 mpL
 mpL
@@ -44961,7 +44969,7 @@ mOn
 pIU
 iOx
 bDg
-dSh
+qdW
 dWn
 fzC
 whY
