@@ -136,8 +136,10 @@
 /mob/living/basic/bullet_act(obj/item/projectile/Proj, def_zone, piercing_hit = FALSE)
 	// AQUILA: Bee skips the signal here (its relay_attackers listens elsewhere); ours relays shots through it (odwet, żółw)
 	SEND_SIGNAL(src, COMSIG_ATOM_BULLET_ACT, Proj, def_zone)
-	apply_damage(Proj.damage, Proj.damage_type)
-	Proj.on_hit(src, 0, piercing_hit)
+	// Pancerz fauny planet (mob_armor, fauna/_framework.dm); bez niego 0 jak dotąd
+	var/armor = mob_armor ? run_armor_check(def_zone, Proj.flag, armour_penetration = Proj.armour_penetration, silent = TRUE) : 0
+	apply_damage(Proj.damage, Proj.damage_type, null, armor)
+	Proj.on_hit(src, armor, piercing_hit)
 	return BULLET_ACT_HIT
 
 /mob/living/basic/ex_act(severity, target, origin)
