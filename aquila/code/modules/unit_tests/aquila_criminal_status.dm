@@ -266,6 +266,7 @@
 
 	// Regresja z review: wpłata kaucji holożetonem pobiera kwotę i zwalnia, zegar bez zasilania niczego nie pobiera
 	var/obj/machinery/computer/warrant/desk = allocate(/obj/machinery/computer/warrant, run_loc_floor_top_right)
+	GLOB.security_level = SEC_LEVEL_GREEN // wcześniejszy test w tej samej części CI potrafi zostawić czerwony alarm, a ten blokuje kaucję
 	var/obj/item/holochip/chip = new(run_loc_floor_bottom_left, 2000)
 	officer.put_in_hands(chip)
 	cell.set_machine_stat(NOPOWER)
@@ -277,6 +278,7 @@
 	TEST_ASSERT_EQUAL(chip.credits, 2000 - bail_amount, "Kaucja pobrała złą kwotę")
 	TEST_ASSERT(!cell.timing && isnull(cell.paused_left), "Kaucja nie zwolniła więźnia z celi")
 	qdel(chip)
+	GLOB.security_level = old_level
 
 	// Formularze kserokopiarki: poprawny JSON, unikalne kody, są formularze Żandarmerii
 	var/list/blanks = json_decode(file2text("config/blanks.json"))
