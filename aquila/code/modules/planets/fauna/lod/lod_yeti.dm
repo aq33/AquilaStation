@@ -1,7 +1,7 @@
 // AQUILA: kosmiczny yeti (space yeti) - port of Goonstation code/obj/critter/big_animals.dm (/obj/critter/yeti and /super;
 // CC BY-NC-SA 3.0) on our basic mobs. Sprites: Goonstation icons/misc/critter.dmi (yeti, yeti-dead; CC BY-NC-SA 3.0),
-// copied to aquila/icons/planets/fauna/lod/yeti.dmi. Sounds: Goonstation sound/voice/animal/YetiGrowl.ogg and
-// sound/voice/burp_alien.ogg (CC BY-NC-SA 3.0), copied to aquila/sound/planets/fauna/lod/.
+// copied to aquila/icons/planets/fauna/lod/yeti.dmi. Sound: Goonstation sound/voice/animal/YetiGrowl.ogg
+// (CC BY-NC-SA 3.0), copied to aquila/sound/planets/fauna/lod/.
 // As in Goon: an aggressive wanderer that chases any living thing, growls when it spots it, knocks a new target out with the
 // first punch, then bites off limbs and devours what is left; fire hurts it three times as much.
 // Softened (decision D7 of moby_03_plan_portu):
