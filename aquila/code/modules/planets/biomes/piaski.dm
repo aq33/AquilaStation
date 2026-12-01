@@ -532,7 +532,11 @@
 /datum/planet_biome/shrouded
 	open_turf_types = list(/turf/open/floor/plating/asteroid/shrouded = 1)
 	flora_spawn_chance = 0
-	mob_spawn_chance = 0
+	mob_spawn_chance = 0.2
+	mob_spawn_list = list(
+		/mob/living/basic/floating_thing = 2,
+		/mob/living/basic/plasma_spore = 1,
+	)
 	feature_spawn_chance = 0.1
 	feature_spawn_list = list(
 		/obj/structure/vein/shrouded = 4,
@@ -543,8 +547,20 @@
 /datum/planet_biome/cave/shrouded
 	open_turf_types = list(/turf/open/floor/plating/asteroid/shrouded = 1)
 	closed_turf_types = list(/turf/closed/mineral/random/shrouded = 1)
-	mob_spawn_chance = 0.5
-	mob_spawn_list = list(/mob/living/basic/mining/royalcrab = 10)
+	mob_spawn_chance = 1
+	mob_spawn_list = list(
+		/mob/living/basic/mining/royalcrab = 10,
+		/mob/living/basic/molder = 10,
+		/mob/living/basic/aberrant_flesh = 3,
+		/mob/living/basic/aberrant_flesh/golem = 3,
+		/mob/living/basic/aberrant_flesh/clamp = 3,
+		/mob/living/basic/aberrant_flesh/lover = 3,
+		/mob/living/basic/ooze = 5,
+		/mob/living/basic/ooze/gelatinous = 3,
+		/mob/living/basic/ooze/grapes = 3,
+		/mob/living/basic/floating_thing = 4,
+		/mob/living/basic/plasma_spore = 3,
+	)
 	feature_spawn_chance = 0.4
 	feature_spawn_list = list(
 		/obj/structure/vein/shrouded = 6,
