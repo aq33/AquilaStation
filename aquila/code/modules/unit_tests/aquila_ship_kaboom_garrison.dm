@@ -71,6 +71,12 @@
 	var/icon/sprite = icon(kaboom.ship_icon, kaboom.ship_state, SOUTH, 1)
 	for(var/list/point as anything in kaboom.hit_points)
 		TEST_ASSERT(sprite.GetPixel(point[1], point[2]), "A hull hit at [point[1]],[point[2]] lands outside the hull")
+	// Gwiazdy 480 px: osobny obiekt ekranu od lewego dolnego rogu widoku 15×15, bez przesunięć. Jako dziecko planszy z
+	// ujemnym pixel_x klient przy animacjach sceny poszerzał pole mapy (nieoświetlone kafle obok tła).
+	TEST_ASSERT_EQUAL(kaboom.backdrop.icon_state, "stars", "The stars are not the backdrop screen object")
+	TEST_ASSERT_EQUAL(kaboom.backdrop.screen_loc, "CENTER-7,CENTER-7", "The stars are not anchored at the corner of the view")
+	for(var/obj/effect/abstract/ship_kaboom/part as anything in kaboom.stage.vis_contents)
+		TEST_ASSERT(part.icon_state != "stars", "The stars are back on the animated stage")
 	kaboom.hit(1)
 	TEST_ASSERT(length(kaboom.ship.vis_contents) >= 2, "A hit added no explosion and fire to the hull")
 	kaboom.break_apart(120)

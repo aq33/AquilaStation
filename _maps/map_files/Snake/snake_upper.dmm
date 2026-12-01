@@ -11455,6 +11455,14 @@
 /turf/open/floor/plasteel,
 /area/maintenance/fore)
 
+"VF" = (
+/obj/machinery/personal_atm,
+/turf/open/floor/plating,
+/area/crew_quarters/fitness/recreation)
+"HF" = (
+/obj/machinery/centcom_vault,
+/turf/open/floor/carpet/red,
+/area/crew_quarters/theatre)
 (1,1,1) = {"
 zQ
 zQ
@@ -37534,7 +37542,7 @@ aT
 dO
 fa
 eT
-dL
+VF
 UK
 Yb
 PF
@@ -48328,7 +48336,7 @@ ak
 ak
 ak
 ak
-ak
+Pz
 ak
 ak
 Hl
@@ -48584,7 +48592,7 @@ ak
 ak
 ak
 ak
-Pz
+ak
 ak
 ak
 Kf
@@ -52200,7 +52208,7 @@ cT
 dE
 cT
 dy
-cR
+HF
 Hl
 zQ
 zQ

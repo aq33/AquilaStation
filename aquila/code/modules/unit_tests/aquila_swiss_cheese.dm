@@ -32,3 +32,9 @@
 		return "Trafienie w starą dziurę nie weszło głębiej"
 	if(ship.deck_hole_depth(hit, 1) <= 0)
 		return "Przy pełnym pancerzu stara dziura nie przepuściła trafienia głębiej"
+	if(broken > 4.5)
+		return "Zbity pancerz dał wyłom [broken] głębszy niż 4,5 pola"
+	for(var/i in 1 to 5) // seria trafień w to samo miejsce nie pogłębia wyłomu bez końca
+		ship.add_deck_hole(hit, ship.deck_hole_depth(hit, 0))
+	if(ship.deck_hole_depth(hit, 0) > 6)
+		return "Seria trafień w jedną dziurę dała wyłom [ship.deck_hole_depth(hit, 0)] głębszy niż 6 pól"

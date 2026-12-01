@@ -4141,6 +4141,10 @@
 /obj/structure/flora/tree/jungle/small,
 /turf/open/floor/grass,
 /area/crew_quarters/dorms/nsv/nature_deck)
+"mt" = (
+/obj/machinery/personal_atm,
+/turf/open/floor/grass,
+/area/crew_quarters/dorms/nsv/nature_deck)
 "mv" = (
 /obj/machinery/door/airlock/ship/station/research/glass{
 	dir = 4;
@@ -9010,6 +9014,10 @@
 	},
 /turf/open/floor/wood,
 /area/crew_quarters/kitchen)
+"Dp" = (
+/obj/machinery/centcom_vault,
+/turf/open/floor/grass,
+/area/crew_quarters/dorms/nsv/nature_deck)
 "Dq" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -11197,6 +11205,13 @@
 /obj/machinery/light/floor,
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/nsv/trauma)
+"Lg" = (
+/obj/machinery/duct,
+/obj/machinery/computer/order_console/cook{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/crew_quarters/kitchen)
 "Lk" = (
 /obj/item/toy/plush/moth,
 /obj/structure/falsewall/durasteel{
@@ -43988,7 +44003,7 @@ tx
 yD
 gN
 bP
-ih
+Lg
 bN
 Ax
 JO
@@ -47841,7 +47856,7 @@ ZJ
 PO
 LW
 Sj
-Kb
+mt
 Kb
 Jz
 Jz
@@ -48367,7 +48382,7 @@ FV
 kY
 FZ
 Kb
-Kb
+Dp
 kF
 pc
 Gl

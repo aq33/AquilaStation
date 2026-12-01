@@ -23,6 +23,11 @@
 		/datum/reagent/silver_nitrate = list(/datum/reagent/silver = 1, /datum/reagent/nitrogen = 1, /datum/reagent/oxygen = 1),
 		/datum/reagent/fingerprint_nanites = list(/datum/reagent/silver_nitrate = 1, /datum/reagent/medicine/synthflesh = 1, /datum/reagent/toxin/mutagen = 1),
 		/datum/reagent/holy_salt = list(/datum/reagent/water/holywater = 5, /datum/reagent/consumable/sodiumchloride = 1),
+		// Reagenty grupy umysł, które wymagają składników spoza dozownika: chemik ma je zrobić sam
+		/datum/reagent/aq_pain_enzyme = list(/datum/reagent/toxin/itching_powder = 1, /datum/reagent/consumable/condensedcapsaicin = 1, /datum/reagent/toxin/formaldehyde = 1),
+		/datum/reagent/toxin/bonehurtingjuice = list(/datum/reagent/toxin/mutagen = 1, /datum/reagent/toxin/itching_powder = 3, /datum/reagent/consumable/milk = 1),
+		/datum/reagent/toxin/aq_brain_hurting_juice = list(/datum/reagent/toxin/bonehurtingjuice = 1, /datum/reagent/toxin/mindbreaker = 1),
+		/datum/reagent/toxin/aq_splitting_poison = list(/datum/reagent/toxin/bonehurtingjuice = 1, /datum/reagent/toxin/acid/fluacid = 1),
 	)
 	for(var/result in recipes)
 		var/obj/item/reagent_containers/glass/beaker/large/beaker = allocate(/obj/item/reagent_containers/glass/beaker/large)

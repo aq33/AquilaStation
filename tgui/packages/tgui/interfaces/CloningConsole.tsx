@@ -110,6 +110,11 @@ export const CloningConsole = (props) => {
                         <Collapsible
                           title={
                             record['name'] +
+                            (record['nfz_tier'] === 'premium'
+                              ? ' [NFZ PREMIUM]'
+                              : record['nfz_tier'] === 'standard'
+                                ? ' [NFZ STANDARD]'
+                                : '') +
                             (record['body_only']
                               ? ' (tylko ciało)'
                               : record['last_death'] < 0
@@ -117,11 +122,13 @@ export const CloningConsole = (props) => {
                                 : '')
                           }
                           color={
-                            record['body_only']
-                              ? 'yellow'
-                              : record['last_death'] < 0
-                                ? 'green'
-                                : 'blue'
+                            record['nfz_tier'] === 'premium'
+                              ? 'teal'
+                              : record['body_only']
+                                ? 'yellow'
+                                : record['last_death'] < 0
+                                  ? 'green'
+                                  : 'blue'
                           }
                         >
                           <div

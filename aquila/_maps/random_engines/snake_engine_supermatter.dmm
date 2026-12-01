@@ -685,6 +685,16 @@
 /obj/structure/cable,
 /turf/open/floor/plasteel/dark,
 /area/engine/engine_room)
+"je" = (
+/obj/effect/turf_decal/delivery/red,
+/obj/machinery/button/door{
+	id = "engine_cooling";
+	name = "Engine Cooling Access";
+	pixel_x = 24;
+	req_one_access_txt = "10;24"
+	},
+/turf/open/floor/plasteel/dark,
+/area/engine/engine_room)
 
 (1,1,1) = {"
 bi
@@ -861,7 +871,7 @@ bp
 bo
 bo
 bo
-bm
+je
 bm
 aR
 aa
