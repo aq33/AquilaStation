@@ -42,7 +42,7 @@ Bezpośrednio z repozytorium goonstation/goonstation (albo przez SS14, które wz
 | `aquila/icons/planets/fauna/woda/fauna_woda_goon.dmi` (foki, mors) | `icons/misc/critter.dmi` | Goonstation, foki: Bartimeus / 35 Below Project |
 | `aquila/icons/planets/fauna/pustynia/robak_skalny.dmi` | `icons/misc/critter.dmi` (rockworm) | Goonstation |
 | `aquila/icons/planets/fauna/pustynia/fretka.dmi` | SS14 `Mobs/Pets/ferret.rsi` (z Goona) | Goonstation |
-| `aquila/icons/planets/fauna/pole/drony.dmi` | `icons/obj/ship.dmi`/drone: phaser, disruptor, artillery, railgun, saw | Goonstation |
+| `aquila/icons/planets/fauna/pole/drony.dmi` | drony `drone/` (phaser, disruptor, artillery, railgun, saw) | Goonstation |
 | `aquila/icons/planets/fauna/smietnisko/diseased_rat.dmi` | `icons/mob/wraith_critters.dmi` (smallRat) | Goonstation |
 | `aquila/icons/planets/fauna/ksiezyc/space_wasp.dmi` | `icons/misc/critter.dmi` (wasp) | Goonstation |
 | `aquila/icons/planets/fauna/ksiezyc/moon_bee.dmi` | `icons/misc/bee.dmi` (petbee) | Goonstation |
