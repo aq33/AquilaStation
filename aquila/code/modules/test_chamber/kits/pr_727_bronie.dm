@@ -14,7 +14,7 @@
 		/obj/item/gun/ballistic/automatic/akms = 1,
 		/obj/item/ammo_box/magazine/akms = 2,
 		/obj/item/gun/ballistic/automatic/xl8 = 1,
-		/obj/item/ammo_box/magazine/m556 = 2,
+		/obj/item/ammo_box/magazine/m556/xl8 = 2,
 		/obj/item/gun/ballistic/automatic/karabin_bojowy/unrestricted = 1,
 		/obj/item/ammo_box/magazine/karabin_bojowy = 2,
 		/obj/item/gun/ballistic/automatic/p90/unrestricted = 1,

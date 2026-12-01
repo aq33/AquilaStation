@@ -25,6 +25,18 @@
 	TEST_ASSERT(istype(xm29.underbarrel, /obj/item/gun/ballistic/revolver/grenadelauncher/xm29), "XM29 nie ma swojego granatnika")
 	TEST_ASSERT(xm29.underbarrel.magazine.max_ammo == 5, "Bęben XM29 mieści [xm29.underbarrel.magazine.max_ammo] granatów zamiast 5")
 
+	// XL8 startuje z własnym magazynkiem, a Beryl go przyjmuje
+	var/obj/item/gun/ballistic/automatic/xl8/xl8 = allocate(/obj/item/gun/ballistic/automatic/xl8, run_loc_floor_bottom_left)
+	TEST_ASSERT(istype(xl8.magazine, /obj/item/ammo_box/magazine/m556/xl8), "XL8 ma magazynek [xl8.magazine?.type] zamiast magazynka XL8")
+	TEST_ASSERT(icon_exists(xl8.magazine.icon, xl8.magazine.icon_state), "Brak sprite'a [xl8.magazine.icon_state] magazynka XL8")
+	var/obj/item/gun/ballistic/automatic/marine_rifle/beryl = /obj/item/gun/ballistic/automatic/marine_rifle
+	TEST_ASSERT(ispath(/obj/item/ammo_box/magazine/m556/xl8, initial(beryl.mag_type)), "Magazynek XL8 nie pasuje do Beryla")
+
+	// Disabler w rękach ma stany z wyglądem X-41
+	var/obj/item/gun/energy/disabler/disabler = allocate(/obj/item/gun/energy/disabler, run_loc_floor_bottom_left)
+	disabler.update_icon(TRUE)
+	TEST_ASSERT(icon_exists(disabler.lefthand_file, disabler.item_state) && icon_exists(disabler.righthand_file, disabler.item_state), "Brak inhandu [disabler.item_state] disablera")
+
 	// Karabin antycząstkowy: zacięcie nie zużywa ładunku, przepalony strzał zużywa jeden, zwarcie rozładowuje ogniwo
 	var/obj/item/gun/energy/antyczastkowy/particle = allocate(/obj/item/gun/energy/antyczastkowy, run_loc_floor_bottom_left)
 	var/obj/item/ammo_casing/energy/shot = particle.ammo_type[1]

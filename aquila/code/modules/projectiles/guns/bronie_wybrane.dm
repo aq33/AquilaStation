@@ -1,7 +1,7 @@
 // AQUILA - 10 broni wybranych z przeglądu 119 kodów (raport/bronie_pancerze_02_plan_wdrozenia.md).
 // Sprite'y i dźwięki (CC-BY-SA-3.0): TeguStation (M19C4), VOREStation (karabin antycząstkowy, P90), Quasar-13 (XM29,
 // X-41 jako wygląd disablera), Baystation12 (karabin bojowy), CEV-Eris (Atreides), Skyrat-tg (M44A),
-// Space Station 14 (AKMS, XL8, magazynek AKMS). Statystyki są przeliczone na nasz balans, nie przepisane z oryginałów.
+// Space Station 14 (AKMS, XL8, magazynki AKMS i XL8). Dźwięk P90: plik od właściciela serwera (hks1.wav). Statystyki są przeliczone na nasz balans, nie przepisane z oryginałów.
 
 // ---------------------------------------------------------------- energetyczne
 
@@ -142,9 +142,12 @@
 	. = ..()
 	design_ids += "aq_antyczastkowy"
 
-/// X-41 z Quasar-13 jako nowy wygląd disablera (stany: disabler, disabler_charge1-4, disabler_empty)
+/// X-41 z Quasar-13 jako nowy wygląd disablera (stany: disabler, disabler_charge1-4, disabler_empty).
+/// W rękach jak X-41 w Quasar-13: e-gun w trybie obezwładniania (stany disabler0-4).
 /obj/item/gun/energy/disabler
 	icon = 'aquila/icons/obj/guns/bronie_wybrane.dmi'
+	lefthand_file = 'aquila/icons/mob/inhands/weapons/bronie_wybrane_lefthand.dmi'
+	righthand_file = 'aquila/icons/mob/inhands/weapons/bronie_wybrane_righthand.dmi'
 	shaded_charge = TRUE
 
 // ---------------------------------------------------------------- balistyczne
@@ -192,7 +195,7 @@
 	name = "pocisk 7,62×39 mm"
 	damage = 28
 
-/// XL8 z SS14: drogi karabin Nanotrasen z lunetą, do kupienia w cargo. Bierze magazynki 5,56 jak Beryl.
+/// XL8 z SS14: drogi karabin Nanotrasen z lunetą, do kupienia w cargo. Przychodzi z własnym magazynkiem, ale bierze każdy magazynek 5,56 mm jak Beryl.
 /obj/item/gun/ballistic/automatic/xl8
 	name = "karabin XL8"
 	desc = "Eksperymentalny karabin szturmowy Nanotrasen z wbudowaną optyką. Strzela seriami po trzy, pojedynczo albo ogniem ciągłym. Bierze magazynki 5,56 mm."
@@ -216,6 +219,16 @@
 	zoomable = TRUE
 	zoom_amt = 3
 	recoil = 0.3
+
+/obj/item/gun/ballistic/automatic/xl8/Initialize(mapload)
+	magazine = new /obj/item/ammo_box/magazine/m556/xl8(src)
+	return ..()
+
+/// Magazynek XL8 (sprite rifle_mag z SS14). Podtyp 5,56 mm, więc wchodzi też do Beryla.
+/obj/item/ammo_box/magazine/m556/xl8
+	name = "magazynek XL8 (5,56 mm)"
+	icon = 'aquila/icons/obj/guns/bronie_wybrane.dmi'
+	icon_state = "xl8_magazynek"
 
 /// Karabin bojowy z Baya: ciężki 7,62 dla Syndykatu, celny tylko ogniem pojedynczym
 /obj/item/gun/ballistic/automatic/karabin_bojowy
@@ -259,7 +272,7 @@
 	item_state = "p90"
 	lefthand_file = 'aquila/icons/mob/inhands/weapons/bronie_wybrane_lefthand.dmi'
 	righthand_file = 'aquila/icons/mob/inhands/weapons/bronie_wybrane_righthand.dmi'
-	fire_sound = 'sound/weapons/gunshot_smg.ogg'
+	fire_sound = 'aquila/sound/weapons/bronie_wybrane/p90.ogg'
 	mag_type = /obj/item/ammo_box/magazine/p90
 	mag_display = TRUE
 	can_suppress = TRUE
