@@ -28,6 +28,11 @@
 		TEST_ASSERT(reservation, "No space to reserve for [hfr.name]")
 		var/turf/origin = locate(reservation.bottom_left_coords[1], reservation.bottom_left_coords[2], reservation.bottom_left_coords[3])
 		area_turfs += hfr.get_affected_turfs(origin)
+		// Zwolniona rezerwacja bywa oddana z obiektami po wcześniejszym teście: rura z nich łączyła się z filtrem szablonu
+		// (runtime w set_pipenet, raz na kilka przebiegów CI)
+		for(var/turf/T as anything in hfr.get_affected_turfs(origin))
+			for(var/obj/leftover in T)
+				qdel(leftover)
 		TEST_ASSERT(hfr.load(origin, centered = FALSE), "[hfr.name] did not load")
 		var/obj/machinery/atmospherics/components/unary/hypertorus/core/core
 		for(var/turf/T as anything in hfr.get_affected_turfs(origin))

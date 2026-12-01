@@ -440,8 +440,8 @@
 
 /obj/machinery/atmospherics/components/unary/shuttle/heater/sabre/Initialize(mapload)
 	. = ..()
-	var/datum/gas_mixture/air_contents = airs[1]
-	air_contents.set_moles(GAS_PLASMA, rand(250, 500))
+	var/datum/gas_mixture/air_contents = length(airs) ? airs[1] : null
+	air_contents?.set_moles(GAS_PLASMA, rand(250, 500))
 
 // Wąż kriopaliwa nie tankuje Sabre: paliwem jest plazma z kanistra w ładowni
 /obj/item/cryofuel_nozzle/afterattack(atom/target, mob/user, proximity)

@@ -10,3 +10,28 @@
       nie da się go spakować w burtówkę.'
   - rscadd: 'Stojak na amunicję ma płaszcz wodny: wlej do niego wodę, żeby chronić
       zawartość przed ogniem i wybuchami.'
+  - rscadd: 'Uszkodzone uszy zniekształcają słyszaną mowę: część słów dochodzi jako
+      szum. Granat hukowy mocniej uszkadza uszy.'
+  - rscadd: Dwa takie same magazynki można skleić taśmą klejącą; po wyjęciu pustego
+      broń od razu dostaje drugi.
+  - rscadd: 'Nadane medale zostają między rundami: postać dostaje w plecaku kasetkę
+      ze swoimi medalami.'
+  - admin: Verb Revoke Saved Medal usuwa zapisany medal.
+  - rscadd: Dobrowolne pole „Słabości i sekrety” w kreatorze postaci, widoczne tylko
+      dla antagonisty, którego celem jest postać.
+  - rscadd: Szafki na akta pamiętają dokumenty między rundami.
+  - rscadd: Na planetach są punkty pomiarowe; skaner pomiarowy z protolatu nauki zbiera
+      z nich dane, które oddaje się za punkty badań albo kredyty.
+  - rscadd: 'Trauma psychiczna: ciężkie przeżycia podnoszą stres pourazowy, który
+      może skończyć się łagodnym urazem mózgu. Lekarz leczy go teczką terapeuty.'
+  - rscadd: Analizator zdrowia pokazuje poziom stresu pourazowego.
+  - rscadd: 'Nowy antagonista na kaflach pola minowego: saperzy Syndykatu, którzy
+      przylatują Skipjackiem (statek według mapy Baystation12), sami dokują do okrętu
+      i muszą utrzymać zajęty przedział przez 15 minut.'
+  - rscadd: 'Nowy antagonista na kaflach mgławicy: Tajemniczy Pozaziemscy, wrodzy
+      albo pokojowi, z własnym językiem.'
+  - rscadd: 'Inkubator zarodków w nauce: zarodek obcego wyrasta na posłusznego ksenomorfa
+      sterowanego słuchawkami.'
+  - admin: Verb Toggle Xeno Incubation wyłącza hodowlę ksenomorfów.
+  - rscadd: 'Nowa misja Wyprawa: placówki z zagadkami (przewody, pokrętła, kondensatory,
+      hasła) prowadzą do skarbca korporacji.'
