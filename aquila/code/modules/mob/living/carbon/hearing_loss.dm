@@ -89,10 +89,25 @@
 	if(. && is_heard && !is_emote && !aq_hearing_own_bubble && !aq_hearing_translation && aq_hears_distorted(speaker))
 		return FALSE // CHATMESSAGE_CANNOT_HEAR (define lokalny w chatmessage.dm)
 
+/**
+ * Szept niesie całą treść dla tłumacza (MODE_AQ_SPOKEN), a treść inna niż raw_message znaczy „podsłuchane z gwiazdkami”.
+ * Po filtrze słuchu ta treść też musi być zniekształcona: inaczej tłumacz wziąłby słyszany szept za podsłuchany
+ * i przetłumaczył niezniekształcony oryginał z gwiazdkami. Zwraca message_mods (kopię, jeśli coś zmienia).
+ */
+/mob/living/proc/aq_hearing_filter_spoken(list/message_mods, unfiltered, filtered, atom/movable/speaker, list/spans)
+	var/spoken = message_mods?[MODE_AQ_SPOKEN]
+	if(!spoken)
+		return message_mods
+	message_mods = message_mods.Copy()
+	message_mods[MODE_AQ_SPOKEN] = spoken == unfiltered ? filtered : aq_hearing_filter(spoken, speaker, spans)
+	return message_mods
+
 /mob/living/carbon/Hear(message, atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, list/spans, list/message_mods = list())
 	// Tłumacz dostaje już przefiltrowany oryginał, więc tłumaczenie (MODE_AQ_TRANSLATED) nie losuje szumu drugi raz
 	if(client && !message_mods?[MODE_AQ_TRANSLATED] && aq_hears_distorted(speaker))
+		var/unfiltered = raw_message
 		raw_message = aq_hearing_filter(raw_message, speaker, spans)
+		message_mods = aq_hearing_filter_spoken(message_mods, unfiltered, raw_message, speaker, spans)
 		aq_hearing_own_bubble = TRUE
 		var/show_bubble = should_show_chat_message(speaker, message_language, FALSE, is_heard = TRUE)
 		aq_hearing_own_bubble = FALSE

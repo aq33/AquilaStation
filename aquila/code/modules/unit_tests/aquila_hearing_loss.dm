@@ -44,6 +44,15 @@
 	TEST_ASSERT(listener.aq_hears_distorted(speaker), "Damaged ears should get their own, distorted speech bubble")
 	TEST_ASSERT(!listener.aq_hears_distorted(listener), "Own speech should keep the shared speech bubble")
 	TEST_ASSERT(!speaker.aq_hears_distorted(listener), "Healthy ears should keep the shared speech bubble")
+	// Szept słyszany z bliska zostaje słyszany z bliska: treść dla tłumacza to ta sama zniekształcona mowa
+	var/filtered = listener.aq_hearing_filter(text, speaker)
+	var/list/whisper_mods = list(WHISPER_MODE = MODE_WHISPER, MODE_AQ_SPOKEN = text)
+	var/list/heard_mods = listener.aq_hearing_filter_spoken(whisper_mods, text, filtered, speaker)
+	TEST_ASSERT_EQUAL(heard_mods[MODE_AQ_SPOKEN], filtered, "A whisper heard up close would count as overheard for the translator")
+	TEST_ASSERT_EQUAL(whisper_mods[MODE_AQ_SPOKEN], text, "Filtering changed the message_mods shared with other listeners")
+	// Podsłuchany szept (z gwiazdkami) dostaje do tłumacza zniekształconą pełną treść, nie oryginał
+	var/list/overheard_mods = listener.aq_hearing_filter_spoken(whisper_mods, stars(text), filtered, speaker)
+	TEST_ASSERT(overheard_mods[MODE_AQ_SPOKEN] != text, "An overheard whisper reached the translator undistorted")
 
 	// Znaki przestankowe zostają przy szumie
 	ears.damage = ears.maxHealth

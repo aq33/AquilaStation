@@ -170,11 +170,18 @@
 		INVOKE_ASYNC(src, PROC_REF(shuttle_seal_airlock), door, door_ref)
 
 /obj/structure/overmap/small_craft/transport/proc/shuttle_seal_airlock(obj/machinery/door/airlock/door, datum/weakref/door_ref)
-	if(!door.density)
-		door.close()
 	// Prom mógł zadokować, zanim drzwi się domknęły
-	if(!QDELETED(door) && (door_ref in shuttle_sealed_airlocks))
-		door.bolt()
+	if(QDELETED(door) || !(door_ref in shuttle_sealed_airlocks))
+		return
+	if(!door.density)
+		door.close(TRUE) // bez sprawdzania zasilania; przeszkoda w drzwiach dalej je zatrzymuje
+	if(QDELETED(door) || !(door_ref in shuttle_sealed_airlocks))
+		return
+	// Ktoś stoi w otwartej śluzie: rygiel na otwartych drzwiach nic nie da, więc próba co 2 sekundy aż do zamknięcia
+	if(!door.density)
+		addtimer(CALLBACK(src, PROC_REF(shuttle_seal_airlock), door, door_ref), 2 SECONDS, TIMER_DELETE_ME)
+		return
+	door.bolt()
 
 /obj/structure/overmap/small_craft/transport/proc/shuttle_unseal_airlocks()
 	for(var/datum/weakref/door_ref as anything in shuttle_sealed_airlocks)

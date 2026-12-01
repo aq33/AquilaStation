@@ -49,6 +49,21 @@
 			return "[template_type]: an outer airlock at [AREACOORD(door)] isn't bolted in flight"
 		if(door)
 			sealed += door
+	// Śluza otwarta z kimś w przejściu: rygiel czeka, aż drzwi się zamkną (rygiel na otwartych nic by nie dał)
+	if(!length(sealed))
+		return "[template_type]: the bolted outer airlocks are gone"
+	var/obj/machinery/door/airlock/blocked_door = sealed[1]
+	var/datum/weakref/blocked_ref = craft.shuttle_sealed_airlocks[1]
+	blocked_door.unbolt()
+	blocked_door.density = FALSE
+	var/mob/living/carbon/human/doorway = new(get_turf(blocked_door))
+	craft.shuttle_seal_airlock(blocked_door, blocked_ref)
+	var/bolted_open = blocked_door.locked
+	qdel(doorway)
+	blocked_door.density = TRUE
+	blocked_door.bolt()
+	if(bolted_open)
+		return "[template_type]: an open outer airlock got bolted with someone in the doorway"
 	craft.shuttle_unseal_airlocks()
 	for(var/obj/machinery/door/airlock/door as anything in sealed)
 		if(door.locked)
