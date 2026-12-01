@@ -13,6 +13,12 @@
 /datum/map_template/random_room
 	/// ENGINE_CHOICE_* dla szablonów silników, które inżynier może wybrać, null dla zwykłych pokoi
 	var/engine_type
+	/// Inne ENGINE_CHOICE_*, które ten sam szablon też spełnia (np. hala Tesli z generatorem singularności)
+	var/list/extra_engine_types
+
+/// Czy szablon daje silnik danego typu
+/datum/map_template/random_room/proc/provides_engine(choice)
+	return choice && (choice == engine_type || (choice in extra_engine_types))
 
 /datum/map_template/random_room/sk_rdm_eng_atl_01
 	engine_type = ENGINE_CHOICE_STORMDRIVE
@@ -22,6 +28,8 @@
 
 /datum/map_template/random_room/sk_rdm_eng_atl_03
 	engine_type = ENGINE_CHOICE_TESLA
+	// W hali stoją generatory Tesli i singularności, inżynierowie odpalają, który chcą
+	extra_engine_types = list(ENGINE_CHOICE_SINGULARITY)
 
 /// Sloty silników wczytane przy starcie mapy (zob. engine_choice_snapshot())
 GLOBAL_LIST_EMPTY(engine_choice_slots)
@@ -100,8 +108,13 @@ GLOBAL_LIST_EMPTY(engine_choice_slots)
 	. = list()
 	for(var/id in SSmapping.random_room_templates)
 		var/datum/map_template/random_room/candidate = SSmapping.random_room_templates[id]
-		if(candidate.engine_type && !.[candidate.engine_type] && candidate.template_width == current.template_width && candidate.template_height == current.template_height)
-			.[candidate.engine_type] = candidate
+		if(!candidate.engine_type || candidate.template_width != current.template_width || candidate.template_height != current.template_height)
+			continue
+		for(var/kind in list(candidate.engine_type) + (candidate.extra_engine_types || list()))
+			var/datum/map_template/random_room/have = .[kind]
+			// Wariant, którego to główny typ, wygrywa z takim, który tylko go dodatkowo spełnia
+			if(!have || (kind == candidate.engine_type && have.engine_type != kind))
+				.[kind] = candidate
 
 /**
  * Stawia w slocie inny wariant silnika. Na polach starego wariantu znikają jego obiekty i moby bez gracza,
@@ -156,7 +169,7 @@ GLOBAL_LIST_EMPTY(engine_choice_slots)
 		var/choice = engine_choice_pick(votes, variants)
 		if(!choice)
 			continue
-		if(choice == current.engine_type)
+		if(current.provides_engine(choice))
 			engine_choice_announce(choice)
 			continue
 		var/datum/map_template/random_room/wanted = variants[choice]
@@ -192,7 +205,7 @@ GLOBAL_LIST_EMPTY(engine_choice_slots)
 	var/preferred_engine_saved = ENGINE_CHOICE_RANDOM
 
 /proc/engine_choice_values()
-	return list(ENGINE_CHOICE_RANDOM, ENGINE_CHOICE_TESLA, ENGINE_CHOICE_STORMDRIVE, ENGINE_CHOICE_SUPERMATTER, ENGINE_CHOICE_HFR)
+	return list(ENGINE_CHOICE_RANDOM, ENGINE_CHOICE_TESLA, ENGINE_CHOICE_STORMDRIVE, ENGINE_CHOICE_SUPERMATTER, ENGINE_CHOICE_HFR, ENGINE_CHOICE_SINGULARITY)
 
 /datum/preference/choiced/preferred_engine
 	db_key = "preferred_engine"
@@ -209,6 +222,7 @@ GLOBAL_LIST_EMPTY(engine_choice_slots)
 		ENGINE_CHOICE_STORMDRIVE = "Napęd Stormdrive",
 		ENGINE_CHOICE_SUPERMATTER = "Silnik supermaterii",
 		ENGINE_CHOICE_HFR = "Reaktor fuzyjny HFR",
+		ENGINE_CHOICE_SINGULARITY = "Silnik singularności",
 	)
 
 // Zapis w tabeli preferencji osobnym zapytaniem, bez zmian w preferences2.dm (jak język gry)

@@ -1,6 +1,7 @@
 /// AQUILA - skala wizualna overmapy (aquila/code/modules/overmap/overmap_visual_scale.dm): poza overmapą myśliwiec rysuje się
-/// dwa razy większy (prom bez zmian), na overmapie dostaje nowy sprite 1:1 z hitboksem z jego klatki, a po powrocie na pokład
-/// dawny; okręty z nowymi sprite'ami mają swoje stany i obrysy; stary sprite zostawia dzisiejszy hitbox i środek, a efekt
+/// sprite'em 192×192 w skali 1 z hitboksem kadłuba (katapulta stawia go na środku szyny, holownik i rama tam, gdzie się mieści),
+/// kolizją dawnej klatki 96 px i bez malowania na myśliwcu Syndykatu; na overmapie dostaje nowy sprite 1:1 z hitboksem z jego klatki,
+/// a po powrocie na pokład pokładowy z malowaniem sprzed wylotu; okręty z nowymi sprite'ami mają swoje stany i obrysy; stary sprite zostawia dzisiejszy hitbox i środek, a efekt
 /// trafienia trafia na obrys kadłuba.
 /datum/unit_test/aquila_overmap_visual_scale
 	var/obj/structure/overmap/small_craft/ship
@@ -14,6 +15,7 @@
 	overmap_hitbox_icon = 'nsv13/icons/overmap/new/syndicate/carrier.dmi'
 	overmap_hitbox_state = "redtip"
 	overmap_sprite_icon = null
+	deck_sprite_scale = 1
 
 /datum/unit_test/aquila_overmap_visual_scale/Run()
 	ship = allocate(/obj/structure/overmap/small_craft/combat/light)
@@ -24,22 +26,57 @@
 
 /datum/unit_test/aquila_overmap_visual_scale/proc/check_off_overmap()
 	ship.forceMove(locate(10, 10, run_loc_floor_bottom_left.z))
-	if(ship.overmap_display_scale() != 2)
-		return "Na pokładzie myśliwiec ma skalę [ship.overmap_display_scale()] zamiast 2"
-	var/matrix/M = matrix()
-	ship.apply_overmap_display(M, 0)
-	if(M.a != 2 || M.e != 2)
-		return "Na pokładzie macierz rysowania myśliwca nie jest podwojona ([M.a], [M.e])"
-	if(ship.bound_width != 64 || ship.bound_height != 64)
-		return "Na pokładzie myśliwiec zmienił hitbox na [ship.bound_width]x[ship.bound_height]"
+	if(ship.overmap_display_scale() != 1)
+		return "Na pokładzie myśliwiec ma skalę [ship.overmap_display_scale()] zamiast 1"
+	var/icon/deck_frame = icon(ship.icon, ship.icon_state)
+	if(deck_frame.Width() != 192 || deck_frame.Height() != 192)
+		return "Pokładowy sprite myśliwca ma klatkę [deck_frame.Width()]x[deck_frame.Height()] zamiast 192x192"
+	if(ship.bound_width != 128 || ship.bound_height != 128)
+		return "Na pokładzie myśliwiec ma hitbox [ship.bound_width]x[ship.bound_height] zamiast 128x128 (kadłub 4×4 pola)"
+	// Środek klatki sprite'a w środku hitboksu (z dawnym przesunięciem 4 px w dół)
+	if(ship.pixel_w * 2 + 192 != ship.bound_width || ship.pixel_z * 2 + 192 != ship.bound_height - 8)
+		return "Sprite myśliwca nie jest wyśrodkowany na hitboksie (pixel_w [ship.pixel_w], pixel_z [ship.pixel_z])"
+	// Środek okrętu (get_center) i odstępy liczą się z rozmiaru kolizji: dawna klatka 96 px, nie nowa 192 px
+	if(ship.pixel_collision_size_x != 96 || ship.pixel_collision_size_y != 96)
+		return "Myśliwiec na pokładzie ma rozmiar kolizji [ship.pixel_collision_size_x]x[ship.pixel_collision_size_y] zamiast dawnej klatki 96x96"
+	var/obj/structure/overmap/small_craft/combat/solgov/peregrine = allocate(/obj/structure/overmap/small_craft/combat/solgov)
+	if(peregrine.pixel_collision_size_x != 96 || peregrine.pixel_collision_size_y != 96)
+		return "Peregrine ma rozmiar kolizji [peregrine.pixel_collision_size_x]x[peregrine.pixel_collision_size_y] zamiast 96x96 (na overmapie rysuje się ikoną pokładową)"
+	// Kadłub 4×4 obok gęstej przeszkody: holownik i rama stawiają go tam, gdzie mieści się cały, obejmując wskazane pole
+	var/turf/near = locate(40, 40, run_loc_floor_bottom_left.z)
+	var/obj/structure/girder/obstacle = allocate(/obj/structure/girder, locate(41, 40, run_loc_floor_bottom_left.z))
+	var/turf/fit = fighter_fit_turf(near, 128, 128)
+	if(fit?.x != 37 || fit.y != 40)
+		return "Kadłub 4×4 przy przeszkodzie na 41,40 dostał pole [fit?.x],[fit?.y] zamiast 37,40"
+	if(fighter_fit_turf(near, 128, 128, list(obstacle)) != near)
+		return "Pominięta przeszkoda dalej przesuwa kadłub"
+	qdel(obstacle)
+	// Katapulta na wschód łapie myśliwiec na środku szyny, a nie lewym dolnym rogiem w punkcie dawnego myśliwca 2×2
+	// (launch_only: nie dopisuje okrętowi punktu dokowania z poziomu testów)
+	var/obj/structure/fighter_launcher/launcher = allocate(/obj/structure/fighter_launcher/launch_only, locate(22, 10, run_loc_floor_bottom_left.z))
+	launcher.setDir(EAST)
+	ship.forceMove(launcher.loc)
+	if(launcher.mag_locked != ship)
+		return "Katapulta nie złapała myśliwca"
+	if(ship.x != launcher.x + 1 || ship.y != launcher.y - 1)
+		return "Katapulta postawiła myśliwiec 4×4 w [ship.x],[ship.y] zamiast [launcher.x + 1],[launcher.y - 1]"
+	launcher.mag_locked = null
+	ship.mag_lock = null
+	ship.forceMove(locate(10, 10, run_loc_floor_bottom_left.z))
 	var/obj/structure/overmap/small_craft/escapepod/shuttle = allocate(/obj/structure/overmap/small_craft/escapepod)
 	shuttle.forceMove(locate(14, 10, run_loc_floor_bottom_left.z))
 	if(shuttle.overmap_display_scale() != 1)
 		return "Kapsuła ratunkowa na pokładzie ma skalę [shuttle.overmap_display_scale()] zamiast 1"
 	var/obj/structure/overmap/small_craft/combat/light/syndicate/pvp = allocate(/obj/structure/overmap/small_craft/combat/light/syndicate)
 	pvp.forceMove(locate(18, 10, run_loc_floor_bottom_left.z))
-	if(pvp.overmap_display_scale() != 1)
-		return "Myśliwiec Syndykatu (PvP) na pokładzie ma skalę [pvp.overmap_display_scale()] zamiast 1"
+	if(pvp.overmap_display_scale() != 1 || pvp.bound_width != 64 || pvp.bound_height != 64)
+		return "Myśliwiec Syndykatu (PvP) na pokładzie ma skalę [pvp.overmap_display_scale()] i hitbox [pvp.bound_width]x[pvp.bound_height] zamiast 1 i 64x64"
+	// Malowanie 192 px nie trafia na myśliwiec Syndykatu z hitboksem 2×2
+	var/obj/item/colorizer/fighterace/paint = allocate(/obj/item/colorizer/fighterace)
+	var/pvp_icon = pvp.icon
+	paint.do_colorize(pvp, null)
+	if(pvp.icon != pvp_icon)
+		return "Zestaw malowania Rapiera zmienił ikonę myśliwca Syndykatu na [pvp.icon]"
 	// Stary sprite: hitbox z dzisiejszej ikony (klatka 96 px), nie ze starej (256 px)
 	var/list/ref = overmap_sprite_bounds_of(old_sprite.overmap_hitbox_icon, old_sprite.overmap_hitbox_state)
 	if(!ref)
@@ -83,7 +120,12 @@
 	if(!length(overmap_levels))
 		return // Ten przebieg testów nie ma overmapy
 	var/overmap_z = overmap_levels[1]
-	// Myśliwiec na overmapie: nowy sprite 1:1, hitbox z jego klatki; po powrocie na pokład dawny sprite ×2
+	// Myśliwiec na overmapie: nowy sprite 1:1, hitbox z jego klatki; po powrocie na pokład sprite pokładowy w skali 1,
+	// z malowaniem sprzed wylotu
+	var/obj/item/colorizer/fighterace/paint = allocate(/obj/item/colorizer/fighterace)
+	paint.do_colorize(ship, null)
+	if(ship.icon != paint.apply_icon)
+		return "Zestaw malowania nie zmienił ikony Rapiera"
 	ship.forceMove(locate(100, 100, overmap_z))
 	if(ship.icon != ship.overmap_sprite_icon || ship.icon_state != ship.overmap_sprite_state)
 		return "Myśliwiec na overmapie rysuje się [ship.icon]|[ship.icon_state] zamiast nowego sprite'a"
@@ -93,8 +135,10 @@
 	if(ship.pixel_collision_size_x != frame.Width() || ship.pixel_collision_size_y != frame.Height())
 		return "Hitbox myśliwca na overmapie to [ship.pixel_collision_size_x]x[ship.pixel_collision_size_y] zamiast klatki nowego sprite'a"
 	ship.forceMove(locate(10, 10, run_loc_floor_bottom_left.z))
-	if(ship.icon != initial(ship.icon) || ship.icon_state != initial(ship.icon_state) || ship.overmap_display_scale() != 2)
-		return "Po powrocie na pokład myśliwiec rysuje się [ship.icon]|[ship.icon_state] w skali [ship.overmap_display_scale()]"
+	if(ship.icon != paint.apply_icon || ship.icon_state != initial(ship.icon_state) || ship.overmap_display_scale() != 1)
+		return "Po powrocie na pokład pomalowany myśliwiec rysuje się [ship.icon]|[ship.icon_state] w skali [ship.overmap_display_scale()]"
+	if(ship.pixel_collision_size_x != 96 || ship.pixel_collision_size_y != 96)
+		return "Po powrocie na pokład myśliwiec ma rozmiar kolizji [ship.pixel_collision_size_x]x[ship.pixel_collision_size_y] zamiast 96x96"
 
 	// Okręt bez nowego sprite'a zostaje przy proporcjach
 	old_sprite.forceMove(locate(120, 100, overmap_z))
