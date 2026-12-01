@@ -15461,6 +15461,26 @@
 	dir = 1
 	},
 /area/engine/stormdrive)
+"Xi" = (
+/obj/effect/turf_decal/guideline/guideline_out/yellow{
+	dir = 1
+	},
+/obj/effect/turf_decal/guideline/guideline_in/brown{
+	color = "#FF7F00";
+	dir = 1
+	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 1
+	},
+/obj/machinery/complaint_box{
+	pixel_y = -28
+	},
+/turf/open/floor/monofloor,
+/area/hallway/nsv/deck2/frame1/starboard{
+	lighting_colour_bulb = "#c1e1ff";
+	lighting_colour_night = "#c1e1ff";
+	lighting_colour_tube = "#c1e1ff"
+	})
 "Xj" = (
 /obj/structure/cable/green,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -51106,7 +51126,7 @@ KI
 Mv
 Xt
 TP
-Uv
+Xi
 qo
 qo
 qo

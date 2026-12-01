@@ -7436,6 +7436,11 @@
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/medical)
+"xM" = (
+/obj/machinery/firealarm/directional/west,
+/obj/machinery/porta_turret/aq_sentry/loaded/armory,
+/turf/open/floor/carpet/police,
+/area/ai_monitored/security/armory/lockup)
 "xP" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -10023,6 +10028,20 @@
 	},
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/chemistry)
+"Hj" = (
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/camera/autoname{
+	dir = 1
+	},
+/obj/machinery/light/floor,
+/obj/machinery/complaint_box{
+	pixel_y = 28
+	},
+/turf/open/floor/plasteel/tiled/light,
+/area/bridge/cic)
 "Hl" = (
 /obj/machinery/atmospherics/pipe/simple/orange/hidden{
 	dir = 9
@@ -54001,7 +54020,7 @@ FK
 pO
 jn
 SL
-Ek
+Hj
 Wg
 ey
 Js
@@ -54511,7 +54530,7 @@ zZ
 kO
 pk
 NU
-se
+xM
 HO
 zJ
 QX

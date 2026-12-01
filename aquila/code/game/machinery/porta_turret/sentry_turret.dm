@@ -137,6 +137,20 @@
 		feeder.aq_store_round(new /obj/item/ammo_casing/c46x30mm(feeder))
 	aq_install_feeder(feeder)
 
+/// Wieżyczka w zbrojowni: odkręcona i wyłączona, Żandarmeria wyciąga ją i przykręca kluczem tam, gdzie trzeba.
+/// Łuk ostrzału ustawia się przy przykręcaniu w stronę, w którą patrzy osoba z kluczem.
+/obj/machinery/porta_turret/aq_sentry/loaded/armory
+	anchored = FALSE
+	on = FALSE
+	req_access = list(ACCESS_ARMORY)
+
+/obj/machinery/porta_turret/aq_sentry/loaded/armory/Initialize(mapload)
+	. = ..()
+	// Odkręcona wieżyczka jest sama swoją osłoną, jak po odkręceniu kluczem
+	QDEL_NULL(cover)
+	invisibility = 0
+	update_icon()
+
 // ===== podajnik amunicji =====
 
 /obj/item/aq_turret_ammo_feeder

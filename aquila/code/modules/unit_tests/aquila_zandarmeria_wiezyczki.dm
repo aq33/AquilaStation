@@ -115,6 +115,23 @@
 	TEST_ASSERT_EQUAL(offer.unlock_path, /obj/structure/aq_hired_cryopod, "The hired guard offer does not send the cryopod")
 	qdel(offer)
 
+	// ===== wieżyczka ze zbrojowni: luźna i wyłączona, przykręcona patrzy tam, gdzie przykręcający =====
+	var/turf/armory_turf = locate(origin.x + 4, origin.y + 2, origin.z)
+	var/obj/machinery/porta_turret/aq_sentry/loaded/armory/armory_turret = allocate(/obj/machinery/porta_turret/aq_sentry/loaded/armory, armory_turf)
+	TEST_ASSERT(!armory_turret.anchored && !armory_turret.on, "The armory sentry is not loose and off")
+	TEST_ASSERT(isnull(armory_turret.cover), "The loose armory sentry spawned a cover")
+	TEST_ASSERT(!armory_turret.invisibility, "The loose armory sentry is invisible without its cover")
+	TEST_ASSERT(istype(armory_turret.stored_gun, /obj/item/gun/ballistic/automatic/wt550), "The armory sentry has no WT-550")
+	TEST_ASSERT_EQUAL(length(armory_turret.aq_feeder?.stored_ammo), 40, "The armory sentry has no full ammo feeder")
+	TEST_ASSERT(ACCESS_ARMORY in armory_turret.req_access, "The armory sentry controls are not locked to armory access")
+	var/obj/item/wrench/wrench = allocate(/obj/item/wrench, armory_turf)
+	operator.forceMove(armory_turf)
+	operator.setDir(EAST)
+	armory_turret.attackby(wrench, operator)
+	TEST_ASSERT(armory_turret.anchored, "The wrench did not anchor the armory sentry")
+	TEST_ASSERT_EQUAL(armory_turret.aq_facing, 90, "The anchored armory sentry does not face where its installer looks")
+	TEST_ASSERT(armory_turret.cover, "The anchored armory sentry got no cover")
+
 /datum/unit_test/aquila_zandarmeria_wiezyczki/Destroy()
 	for(var/name in guard_names)
 		for(var/list/record_list in list(GLOB.data_core.general, GLOB.data_core.medical, GLOB.data_core.security, GLOB.data_core.locked))

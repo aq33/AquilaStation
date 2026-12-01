@@ -10867,6 +10867,31 @@
 	},
 /turf/open/floor/engine/vacuum,
 /area/engine/atmos/port_atmos)
+"iqq" = (
+/obj/structure/cable/yellow,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/effect/turf_decal/guideline/guideline_in/blue{
+	icon_state = "guideline_in-s"
+	},
+/obj/effect/turf_decal/guideline/guideline_mid/yellow{
+	icon_state = "guideline_mid-s"
+	},
+/obj/effect/turf_decal/guideline/guideline_in/red{
+	dir = 1;
+	icon_state = "guideline_in-s"
+	},
+/obj/effect/turf_decal/guideline/guideline_mid/purple{
+	dir = 1;
+	icon_state = "guideline_mid-s"
+	},
+/obj/machinery/duct,
+/obj/machinery/complaint_box{
+	pixel_y = -28
+	},
+/turf/open/floor/carpet/ship,
+/area/hallway/nsv/deck1/frame2/port)
 "iqT" = (
 /obj/machinery/computer/monitor{
 	dir = 8
@@ -29768,6 +29793,10 @@
 /obj/machinery/light,
 /obj/machinery/power/apc/auto_name/south,
 /obj/structure/cable,
+/turf/open/floor/carpet/police,
+/area/ai_monitored/security/armory)
+"xVV" = (
+/obj/machinery/porta_turret/aq_sentry/loaded/armory,
 /turf/open/floor/carpet/police,
 /area/ai_monitored/security/armory)
 "xWD" = (
@@ -50183,7 +50212,7 @@ nJc
 pnk
 eJl
 bny
-efT
+xVV
 efT
 wcd
 duI
@@ -52212,7 +52241,7 @@ cQF
 bSV
 fVf
 vrq
-lrS
+iqq
 eFF
 pcn
 oZV

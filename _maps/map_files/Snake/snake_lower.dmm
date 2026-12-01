@@ -10973,6 +10973,17 @@
 "Lw" = (
 /turf/closed/wall/r_wall,
 /area/hallway/primary/aft)
+"Lx" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/door/firedoor/border_only/directional/west,
+/obj/machinery/door/firedoor/border_only/directional/east,
+/obj/machinery/complaint_box{
+	pixel_y = 28
+	},
+/turf/open/floor/plasteel/dark/side,
+/area/hallway/primary/central)
 "Ly" = (
 /obj/machinery/atmospherics/pipe/manifold/yellow/visible/layer2{
 	dir = 1
@@ -53691,7 +53702,7 @@ uH
 BA
 Fk
 pY
-hR
+Lx
 me
 AN
 NL

@@ -4928,6 +4928,12 @@
 	dir = 4
 	},
 /area/medical/storage)
+"vO" = (
+/obj/structure/cable/green,
+/obj/machinery/power/apc/auto_name/east,
+/obj/machinery/porta_turret/aq_sentry/loaded/armory,
+/turf/open/floor/plating/rusty_techgrid,
+/area/ai_monitored/security/armory)
 "vP" = (
 /obj/structure/lattice/catwalk,
 /turf/open/floor/plating,
@@ -8723,6 +8729,11 @@
 	},
 /turf/open/floor/plating,
 /area/crew_quarters/heads/captain/private)
+"MM" = (
+/obj/structure/extinguisher_cabinet/east,
+/obj/machinery/porta_turret/aq_sentry/loaded/armory,
+/turf/open/floor/plasteel/dark,
+/area/ai_monitored/security/armory)
 "MP" = (
 /obj/machinery/atmospherics/pipe/simple/supply/visible/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -49448,7 +49459,7 @@ pd
 vG
 Pw
 uG
-mo
+MM
 Zd
 vG
 KO

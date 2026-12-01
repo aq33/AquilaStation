@@ -10,9 +10,11 @@
 	4) Tablet Żandarma: program „Sterowanie wieżyczkami” (jest od razu na dysku R.O.B.U.S.T. i w interfejsie SI). Wieżyczki pogrupowane po obszarach: włącz/wyłącz, ogłuszanie/zabijanie, kogo atakować, dziennik strzałów. Bez karty Żandarmerii program się nie uruchamia. \
 	5) Kriokapsuła: kliknij ją, duchy dostają ankietę (30 s). Duch budzi się jako Żandarm z wyposażeniem, kartą, kontem w banku i wpisem w manifeście; kapsuła robi się pusta i drugi klik nic nie daje. Bez chętnych kapsuła czeka na kolejną próbę. \
 	6) Handel: u White Rapids (handlarz broni NT) jest Kriokapsuła z ochroniarzem, 1 sztuka za 4000 kr; po zakupie przylatuje kapsułą do magazynu. \
-	7) Przełącz język gry na angielski: program, opisy i komunikaty mają być po angielsku."
+	7) Zbrojownia: na każdej mapie rotacji w zbrojowni stoi odkręcona, wyłączona wieżyczka (jak ta druga w zestawie). Przeciągnij ją, przykręć kluczem tyłem do pilnowanego miejsca, kartą z dostępem do zbrojowni odblokuj sterowanie i włącz. \
+	8) Przełącz język gry na angielski: program, opisy i komunikaty mają być po angielsku."
 	items = list(
 		/obj/machinery/porta_turret/aq_sentry/loaded = 1,
+		/obj/machinery/porta_turret/aq_sentry/loaded/armory = 1,
 		/obj/machinery/porta_turret_construct = 1,
 		/obj/item/stack/sheet/iron/ten = 1,
 		/obj/item/gun/ballistic/automatic/wt550 = 1,

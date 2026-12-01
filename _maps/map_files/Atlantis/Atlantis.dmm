@@ -1787,6 +1787,19 @@
 	},
 /turf/open/space/basic,
 /area/space/nearstation)
+"brp" = (
+/obj/effect/turf_decal/tile/ship/green,
+/obj/effect/turf_decal/tile/ship/green{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/ship/green{
+	dir = 4
+	},
+/obj/machinery/complaint_box{
+	pixel_y = 28
+	},
+/turf/open/floor/durasteel/alt,
+/area/hallway/nsv/deck2/primary)
 "brL" = (
 /obj/effect/turf_decal/tile/ship/neutral{
 	dir = 1
@@ -2809,6 +2822,10 @@
 /area/nsv/hanger/storage{
 	name = "Munitions Control Room"
 	})
+"ciY" = (
+/obj/machinery/porta_turret/aq_sentry/loaded/armory,
+/turf/open/floor/durasteel/techfloor_grid,
+/area/ai_monitored/security/armory)
 "cjs" = (
 /obj/machinery/atmospherics/pipe/simple/orange/hidden{
 	dir = 4
@@ -24944,6 +24961,13 @@
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/engine/atmos)
+"uCU" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 8
+	},
+/obj/machinery/porta_turret/aq_sentry/loaded/armory,
+/turf/open/floor/durasteel/techfloor_grid,
+/area/ai_monitored/security/armory)
 "uEe" = (
 /obj/structure/lattice/catwalk/over/ship{
 	color = "#868B9C"
@@ -59127,7 +59151,7 @@ vxY
 hZh
 kfQ
 jLV
-ksP
+brp
 sCM
 eSF
 iKq
@@ -63752,7 +63776,7 @@ sYP
 cds
 fsZ
 hfI
-wgQ
+uCU
 hvc
 rbG
 pVa
@@ -64009,7 +64033,7 @@ gcJ
 cds
 nip
 sFK
-eUG
+ciY
 bfQ
 fbm
 ylD

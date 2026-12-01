@@ -2370,6 +2370,20 @@
 /obj/effect/landmark/zebra_interlock_point,
 /turf/open/floor/monotile/steel,
 /area/hallway/nsv/deck2/primary)
+"eK" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
+/obj/machinery/camera/autoname,
+/obj/effect/turf_decal/tile/ship/police{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/ship/police{
+	dir = 4
+	},
+/obj/machinery/complaint_box{
+	pixel_y = 28
+	},
+/turf/open/floor/durasteel/alt,
+/area/hallway/nsv/deck2/primary)
 "eL" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -15482,6 +15496,14 @@
 /obj/structure/cable,
 /turf/open/floor/monotile/dark,
 /area/nsv/weapons)
+"PH" = (
+/obj/effect/turf_decal/tile/ship/half/police{
+	dir = 1
+	},
+/obj/machinery/firealarm/directional/south,
+/obj/machinery/porta_turret/aq_sentry/loaded/armory,
+/turf/open/floor/monotile/dark,
+/area/ai_monitored/security/armory)
 "PI" = (
 /turf/open/floor/plasteel/ridged/steel,
 /area/engine/armour_pump)
@@ -52629,7 +52651,7 @@ WN
 WN
 WN
 WN
-jp
+eK
 SX
 Yv
 BC
@@ -56218,7 +56240,7 @@ kb
 za
 Fv
 Tz
-OQ
+PH
 VI
 eY
 YN
