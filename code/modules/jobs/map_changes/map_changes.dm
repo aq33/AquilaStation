@@ -1,7 +1,6 @@
 //this needs to come after the job_types subfolder to keep the correct ordering
 
-#define JOB_MODIFICATION_MAP_NAME "AQ Shrike" // AQ EDIT - przedrostek AQ w map_name
-#include "..\..\..\..\_maps\map_files\Shrike\job_changes.dm"
+// AQ EDIT - Shrike usunięty z gry, razem z jego zmianami profesji
 
 //AQ EDIT START - our maps are renamed in their .json, so the upstream map_names ("NSV Atlas", "DLV Serendipity") never match them
 #define JOB_MODIFICATION_MAP_NAME "AQ Aquilas"
