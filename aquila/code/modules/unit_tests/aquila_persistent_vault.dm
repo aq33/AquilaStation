@@ -145,6 +145,17 @@
 		TEST_ASSERT_EQUAL(acc.account_balance, bal_before_unsure, "Blocked withdraw must not pay out")
 		fdel("[test_path].bak")
 
+		// Nowy stan zapisany, ale kopii .bak nie da się usunąć: wpłata się wycofuje (inaczej przywrócenie kopii by ją skasowało)
+		var/file_before_kept = rustg_file_read(test_path)
+		var/bal_before_kept = acc.account_balance
+		GLOB.aquila_vault_test_break_write = 3
+		var/list/kept_dep = aquila_vault_deposit_credits(test_ckey, acc, 100)
+		GLOB.aquila_vault_test_break_write = 0
+		TEST_ASSERT(!kept_dep["ok"], "Deposit must fail when the backup cannot be removed")
+		TEST_ASSERT_EQUAL(acc.account_balance, bal_before_kept, "Deposit with a stuck backup must refund the credits")
+		TEST_ASSERT_EQUAL(rustg_file_read(test_path), file_before_kept, "A stuck backup must roll the vault file back")
+		TEST_ASSERT(!fexists("[test_path].bak"), "Backup must be removed after the rollback")
+
 		// Urwany zapis samej kopii (nieczytelny .bak): plik główny jest nietknięty, więc sejf działa dalej, a kopia znika
 		rustg_file_write("{", "[test_path].bak")
 		var/bal_before_bak = acc.account_balance

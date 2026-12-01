@@ -74,9 +74,16 @@ export const BankContent = () => {
 
   if (!data.has_account) {
     return (
-      <NoticeBox danger>
-        Nie wykryto karty ID z kontem osobistym. Wsuń kartę do czytnika.
-      </NoticeBox>
+      <>
+        <NoticeBox danger>
+          Nie wykryto karty ID z kontem osobistym. Wsuń kartę do czytnika.
+        </NoticeBox>
+        {!!data.is_atm && !!data.has_inserted_card && (
+          <Button icon="eject" onClick={() => act('eject_card')}>
+            Wysuń kartę ({data.inserted_card_name})
+          </Button>
+        )}
+      </>
     );
   }
 

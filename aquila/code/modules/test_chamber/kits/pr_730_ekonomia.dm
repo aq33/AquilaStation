@@ -3,7 +3,7 @@
 /datum/test_chamber_kit/pr_730
 	name = "PR 730: ekonomia i Żetony Syndykatu"
 	pr = "aq33/AquilaStation#730"
-	description = "Bankomat, Sejf CentCom, uplink czarnego rynku, stos Żetonów Syndykatu, zdrapki i karta z kontem. \
+	description = "Bankomat, Sejf CentCom, uplink czarnego rynku, stos Żetonów Syndykatu, zdrapki i karta kapitana podpięta do twojego konta (bez konta: nowe konto testowe z 2 000 kr.). \
 	1) Kliknij bankomat kartą: zakładki Konto, Przelewy, Waluty i Bitrunning, Giełda Działów, Loteria i Zdrapki, NFZ i Związek. Nie ma portfela NtOS ani historii transakcji. \
 	2) Wpłać żetony do bankomatu (kliknij nimi obudowę), wymień je na kredyty i z powrotem: każda wymiana w kółko traci kilka kredytów. \
 	3) Kup los i akcję działu, dołącz do Związku (50 kr.), wybierz pakiet NFZ: saldo spada o podaną kwotę. Karta budżetu działu nie otwiera bankomatu. \
@@ -20,3 +20,18 @@
 		/obj/item/toy/plush/carpplushie = 1,
 		/obj/item/card/id/job/captain = 1,
 	)
+
+/// Karta kapitana z zestawu dostaje konto: własne konto testera albo nowe konto testowe
+/datum/test_chamber_kit/pr_730/setup(list/spawned, list/turfs, turf/center, mob/user)
+	var/obj/item/card/id/job/captain/card = locate() in spawned
+	if(!card || card.registered_account)
+		return
+	var/datum/bank_account/account
+	if(ishuman(user))
+		var/mob/living/carbon/human/H = user
+		account = H.get_personal_bank_account()
+	if(!account)
+		account = new("Tester ekonomii", SSjob.GetJob(JOB_NAME_CAPTAIN))
+		account.adjust_money(2000)
+	card.registered_account = account
+	account.bank_cards += card

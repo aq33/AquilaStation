@@ -100,12 +100,12 @@
 				aquila_process_insurance_deduction() // AQ EDIT - skladka NFZ takze bez pensji
 				return FALSE
 			else
-				bank_card_talk("Wypłata przyjęta, na koncie znajduje się teraz $[account_balance].")
 				//The bonus only resets once it goes through.
 				if(paycheck_bonus > 0) //And we're not getting rid of debt
 					paycheck_bonus = 0
 				aquila_pay_payday_extras(D, aquila_extras) // AQ EDIT - dodatki do pensji
 				aquila_process_insurance_deduction() // AQ EDIT - skladka NFZ
+				bank_card_talk("Wypłata przyjęta, na koncie znajduje się teraz $[account_balance].") // AQ EDIT - komunikat po skladce NFZ, saldo koncowe
 				return TRUE
 	bank_card_talk("BŁĄD: Wypłata odrzucona, brak połączenia z kontem departamentu.")
 	return FALSE

@@ -12,7 +12,7 @@ GLOBAL_LIST_EMPTY(aquila_vault_locks)
 /// Czy schemat tabel sejfu został utworzony w tej sesji
 GLOBAL_VAR_INIT(aquila_vault_schema_ready, FALSE)
 #ifdef UNIT_TESTS
-/// Test: 1 = zapis pliku głównego JSON "urywa się" (uszkodzony plik i błąd), 2 = nowy stan zapisany, ale odczyt kontrolny i wycofanie zawodzą
+/// Test: 1 = zapis pliku głównego JSON "urywa się" (uszkodzony plik i błąd), 2 = nowy stan zapisany, ale odczyt kontrolny i wycofanie zawodzą, 3 = kopii .bak nie da się usunąć po zapisie
 GLOBAL_VAR_INIT(aquila_vault_test_break_write, 0)
 /// Test: magazyn JSON niezależnie od bazy (test sprawdza logikę sejfu, nie połączenie z SQL)
 GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
@@ -199,7 +199,14 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 #endif
 	if(!write_error && rustg_file_read(path) == text)
 		fdel(bak_path)
-		return TRUE
+#ifdef UNIT_TESTS
+		if(GLOB.aquila_vault_test_break_write == 3) // kopia, której nie da się usunąć
+			rustg_file_write(old_text, bak_path)
+#endif
+		if(!fexists(bak_path))
+			return TRUE
+		// Kopia nie znikła: następny odczyt i tak zablokuje sejf, a jej przywrócenie skasowałoby tę operację.
+		// Wycofujemy nowy stan, żeby wywołujący zwrócił środki albo przedmiot i nic nie przepadło.
 	if(!rustg_file_write(old_text, path) && rustg_file_read(path) == old_text)
 		fdel(bak_path)
 	return FALSE
@@ -459,7 +466,9 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = "Zapisany typ przedmiotu nie istnieje w bieżącej wersji gry.")
 
-	var/obj/item/spawned = new path(drop_loc)
+	// Przedmiot powstaje poza mapą i trafia na kafelek dopiero po usunięciu wpisu: zapytanie SQL oddaje sterowanie,
+	// a w tym czasie nikt nie może go podnieść i zdeponować drugi raz
+	var/obj/item/spawned = new path(null)
 	if(!aquila_vault_is_item_allowed(spawned))
 		qdel(spawned)
 		GLOB.aquila_vault_locks -= ckey
@@ -488,6 +497,7 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 		GLOB.aquila_vault_locks -= ckey
 		return list("ok" = FALSE, "error" = "Błąd usuwania slotu z Sejfu. Przedmiot zostaje w Sejfie.")
 
+	spawned.forceMove(drop_loc)
 	if(found["name"])
 		spawned.name = found["name"]
 	if(found["desc"])

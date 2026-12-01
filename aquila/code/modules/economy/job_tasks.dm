@@ -80,7 +80,7 @@ GLOBAL_VAR_INIT(aquila_next_job_tasks_time, 0)
 					if(injured_areas[loc_area] - self_injured > 0 && aquila_award_job_task(worker, "med_care", 25, "Opieka nad pacjentami w Medbay"))
 						rewarded++
 			if(ACCOUNT_ENG)
-				if(istype(loc_area, /area/engineering))
+				if(istype(loc_area, /area/engineering) || istype(loc_area, /area/engine))
 					if(aquila_award_job_task(worker, "eng_ops", 20, "Utrzymanie zasilania i maszynowni"))
 						rewarded++
 			if(ACCOUNT_CAR)
@@ -92,11 +92,11 @@ GLOBAL_VAR_INIT(aquila_next_job_tasks_time, 0)
 					if(aquila_award_job_task(worker, "sci_ops", 20, "Prace badawcze w dziale Nauki"))
 						rewarded++
 			if(ACCOUNT_SRV)
-				if(istype(loc_area, /area/service))
+				if(istype(loc_area, /area/service) || istype(loc_area, /area/crew_quarters/bar) || istype(loc_area, /area/crew_quarters/kitchen))
 					if(aquila_award_job_task(worker, "srv_ops", 15, "Obsługa załogi w dziale Usług"))
 						rewarded++
 			if(ACCOUNT_MUN)
-				if(istype(loc_area, /area/security) || istype(loc_area, /area/cargo))
+				if(istype(loc_area, /area/nsv/weapons) || istype(loc_area, /area/security) || istype(loc_area, /area/cargo))
 					if(aquila_award_job_task(worker, "mun_ops", 20, "Obsługa uzbrojenia okrętowego"))
 						rewarded++
 
