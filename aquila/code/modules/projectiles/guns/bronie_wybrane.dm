@@ -45,7 +45,7 @@
 /// Karabin antycząstkowy z VOREStation: górnicza broń do próżni, w atmosferze zawodzi
 /obj/item/gun/energy/antyczastkowy
 	name = "zaawansowany karabin antycząstkowy"
-	desc = "Wytwarza drobiny antymaterii i miota je polem elektromagnetycznym. Samo się ładuje i urabia skałę. Działa niezawodnie tylko w próżni: w powietrzu pocisk zderza się z gazem, zanim doleci do celu."
+	desc = "Wytwarza drobiny antymaterii i miota je polem elektromagnetycznym. Samo się ładuje i urabia skałę. Działa niezawodnie tylko wtedy, gdy strzelec stoi w próżni: w powietrzu wokół broni pocisk rozpada się, zanim nabierze pędu."
 	icon = 'aquila/icons/obj/guns/bronie_wybrane.dmi'
 	icon_state = "antyczastkowy"
 	item_state = "antyczastkowy"
@@ -82,14 +82,17 @@
 
 /obj/item/gun/energy/antyczastkowy/examine(mob/user)
 	. = ..()
-	. += "<span class='notice'>Powyżej [AQ_ANTYCZASTKA_PROG_CISNIENIA] kPa każdy strzał może się nie udać: zacięcie, przepalony strzał, rozładowanie ogniwa, a przy pełnym ciśnieniu nawet wybuch.</span>"
+	. += "<span class='notice'>Od [AQ_ANTYCZASTKA_PROG_CISNIENIA] kPa wokół broni każdy strzał może się nie udać: zacięcie, przepalony strzał, rozładowanie ogniwa, a przy pełnym ciśnieniu nawet wybuch.</span>"
 
 /obj/item/gun/energy/antyczastkowy/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0, aimed = FALSE)
 	var/turf/here = get_turf(src)
 	var/datum/gas_mixture/air = here?.return_air()
 	var/pressure = air ? air.return_pressure() : 0
-	if(pressure >= AQ_ANTYCZASTKA_PROG_CISNIENIA && prob(min(pressure, 100)))
+	// Zabezpieczona albo rozładowana broń nie strzela, więc nie ma też awarii (blokadę zgłasza bazowe process_fire)
+	if(pressure >= AQ_ANTYCZASTKA_PROG_CISNIENIA && !safety_blocks(user) && can_shoot() && prob(min(pressure, 100)))
 		if(aq_antyczastka_awaria(rand(1, max(1, round(pressure))), user))
+			// Nieudany strzał też zajmuje czas jak zwykły, inaczej szybkie klikanie omija szybkostrzelność
+			ranged_cooldown = world.time + (fire_rate ? 10 / fire_rate : CLICK_CD_RANGE)
 			return FALSE
 	return ..()
 
@@ -383,6 +386,22 @@
 	QDEL_NULL(underbarrel)
 	underbarrel = new /obj/item/gun/ballistic/revolver/grenadelauncher/xm29(src)
 	update_icon()
+
+/// M-90gl przed każdym granatem opróżnia jednostrzałowy granatnik, co w pięciostrzałowym bębnie wyrzucało załadowane granaty.
+/// Tu wypadają tylko łuski po wystrzale, a niewystrzelone granaty zostają.
+/obj/item/gun/ballistic/automatic/m90/xm29/attackby(obj/item/A, mob/user, params)
+	if(!istype(A, /obj/item/ammo_casing) || !istype(A, underbarrel.magazine.ammo_type))
+		return ..()
+	var/obj/item/ammo_box/magazine/drum = underbarrel.magazine
+	for(var/obj/item/ammo_casing/spent in drum.stored_ammo)
+		if(spent.BB)
+			continue
+		drum.stored_ammo -= spent
+		if(underbarrel.chambered == spent)
+			underbarrel.chambered = null
+		spent.forceMove(drop_location())
+		spent.bounce_away(FALSE, NONE)
+	underbarrel.attackby(A, user, params)
 
 /obj/item/gun/ballistic/automatic/m90/xm29/unrestricted
 	pin = /obj/item/firing_pin

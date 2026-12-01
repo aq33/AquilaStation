@@ -39,7 +39,7 @@
 
 /datum/uplink_item/dangerous/karabin_bojowy
 	name = "Karabin bojowy"
-	desc = "Ciężki karabin 7,62 mm z 18-nabojowym magazynkiem. Strzela tylko pojedynczo, ale każdy strzał powala."
+	desc = "Ciężki karabin 7,62 mm z 18-nabojowym magazynkiem. Strzela tylko pojedynczo, ale każdy strzał mocno trafia."
 	item = /obj/item/gun/ballistic/automatic/karabin_bojowy
 	cost = 12
 	surplus = 40
