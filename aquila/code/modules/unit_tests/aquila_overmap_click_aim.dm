@@ -49,10 +49,16 @@
 	// Sonda w środku gwiazdy (nie w kaflu loc) zalicza skan, poza sprite'em nie
 	sun.research_points = 0 // bez punktów dla naukowców w innych testach
 	var/obj/item/projectile/bullet/torpedo/probe/probe = allocate(/obj/item/projectile/bullet/torpedo/probe, locate(116, 112, overmap_z))
+	// Sonda bierze pierwszą anomalię, której sprite pokrywa pole: anomalie z innych testów nie mogą przechwycić skanu
+	var/list/other_anomalies = GLOB.overmap_anomalies - sun
+	GLOB.overmap_anomalies -= other_anomalies
 	probe.forceMove(locate(115, 112, overmap_z))
-	if(sun.scanned)
+	var/scanned_outside = sun.scanned
+	if(!scanned_outside)
+		probe.forceMove(locate(112, 112, overmap_z))
+	GLOB.overmap_anomalies += other_anomalies
+	if(scanned_outside)
 		return Fail("A probe outside the sun's sprite scanned it")
-	probe.forceMove(locate(112, 112, overmap_z))
 	if(!sun.scanned)
 		return Fail("A probe in the middle of the sun's sprite did not scan it")
 	if(!QDELETED(probe))

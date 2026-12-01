@@ -1,0 +1,398 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/template_noop,
+/area/template_noop)
+"ab" = (
+/turf/closed/wall/r_wall,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"ac" = (
+/obj/machinery/door/airlock/external,
+/turf/open/floor/plating,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"ad" = (
+/turf/open/floor/plating,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"ae" = (
+/obj/structure/table,
+/obj/item/flashlight,
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"af" = (
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"ag" = (
+/obj/structure/table,
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"ah" = (
+/obj/structure/closet/emcloset,
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"ai" = (
+/obj/machinery/computer/expedition_manual,
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"aj" = (
+/obj/structure/chair/office{
+	dir = 1
+	},
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"ak" = (
+/obj/machinery/door/airlock/public,
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"al" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"am" = (
+/obj/structure/tank_dispenser/oxygen,
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"an" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"ao" = (
+/obj/machinery/light{
+	dir = 2
+	},
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"ap" = (
+/obj/machinery/computer/expedition_puzzle/wires{
+	lock_id = "wyprawa_przekaznik"
+	},
+/obj/effect/turf_decal/box,
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"aq" = (
+/obj/item/stack/rods,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plating,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"ar" = (
+/obj/structure/table,
+/obj/effect/spawner/lootdrop/ruinloot/basic,
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"as" = (
+/obj/structure/bed,
+/obj/item/bedsheet,
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"at" = (
+/turf/open/floor/plasteel/dark,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"au" = (
+/obj/structure/rack,
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"av" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/plasteel/dark,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"aw" = (
+/obj/machinery/expedition_data_core,
+/obj/effect/turf_decal/box,
+/turf/open/floor/plasteel/dark,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"ax" = (
+/obj/machinery/door/poddoor/expedition{
+	id = "wyprawa_przekaznik"
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 2
+	},
+/turf/open/floor/plasteel/dark,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"ay" = (
+/obj/structure/rack,
+/obj/effect/spawner/lootdrop/ruinloot/important,
+/turf/open/floor/plasteel/dark,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+"az" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plasteel,
+/area/ruin/space/has_grav/powered/aquila_expedition/relay)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+ac
+ab
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+ad
+ab
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+ab
+ab
+ab
+ab
+ab
+ac
+ab
+ab
+ab
+ab
+ab
+"}
+(4,1,1) = {"
+ab
+ae
+af
+ag
+ab
+af
+ab
+af
+ah
+ah
+ab
+"}
+(5,1,1) = {"
+ab
+ai
+aj
+af
+ak
+af
+ab
+af
+al
+am
+ab
+"}
+(6,1,1) = {"
+ab
+an
+af
+al
+ab
+af
+ab
+af
+af
+af
+ab
+"}
+(7,1,1) = {"
+ab
+af
+af
+af
+ab
+an
+ak
+af
+af
+af
+ab
+"}
+(8,1,1) = {"
+ab
+ab
+ab
+ab
+ab
+af
+ab
+af
+af
+ao
+ab
+"}
+(9,1,1) = {"
+ab
+af
+al
+af
+ab
+af
+ab
+af
+af
+af
+ab
+"}
+(10,1,1) = {"
+ab
+an
+af
+af
+ab
+af
+ab
+af
+af
+af
+ab
+"}
+(11,1,1) = {"
+ab
+ap
+af
+aq
+ak
+af
+ab
+af
+ar
+af
+ab
+"}
+(12,1,1) = {"
+ab
+af
+af
+af
+ab
+af
+ab
+ab
+ab
+ab
+ab
+"}
+(13,1,1) = {"
+ab
+af
+af
+af
+ab
+an
+ab
+ag
+as
+as
+ab
+"}
+(14,1,1) = {"
+ab
+ab
+ab
+ab
+ab
+af
+ab
+ae
+af
+af
+ab
+"}
+(15,1,1) = {"
+ab
+at
+at
+au
+ab
+af
+ab
+af
+af
+af
+ab
+"}
+(16,1,1) = {"
+ab
+av
+at
+at
+ab
+af
+ak
+af
+af
+af
+ab
+"}
+(17,1,1) = {"
+ab
+aw
+at
+at
+ax
+af
+ab
+af
+af
+ao
+ab
+"}
+(18,1,1) = {"
+ab
+at
+at
+at
+ab
+af
+ab
+af
+af
+af
+ab
+"}
+(19,1,1) = {"
+ab
+at
+at
+at
+ab
+an
+ab
+af
+aj
+af
+ab
+"}
+(20,1,1) = {"
+ab
+at
+at
+ay
+ab
+az
+ab
+af
+af
+af
+ab
+"}
+(21,1,1) = {"
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+"}
