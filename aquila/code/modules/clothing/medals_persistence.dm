@@ -64,6 +64,10 @@ GLOBAL_PROTECT(aq_medal_save_dir)
 	// Najpierw pełna nowa treść obok, dopiero potem podmiana: przerwany zapis nie kasuje historii (aq_load_medals czyta .new)
 	var/json_text = json_encode(list("version" = AQ_MEDAL_PERSISTENCE_VERSION, "entries" = entries))
 	WRITE_FILE(pending_file, json_text)
+	// Nieudany zapis kopii: plik główny zostaje nietknięty
+	if(!aq_medal_file_valid(pending_file))
+		fdel(pending_file)
+		return FALSE
 	fdel(medal_file)
 	WRITE_FILE(medal_file, json_text)
 	if(!aq_medal_file_valid(medal_file))
