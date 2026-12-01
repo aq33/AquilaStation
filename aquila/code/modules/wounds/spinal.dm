@@ -196,18 +196,26 @@
 	else if(roll >= 65)
 		aq_injure_spine(WOUND_SEVERITY_SEVERE)
 
-/// Falling two or more floors breaks the spine, the long ones can break the neck
+/// Falling two or more floors can hurt the spine, the long ones can break it or the neck
 /mob/living/carbon/human/ZImpactDamage(turf/T, levels)
 	var/brute_before = getBruteLoss()
 	. = ..()
 	if(getBruteLoss() <= brute_before) // landed on its feet or something softened the fall
 		return
+	var/severity = aq_fall_spine_severity(levels)
+	if(severity)
+		aq_injure_spine(severity, cervical = levels >= 3 && severity >= WOUND_SEVERITY_CRITICAL && prob(20))
+
+/// Uraz kręgosłupa po upadku z levels pięter: WOUND_SEVERITY_SEVERE (stłuczenie), WOUND_SEVERITY_CRITICAL (złamanie) albo 0.
+/// 1 piętro: 4% stłuczenia; 2 piętra: 50% urazu, z tego co czwarty to złamanie; 3+: zawsze uraz, połowa to złamania.
+/proc/aq_fall_spine_severity(levels)
 	if(levels >= 3)
-		aq_injure_spine(WOUND_SEVERITY_CRITICAL, cervical = prob(30))
-	else if(levels == 2)
-		aq_injure_spine(prob(40) ? WOUND_SEVERITY_CRITICAL : WOUND_SEVERITY_SEVERE)
-	else if(prob(10))
-		aq_injure_spine(WOUND_SEVERITY_SEVERE)
+		return prob(50) ? WOUND_SEVERITY_CRITICAL : WOUND_SEVERITY_SEVERE
+	if(levels == 2)
+		if(!prob(50))
+			return 0
+		return prob(25) ? WOUND_SEVERITY_CRITICAL : WOUND_SEVERITY_SEVERE
+	return prob(4) ? WOUND_SEVERITY_SEVERE : 0
 
 /mob/living/carbon/update_wound_slowdown()
 	. = ..()
