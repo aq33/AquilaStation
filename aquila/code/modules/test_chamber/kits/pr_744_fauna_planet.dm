@@ -70,7 +70,10 @@
 	description = "W komorze nie ma wody: ryby, rekin i węgorz rzucają się i duszą (to sprawdza element wodny), zachowanie w wodzie sprawdź na planecie plażowej lub wodnej. 1) Olbrzymi krab chwyta szczypcami (2 s unieruchomienia), miażdży, puszcza nieprzytomnego. 2) Uderz fokę: dorosłe foki i mors atakują ciebie; foczka trzyma się dorosłych; karmienie leczy. 3) Żaba samobójca wybucha przy ataku (bez flaków). 4) Kosmorekin wlecze ofiarę, rekinek wysysa krew."
 	items = list(
 		/mob/living/basic/giant_crab = 1,
-		/obj/effect/spawner/woda_seal_herd = 1,
+		/mob/living/basic/seal/matriarch = 1,
+		/mob/living/basic/seal = 1,
+		/mob/living/basic/seal/pup = 1,
+		/mob/living/basic/walrus = 1,
 		/mob/living/basic/frog/suicide = 1,
 		/mob/living/basic/frog/crazy = 1,
 		/mob/living/basic/axolotl = 1,

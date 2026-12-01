@@ -116,7 +116,7 @@
 	for(var/turf/T as anything in changed_turfs)
 		T.ChangeTurf(changed_turfs[T])
 
-/// The juvenile chasm lobstrosity grows into the adult chasm lobstrosity; the magma crab sits anchored and shrugs off fire
+/// The juvenile chasm lobstrosity grows into the adult chasm lobstrosity; the magma crab cannot be pulled and shrugs off fire
 /datum/unit_test/planet_fauna_wulkan_lobster_and_crab
 
 /datum/unit_test/planet_fauna_wulkan_lobster_and_crab/Run()
@@ -130,12 +130,12 @@
 	qdel(adult)
 
 	var/mob/living/basic/crab/magma/crab = allocate(/mob/living/basic/crab/magma, run_loc_floor_top_right)
-	TEST_ASSERT(crab.anchored, "The living magma crab is not anchored")
+	TEST_ASSERT(crab.move_resist >= MOVE_FORCE_EXTREMELY_STRONG, "The living magma crab can be pulled")
 	TEST_ASSERT(!length(crab.ai_controller.planning_subtrees), "The magma crab does something (Goon's does nothing)")
 	crab.apply_damage(20, BURN)
 	TEST_ASSERT(crab.health >= crab.maxHealth - 2, "Fire hurts the magma crab")
 	crab.death()
-	TEST_ASSERT(!crab.anchored, "The dead magma crab stays anchored")
+	TEST_ASSERT_EQUAL(crab.move_resist, MOVE_RESIST_DEFAULT, "The dead magma crab still cannot be pulled")
 
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

@@ -30,7 +30,6 @@ GLOBAL_LIST_INIT(ksiezyc_worm_shapes, list(3, 5, 6, 9, 10, 12))
 	maxHealth = 40
 	mob_biotypes = list(MOB_ORGANIC, MOB_BEAST)
 	mob_size = MOB_SIZE_LARGE
-	anchored = TRUE
 	move_resist = MOVE_FORCE_OVERPOWERING
 	combat_mode = TRUE
 	response_help_continuous = "dotyka"
@@ -126,7 +125,6 @@ GLOBAL_LIST_INIT(ksiezyc_worm_shapes, list(3, 5, 6, 9, 10, 12))
 	icon_dead = "spacewormhead0_dead"
 	health = 80
 	maxHealth = 80
-	anchored = FALSE
 	move_resist = MOVE_FORCE_STRONG
 	melee_damage = 12
 	melee_attack_cooldown = 1.5 SECONDS
@@ -211,14 +209,11 @@ GLOBAL_LIST_INIT(ksiezyc_worm_shapes, list(3, 5, 6, 9, 10, 12))
 
 /datum/idle_behavior/idle_random_walk/ksiezyc_worm/perform_idle_behavior(delta_time, datum/ai_controller/controller)
 	var/mob/living/basic/ksiezyc_space_worm/head/worm = controller.pawn
-	if(!istype(worm) || !isturf(worm.loc) || !DT_PROB(walk_chance, delta_time))
-		return
-	var/move_dir = worm.chewed_rock ? get_dir(worm, worm.chewed_rock) : pick(GLOB.cardinals)
-	var/turf/destination = get_step(worm, move_dir)
-	if(!destination)
-		return
-	if(istype(destination, /turf/closed/mineral))
-		worm.chew_rock(destination)
-		return
-	if(destination.can_cross_safely(worm))
-		worm.Move(destination, move_dir)
+	if(istype(worm) && isturf(worm.loc) && DT_PROB(walk_chance, delta_time))
+		var/move_dir = worm.chewed_rock ? get_dir(worm, worm.chewed_rock) : pick(GLOB.cardinals)
+		var/turf/destination = get_step(worm, move_dir)
+		if(istype(destination, /turf/closed/mineral))
+			worm.chew_rock(destination)
+			return
+	// Bez skały na drodze zwykłe losowe pełzanie
+	return ..()

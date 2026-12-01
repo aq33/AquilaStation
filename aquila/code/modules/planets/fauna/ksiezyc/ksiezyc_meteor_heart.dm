@@ -22,7 +22,6 @@
 	melee_damage = 0
 	mob_biotypes = list(MOB_ORGANIC)
 	mob_size = MOB_SIZE_HUGE
-	anchored = TRUE
 	move_resist = INFINITY
 	pressure_resistance = 200
 	combat_mode = TRUE

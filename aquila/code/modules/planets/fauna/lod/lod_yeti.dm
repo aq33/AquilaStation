@@ -87,7 +87,8 @@
 	SIGNAL_HANDLER
 	if(!result || !ishuman(target) || !prob(limb_bite_chance))
 		return
-	bite_off_limb(target)
+	// Odcięcie kończyny może spać (emote, palenie części), a handler sygnału nie może
+	INVOKE_ASYNC(src, PROC_REF(bite_off_limb), target)
 
 /// Bite off a random organic arm or leg; it falls to the ground
 /mob/living/basic/yeti/proc/bite_off_limb(mob/living/carbon/human/victim)

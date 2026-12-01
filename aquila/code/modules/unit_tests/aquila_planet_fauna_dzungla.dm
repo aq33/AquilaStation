@@ -91,7 +91,9 @@
 	plant.ai_controller.set_ai_status(AI_STATUS_OFF)
 	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, locate(start.x + 3, start.y, start.z))
 	TEST_ASSERT(plant.vines.Trigger(target = victim), "The plant could not throw its vines")
-	sleep(1 SECONDS)
+	// Kolejne kroki przyciągania idą na timerach co 0,2 s: wywołujemy je od razu, bez czekania
+	for(var/i in 1 to plant.vines.vine_range)
+		plant.vines.pull_step(victim)
 	TEST_ASSERT(get_dist(plant, victim) <= 1, "The vines did not pull the victim to the plant")
 	TEST_ASSERT_EQUAL(plant.loc, start, "The rooted plant moved")
 

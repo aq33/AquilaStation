@@ -3,7 +3,7 @@
 // (mob/living/basic/vermin/crab.dm). Sprites: Goonstation icons/misc/critter.dmi (lavacrab, lavacrab-dead; CC BY-NC-SA 3.0),
 // copied to aquila/icons/planets/fauna/wulkan/magma_crab.dmi. Sound: Goonstation sound/voice/animal/crab_chirp.ogg
 // (CC BY-NC-SA 3.0), copied to aquila/sound/planets/fauna/wulkan/crab_chirp.ogg.
-// As in Goon the crab does nothing at all: an empty AI, it sits like a boulder on the lava and is anchored while it lives.
+// As in Goon the crab does nothing at all: an empty AI, it sits like a boulder on the lava and cannot be pulled while it lives (move_resist; anchored mobs fail the anchored_mobs test).
 // Changes against Goon:
 // - Goon's separate brute and burn health pools (15/15, deep 30/30; brute taken ×0.5, burn ×0.1) are one health pool with
 //   the same multipliers;
@@ -25,7 +25,6 @@
 	mob_size = MOB_SIZE_LARGE
 	ventcrawler = VENTCRAWLER_NONE
 	density = TRUE
-	anchored = TRUE
 	move_resist = MOVE_FORCE_EXTREMELY_STRONG
 	maxHealth = 30
 	health = 30
@@ -49,14 +48,12 @@
 	RemoveElement(/datum/element/ai_flee_while_injured)
 
 /mob/living/basic/crab/magma/death(gibbed)
-	anchored = FALSE
 	move_resist = MOVE_RESIST_DEFAULT
 	return ..()
 
 /mob/living/basic/crab/magma/revive(full_heal, admin_revive)
 	. = ..()
 	if(stat != DEAD)
-		anchored = TRUE
 		move_resist = initial(move_resist)
 
 /mob/living/basic/crab/magma/apply_damage(damage = 0, damagetype = BRUTE, def_zone = null, blocked = FALSE, forced = FALSE)

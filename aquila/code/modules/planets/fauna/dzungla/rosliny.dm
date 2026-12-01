@@ -43,7 +43,6 @@
 	response_harm_continuous = "uderza"
 	faction = list(FACTION_HOSTILE, "vines", "plants")
 	combat_mode = TRUE
-	anchored = TRUE
 	move_resist = MOVE_FORCE_OVERPOWERING
 	unsuitable_atmos_damage = 0
 	unsuitable_cold_damage = 0
