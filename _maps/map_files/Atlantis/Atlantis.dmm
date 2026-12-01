@@ -134,6 +134,10 @@
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/science)
+"aba" = (
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/durasteel/techfloor_grid,
+/area/ai_monitored/security/armory)
 "abh" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/multiz,
@@ -2822,10 +2826,6 @@
 /area/nsv/hanger/storage{
 	name = "Munitions Control Room"
 	})
-"ciY" = (
-/obj/machinery/porta_turret/aq_sentry/loaded/armory,
-/turf/open/floor/durasteel/techfloor_grid,
-/area/ai_monitored/security/armory)
 "cjs" = (
 /obj/machinery/atmospherics/pipe/simple/orange/hidden{
 	dir = 4
@@ -6317,6 +6317,13 @@
 	},
 /turf/open/floor/durasteel/techfloor_grid,
 /area/nsv/weapons/access_corridor)
+"fhm" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 8
+	},
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/durasteel/techfloor_grid,
+/area/ai_monitored/security/armory)
 "fhz" = (
 /obj/effect/turf_decal/box/corners{
 	dir = 4
@@ -24961,13 +24968,6 @@
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/engine/atmos)
-"uCU" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
-	dir = 8
-	},
-/obj/machinery/porta_turret/aq_sentry/loaded/armory,
-/turf/open/floor/durasteel/techfloor_grid,
-/area/ai_monitored/security/armory)
 "uEe" = (
 /obj/structure/lattice/catwalk/over/ship{
 	color = "#868B9C"
@@ -63776,7 +63776,7 @@ sYP
 cds
 fsZ
 hfI
-uCU
+fhm
 hvc
 rbG
 pVa
@@ -64033,7 +64033,7 @@ gcJ
 cds
 nip
 sFK
-ciY
+aba
 bfQ
 fbm
 ylD

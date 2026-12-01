@@ -23,12 +23,13 @@ type Turret = {
   unpowered: boolean;
   anchored: boolean;
   locked_out: boolean;
-  arc: number;
   targets: Targets;
   log: string[];
+  st580?: boolean;
+  radial?: boolean;
+  knocked_down?: boolean;
   ammo?: number;
   ammo_max?: number;
-  feeder?: number | null;
 };
 
 type Data = {
@@ -48,6 +49,9 @@ const TARGET_LABELS: [string, string][] = [
 const statusText = (turret: Turret) => {
   if (turret.broken) {
     return 'Zniszczona';
+  }
+  if (turret.knocked_down) {
+    return 'Przewrócona';
   }
   if (!turret.anchored) {
     return 'Odkręcona';
@@ -81,7 +85,8 @@ const TurretEntry = (props: { turret: Turret }) => {
           <Button
             icon={turret.lethal ? 'skull' : 'bolt'}
             color={turret.lethal ? 'bad' : 'average'}
-            disabled={disabled}
+            disabled={disabled || turret.st580}
+            tooltip={turret.st580 ? 'ST-580 strzela tylko ostrą amunicją' : ''}
             onClick={() => act('mode', { ref: turret.ref })}
           >
             {turret.lethal ? 'Zabijanie' : 'Ogłuszanie'}
@@ -91,19 +96,25 @@ const TurretEntry = (props: { turret: Turret }) => {
     >
       <LabeledList>
         <LabeledList.Item label="Stan">{statusText(turret)}</LabeledList.Item>
-        <LabeledList.Item label="Łuk ostrzału">
-          {turret.arc >= 360 ? 'Dookoła' : `${turret.arc}°`}
-        </LabeledList.Item>
-        {turret.ammo_max !== undefined && (
-          <LabeledList.Item label="Magazyn">
-            {turret.ammo_max ? `${turret.ammo}/${turret.ammo_max}` : 'Brak'}
+        {!!turret.st580 && (
+          <LabeledList.Item
+            label="Tryb ostrzału"
+            buttons={
+              <Button
+                icon={turret.radial ? 'circle-notch' : 'chevron-up'}
+                disabled={disabled}
+                onClick={() => act('radial', { ref: turret.ref })}
+              >
+                Przełącz
+              </Button>
+            }
+          >
+            {turret.radial ? 'Dookoła (zasięg 5)' : 'Sektor przed sobą (zasięg 7)'}
           </LabeledList.Item>
         )}
-        {turret.ammo_max !== undefined && (
-          <LabeledList.Item label="Podajnik">
-            {turret.feeder === null || turret.feeder === undefined
-              ? 'Brak'
-              : `${turret.feeder}`}
+        {!!turret.st580 && (
+          <LabeledList.Item label="Bęben">
+            {`${turret.ammo}/${turret.ammo_max}`}
           </LabeledList.Item>
         )}
       </LabeledList>

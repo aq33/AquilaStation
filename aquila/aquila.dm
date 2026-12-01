@@ -3492,9 +3492,9 @@
 #include "code\modules\test_chamber\kits\pr_740_sprzet.dm"
 // Żandarmeria cz. 2: sprzet: koniec
 
-// Żandarmeria cz. 2: wiezyczki (D18 wieżyczki wartownicze i program sterowania, C16 ochroniarz z kriokapsuły)
-#include "code\game\machinery\porta_turret\turret_arc.dm"
-#include "code\game\machinery\porta_turret\sentry_turret.dm"
+// Żandarmeria cz. 2: wiezyczki (D18 wieżyczka ST-580 i program sterowania, C16 ochroniarz z kriokapsuły)
+#include "code\game\machinery\porta_turret\turret_log.dm"
+#include "code\game\machinery\porta_turret\st580.dm"
 #include "code\modules\modular_computers\file_system\programs\turret_control.dm"
 #include "code\modules\overmap\hired_crew.dm"
 #ifdef UNIT_TESTS

@@ -7575,10 +7575,6 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/maintenance/central)
-"GU" = (
-/obj/machinery/porta_turret/aq_sentry/loaded/armory,
-/turf/open/floor/plasteel,
-/area/ai_monitored/security/armory)
 "GX" = (
 /obj/structure/closet{
 	name = "Evidence Closet"
@@ -10609,6 +10605,10 @@
 /obj/machinery/light/very_dim/directional/east,
 /turf/open/floor/plasteel/techmaint,
 /area/science/robotics)
+"Vt" = (
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/plasteel,
+/area/ai_monitored/security/armory)
 "Vu" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -53987,7 +53987,7 @@ yd
 gW
 Pg
 xs
-GU
+Vt
 CO
 gW
 wP
@@ -54244,7 +54244,7 @@ zQ
 gW
 oe
 xs
-GU
+Vt
 CO
 gW
 Af

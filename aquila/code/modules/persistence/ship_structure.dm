@@ -84,8 +84,8 @@
 	/obj/machinery/the_singularitygen,
 	// Osłonę tworzy wieżyczka w Initialize; zapisana dawałaby drugą, osieroconą osłonę co rundę
 	/obj/machinery/porta_turret_cover,
-	// Wieżyczka wartownicza: broń i amunicja są z ramy, odtworzona z samego typu byłaby pusta albo z darmową bronią
-	/obj/machinery/porta_turret/aq_sentry,
+	// Rozstawiona wieżyczka ST-580: przenośna jak przedmiot, odtworzona z typu miałaby darmowy pełny bęben
+	/obj/machinery/porta_turret/aq_st580,
 	// Cel gangu: bez swojego gangu w następnej rundzie to tylko przeszkoda
 	/obj/machinery/dominator
 	)

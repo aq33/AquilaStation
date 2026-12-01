@@ -8444,6 +8444,14 @@
 /obj/structure/window/reinforced,
 /turf/open/floor/engine,
 /area/quartermaster/storage)
+"uz" = (
+/obj/effect/turf_decal/tile/ship/half/police{
+	dir = 1
+	},
+/obj/machinery/firealarm/directional/south,
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/monotile/dark,
+/area/ai_monitored/security/armory)
 "uA" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 1
@@ -13626,14 +13634,6 @@
 	},
 /turf/open/space/basic,
 /area/space/nearstation)
-"Kn" = (
-/obj/effect/turf_decal/tile/ship/half/police{
-	dir = 1
-	},
-/obj/machinery/firealarm/directional/south,
-/obj/machinery/porta_turret/aq_sentry/loaded/armory,
-/turf/open/floor/monotile/dark,
-/area/ai_monitored/security/armory)
 "Ko" = (
 /obj/machinery/door/firedoor/border_only{
 	dir = 8
@@ -56228,7 +56228,7 @@ kb
 za
 Fv
 Tz
-Kn
+uz
 VI
 eY
 YN

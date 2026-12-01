@@ -6306,11 +6306,6 @@
 /obj/machinery/door/firedoor/border_only/directional/east,
 /turf/open/floor/plating/rusty_techgrid,
 /area/engine/armour_pump)
-"Cb" = (
-/obj/structure/extinguisher_cabinet/east,
-/obj/machinery/porta_turret/aq_sentry/loaded/armory,
-/turf/open/floor/plasteel/dark,
-/area/ai_monitored/security/armory)
 "Cd" = (
 /obj/structure/sign/departments/minsky/supply/mining{
 	pixel_x = -30
@@ -7421,6 +7416,11 @@
 /obj/machinery/door/firedoor/border_only/directional/west,
 /turf/open/floor/plating/rusty_techgrid,
 /area/ai_monitored/turret_protected/ai_upload)
+"GI" = (
+/obj/structure/extinguisher_cabinet/east,
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/plasteel/dark,
+/area/ai_monitored/security/armory)
 "GN" = (
 /turf/open/floor/plating,
 /area/engine/armour_pump)
@@ -49418,7 +49418,7 @@ pd
 vG
 Pw
 uG
-Cb
+GI
 Zd
 vG
 KO

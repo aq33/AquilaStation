@@ -5697,6 +5697,11 @@
 	},
 /turf/open/floor/plasteel/tiled/light,
 /area/bridge/cic)
+"rY" = (
+/obj/machinery/firealarm/directional/west,
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/carpet/police,
+/area/ai_monitored/security/armory/lockup)
 "sb" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -11387,11 +11392,6 @@
 	},
 /turf/open/floor/plasteel/tiled/light,
 /area/hallway/secondary/exit)
-"Mc" = (
-/obj/machinery/firealarm/directional/west,
-/obj/machinery/porta_turret/aq_sentry/loaded/armory,
-/turf/open/floor/carpet/police,
-/area/ai_monitored/security/armory/lockup)
 "Md" = (
 /obj/structure/closet/secure_closet/medical1{
 	anchored = 1
@@ -54526,7 +54526,7 @@ zZ
 kO
 pk
 NU
-Mc
+rY
 HO
 zJ
 QX

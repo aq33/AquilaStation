@@ -9521,6 +9521,10 @@
 	name = "nanoweave carpet (puce)"
 	},
 /area/nsv/weapons/fore)
+"hqo" = (
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/carpet/police,
+/area/ai_monitored/security/armory)
 "hqH" = (
 /obj/machinery/door/window/southright{
 	req_one_access_txt = "9;47";
@@ -19147,10 +19151,6 @@
 	},
 /turf/open/floor/monotile/light,
 /area/medical/medbay)
-"peb" = (
-/obj/machinery/porta_turret/aq_sentry/loaded/armory,
-/turf/open/floor/carpet/police,
-/area/ai_monitored/security/armory)
 "peC" = (
 /obj/item/ship_weapon/ammunition/torpedo/plushtide,
 /obj/structure/lattice/catwalk/over/ship/dark,
@@ -50217,7 +50217,7 @@ nJc
 pnk
 eJl
 bny
-peb
+hqo
 efT
 wcd
 duI

@@ -1,7 +1,7 @@
 // AQUILA - Żandarmeria cz. 2 (D18): program NTOS „Sterowanie wieżyczkami”.
 // Zachowanie z Nebuli (NebulaSS13/Nebula, code/modules/modular_computers/file_system/programs/security/turret_control.dm, AGPLv3):
 // lista wieżyczek okrętu pogrupowana po obszarach, włączanie i wyłączanie, a do tego (jak panel na ścianie) tryb
-// ogłuszania lub zabijania, kogo atakować i dziennik strzałów. Bez sieci Nebuli: wieżyczki okrętu to turrets_in_ship
+// ogłuszania lub zabijania, kogo atakować i dziennik strzałów. Przy ST-580: bęben i tryb ostrzału (sektor albo dookoła). Bez sieci Nebuli: wieżyczki okrętu to turrets_in_ship
 // z overmapy, a poza okrętem wieżyczki z tego samego poziomu. Dostęp: Żandarmeria (ACCESS_SECURITY) i SI (can_run przepuszcza silikony).
 
 /datum/computer_file/program/aq_turret_control
@@ -64,16 +64,16 @@
 			"unpowered" = !!(turret.machine_stat & NOPOWER),
 			"anchored" = !!turret.anchored,
 			"locked_out" = !!turret.controllock,
-			"arc" = turret.aq_traverse,
 			"targets" = targets,
 			"log" = turret.aq_shot_log ? turret.aq_shot_log.Copy() : list(),
 		)
-		var/obj/machinery/porta_turret/aq_sentry/sentry = turret
-		if(istype(sentry))
-			var/obj/item/gun/ballistic/gun = sentry.stored_gun
-			entry["ammo"] = (istype(gun) && gun.magazine) ? length(gun.magazine.stored_ammo) : 0
-			entry["ammo_max"] = (istype(gun) && gun.magazine) ? gun.magazine.max_ammo : 0
-			entry["feeder"] = sentry.aq_feeder ? length(sentry.aq_feeder.stored_ammo) : null
+		var/obj/machinery/porta_turret/aq_st580/st580 = turret
+		if(istype(st580))
+			entry["st580"] = TRUE
+			entry["radial"] = st580.aq_radial
+			entry["knocked_down"] = st580.aq_knocked_down
+			entry["ammo"] = st580.aq_rounds
+			entry["ammo_max"] = initial(st580.aq_rounds)
 		turrets += list(entry)
 	data["turrets"] = turrets
 	return data
@@ -100,10 +100,21 @@
 			log_combat(user, turret, "[turret.on ? "enabled" : "disabled"] remotely with the turret control program")
 			return TRUE
 		if("mode")
+			if(istype(turret, /obj/machinery/porta_turret/aq_st580))
+				to_chat(user, "<span class='warning'>[turret] strzela tylko ostrą amunicją.</span>")
+				return TRUE
 			turret.mode = turret.mode == TURRET_LETHAL ? TURRET_STUN : TURRET_LETHAL
 			turret.update_icon()
 			turret.aq_turret_log("Tryb zdalnie: [turret.mode == TURRET_LETHAL ? "zabijanie" : "ogłuszanie"] ([user ? user.name : "?"])")
 			log_combat(user, turret, "set [turret.mode == TURRET_LETHAL ? "lethal" : "stun"] mode remotely with the turret control program")
+			return TRUE
+		if("radial")
+			var/obj/machinery/porta_turret/aq_st580/st580 = turret
+			if(!istype(st580))
+				return
+			st580.aq_set_radial(!st580.aq_radial)
+			st580.aq_turret_log("Tryb ostrzału zdalnie: [st580.aq_radial ? "dookoła" : "sektor"] ([user ? user.name : "?"])")
+			log_game("[who] set [st580.aq_radial ? "radial" : "sector"] mode on [st580] ([AREACOORD(st580)]) with the turret control program")
 			return TRUE
 		if("target")
 			var/flag = target_flags()[params["flag"]]
