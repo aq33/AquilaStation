@@ -113,3 +113,23 @@
       również fallbacku JSON i tworzą tabele przez CREATE TABLE IF NOT EXISTS).
   - server: Dodano tabele SS13_syndimatic_likes i SS13_syndimatic_comment_votes (trwałe
       polubienia i głosy na komentarze w Syndimatic).
+  - rscadd: 'Żandarmeria: każda zmiana statusu w kartotece jest ogłaszana na kanale
+      Żandarmerii (aresztowanie i osadzenie także Dowództwu), aresztowanie i przeszukanie
+      wymagają powodu.'
+  - bugfix: Osadzenie i koniec wyroku w GenPopie zmieniają status widoczny na HUD-zie
+      ochrony.
+  - rscadd: Niezapłacony w ciągu 10 minut mandat zamienia się w nakaz aresztowania.
+  - rscadd: Implant alarmu śmierci nadaje na kanały Żandarmerii i Medyczny. Nikt nie
+      ma go na start, drukuje go tokarka Żandarmerii i protolat medyczny.
+  - rscadd: 'Zegar celi: osadzony, zarzuty z kodeksu, status w kartotece, ostrzeżenie
+      przed końcem, pauza i ułaskawienie przez Kapitana albo Komendanta.'
+  - rscadd: Kaucja za osadzonych w kasie grzywien.
+  - rscadd: Planer zarzutów, projektor nakazu i skrzynka skarg.
+  - rscadd: 'Kod Żandarmerii: język, w którym meldunki brzmią dla obcych jak kody
+      zmieniające się co rundę.'
+  - rscadd: Polskie formularze w kserokopiarce i 8 nowych formularzy Żandarmerii.
+  - rscadd: Trwałe stopnie Żandarma z awansami i degradacją w konsoli rekordów, z
+      premią do pensji.
+  - rscadd: 'Kodeks: przewinienia dyscyplinarne.'
+  - rscadd: Wyroki od 15 minut pokazują się w aktach postaci w kolejnych rundach.
+  - imageadd: Sprite'y planera zarzutów, projektora nakazu i skrzynki skarg.
