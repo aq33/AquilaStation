@@ -37,3 +37,25 @@
       hasła) prowadzą do skarbca korporacji.'
   - bugfix: Wiadomości PDA są tłumaczone dla obcokrajowca i od obcokrajowca, w czacie
       i w historii PDA.
+  - bugfix: W angielskiej wersji programatora nanitów wraca ikona „Plus”.
+  - bugfix: Dymki czatu usunięte przed czasem (np. „…” obcokrajowca przy tłumaczu
+      na żywo) nie wiszą już na ekranie.
+  - bugfix: RPD w samym trybie Niszczenie rozbiera klikniętą rurę (rurę pod wysokim
+      ciśnieniem trzeba odkręcić kluczem), a inne tryby nie niszczą już części zsypów
+      i tub.
+  - bugfix: Guzik rolet chłodzenia SM na Padalcu stoi w hali silnika i działa.
+  - bugfix: Scena zniszczenia okrętu na koniec rundy wypełnia cały ekran, a wrak jest
+      na środku.
+  - rscadd: Konsola zamówień kuchni na Atlasie, Padalcu, Trawniku, Atlantis i von
+      Neumannie.
+  - rscadd: Patelnie, rondle, naczynia żaroodporne, koszyki, ruszty i miseczka do
+      lodów w automacie z zastawą.
+  - soundadd: Wystrzelona atomówka ogłasza na okręcie, w który leci, ostrzeżenie z
+      dźwiękiem nadlatującego pocisku.
+  - tweak: Czerwone światła alarmu bojowego i alarmu Zebra świecą przez cały alarm.
+  - rscdel: Usunięta drużyna pilotów Echo. Piloci trafiają do zwykłych drużyn.
+  - imageadd: Myśliwce na pokładzie mają ostre sprite'y w dwa razy większej rozdzielczości.
+  - tweak: Myśliwce na pokładzie zajmują tyle miejsca, ile widać (lekki 4×4, ciężki
+      6×6). Katapulta, holownik i rama stawiają je tak, żeby się mieściły.
+  - bugfix: Malowanie myśliwca nie znika po locie na overmapę.
+  - rscdel: Z hangaru Trawnika zniknął ciężki myśliwiec, bo się w nim nie mieści.
