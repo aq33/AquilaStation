@@ -89,6 +89,12 @@
 	for(var/obj/machinery/door/airlock/door as anything in sealed)
 		if(door.locked)
 			return "[template_type]: docking didn't unbolt the outer airlock at [AREACOORD(door)]"
+	// Start rygluje zamknięte śluzy od razu (przed przeniesieniem wnętrza, które oddaje sterowanie): po tym otwarcie się nie uda
+	craft.shuttle_seal_airlocks()
+	var/opened_after_seal = blocked_door.open(TRUE)
+	craft.shuttle_unseal_airlocks()
+	if(opened_after_seal || !blocked_door.density)
+		return "[template_type]: an outer airlock could still be opened right after the launch sealed it"
 	if(craft.get_fuel() <= 0)
 		return "[template_type]: the craft has no fuel"
 	var/obj/machinery/computer/ship/helm/console/dropship/sabre/arrival/helm

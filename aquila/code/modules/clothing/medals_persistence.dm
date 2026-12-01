@@ -37,6 +37,10 @@ GLOBAL_PROTECT(aq_medal_save_dir)
 	var/list/entries = json?["entries"]
 	return islist(entries) ? entries : list()
 
+/// Plik istnieje i ma poprawny JSON (sprawdzenie zapisu przed usunięciem kopii)
+/proc/aq_medal_file_valid(medal_file)
+	return fexists(medal_file) && rustg_json_is_valid(file2text(medal_file))
+
 /proc/aq_write_medals(ckey, list/entries)
 	var/medal_file = aq_medal_file(ckey)
 	if(!medal_file)
@@ -48,6 +52,9 @@ GLOBAL_PROTECT(aq_medal_save_dir)
 		if(rustg_json_is_valid(pending_text))
 			fdel(medal_file)
 			WRITE_FILE(medal_file, pending_text)
+			// Nieudane przywrócenie: .new zostaje jedyną kopią, a nowy zapis czeka (odczyt dalej bierze .new)
+			if(!aq_medal_file_valid(medal_file))
+				return FALSE
 	fdel(pending_file)
 	if(!length(entries))
 		fdel(medal_file)
@@ -59,6 +66,8 @@ GLOBAL_PROTECT(aq_medal_save_dir)
 	WRITE_FILE(pending_file, json_text)
 	fdel(medal_file)
 	WRITE_FILE(medal_file, json_text)
+	if(!aq_medal_file_valid(medal_file))
+		return FALSE // pełna treść czeka w .new
 	fdel(pending_file)
 	return TRUE
 

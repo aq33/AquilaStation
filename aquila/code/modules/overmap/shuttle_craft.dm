@@ -286,8 +286,12 @@
 		message_admins("[src] nie zdołał zarezerwować miejsca na wnętrze w locie.")
 		return FALSE
 	var/obj/docking_port/stationary/old_port = shuttle_docked_at
+	// Rygle przed przeniesieniem wnętrza: initiate_docking() oddaje sterowanie (CHECK_TICK), a w tym czasie ktoś mógłby
+	// zacząć otwierać śluzę sprawdzoną wyżej. Zamknięte śluzy dostają rygiel od razu, bez czekania.
+	shuttle_seal_airlocks()
 	var/result = shuttle_port.initiate_docking(parking)
 	if(result != DOCKING_SUCCESS)
+		shuttle_unseal_airlocks()
 		to_chat(user, span_warning("Zaczepy dokowania [src] się nie zwolniły."))
 		message_admins("[src] nie wystartował z [old_port] (błąd [result]).")
 		return FALSE

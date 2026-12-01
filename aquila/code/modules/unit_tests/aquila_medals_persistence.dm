@@ -82,6 +82,7 @@
 	aq_write_medals("aqmedaltest", recovered)
 	TEST_ASSERT(fexists("[AQ_MEDAL_TEST_DIR]aqmedaltest.json"), "Saving after a recovery left no main medal file")
 	TEST_ASSERT_EQUAL(length(aq_load_medals("aqmedaltest")), 49, "Saving after a recovery lost the medal history")
+	TEST_ASSERT(!aq_medal_file_valid("[AQ_MEDAL_TEST_DIR]aqmedalmissing.json"), "A missing medal file counts as a good copy")
 
 /datum/unit_test/aquila_medals_persistence/Destroy()
 	fdel(AQ_MEDAL_TEST_DIR)
