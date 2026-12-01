@@ -152,6 +152,9 @@
 		return
 
 	account.bitrunning_points += reward_points * 100
+	var/bonus_kr = aquila_award_job_task(account, "bitrunning_domain", round(reward_points * 20), "Ukończenie domeny bitrunningu")
+	if(bonus_kr > 0)
+		to_chat(player, "<span class='notice'>Otrzymano [reward_points * 100] pkt bitrunningu oraz [bonus_kr] kr. premii (punkty można wymienić na kredyty w aplikacji Bank).</span>")
 
 
 /// The domain has been fully purged, so we should double check our avatar is deleted

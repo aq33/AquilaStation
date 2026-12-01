@@ -4854,3 +4854,13 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | dial board | tablica pokręteł | ż; nowe |
 | capacitor bank | bateria kondensatorów | ż; nowe |
 | corporate vault | skarbiec korporacji | m; nowe |
+
+## Ekonomia, waluty i sejf CentCom
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| Syndicate token | żeton Syndykatu | m; waluta Syndykatu (`żet.`): przy agentach Syndykatu, wymiana w bankomacie, płatność na czarnym rynku |
+| Medical insurance (NFZ Standard / Premium) | ubezpieczenie NFZ (Standard / Premium) | n; składka na Medbay, priorytet klonowania; w EN wraca do `Medical` |
+| scratchcard | zdrapka | ż; los w automatach ShadyCigs i bankomatach |
+| CentCom vault | Sejf CentCom | m; persystentna skrytka per `ckey` |
+| department stocks | giełda działów | ż; udziały działów wypłacające kwartalne dywidendy |

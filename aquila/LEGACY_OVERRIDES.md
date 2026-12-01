@@ -1563,3 +1563,19 @@ Other memories come from overrides with `..()` in `aquila/code/datums/memory/mem
 |---|---|---|
 | Flashbang `soundbang_act()` with more ear damage and shorter deafness (2 `AQ EDIT` lines) | `code/game/objects/items/grenades/flashbang.dm` | Hearing loss distorts heard speech (`aquila/code/modules/mob/living/carbon/hearing_loss.dm`, idea from Baystation12/Baystation12#35827). Test: `aquila_hearing_loss` |
 | `aq_record_persistent()` after a commendation is pinned (`AQ EDIT` line) | `code/modules/clothing/under/accessories.dm` | Medals saved between rounds (`aquila/code/modules/clothing/medals_persistence.dm`, idea from tgstation/TerraGov-Marine-Corps#17141 and tgstation/TerraGov-Marine-Corps#17739). Test: `aquila_medals_persistence` |
+
+## Ekonomia, waluty i persystentny sejf (aquila/code/modules/economy/)
+
+Żetony Syndykatu (`CURRENCY_SYNDICATE`) z kantorem w bankomacie i płatnością na czarnym rynku, żetony przy agentach Syndykatu, modyfikatory wypłat i premie zadaniowe, ubezpieczenie NFZ, giełda działów, loteria i zdrapki oraz persystentny sejf CentCom. Testy: `aquila_economy_features`, `aquila_syndicate_tokens`, `aquila_persistent_vault`.
+
+| Hook / Override | Location | Feature |
+|---|---|---|
+| Currency, NFZ, job-task, union & payday defines (AQ EDIT block) | `code/__DEFINES/economy.dm` | Balance constants used by core account code |
+| `species_payday_modifiers`, `vault_max_credits`, `vault_round_withdraw_limit` (AQ EDIT block) | `code/controllers/configuration/entries/game_tweaks.dm` | Species payday toggle & vault limits |
+| Fix `ACCOUNT_SYN` bug in `distribute_funds()` (was fetching `ACCOUNT_MUN` a second time) (AQ EDIT line) | `code/controllers/subsystem/economy.dm` | Syndicate budget gets its own payout |
+| New account fields (`insurance_tier`, `union_member`, `foreign_balances`, job-task counters), dead check, `aquila_compute_payday()` (species), extras paid separately by `aquila_pay_payday_extras()` and `aquila_process_insurance_deduction()` also on a bounced paycheck in `payday()` (AQ EDIT blocks) | `code/modules/economy/account.dm` | Payday modifiers & NFZ billing |
+| Preinstall size-0 `bank` app; unlock `personal_atm` and `centcom_vault` designs (AQ EDIT lines) | `code/modules/modular_computers/hardware/hard_drive.dm`, `code/modules/research/techweb/all_nodes.dm` | NtOS banking & printable machines |
+| NFZ cloning coverage and cloning record priority (AQ EDIT lines/blocks), scratchcards in ShadyCigs | `code/game/machinery/cloning.dm`, `code/game/machinery/computer/cloning.dm`, `code/modules/vending/cigarette.dm` | NFZ cloning exemption/priority, scratchcards |
+| `SSeconomy` `Initialize()` & `fire()` (`..()`) | `aquila/code/modules/economy/economy_hooks.dm` | Job-task timer, loading lottery and scratchcard jackpots kept between rounds, periodic stocks and lottery |
+| `/mob/living/carbon/human/Initialize()` & `examine()` (`..()`) | `aquila/code/modules/economy/medical_insurance.dm` | MedHUD NFZ inspect, Premium crit medical alert |
+| `/datum/outfit/syndicate`, `syndi_crew`, `syndicate_empty` `post_equip()`; `/datum/antagonist/traitor` and `incursion` `equip()` (`..()`) | `aquila/code/modules/economy/syndicate_tokens_antags.dm` | Syndicate Tokens carried by Syndicate teams, crew agents and boarders |
