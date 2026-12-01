@@ -1,8 +1,9 @@
 // AQUILA - 8 nowych objawów zaawansowanej wirusologii z przeglądu kodów SS13
 
-GLOBAL_LIST_EMPTY(aquila_necrotic_res_cooldowns)
+/mob/living/carbon/human
+	/// Martwicze wskrzeszenie działa na danego nosiciela tylko raz
+	var/aq_necrotic_revived = FALSE
 
-#define NECROTIC_RESURRECTION_COOLDOWN (20 MINUTES)
 #define WILD_SNAPS_MAX_STACKS 8
 #define BEE_EGG_HOST_CAP 6
 
@@ -70,7 +71,7 @@ GLOBAL_LIST_EMPTY(aquila_necrotic_res_cooldowns)
 
 /datum/symptom/necrotic_resurrection
 	name = "Martwicze wskrzeszenie"
-	desc = "Od 3. stadium wirus utrzymuje aktywność po śmierci nosiciela i potrafi jednorazowo przywrócić go do życia (20 min odnowienia)."
+	desc = "Od 3. stadium wirus utrzymuje aktywność po śmierci nosiciela i potrafi jeden raz przywrócić go do życia."
 	stealth = 1
 	resistance = -2
 	stage_speed = -1
@@ -100,9 +101,10 @@ GLOBAL_LIST_EMPTY(aquila_necrotic_res_cooldowns)
 		return
 	if(!H.getorgan(/obj/item/organ/brain) || H.suiciding || H.ishellbound() || HAS_TRAIT(H, TRAIT_HUSK))
 		return
-	var/ref_id = REF(H)
-	var/next_ready = GLOB.aquila_necrotic_res_cooldowns[ref_id] || 0
-	if(world.time < next_ready)
+	if(H.aq_necrotic_revived)
+		return
+	H.grab_ghost() // revive() samo ducha nie ściąga
+	if(H.mind && !H.client) // gracz nie może albo nie chce wrócić: nie budzimy pustego ciała
 		return
 	H.set_heartattack(FALSE)
 	H.setOxyLoss(0, FALSE)
@@ -121,7 +123,7 @@ GLOBAL_LIST_EMPTY(aquila_necrotic_res_cooldowns)
 	H.revive(FALSE)
 	if(H.stat == DEAD)
 		return
-	GLOB.aquila_necrotic_res_cooldowns[ref_id] = world.time + NECROTIC_RESURRECTION_COOLDOWN
+	H.aq_necrotic_revived = TRUE
 	if(bonus_heal)
 		H.heal_overall_damage(20, 20, required_status = BODYTYPE_ORGANIC)
 		H.updatehealth()
@@ -134,7 +136,7 @@ GLOBAL_LIST_EMPTY(aquila_necrotic_res_cooldowns)
 
 /datum/symptom/inotropical_hyperfunction
 	name = "Hiperfunkcja inotropowa"
-	desc = "W stanie krytycznym nadnercza wstrzykują epinefrynę ratującą życie; przekroczenie 20 j. we krwi trwale uszkadza serce."
+	desc = "W stanie krytycznym nadnercza wstrzykują epinefrynę ratującą życie (najwyżej do 20 j.); dodatkowa epinefryna ponad ten poziom uszkadza serce."
 	stealth = 1
 	resistance = 0
 	stage_speed = 1
@@ -155,11 +157,11 @@ GLOBAL_LIST_EMPTY(aquila_necrotic_res_cooldowns)
 	if(A.stage < 2)
 		return
 	var/epi_vol = M.reagents.get_reagent_amount(/datum/reagent/medicine/epinephrine)
-	if(M.health <= HEALTH_THRESHOLD_CRIT || M.stat == UNCONSCIOUS)
-		if(epi_vol < 25)
-			M.reagents.add_reagent(/datum/reagent/medicine/epinephrine, 5)
-			to_chat(M, "<span class='notice'>Czujesz gwałtowne uderzenie adrenaliny podtrzymujące pracę serca!</span>")
-			epi_vol += 5
+	if(M.health <= HEALTH_THRESHOLD_CRIT && epi_vol < 20) // sam objaw nigdy nie przekracza progu szkodliwego dla serca
+		var/dose = min(5, 20 - epi_vol)
+		M.reagents.add_reagent(/datum/reagent/medicine/epinephrine, dose)
+		to_chat(M, "<span class='notice'>Czujesz gwałtowne uderzenie adrenaliny podtrzymujące pracę serca!</span>")
+		epi_vol += dose
 	if(epi_vol > 20)
 		M.adjustOrganLoss(ORGAN_SLOT_HEART, 6)
 		to_chat(M, "<span class='userdanger'>Przeciążone epinefryną serce kłuje rozdzierającym bólem!</span>")
@@ -320,6 +322,14 @@ GLOBAL_LIST_EMPTY(aquila_necrotic_res_cooldowns)
 	bodies = list("Snap")
 	var/snap_count = 0
 
+// Dzikie pstryknięcia powstają tylko w pracowni wirusologa (pożywki), nie w losowych chorobach z eventów i poczty
+/datum/disease/advance/random/New(max_symptoms, max_level = 9, min_level = 1, datum/symptom/specialsymptom = setsymptom, atom/infected)
+	..()
+	var/datum/symptom/wild_snaps/snaps = locate() in symptoms
+	if(snaps && specialsymptom != /datum/symptom/wild_snaps)
+		RemoveSymptom(snaps)
+		Refresh()
+
 /datum/symptom/wild_snaps/Activate(datum/disease/advance/A)
 	if(!..())
 		return
@@ -413,6 +423,5 @@ GLOBAL_LIST_EMPTY(aquila_necrotic_res_cooldowns)
 	proj.preparePixelProjectile(target_turf, M)
 	proj.fire()
 
-#undef NECROTIC_RESURRECTION_COOLDOWN
 #undef WILD_SNAPS_MAX_STACKS
 #undef BEE_EGG_HOST_CAP

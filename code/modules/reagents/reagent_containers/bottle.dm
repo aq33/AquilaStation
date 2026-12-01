@@ -15,26 +15,6 @@
 		icon_state = "bottle"
 	update_icon()
 
-// AQ EDIT START - rzucona pełna fiolka pęka, rozlewa krew/odczynniki i uwalnia chmurę patogenów
-/obj/item/reagent_containers/glass/bottle/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
-	var/had_reagents = reagents && reagents.total_volume > 0
-	var/had_contents = had_reagents ? english_list(reagents.reagent_list) : ""
-	. = ..()
-	if(QDELETED(src) || (resistance_flags & INDESTRUCTIBLE) || (flags_1 & HOLOGRAM_1))
-		return
-	if(!had_reagents || reagents?.total_volume)
-		return
-	var/turf/T = get_turf(src)
-	if(!T)
-		return
-	playsound(T, 'sound/effects/glassbr1.ogg', 65, TRUE)
-	visible_message("<span class='warning'>[src] rozbija się o [hit_atom || T], rozpryskując zawartość!</span>")
-	if(throwingdatum?.thrower && had_contents)
-		log_combat(throwingdatum.thrower, T, "shattered bottle ([had_contents])")
-	new /obj/effect/decal/cleanable/glass(T)
-	qdel(src)
-// AQ EDIT END
-
 /obj/item/reagent_containers/glass/bottle/epinephrine
 	name = "butelka: epinefryna"
 	label_name = "epinephrine"

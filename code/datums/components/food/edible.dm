@@ -50,7 +50,7 @@ Behavior that's still missing from this component that original food items had t
 	var/list/tastes
 	///The type of atom this creates when the object is microwaved.
 	var/atom/microwaved_type
-	/// AQ EDIT - TRUE gdy jedzenie leżało bezpośrednio na gołej podłodze (choroby podłogowe)
+	/// AQ EDIT - TRUE gdy jedzenie upadło na brudną podłogę (choroby podłogowe, aquila/code/datums/diseases/aquila_special_diseases.dm)
 	var/floor_contaminated = FALSE
 
 /datum/component/edible/Initialize(
@@ -88,9 +88,10 @@ Behavior that's still missing from this component that original food items had t
 		RegisterSignal(parent, COMSIG_GRILL_FOOD, PROC_REF(GrillFood))
 		RegisterSignal(parent, COMSIG_ITEM_MICROWAVE_ACT, PROC_REF(on_microwaved))
 		RegisterSignal(parent, COMSIG_ITEM_USED_AS_INGREDIENT,  PROC_REF(used_to_customize))
-		// AQ EDIT START - śledzenie kontaktu jedzenia z podłogą
-		RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
-		RegisterSignal(parent, COMSIG_COMPONENT_CLEAN_ACT, PROC_REF(on_clean))
+		// AQ EDIT START - jedzenie upuszczone albo rzucone na brudną podłogę
+		RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(aq_on_dropped))
+		RegisterSignal(parent, COMSIG_MOVABLE_THROW_LANDED, PROC_REF(aq_on_throw_landed))
+		RegisterSignal(parent, COMSIG_COMPONENT_CLEAN_ACT, PROC_REF(aq_on_clean))
 		// AQ EDIT END
 
 		var/obj/item/item = parent
@@ -161,23 +162,6 @@ Behavior that's still missing from this component that original food items had t
 	QDEL_NULL(after_eat)
 	QDEL_NULL(on_consume)
 	return ..()
-
-// AQ EDIT START - śledzenie zabrudzenia jedzenia leżącego na gołej podłodze
-/datum/component/edible/proc/on_moved(atom/movable/source, atom/oldloc, dir, forced)
-	SIGNAL_HANDLER
-	if(!source || QDELETED(source))
-		return
-	var/turf/open/floor/floor_loc = source.loc
-	if(!istype(floor_loc))
-		return
-	if((locate(/obj/structure/table) in floor_loc) || (locate(/obj/item/storage/bag/tray) in floor_loc) || (locate(/obj/item/plate) in floor_loc))
-		return
-	floor_contaminated = TRUE
-
-/datum/component/edible/proc/on_clean(datum/source, clean_strength)
-	SIGNAL_HANDLER
-	floor_contaminated = FALSE
-// AQ EDIT END
 
 /datum/component/edible/proc/examine(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
@@ -423,7 +407,8 @@ Behavior that's still missing from this component that original food items had t
 	if(!owner.reagents.total_volume)
 		return
 	SEND_SIGNAL(parent, COMSIG_FOOD_EATEN, eater, feeder, bitecount, bite_consumption)
-	if(floor_contaminated && isliving(eater)) // AQ EDIT - skażone jedzenie z podłogi
+	if(floor_contaminated && isliving(eater)) // AQ EDIT - jedzenie z brudnej podłogi: jeden rzut na posiłek
+		floor_contaminated = FALSE
 		aquila_check_floor_food_disease(parent, eater)
 
 	//Give a buff when the dish is hand-crafted and unbitten

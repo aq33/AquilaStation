@@ -3412,14 +3412,14 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_721_wybuch_okretu.dm"
 
-// WIRUSOLOGIA: chmury patogenów, odporność, skażone pomieszczenia, eksport Cargo, nowe objawy/choroby i urządzenia
+// WIRUSOLOGIA: chmury patogenów, odporność, skup szczepionek, nowe objawy/choroby, okulary i mata skanująca
 #include "code\modules\virology\pathogen_cloud.dm"
 #include "code\modules\virology\immunity.dm"
-#include "code\modules\virology\outbreak_rooms.dm"
 #include "code\modules\virology\cargo_virology.dm"
 #include "code\datums\diseases\advance\symptoms\aquila_viro_symptoms.dm"
 #include "code\datums\diseases\aquila_special_diseases.dm"
 #include "code\modules\virology\virology_devices.dm"
+#include "code\modules\test_chamber\kits\pr_733_wirusologia.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_virology_pack.dm"
 #endif

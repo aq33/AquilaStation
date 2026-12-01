@@ -1,4 +1,4 @@
-// AQUILA - testy jednostkowe 14 wybranych mechanik wirusologii SS13.
+// AQUILA - testy jednostkowe mechanik wirusologii (chmury, odporność, objawy, choroby, mata, skup szczepionek).
 // Makra asercji z upstreamu są #undef'owane na końcu code/modules/unit_tests/_unit_tests.dm, więc test modularny nosi własne kopie.
 #define TEST_ASSERT(assertion, reason) if (!(assertion)) { return Fail("Assertion failed: [reason || "No reason"]") }
 
@@ -21,7 +21,7 @@
 			continue
 		qdel(AM)
 
-/// 1 + 13 + rzucane fiolki: Chmury patogenów, okulary patologiczne, rekombinacja w powietrzu i rozbijanie butelek
+/// Chmury patogenów, okulary patologiczne, łączenie chmur, kaszel bez losowania w zasięgu i rozbijanie butelek
 /datum/unit_test/aquila_viro_clouds_and_glasses
 
 /datum/unit_test/aquila_viro_clouds_and_glasses/Run()
@@ -44,10 +44,17 @@
 	TEST_ASSERT(HAS_TRAIT(observer, TRAIT_PATHOGEN_VISION), "Okulary patologiczne nie nadały cechy TRAIT_PATHOGEN_VISION")
 	TEST_ASSERT(HAS_TRAIT(observer, TRAIT_MEDICAL_HUD), "Okulary patologiczne nie nadały TRAIT_MEDICAL_HUD")
 	TEST_ASSERT(glasses.invis_view >= cloud.invisibility && glasses.invis_view < SEE_INVISIBLE_OBSERVER && !glasses.invis_override, "Okulary mają zły poziom widzenia niewidzialności")
-	TEST_ASSERT(findtext(jointext(cloud.examine(observer), "\n"), "Wykryte szczepy"), "Okulary nie pokazały wykrytych szczepów przy examine chmury")
-	TEST_ASSERT(!findtext(jointext(cloud.examine(plain_viewer), "\n"), "Wykryte szczepy"), "Osoba bez okularów zobaczyła ukryte szczepy chmury")
+	TEST_ASSERT_EQUAL(cloud.mouse_opacity, MOUSE_OPACITY_TRANSPARENT, "Chmura przechwytuje kliknięcia")
+	TEST_ASSERT(findtext(jointext(spot.examine(observer), "\n"), "Wykryte szczepy"), "Okulary nie pokazały wykrytych szczepów przy examine kafla z chmurą")
+	TEST_ASSERT(!findtext(jointext(spot.examine(plain_viewer), "\n"), "Wykryte szczepy"), "Osoba bez okularów zobaczyła szczepy chmury")
+	// Szczep ukryty przed skanerem nie zdradza nazwy
+	var/datum/disease/black_goo/hidden_strain = new()
+	cloud.add_diseases(list(hidden_strain))
+	var/described = cloud.describe()
+	TEST_ASSERT(findtext(described, "nieznany szczep") && !findtext(described, hidden_strain.name), "Opis chmury zdradził nazwę ukrytego szczepu")
+	qdel(hidden_strain)
 
-	// Dwie chmury zaawansowanych mutujących wirusów łączą się w powietrzu i rekombinują przez Advance_Mix
+	// Dwie chmury z różnymi szczepami łączą się w jedną i niosą oba szczepy
 	var/datum/disease/advance/adv_a = new()
 	adv_a.AddSymptom(new /datum/symptom/cough)
 	adv_a.Refresh()
@@ -58,13 +65,43 @@
 	var/obj/effect/pathogen_cloud/mix_b = new(spot, list(adv_b), 50)
 	TEST_ASSERT(mix_a.absorb_cloud(mix_b), "Chmura nie wchłonęła drugiej chmury")
 	TEST_ASSERT(QDELETED(mix_b), "Wchłonięta chmura nie została usunięta")
-	TEST_ASSERT(length(mix_a.diseases) >= 2, "Połączenie chmur nie zachowało szczepów do rekombinacji")
+	TEST_ASSERT(length(mix_a.diseases) >= 2, "Połączenie chmur zgubiło szczepy")
 
 	// Środek czyszczący usuwa chmury
 	SEND_SIGNAL(cloud, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_STRENGTH_BLOOD)
 	TEST_ASSERT(QDELETED(cloud), "Czyszczenie nie usunęło chmury patogenów")
 	if(!QDELETED(mix_a))
 		qdel(mix_a)
+
+	// Kaszel: nosiciel wypuszcza chmurę, a stojący obok nie zaraża się już od samego losowania w zasięgu
+	var/turf/far_spot = get_step(get_step(spot, EAST), EAST)
+	var/mob/living/carbon/human/cougher = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/neighbour = allocate(/mob/living/carbon/human)
+	cougher.forceMove(far_spot)
+	neighbour.forceMove(get_step(far_spot, NORTH))
+	var/datum/disease/flu/flu_bug = new()
+	cougher.ForceContractDisease(flu_bug, FALSE, TRUE)
+	for(var/i in 1 to 20)
+		flu_bug.spread(2)
+	var/obj/effect/pathogen_cloud/coughed = locate(/obj/effect/pathogen_cloud) in far_spot
+	TEST_ASSERT(istype(coughed), "Kaszel nie wypuścił chmury patogenów")
+	TEST_ASSERT(!length(neighbour.diseases), "Sąsiad zaraził się bez kontaktu z chmurą")
+	for(var/i in 1 to 60)
+		if(length(neighbour.diseases))
+			break
+		coughed.strength = 120
+		coughed.expose_mob(neighbour)
+	TEST_ASSERT(length(neighbour.diseases), "Chmura nie zaraziła osoby, która w niej stała")
+	qdel(coughed)
+
+	// Krew z chorobą, która nie przenosi się powietrzem, nie robi chmury
+	var/datum/disease/crab_cancer/blood_only = new()
+	var/datum/reagent/blood/spilled = new()
+	spilled.data = list("viruses" = list(blood_only))
+	spilled.aq_spill_cloud(spot, 20)
+	TEST_ASSERT(!(locate(/obj/effect/pathogen_cloud) in spot), "Krew z chorobą krwiopochodną uwolniła chmurę")
+	qdel(spilled)
+	qdel(blood_only)
 
 	// Rzucona szklana fiolka z zakaźną krwią pęka i uwalnia chmurę patogenów
 	var/obj/item/reagent_containers/glass/bottle/vial = allocate(/obj/item/reagent_containers/glass/bottle)
@@ -81,6 +118,22 @@
 	qdel(adv_b)
 	qdel(c_bottle)
 	aquila_viro_test_cleanup_turf(spot, baseline)
+
+/// Choroba z zerową szansą postępu stoi w miejscu (atak astmy w remisji), niezależnie od odporności
+/datum/unit_test/aquila_viro_zero_stage_prob
+
+/datum/unit_test/aquila_viro_zero_stage_prob/Run()
+	var/mob/living/carbon/human/host = allocate(/mob/living/carbon/human)
+	host.nutrition = NUTRITION_LEVEL_STARVING - 50 // osłabiona odporność nie może ruszyć choroby z miejsca
+	var/datum/disease/flu/frozen = new()
+	host.ForceContractDisease(frozen, FALSE, TRUE)
+	frozen.stage_prob = 0
+	for(var/i in 1 to 300)
+		frozen.stage_act()
+		if(QDELETED(frozen))
+			break
+	TEST_ASSERT(!QDELETED(frozen), "Choroba bez leku sama się wyleczyła")
+	TEST_ASSERT_EQUAL(frozen.stage, 1, "Choroba ze stage_prob = 0 urosła")
 
 /// 2: Uproszczony mnożnik odporności organizmu oraz awaryjne przeładowanie (gorączka / rad)
 /datum/unit_test/aquila_viro_immunity_and_overload
@@ -113,8 +166,21 @@
 	var/weak_mult = weak.aquila_disease_immunity_multiplier()
 	TEST_ASSERT(weak_mult > 1.4, "Osłabienie (głód + sepsa + brud) nie podniosło mnożnika ([weak_mult])")
 
-	// Przeładowanie radem i gorączką zadaje obrażenia i potrafi wypalić chorobę uleczalną
+	// Przeładowanie wypala tylko słabe choroby, kosztuje 15 oparzeń i 10 toksyn i ma odnowienie
 	var/mob/living/carbon/human/overloaded = allocate(/mob/living/carbon/human)
+	var/datum/disease/advance/tough = new()
+	tough.AddSymptom(new /datum/symptom/cough)
+	tough.Refresh()
+	tough.resistance = 8
+	TEST_ASSERT(!aquila_overload_can_burn(tough), "Przeładowanie działa na chorobę o wysokiej odporności")
+	overloaded.ForceContractDisease(tough, FALSE, TRUE)
+	TEST_ASSERT_EQUAL(overloaded.aquila_immune_overload("radium", TRUE), 0, "Przeładowanie ruszyło silną chorobę")
+	TEST_ASSERT_EQUAL(overloaded.getFireLoss(), 0, "Przeładowanie bez słabej choroby zadało obrażenia")
+	var/datum/disease/advance/helpful = new()
+	helpful.AddSymptom(new /datum/symptom/heal/symbiotic)
+	helpful.Refresh()
+	TEST_ASSERT(!aquila_overload_can_burn(helpful), "Przeładowanie wypala pożyteczny wirus")
+	qdel(helpful)
 	var/cleared_or_regressed = FALSE
 	for(var/attempt in 1 to 12)
 		var/datum/disease/cold/bug = new()
@@ -123,15 +189,19 @@
 		var/tox_before = overloaded.getToxLoss()
 		var/fire_before = overloaded.getFireLoss()
 		var/burned = overloaded.aquila_immune_overload(attempt % 2 ? "radium" : "fever", TRUE)
-		TEST_ASSERT(overloaded.getToxLoss() > tox_before && overloaded.getFireLoss() > fire_before, "Overload nie zadał obrażeń termicznych/toksycznych")
-		if(burned > 0)
-			cleared_or_regressed = TRUE
-			if(!QDELETED(bug))
-				bug.cure(FALSE)
-			break
+		TEST_ASSERT_EQUAL(overloaded.getFireLoss(), fire_before + 15, "Przeładowanie nie zadało 15 oparzeń")
+		TEST_ASSERT_EQUAL(overloaded.getToxLoss(), tox_before + 10, "Przeładowanie nie zadało 10 toksyn")
+		TEST_ASSERT_EQUAL(overloaded.aquila_immune_overload("fever"), 0, "Przeładowanie zadziałało mimo odnowienia")
+		overloaded.heal_overall_damage(0, 15)
+		overloaded.setToxLoss(0)
 		if(!QDELETED(bug))
 			bug.cure(FALSE)
-	TEST_ASSERT(cleared_or_regressed, "Awaryjne przeładowanie odporności ani razu nie osłabiło uleczalnej choroby")
+		if(burned > 0)
+			cleared_or_regressed = TRUE
+			break
+	TEST_ASSERT(cleared_or_regressed, "Awaryjne przeładowanie odporności ani razu nie osłabiło słabej choroby")
+	TEST_ASSERT(!QDELETED(tough), "Przeładowanie wyleczyło silną chorobę")
+	tough.cure(FALSE)
 
 	aquila_viro_test_cleanup_turf(spot, baseline)
 
@@ -141,7 +211,6 @@
 /datum/unit_test/aquila_viro_symptoms_and_diseases/Run()
 	var/turf/spot = run_loc_floor_bottom_left
 	var/list/baseline = spot.contents.Copy()
-	var/list/old_cooldowns = GLOB.aquila_necrotic_res_cooldowns.Copy()
 
 	// 1) Szablon genetyczny
 	var/mob/living/carbon/human/gen_host = allocate(/mob/living/carbon/human)
@@ -179,7 +248,11 @@
 	nec_sym.next_activation = 0
 	nec_sym.Activate(nec_adv)
 	TEST_ASSERT(nec_host.stat != DEAD, "Martwicze wskrzeszenie nie przywróciło żywego stanu")
-	TEST_ASSERT((REF(nec_host) in GLOB.aquila_necrotic_res_cooldowns), "Nie zapisano czasu odnowienia wskrzeszenia")
+	TEST_ASSERT(nec_host.aq_necrotic_revived, "Nie zapisano, że wskrzeszenie zostało zużyte")
+	nec_host.death(FALSE)
+	nec_sym.next_activation = 0
+	nec_sym.Activate(nec_adv)
+	TEST_ASSERT_EQUAL(nec_host.stat, DEAD, "Martwicze wskrzeszenie zadziałało drugi raz na tym samym nosicielu")
 
 	// 3) Hiperfunkcja inotropowa
 	var/mob/living/carbon/human/ino_host = allocate(/mob/living/carbon/human)
@@ -190,7 +263,18 @@
 	var/datum/symptom/inotropical_hyperfunction/ino_sym = locate() in ino_adv.symptoms
 	ino_adv.stage = 3
 	ino_adv.stage_act()
+	// Sen (albo narkoza) to nie stan krytyczny: bez epinefryny
+	ino_host.SetSleeping(10 SECONDS)
+	ino_sym.next_activation = 0
+	ino_sym.Activate(ino_adv)
+	TEST_ASSERT_EQUAL(ino_host.reagents.get_reagent_amount(/datum/reagent/medicine/epinephrine), 0, "Objaw podał epinefrynę śpiącemu, zdrowemu nosicielowi")
+	ino_host.SetSleeping(0)
 	ino_host.adjustBruteLoss(160)
+	for(var/i in 1 to 8) // objaw sam nie przekracza 20 j. i nie uszkadza serca
+		ino_sym.next_activation = 0
+		ino_sym.Activate(ino_adv)
+	TEST_ASSERT(ino_host.reagents.get_reagent_amount(/datum/reagent/medicine/epinephrine) <= 20, "Objaw sam przekroczył 20 j. epinefryny")
+	TEST_ASSERT_EQUAL(ino_host.getOrganLoss(ORGAN_SLOT_HEART), 0, "Objaw uszkodził serce własną epinefryną")
 	ino_sym.next_activation = 0
 	ino_sym.Activate(ino_adv)
 	TEST_ASSERT(ino_host.reagents.get_reagent_amount(/datum/reagent/medicine/epinephrine) >= 5, "W stanie krytycznym nie podano epinefryny")
@@ -269,9 +353,22 @@
 	qdel(vast)
 
 	// Lycancoughy & Crab Cancer
+	var/mob/living/carbon/human/lycan_host = allocate(/mob/living/carbon/human)
 	var/datum/disease/lycancoughy/lycan = new()
-	TEST_ASSERT(/datum/reagent/consumable/ethanol in lycan.cures, "Likankaszel nie ma etanolu jako leku")
-	qdel(lycan)
+	lycan_host.ForceContractDisease(lycan, FALSE, TRUE)
+	TEST_ASSERT(!lycan.has_cure(), "Likankaszel ma lek bez alkoholu we krwi")
+	lycan_host.reagents.add_reagent(/datum/reagent/consumable/ethanol/beer, 5)
+	TEST_ASSERT(lycan.has_cure(), "Piwo nie liczy się jako lek na Likankaszel")
+	lycan.cure(FALSE)
+	// Rak krabi nie jest w losowych eventach, wirusolog dostaje kulturę w skrzyni wirusów
+	var/datum/supply_pack/medical/virus/virus_crate = new()
+	TEST_ASSERT(/obj/item/reagent_containers/glass/bottle/crab_cancer in virus_crate.contains, "Skrzynia wirusów nie zawiera kultury raka krabiego")
+	qdel(virus_crate)
+	// Dzikie pstryknięcia nie trafiają do losowych chorób (poziomy 7-9 to mała pula, więc bez wyłączenia wypadałyby często)
+	for(var/i in 1 to 25)
+		var/datum/disease/advance/random/rolled = new(4, 9, 7)
+		TEST_ASSERT(!(locate(/datum/symptom/wild_snaps) in rolled.symptoms), "Losowa choroba dostała Dzikie pstryknięcia")
+		qdel(rolled)
 	var/mob/living/carbon/human/crab_host = allocate(/mob/living/carbon/human)
 	var/datum/disease/crab_cancer/crab = new()
 	crab_host.ForceContractDisease(crab, FALSE, TRUE)
@@ -288,11 +385,27 @@
 	var/obj/item/food/burger/crazy/floor_food = allocate(/obj/item/food/burger/crazy)
 	var/datum/component/edible/ed = floor_food.GetComponent(/datum/component/edible)
 	TEST_ASSERT(ed, "Testowe jedzenie nie ma komponentu edible")
+	var/mob/living/carbon/human/dropper = allocate(/mob/living/carbon/human)
 	floor_food.forceMove(spot)
+	for(var/obj/effect/decal/cleanable/old_stain in spot) // plamy po wcześniejszych testach
+		qdel(old_stain)
+	// Wyjęte z lodówki albo skrzyni (poprzednie miejsce to nie postać): czyste
 	SEND_SIGNAL(floor_food, COMSIG_MOVABLE_MOVED, null, NONE, FALSE)
-	TEST_ASSERT(ed.floor_contaminated, "Upadek na gołą podłogę nie oznaczył jedzenia jako floor_contaminated")
+	TEST_ASSERT(!ed.floor_contaminated, "Jedzenie, którego nikt nie upuścił, zostało oznaczone jako skażone")
+	// Upuszczone na czystą podłogę: czyste
+	SEND_SIGNAL(floor_food, COMSIG_MOVABLE_MOVED, dropper, NONE, FALSE)
+	TEST_ASSERT(!ed.floor_contaminated, "Upadek na czystą podłogę oznaczył jedzenie jako skażone")
+	// Upuszczone albo rzucone na kafel z plamą: skażone
+	var/obj/effect/decal/cleanable/blood/dirt = allocate(/obj/effect/decal/cleanable/blood)
+	dirt.forceMove(spot)
+	SEND_SIGNAL(floor_food, COMSIG_MOVABLE_MOVED, dropper, NONE, FALSE)
+	TEST_ASSERT(ed.floor_contaminated, "Upadek na brudną podłogę nie oznaczył jedzenia jako skażonego")
 	SEND_SIGNAL(floor_food, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_STRENGTH_BLOOD)
 	TEST_ASSERT(!ed.floor_contaminated, "Mycie nie usunęło skażenia podłogowego")
+	SEND_SIGNAL(floor_food, COMSIG_MOVABLE_THROW_LANDED, null)
+	TEST_ASSERT(ed.floor_contaminated, "Rzut na brudną podłogę nie oznaczył jedzenia jako skażonego")
+	ed.floor_contaminated = FALSE
+	qdel(dirt)
 
 	var/mob/living/carbon/human/iron_gut = allocate(/mob/living/carbon/human)
 	ADD_TRAIT(iron_gut, TRAIT_STRONG_STOMACH, TRAIT_GENERIC)
@@ -312,33 +425,43 @@
 	cov_host.ForceContractDisease(cov, FALSE, TRUE)
 	TEST_ASSERT(HAS_TRAIT(cov_host, TRAIT_AGEUSIA), "COVID-19 nie wywołał utraty smaku (TRAIT_AGEUSIA)")
 	cov.update_stage(3)
+	cov.stage_prob = 0 // sam odpoczynek, bez losowego postępu
 	for(var/i in 1 to 4)
 		cov.stage_act()
-	TEST_ASSERT(QDELETED(cov) || cov.stage <= 2, "Odpoczynek w łóżku nie cofnął stadium COVID-19")
+	TEST_ASSERT(!QDELETED(cov) && cov.stage == 3, "Kilka sekund w łóżku cofnęło COVID-19")
+	for(var/i in 1 to 26)
+		cov.stage_act()
+	TEST_ASSERT(QDELETED(cov) || cov.stage <= 2, "Minuta odpoczynku w łóżku nie cofnęła stadium COVID-19")
 	if(!QDELETED(cov))
 		cov.cure(FALSE)
 	TEST_ASSERT(!HAS_TRAIT(cov_host, TRAIT_AGEUSIA), "Wyleczenie COVID-19 nie zdjęło TRAIT_AGEUSIA")
 	cov_bed.unbuckle_mob(cov_host, TRUE)
+	// Nietoperz-nosiciel zaraża ugryzieniem (35% na trafienie)
+	var/mob/living/carbon/human/bitten = allocate(/mob/living/carbon/human)
+	if(!(locate(/datum/disease/covid19) in bat.diseases))
+		var/datum/disease/covid19/bat_cov = new()
+		bat.ForceContractDisease(bat_cov, FALSE, TRUE)
+	var/datum/disease/covid19/carried = locate() in bat.diseases
+	TEST_ASSERT(carried?.carrier, "Nietoperz nie jest bezobjawowym nosicielem COVID-19")
+	bat.forceMove(spot)
+	bitten.forceMove(spot)
+	for(var/i in 1 to 60)
+		if(locate(/datum/disease/covid19) in bitten.diseases)
+			break
+		bat.melee_attack(bitten, null, TRUE)
+	var/datum/disease/covid19/caught = locate() in bitten.diseases
+	TEST_ASSERT(caught, "Ugryzienia nietoperza-nosiciela nie zaraziły COVID-19")
+	TEST_ASSERT(!caught.carrier, "Ugryziony został bezobjawowym nosicielem")
+	caught.cure(FALSE)
 
-	// Skażone pomieszczenie
-	var/datum/disease/cold/room_bug = new()
-	var/list/room_res = aquila_contaminate_random_room(room_bug, 4, TRUE)
-	if(room_res["area"])
-		TEST_ASSERT(length(room_res["stains"]) > 0, "aquila_contaminate_random_room nie zostawiło plam")
-		TEST_ASSERT(length(room_res["clouds"]) > 0, "aquila_contaminate_random_room nie wypuściło chmur patogenów")
-	QDEL_LIST(room_res["stains"])
-	QDEL_LIST(room_res["clouds"])
-
-	GLOB.aquila_necrotic_res_cooldowns = old_cooldowns
 	aquila_viro_test_cleanup_turf(spot, baseline)
 
-/// 3 + 14: Mata Vitals Scanning Pad, Ekstraktor i Analizator przeciwciał (ExoNet) oraz cele/eksport Cargo
+/// Mata skanująca oraz skup szczepionek i cele Cargo
 /datum/unit_test/aquila_viro_devices_and_cargo
 
 /datum/unit_test/aquila_viro_devices_and_cargo/Run()
 	var/turf/spot = run_loc_floor_bottom_left
 	var/list/baseline = spot.contents.Copy()
-	var/list/old_sold = GLOB.aquila_sold_antibodies.Copy()
 	var/list/old_exported = GLOB.aquila_exported_vaccine_counts.Copy()
 
 	// Zarejestruj testowego wirusa w archiwum SSdisease
@@ -363,48 +486,16 @@
 	var/scan2 = pad.scan_mob(patient)
 	TEST_ASSERT(findtext(scan2, "WIRUS"), "Mata nie wykryła widocznej infekcji po wejściu pacjenta")
 
-	// 2) Antibody Extractor: odmawia przy niskim poziomie krwi, pobiera odporność do pojemnika przy pełnej krwi
-	var/obj/machinery/antibody_extractor/extractor = allocate(/obj/machinery/antibody_extractor)
-	var/obj/item/reagent_containers/glass/beaker/vac_beaker = allocate(/obj/item/reagent_containers/glass/beaker)
-	extractor.loaded_container = vac_beaker
-	vac_beaker.forceMove(extractor)
-	var/mob/living/carbon/human/donor = allocate(/mob/living/carbon/human)
-	donor.disease_resistances |= strain_id
-	donor.blood_volume = BLOOD_VOLUME_SAFE - 40
-	TEST_ASSERT(!extractor.extract_from_donor(donor), "Ekstraktor pobrał krew poniżej bezpiecznego progu")
-	donor.blood_volume = BLOOD_VOLUME_NORMAL
-	TEST_ASSERT(extractor.extract_from_donor(donor), "Ekstraktor nie pobrał przeciwciał od zdrowego dawcy")
-	TEST_ASSERT_EQUAL(donor.blood_volume, BLOOD_VOLUME_NORMAL - 15, "Ekstraktor nie odjął dokładnie 15u krwi")
-	var/datum/reagent/vaccine/extracted_vac = locate() in vac_beaker.reagents.reagent_list
-	TEST_ASSERT(istype(extracted_vac) && (strain_id in extracted_vac.data), "W zlewce brak pobranych przeciwciał dawcy")
-	TEST_ASSERT(!extractor.extract_from_donor(donor), "Ekstraktor nie wymusił cooldownu na tym samym dawcy")
-
-	// 3) Antibody Analyser + wypłata ExoNet 70% Cargo / 30% Medbay + blokada duplikatu
-	var/obj/machinery/antibody_analyser/analyser = allocate(/obj/machinery/antibody_analyser)
-	analyser.loaded_beaker = vac_beaker
-	vac_beaker.forceMove(analyser)
-	var/list/detected = analyser.get_detected_ids()
-	TEST_ASSERT(strain_id in detected, "Analizator nie wykrył przeciwciał ze zlewki")
-
-	var/datum/bank_account/cargo_acc = SSeconomy.get_dep_account(ACCOUNT_CAR)
-	var/datum/bank_account/med_acc = SSeconomy.get_dep_account(ACCOUNT_MED)
-	var/cargo_before = cargo_acc ? cargo_acc.account_balance : 0
-	var/med_before = med_acc ? med_acc.account_balance : 0
-	var/list/export_res = aquila_export_antibody_exonet(strain_id)
-	TEST_ASSERT(export_res["ok"], "Eksport przeciwciał na ExoNet nie powiódł się: [export_res["error"]]")
-	if(cargo_acc && med_acc)
-		TEST_ASSERT_EQUAL(cargo_acc.account_balance, cargo_before + export_res["cargo_cut"], "Cargo nie dostało swoich 70% z ExoNet")
-		TEST_ASSERT_EQUAL(med_acc.account_balance, med_before + export_res["med_cut"], "Medbay nie dostał swoich 30% z ExoNet")
-	var/list/dup_res = aquila_export_antibody_exonet(strain_id)
-	TEST_ASSERT(!dup_res["ok"], "ExoNet pozwolił drugi raz sprzedać ten sam ID przeciwciała w rundzie")
-
-	// 4) Eksport szczepionek i cele Cargo
+	// 2) Skup szczepionek (najwyżej 4 butelki na szczep) i cele Cargo
 	var/obj/item/reagent_containers/glass/bottle/vac_bottle = allocate(/obj/item/reagent_containers/glass/bottle)
 	vac_bottle.reagents.add_reagent(/datum/reagent/vaccine, 15, list(strain_id))
 	var/datum/export/vaccine/vac_export = new()
 	TEST_ASSERT(vac_export.applies_to(vac_bottle), "/datum/export/vaccine nie rozpoznał butelki ze szczepionką")
 	var/first_price = vac_export.get_cost(vac_bottle)
 	TEST_ASSERT(first_price >= 1800, "Cena eksportu szczepionki jest zbyt niska ([first_price])")
+	GLOB.aquila_exported_vaccine_counts[strain_id] = 4
+	TEST_ASSERT(!vac_export.applies_to(vac_bottle), "Skup przyjął piątą butelkę szczepionki na ten sam szczep")
+	GLOB.aquila_exported_vaccine_counts[strain_id] = 0
 	qdel(vac_export)
 
 	var/datum/bounty/virus/vaccine_goal/b_vac = new()
@@ -418,7 +509,6 @@
 	qdel(b_ben)
 
 	// Sprzątanie globalnych liczników testowych
-	GLOB.aquila_sold_antibodies = old_sold
 	GLOB.aquila_exported_vaccine_counts = old_exported
 	qdel(strain)
 	aquila_viro_test_cleanup_turf(spot, baseline)

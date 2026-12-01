@@ -1,4 +1,8 @@
 #define AQUILA_LYCANCOUGHY_MAX_CORGIS 4
+/// Tiki w łóżku na cofnięcie COVID-19 o jedno stadium (ok. minuty)
+#define AQUILA_COVID_BED_TICKS 30
+/// Szansa (%), że ugryzienie nietoperza-nosiciela zarazi
+#define AQUILA_COVID_BAT_BITE_CHANCE 35
 
 // AQUILA - specjalne choroby z przeglądu kodów SS13: Black Goo, Vastantes Carnes, Lycancoughy, Crab Cancer, Floor Diseases i COVID-19
 
@@ -38,12 +42,8 @@
 		return
 
 	if(affected_mob.stat == DEAD)
-		if(stage >= 2 && prob(35))
-			var/turf/T = get_turf(affected_mob)
-			if(T)
-				var/obj/effect/pathogen_cloud/cloud = aquila_spawn_pathogen_cloud(T, list(src), 90)
-				if(cloud)
-					cloud.color = "#333344"
+		if(stage >= 2 && prob(35) && isturf(affected_mob.loc)) // ciało w kostnicy, worku albo szafce niczego nie rozsiewa
+			aquila_spawn_pathogen_cloud(affected_mob.loc, list(src), 90, "#333344")
 		return
 
 	switch(stage)
@@ -62,12 +62,8 @@
 		if(5)
 			affected_mob.adjustToxLoss(1.6)
 			affected_mob.adjustBruteLoss(1.1)
-			if(prob(10))
-				var/turf/T = get_turf(affected_mob)
-				if(T)
-					var/obj/effect/pathogen_cloud/cloud = aquila_spawn_pathogen_cloud(T, list(src), 85)
-					if(cloud)
-						cloud.color = "#333344"
+			if(prob(10) && isturf(affected_mob.loc))
+				aquila_spawn_pathogen_cloud(affected_mob.loc, list(src), 85, "#333344")
 
 // ---------------------------------------------------------------------------
 // 2. Vastantes Carnes (ukryta przed MedHUD, wyniszczająca choroba fabularna)
@@ -126,9 +122,13 @@
 	viable_mobtypes = list(/mob/living/carbon/human, /mob/living/carbon/monkey)
 	danger = DISEASE_MINOR
 	cures = list(/datum/reagent/consumable/ethanol)
-	cure_text = "Etanol (alkohol)"
+	cure_text = "Dowolny alkohol"
 	spread_text = "Drogą kropelkową"
 	var/spawned_corgis = 0
+
+// has_reagent() porównuje dokładny typ, a lekiem ma być każdy napój alkoholowy, nie tylko czysty etanol
+/datum/disease/lycancoughy/has_cure()
+	return !!(locate(/datum/reagent/consumable/ethanol) in affected_mob.reagents?.reagent_list)
 
 /datum/disease/lycancoughy/stage_act()
 	. = ..()
@@ -207,6 +207,18 @@
 					new /mob/living/basic/crab(T)
 					victim.gib()
 
+// Rak krabi nie wypada z losowych eventów: kulturę dostaje wirusolog w skrzyni wirusów z Cargo
+/obj/item/reagent_containers/glass/bottle/crab_cancer
+	name = "butelka z kulturą: rak krabi"
+	label_name = "Crab cancer culture"
+	desc = "Mała butelka. Zawiera kulturę karcynogenezy skorupiakowej w pożywce z syntetycznej krwi."
+	icon_state = "bottle3"
+	spawned_disease = /datum/disease/crab_cancer
+
+/datum/supply_pack/medical/virus/New()
+	..()
+	contains += /obj/item/reagent_containers/glass/bottle/crab_cancer
+
 // ---------------------------------------------------------------------------
 // 5. Floor Diseases (choroby podłogowe z jedzenia)
 // ---------------------------------------------------------------------------
@@ -219,7 +231,7 @@
 /datum/disease/floor
 	name = "Choroba podłogowa"
 	agent = "bakterie posadzkowe"
-	desc = "Łagodna infekcja pokarmowa wywołana zjedzeniem czegoś prosto z brudnej podłogi."
+	desc = "Łagodna infekcja pokarmowa wywołana zjedzeniem czegoś, co upadło na brudną podłogę."
 	form = "Zatrucie bakteryjne"
 	max_stages = 3
 	stage_prob = 4
@@ -228,8 +240,8 @@
 	viable_mobtypes = list(/mob/living/carbon/human, /mob/living/carbon/monkey)
 	danger = DISEASE_MINOR
 	cures = list(/datum/reagent/medicine/spaceacillin)
-	cure_text = "Spacyklina lub odpoczynek"
-	spread_text = "Spożycie jedzenia z podłogi"
+	cure_text = "Spacyklina"
+	spread_text = "Spożycie jedzenia z brudnej podłogi"
 
 /datum/disease/floor/carpellosis
 	name = "Karpelloza"
@@ -276,6 +288,30 @@
 		affected_mob.Dizzy(4)
 		affected_mob.emote("groan")
 
+// Komponent jedzenia (hooki w code/datums/components/food/edible.dm): liczy się tylko jedzenie upuszczone z rąk albo
+// rzucone, które wylądowało na kaflu z plamą (krew, wymiociny, brud). Wyjęcie z lodówki czy skrzyni nic nie robi.
+/datum/component/edible/proc/aq_on_dropped(atom/movable/source, atom/oldloc, dir, forced)
+	SIGNAL_HANDLER
+	if(ismob(oldloc))
+		aq_check_dirty_floor(source)
+
+/datum/component/edible/proc/aq_on_throw_landed(atom/movable/source, datum/thrownthing/throwingdatum)
+	SIGNAL_HANDLER
+	aq_check_dirty_floor(source)
+
+/datum/component/edible/proc/aq_on_clean(datum/source, clean_strength)
+	SIGNAL_HANDLER
+	floor_contaminated = FALSE
+
+/datum/component/edible/proc/aq_check_dirty_floor(atom/movable/food)
+	var/turf/open/floor/floor_loc = food.loc
+	if(!istype(floor_loc))
+		return
+	if((locate(/obj/structure/table) in floor_loc) || (locate(/obj/item/storage/bag/tray) in floor_loc) || (locate(/obj/item/plate) in floor_loc))
+		return
+	if(locate(/obj/effect/decal/cleanable) in floor_loc)
+		floor_contaminated = TRUE
+
 /// Sprawdza zakażenie przy zjedzeniu skażonego jedzenia z podłogi (szanuje TRAIT_STRONG_STOMACH)
 /proc/aquila_check_floor_food_disease(atom/food, mob/living/eater, force_chance = null)
 	if(!istype(eater) || HAS_TRAIT(eater, TRAIT_STRONG_STOMACH))
@@ -298,7 +334,7 @@
 /datum/disease/covid19
 	name = "COVID-19"
 	agent = "koronawirus SARS-CoV-2"
-	desc = "Wirus oddechowy wywołujący kaszel, gorączkę i utratę smaku; roznoszą go też bezobjawowo kosmiczne nietoperze. Spokojny odpoczynek w łóżku przyspiesza wyzdrowienie."
+	desc = "Wirus oddechowy wywołujący kaszel, gorączkę i utratę smaku; roznoszą go też bezobjawowo kosmiczne nietoperze, zarażając ugryzieniem. Kilka minut odpoczynku w łóżku leczy go bez leków."
 	form = "Koronawirus"
 	max_stages = 4
 	stage_prob = 3
@@ -309,7 +345,7 @@
 	cures = list(/datum/reagent/medicine/spaceacillin, /datum/reagent/medicine/salbutamol)
 	needs_all_cures = FALSE
 	cure_text = "Odpoczynek w łóżku, Spacyklina lub Salbutamol"
-	spread_text = "Drogą kropelkową oraz przez nietoperze"
+	spread_text = "Drogą kropelkową oraz przez ugryzienie nietoperza"
 	var/granted_ageusia = FALSE
 	var/bed_recovery_ticks = 0
 
@@ -337,7 +373,7 @@
 
 	if(istype(affected_mob.buckled, /obj/structure/bed) || istype(affected_mob.loc, /obj/machinery/sleeper))
 		bed_recovery_ticks++
-		if(bed_recovery_ticks >= 4)
+		if(bed_recovery_ticks >= AQUILA_COVID_BED_TICKS)
 			bed_recovery_ticks = 0
 			if(stage > 1)
 				update_stage(stage - 1)
@@ -369,4 +405,16 @@
 		cov.carrier = TRUE
 		ForceContractDisease(cov, FALSE, TRUE)
 
+// Choroby mobów innych niż carbon nie są przetwarzane (puste handle_diseases()), więc nietoperz zaraża ugryzieniem
+/mob/living/basic/bat/melee_attack(atom/target, list/modifiers, ignore_cooldown = FALSE)
+	. = ..()
+	if(!. || !isliving(target))
+		return
+	var/datum/disease/covid19/carried = locate() in diseases
+	if(carried && prob(AQUILA_COVID_BAT_BITE_CHANCE))
+		var/mob/living/bitten = target
+		bitten.ForceContractDisease(carried) // kopia: ugryziony choruje normalnie, nie jest nosicielem
+
 #undef AQUILA_LYCANCOUGHY_MAX_CORGIS
+#undef AQUILA_COVID_BED_TICKS
+#undef AQUILA_COVID_BAT_BITE_CHANCE

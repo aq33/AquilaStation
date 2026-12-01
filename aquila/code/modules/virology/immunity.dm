@@ -1,6 +1,10 @@
-// AQUILA - uproszczony system odporności organizmu na choroby oraz awaryjne przeładowanie (gorączka / rad)
+// AQUILA - uproszczony system odporności organizmu na choroby oraz awaryjne przeładowanie (gorączka / rad).
+// Przeładowanie wypala tylko słabe choroby (niska odporność wirusa albo choroba niegroźna), kosztuje dużo zdrowia
+// i ma długie odnowienie: leczenia właściwym lekiem nie zastępuje.
 
-#define AQUILA_IMMUNE_OVERLOAD_COOLDOWN (15 SECONDS)
+#define AQUILA_IMMUNE_OVERLOAD_COOLDOWN (3 MINUTES)
+/// Najwyższa odporność wirusa zaawansowanego, którą przeładowanie jeszcze wypala
+#define AQUILA_OVERLOAD_MAX_RESISTANCE 3
 #define AQUILA_FEVER_OVERLOAD_TEMP (BODYTEMP_NORMAL + 35)
 
 /mob/living/carbon
@@ -60,32 +64,40 @@
 
 	return clamp(mult, 0.35, 2.2)
 
-/// Awaryjne przeładowanie odporności (podanie radu lub bardzo wysoka gorączka): wypala uleczalne choroby kosztem obrażeń
+/// Czy przeładowanie odporności działa na tę chorobę: tylko uleczalne i słabe, pożytecznych nie rusza
+/proc/aquila_overload_can_burn(datum/disease/D)
+	if(!(D.disease_flags & CURABLE))
+		return FALSE
+	if(istype(D, /datum/disease/advance))
+		var/datum/disease/advance/adv = D
+		return !adv.dormant && adv.severity >= 0 && adv.resistance <= AQUILA_OVERLOAD_MAX_RESISTANCE
+	return D.danger == DISEASE_NONTHREAT || D.danger == DISEASE_MINOR
+
+/// Awaryjne przeładowanie odporności (podanie radu lub bardzo wysoka gorączka): wypala słabe choroby kosztem obrażeń
 /mob/living/carbon/proc/aquila_immune_overload(trigger_source = "fever", force_now = FALSE)
 	if(QDELETED(src) || stat == DEAD)
 		return 0
 	if(!force_now && world.time < aquila_next_overload_time)
 		return 0
-	aquila_next_overload_time = world.time + AQUILA_IMMUNE_OVERLOAD_COOLDOWN
-
-	if(!length(diseases))
+	var/list/burnable = list()
+	for(var/datum/disease/D as anything in diseases)
+		if(aquila_overload_can_burn(D))
+			burnable += D
+	if(!length(burnable))
 		return 0
+	aquila_next_overload_time = world.time + AQUILA_IMMUNE_OVERLOAD_COOLDOWN
 
 	var/burned = 0
 	to_chat(src, "<span class='danger'>[trigger_source == "radium" ? "Promieniowanie radu wywołuje gwałtowny wstrząs odpornościowy!" : "Ekstremalna gorączka przeładowuje twój układ odpornościowy!"]</span>")
-	adjustFireLoss(trigger_source == "radium" ? 4 : 6)
-	adjustToxLoss(trigger_source == "radium" ? 4 : 2)
+	adjustFireLoss(15)
+	adjustToxLoss(10)
 
-	for(var/datum/disease/D as anything in diseases.Copy())
-		if(!(D.disease_flags & CURABLE))
-			continue
+	for(var/datum/disease/D as anything in burnable)
 		var/res = 0
 		if(istype(D, /datum/disease/advance))
 			var/datum/disease/advance/adv = D
-			if(adv.dormant)
-				continue
 			res = adv.resistance
-		var/burn_chance = clamp(65 - res * 4, 15, 85)
+		var/burn_chance = clamp(60 - res * 10, 30, 85)
 		if(prob(burn_chance))
 			burned++
 			if(D.stage > 1)
@@ -101,6 +113,11 @@
 	if(bodytemperature >= AQUILA_FEVER_OVERLOAD_TEMP && length(diseases))
 		aquila_immune_overload("fever")
 
+/datum/reagent/uranium/radium/on_mob_life(mob/living/carbon/M)
+	. = ..()
+	if(iscarbon(M) && length(M.diseases))
+		M.aquila_immune_overload("radium")
+
 /// Zwraca czytelny opis aktualnej kondycji odporności dla skanera medycznego
 /proc/aquila_immunity_status_text(mob/living/M)
 	if(!istype(M))
@@ -115,4 +132,5 @@
 	return "[state_label] ([strength_pct]%)"
 
 #undef AQUILA_IMMUNE_OVERLOAD_COOLDOWN
+#undef AQUILA_OVERLOAD_MAX_RESISTANCE
 #undef AQUILA_FEVER_OVERLOAD_TEMP

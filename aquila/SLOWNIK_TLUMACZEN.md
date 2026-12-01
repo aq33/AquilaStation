@@ -4821,12 +4821,10 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | pathogen cloud | chmura patogenów | ż; suchy aerozol niosący szczepy w powietrzu |
 | pathology glasses | okulary patologiczne | pl; HUD medyczny + widzenie chmur patogenów |
 | Vitals Scanning Pad | mata skanująca parametry życiowe | ż; skan przejściowy z maptextem w śluzie |
-| Antibody Analyser | analizator przeciwciał ExoNet | m; analiza i sprzedaż przeciwciał na ExoNet |
-| Antibody Extractor | ekstraktor przeciwciał | m; pobór przeciwciał od żywego dawcy |
-| immune overload | awaryjne przeładowanie odporności | n; wypalanie chorób przez rad lub wysoką gorączkę |
+| immune overload | awaryjne przeładowanie odporności | n; wypalanie słabych chorób przez rad lub wysoką gorączkę |
 | Genetic Template | Szablon genetyczny | m; objaw nadający korzystną mutację |
-| Necrotic Resurrection | Martwicze wskrzeszenie | n; objaw jednorazowego wskrzeszenia (20 min cooldown) |
-| Inotropical Hyperfunction | Hiperfunkcja inotropowa | ż; adrenalina ratunkowa i uszkodzenie serca > 20 j. |
+| Necrotic Resurrection | Martwicze wskrzeszenie | n; objaw wskrzeszenia, raz na nosiciela |
+| Inotropical Hyperfunction | Hiperfunkcja inotropowa | ż; adrenalina ratunkowa do 20 j., ponad to uszkodzenie serca |
 | Neural Blockade | Blokada neuronalna | ż; spowolnienie na wczesnych stadiach, oksykodon w 5. |
 | Alien Hand Syndrome | Zespół obcej ręki | m; samoczynne użycie trzymanego przedmiotu / przycisków |
 | Wild Snaps | Dzikie pstryknięcia | n mn.; narastające pstrykanie do wybuchu |
