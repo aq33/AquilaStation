@@ -73,13 +73,15 @@
 	var/money_to_transfer = paycheck_amount * amt_of_paychecks
 	if(welfare)
 		money_to_transfer += PAYCHECK_WELFARE
-	// AQ EDIT START - zgon w aktach, zwiazek, premia brygu i mnoznik gatunku
+	// AQ EDIT START - zgon w aktach, mnoznik gatunku; dodatki (zwiazek, bryg) osobnym przelewem po pensji
+	var/aquila_extras = 0
 	if(!free)
-		var/modified_pay = aquila_compute_payday(money_to_transfer, amt_of_paychecks)
-		if(modified_pay == PAYDAY_DEAD_SKIP)
-			return FALSE
-		money_to_transfer = modified_pay
 		job_task_bonus_earned = 0
+		if(aquila_is_dead_in_medical_records(src))
+			bank_card_talk("Wypłata wstrzymana: w aktach medycznych figurujesz jako zmarły.")
+			return FALSE
+		aquila_extras = aquila_compute_payday_extras(money_to_transfer, amt_of_paychecks)
+		money_to_transfer = aquila_compute_payday(money_to_transfer)
 	// AQ EDIT END
 	if((money_to_transfer + paycheck_bonus) < 0) //Check if the bonus is docking more pay than possible
 		paycheck_bonus -= money_to_transfer //Remove the debt with the payday
@@ -95,12 +97,14 @@
 		if(D)
 			if(!transfer_money(D, money_to_transfer))
 				bank_card_talk("BŁĄD: Wypłata odrzucona, niewystarczające środki w budżecie departamentu.")
+				aquila_process_insurance_deduction() // AQ EDIT - skladka NFZ takze bez pensji
 				return FALSE
 			else
 				bank_card_talk("Wypłata przyjęta, na koncie znajduje się teraz $[account_balance].")
 				//The bonus only resets once it goes through.
 				if(paycheck_bonus > 0) //And we're not getting rid of debt
 					paycheck_bonus = 0
+				aquila_pay_payday_extras(D, aquila_extras) // AQ EDIT - dodatki do pensji
 				aquila_process_insurance_deduction() // AQ EDIT - skladka NFZ
 				return TRUE
 	bank_card_talk("BŁĄD: Wypłata odrzucona, brak połączenia z kontem departamentu.")

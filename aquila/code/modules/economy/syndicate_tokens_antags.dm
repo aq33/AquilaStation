@@ -34,7 +34,8 @@
 	if(!visualsOnly)
 		aquila_give_syndicate_tokens(H, aquila_syndicate_outfit_tokens(H))
 
-// Strój załogi Syndykatu w PvP nie woła ..(), więc żetony dostaje osobno
+// Rdzeniowy post_equip załogi Syndykatu w PvP (nsv13/.../pvp/roles.dm) nie woła ..(), więc nadpisanie /datum/outfit/syndicate
+// do niego nie dochodzi i żetony trzeba dać tutaj
 /datum/outfit/syndicate/no_crystals/syndi_crew/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(!visualsOnly)

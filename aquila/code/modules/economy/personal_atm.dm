@@ -8,6 +8,7 @@
 		"has_account" = istype(account),
 		"ntnet_online" = TRUE,
 		"exchange_rate" = aquila_get_currency_rate(CURRENCY_SYNDICATE),
+		"exchange_buy_rate" = aquila_get_currency_buy_rate(CURRENCY_SYNDICATE),
 		"exchange_fee_pct" = round(CURRENCY_EXCHANGE_FEE * 100),
 		"lottery_pool" = round(GLOB.aquila_lottery_pool),
 		"lottery_ticket_cost" = AQUILA_LOTTERY_TICKET_COST,
@@ -153,6 +154,8 @@
 	circuit = /obj/item/circuitboard/machine/personal_atm
 	/// Karta ID aktualnie włożona do czytnika bankomatu
 	var/obj/item/card/id/inserted_card
+	/// Kto włożył kartę: tylko on korzysta z konta tej karty, inni używają własnej
+	var/datum/weakref/card_owner
 
 /obj/machinery/personal_atm/Initialize(mapload)
 	. = ..()
@@ -162,6 +165,7 @@
 	if(inserted_card)
 		inserted_card.forceMove(drop_location())
 		inserted_card = null
+	card_owner = null
 	return ..()
 
 /obj/machinery/personal_atm/update_icon_state()
@@ -171,9 +175,10 @@
 	else
 		icon_state = "computer"
 
-/// Konto osobiste z karty w czytniku albo z karty przy sobie; budżety działów nie obsługują bankomatu
+/// Konto osobiste z karty w czytniku (tylko dla osoby, która ją włożyła) albo z karty przy sobie;
+/// budżety działów nie obsługują bankomatu
 /obj/machinery/personal_atm/proc/resolve_account(mob/user)
-	var/obj/item/card/id/card = inserted_card || user?.get_idcard(TRUE)
+	var/obj/item/card/id/card = (inserted_card && card_owner?.resolve() == user) ? inserted_card : user?.get_idcard(TRUE)
 	var/datum/bank_account/account = card?.registered_account
 	if(istype(account, /datum/bank_account/department))
 		return null
@@ -187,6 +192,7 @@
 		user.put_in_hands(inserted_card)
 		to_chat(user, "<span class='notice'>Wyjmujesz kartę [inserted_card] z bankomatu.</span>")
 	inserted_card = null
+	card_owner = null
 
 /obj/machinery/personal_atm/attackby(obj/item/W, mob/user, params)
 	if(machine_stat & (BROKEN | NOPOWER))
@@ -202,6 +208,7 @@
 		if(!user.transferItemToLoc(card, src))
 			return TRUE
 		inserted_card = card
+		card_owner = WEAKREF(user)
 		to_chat(user, "<span class='notice'>Wsuwasz kartę [card] do bankomatu.</span>")
 		ui_interact(user)
 		return TRUE
@@ -290,7 +297,7 @@
 			to_chat(user, "<span class='warning'>Brak tylu Żetonów Syndykatu na koncie.</span>")
 			return TRUE
 		user.put_in_hands(stack)
-		to_chat(user, "<span class='notice'>Wypłacono [amount] żet. Syndykatu.</span>")
+		to_chat(user, "<span class='notice'>Wypłacono [stack.amount] żet. Syndykatu.</span>")
 		return TRUE
 
 	return aquila_handle_bank_ui_act(account, action, params, user, src)

@@ -36621,5 +36621,17 @@
 "Błąd zapisu przedmiotu w Sejfie. Przedmiot zostaje u ciebie.": "Error saving the item in the Vault. You keep the item.",
 "Przedmiot z archiwum nie spełnia bieżącej białej listy bezpieczeństwa. Zostaje w Sejfie.": "The archived item does not meet the current security whitelist. It stays in the Vault.",
 "Błąd usuwania slotu z Sejfu. Przedmiot zostaje w Sejfie.": "Error removing the slot from the Vault. The item stays in the Vault.",
-"Przelewy": "Transfers"
+"Przelewy": "Transfers",
+"Uplink czarnego rynku [src] zniszczony poza mapą: przepadło [syndicate_tokens] żetonów Syndykatu.": "Black market uplink [src] destroyed outside the map: [syndicate_tokens] Syndicate tokens were lost.",
+"Brak środków na dopłatę do pakietu NFZ ([difference] kr.).": "Insufficient funds for the NFZ plan top-up ([difference] cr.).",
+"Dodatki do wypłaty (Związek, bryg): +[extras] kr.": "Paycheck extras (Union, brig): +[extras] cr.",
+"Budżet działu nie pokrył dodatków do wypłaty ([extras] kr.).": "The department budget could not cover the paycheck extras ([extras] cr.).",
+"<span class='notice'>Wypłacono [stack.amount] żet. Syndykatu.</span>": "<span class='notice'>Withdrew [stack.amount] Syndicate tok.</span>",
+"Wypłata wstrzymana: w aktach medycznych figurujesz jako zmarły.": "Paycheck withheld: medical records list you as deceased.",
+"Płać żetonami": "Pay with tokens",
+"Wyłączone: zakupy idą z konta bankowego, żetony zostają w uplinku.": "Off: purchases are paid from the bank account, tokens stay in the uplink.",
+"Skup Żetonu Syndykatu:": "Syndicate Token buyback:",
+"| Sprzedaż żetonów:": "| Token sale:",
+". Kantor sprzedaje żetony po najwyższym kursie, więc wymiana w obie strony zawsze traci.": ". The exchange sells tokens at the highest rate, so a round-trip exchange always loses money.",
+"1 żet. = ${data.exchange_buy_rate} kr.": "1 tok. = ${data.exchange_buy_rate} cr."
 }

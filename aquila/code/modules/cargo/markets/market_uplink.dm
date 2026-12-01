@@ -21,6 +21,8 @@
 	var/list/accessible_markets = list(/datum/market/blackmarket)
 	/// Żetony Syndykatu włożone do uplinku (płatność bez konta bankowego)
 	var/syndicate_tokens = 0
+	/// Czy zakupy mają iść najpierw z włożonych żetonów (wyłączone: płaci konto bankowe)
+	var/pay_with_tokens = TRUE
 
 /obj/item/market_uplink/Initialize(mapload)
 	. = ..()
@@ -60,7 +62,12 @@
 /obj/item/market_uplink/proc/eject_tokens(mob/user)
 	if(syndicate_tokens <= 0)
 		return
-	var/obj/item/stack/syndicate_tokens/tokens = new(drop_location(), syndicate_tokens)
+	var/atom/drop_loc = drop_location() || get_turf(src)
+	if(!drop_loc)
+		log_game("Uplink czarnego rynku [src] zniszczony poza mapą: przepadło [syndicate_tokens] żetonów Syndykatu.")
+		syndicate_tokens = 0
+		return
+	var/obj/item/stack/syndicate_tokens/tokens = new(drop_loc, syndicate_tokens)
 	syndicate_tokens = 0
 	user?.put_in_hands(tokens)
 
@@ -99,6 +106,7 @@
 		data["money"] = current_user.account_balance
 	data["tokens"] = syndicate_tokens
 	data["token_rate"] = aquila_get_currency_rate(CURRENCY_SYNDICATE)
+	data["pay_with_tokens"] = pay_with_tokens
 	data["buying"] = buying
 	if(buying && market)
 		var/datum/market_item/target_item = market.available_items[viewing_category]?[selected_item]
@@ -179,6 +187,9 @@
 			. = TRUE
 		if("eject_tokens")
 			eject_tokens(usr)
+			. = TRUE
+		if("toggle_token_payment")
+			pay_with_tokens = !pay_with_tokens
 			. = TRUE
 		if("buy")
 			if(isnull(params["method"]))

@@ -40,6 +40,8 @@ GLOBAL_VAR_INIT(aquila_next_job_tasks_time, 0)
 
 	var/active_brig = aquila_count_active_brig_prisoners()
 	var/rewarded = 0
+	// Obszary Medbay już sprawdzone w tym cyklu: obszar => liczba rannych w nim ludzi
+	var/list/injured_areas = list()
 
 	for(var/datum/mind/player_mind as anything in SSticker.minds)
 		var/mob/living/carbon/human/worker = player_mind.current
@@ -59,7 +61,7 @@ GLOBAL_VAR_INIT(aquila_next_job_tasks_time, 0)
 
 		switch(job.paycheck_department)
 			if(ACCOUNT_SEC)
-				if(active_brig > 0)
+				if(active_brig > 0 && istype(loc_area, /area/security))
 					if(aquila_award_job_task(worker, "sec_brig_duty", 20 * active_brig, "Nadzór nad brygiem ([active_brig])"))
 						rewarded++
 				else if(istype(loc_area, /area/security) || loc_area.outdoors)
@@ -67,12 +69,15 @@ GLOBAL_VAR_INIT(aquila_next_job_tasks_time, 0)
 						rewarded++
 			if(ACCOUNT_MED)
 				if(istype(loc_area, /area/medical))
-					var/injured_in_med = FALSE
-					for(var/mob/living/carbon/human/patient in loc_area)
-						if(patient != worker && (patient.health < patient.maxHealth * 0.9 || patient.stat != CONSCIOUS))
-							injured_in_med = TRUE
-							break
-					if(injured_in_med && aquila_award_job_task(worker, "med_care", 25, "Opieka nad pacjentami w Medbay"))
+					if(isnull(injured_areas[loc_area]))
+						var/injured_count = 0
+						for(var/mob/living/carbon/human/patient in loc_area)
+							if(patient.health < patient.maxHealth * 0.9 || patient.stat != CONSCIOUS)
+								injured_count++
+						injured_areas[loc_area] = injured_count
+					// Ranny medyk nie liczy się jako własny pacjent
+					var/self_injured = (worker.health < worker.maxHealth * 0.9) ? 1 : 0
+					if(injured_areas[loc_area] - self_injured > 0 && aquila_award_job_task(worker, "med_care", 25, "Opieka nad pacjentami w Medbay"))
 						rewarded++
 			if(ACCOUNT_ENG)
 				if(istype(loc_area, /area/engineering))

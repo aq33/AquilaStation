@@ -47,6 +47,7 @@ export type BankData = {
   job_task_bonus?: number;
   job_task_cap?: number;
   exchange_rate: number;
+  exchange_buy_rate: number;
   exchange_fee_pct: number;
   lottery_pool: number;
   lottery_ticket_cost: number;
@@ -253,9 +254,11 @@ export const BankContent = () => {
         <Stack.Item>
           <Section title="Kantor Walutowy CentCom">
             <NoticeBox info>
-              Kurs Żetonu Syndykatu: <b>1 żet. = {data.exchange_rate} kr.</b> |
-              Prowizja CentCom: <b>{data.exchange_fee_pct}%</b> | Zaokrąglenie
-              anty-arbitrażowe w dół (FLOOR).
+              Skup Żetonu Syndykatu: <b>1 żet. = {data.exchange_rate} kr.</b> |
+              Sprzedaż żetonów: <b>1 żet. = {data.exchange_buy_rate} kr.</b> |
+              Prowizja CentCom: <b>{data.exchange_fee_pct}%</b>. Kantor sprzedaje
+              żetony po najwyższym kursie, więc wymiana w obie strony zawsze
+              traci.
             </NoticeBox>
             <Stack align="center" mb={1}>
               <Stack.Item>Kredyty NT → Żetony:</Stack.Item>

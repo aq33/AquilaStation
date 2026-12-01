@@ -12,26 +12,18 @@
 	undeletable = TRUE
 	tgui_id = "NtosBank"
 	program_icon = "wallet"
-	/// ID konta powiązanego z tym tabletem
-	var/linked_account_id
 
+/// Konto z karty w slocie albo własne konto użytkownika. Bez karty aplikacja nie pamięta poprzedniego konta,
+/// więc podniesiony cudzy tablet bez karty nie daje dostępu do pieniędzy właściciela.
 /datum/computer_file/program/bank/proc/resolve_account(mob/user)
 	if(computer)
 		var/obj/item/computer_hardware/card_slot/card_slot = computer.all_components[MC_CARD]
 		var/obj/item/card/id/card = card_slot?.GetID()
-		if(card?.registered_account)
-			linked_account_id = card.registered_account.account_id
+		if(card?.registered_account && !istype(card.registered_account, /datum/bank_account/department))
 			return card.registered_account
-	if(linked_account_id)
-		var/datum/bank_account/linked = find_bank_account_by_id(linked_account_id)
-		if(linked)
-			return linked
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		var/datum/bank_account/personal = H.get_personal_bank_account()
-		if(personal)
-			linked_account_id = personal.account_id
-			return personal
+		return H.get_personal_bank_account()
 	return null
 
 /datum/computer_file/program/bank/ui_data(mob/user)

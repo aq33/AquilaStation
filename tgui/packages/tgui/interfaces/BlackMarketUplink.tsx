@@ -21,6 +21,7 @@ type Data = {
   money: number | string;
   tokens: number;
   token_rate: number;
+  pay_with_tokens: boolean;
   viewing_market: string;
   viewing_category: string;
   buying: boolean;
@@ -61,7 +62,12 @@ const buyingPower = (
   money: number | string,
   tokens: number,
   tokenRate: number,
-) => Math.max(typeof money === 'number' ? money : 0, tokens * tokenRate);
+  payWithTokens: boolean,
+) =>
+  Math.max(
+    typeof money === 'number' ? money : 0,
+    payWithTokens ? tokens * tokenRate : 0,
+  );
 
 export const BlackMarketUplink = (props) => {
   const { act, data } = useBackend<Data>();
@@ -72,10 +78,11 @@ export const BlackMarketUplink = (props) => {
     money,
     tokens = 0,
     token_rate = 1,
+    pay_with_tokens = true,
     viewing_market,
     viewing_category,
   } = data;
-  const balance = buyingPower(money, tokens, token_rate);
+  const balance = buyingPower(money, tokens, token_rate, pay_with_tokens);
   return (
     <Window width={670} height={480} theme="hackerman">
       <ShipmentSelector />
@@ -98,9 +105,23 @@ export const BlackMarketUplink = (props) => {
                 {`${tokens} żet. (1 żet. = ${token_rate} kr)`}
               </Box>
               {tokens > 0 && (
-                <Button ml={1} icon="eject" onClick={() => act('eject_tokens')}>
-                  Wysuń żetony
-                </Button>
+                <>
+                  <Button.Checkbox
+                    ml={1}
+                    checked={pay_with_tokens}
+                    tooltip="Wyłączone: zakupy idą z konta bankowego, żetony zostają w uplinku."
+                    onClick={() => act('toggle_token_payment')}
+                  >
+                    Płać żetonami
+                  </Button.Checkbox>
+                  <Button
+                    ml={1}
+                    icon="eject"
+                    onClick={() => act('eject_tokens')}
+                  >
+                    Wysuń żetony
+                  </Button>
+                </>
               )}
             </>
           }
@@ -189,11 +210,18 @@ export const BlackMarketUplink = (props) => {
 
 const ShipmentSelector = (props) => {
   const { act, data } = useBackend<Data>();
-  const { buying, ltsrbt_built, money, tokens = 0, token_rate = 1 } = data;
+  const {
+    buying,
+    ltsrbt_built,
+    money,
+    tokens = 0,
+    token_rate = 1,
+    pay_with_tokens = true,
+  } = data;
   if (!buying) {
     return null;
   }
-  const balance = buyingPower(money, tokens, token_rate);
+  const balance = buyingPower(money, tokens, token_rate, pay_with_tokens);
   const deliveryMethods = data.delivery_methods.map((method) => {
     const description = data.delivery_method_description[method.name];
     return {

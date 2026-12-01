@@ -18,6 +18,9 @@
 	var/list/holdings = list()
 	var/last_dividend_per_share = 0
 	var/last_price_delta = 0
+	/// Kredyty, które wpłynęły do budżetu działu ze sprzedaży akcji (pomijane przy wycenie i dywidendzie),
+	/// żeby kupujący nie podbijał kursu własnymi pieniędzmi i nie sprzedawał potem drożej
+	var/capital = 0
 
 /datum/aquila_dept_stock/New(new_dep_id, new_name)
 	dep_id = new_dep_id
@@ -30,6 +33,12 @@
 
 /datum/aquila_dept_stock/proc/available_shares()
 	return max(0, total_shares - held_shares_count())
+
+/// Saldo działu bez kapitału z akcji: z niego liczy się kurs i nadwyżkę do dywidendy
+/datum/aquila_dept_stock/proc/effective_balance(datum/bank_account/dep_acc)
+	if(!dep_acc)
+		return 0
+	return max(0, dep_acc.account_balance - capital)
 
 /datum/aquila_dept_stock/proc/shares_of(datum/bank_account/account)
 	if(!account)
@@ -90,6 +99,7 @@ GLOBAL_VAR_INIT(aquila_next_dividend_time, 0)
 		return list("ok" = FALSE, "error" = "Brak środków na zakup [shares] akcji ([cost] kr.).")
 	var/key = "[account.account_id]"
 	S.holdings[key] = (S.holdings[key] || 0) + shares
+	S.capital += cost
 	return list("ok" = TRUE, "msg" = "Kupiono [shares] szt. akcji [dep_id] za [cost] kr.")
 
 /// Sprzedaż posiadanych udziałów działu (wypłata z budżetu działu; bez pokrycia w budżecie sprzedaż jest odrzucana)
@@ -108,6 +118,7 @@ GLOBAL_VAR_INIT(aquila_next_dividend_time, 0)
 	var/payout = shares * S.share_price
 	if(!account.transfer_money(dep_acc, payout))
 		return list("ok" = FALSE, "error" = "Budżet działu [dep_id] nie wystarczy na wykup [shares] akcji ([payout] kr.).")
+	S.capital = max(0, S.capital - payout)
 	var/key = "[account.account_id]"
 	var/left = owned - shares
 	if(left > 0)
@@ -132,17 +143,23 @@ GLOBAL_VAR_INIT(aquila_next_dividend_time, 0)
 		if(!dep_acc)
 			continue
 
-		// Aktualizacja kursu akcji na podstawie kondycji finansowej działu
+		// Udziały kont, których już nie ma, wracają do puli
+		for(var/acc_key in S.holdings.Copy())
+			if(!find_bank_account_by_id(text2num(acc_key)))
+				S.holdings -= acc_key
+
+		// Aktualizacja kursu akcji na podstawie kondycji finansowej działu (bez kapitału z akcji)
+		var/effective = S.effective_balance(dep_acc)
 		var/old_price = S.share_price
-		var/target_price = clamp(round(25 + dep_acc.account_balance / 120), AQUILA_STOCK_MIN_PRICE, AQUILA_STOCK_MAX_PRICE)
+		var/target_price = clamp(round(25 + effective / 120), AQUILA_STOCK_MIN_PRICE, AQUILA_STOCK_MAX_PRICE)
 		var/new_price = clamp(round((old_price * 2 + target_price) / 3), AQUILA_STOCK_MIN_PRICE, AQUILA_STOCK_MAX_PRICE)
 		S.last_price_delta = new_price - old_price
 		S.share_price = new_price
 		S.last_dividend_per_share = 0
 
-		if(dep_acc.account_balance <= AQUILA_STOCK_RESERVE)
+		if(effective <= AQUILA_STOCK_RESERVE)
 			continue
-		var/surplus = dep_acc.account_balance - AQUILA_STOCK_RESERVE
+		var/surplus = effective - AQUILA_STOCK_RESERVE
 		var/div_pool = FLOOR(surplus * AQUILA_STOCK_DIVIDEND_RATE, 1)
 		var/per_share = FLOOR(div_pool / S.total_shares, 1)
 		if(per_share <= 0)

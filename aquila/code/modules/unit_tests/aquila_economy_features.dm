@@ -32,11 +32,62 @@
 	TEST_ASSERT(sell_fx["ok"], "Syndicate -> NT exchange failed: [sell_fx["error"]]")
 	TEST_ASSERT(sell_fx["received"] < buy_fx["spent"], "Roundtrip currency exchange must be strictly lossy (anti-arbitrage)")
 
-	var/mob/living/carbon/human/payee = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
-	payee.mind_initialize()
-	payee.account_id = acc1.account_id
+	// Kupno przy najniższym kursie i sprzedaż przy najwyższym też traci: kantor sprzedaje żetony po kursie maksymalnym
+	var/datum/aquila_currency/syn_cur = GLOB.aquila_currencies[CURRENCY_SYNDICATE]
+	var/old_rate = syn_cur.rate_to_nt
+	syn_cur.rate_to_nt = syn_cur.min_rate
+	var/list/low_buy = aquila_exchange_currency(acc1, CURRENCY_NT, CURRENCY_SYNDICATE, 840)
+	TEST_ASSERT(low_buy["ok"], "NT -> Syndicate exchange at the lowest rate failed: [low_buy["error"]]")
+	TEST_ASSERT_EQUAL(low_buy["fee"], max(1, CEILING(low_buy["received"] * syn_cur.max_rate * CURRENCY_EXCHANGE_FEE, 1)), "The fee must be 5% of the exchanged amount, not of the requested one")
+	syn_cur.rate_to_nt = syn_cur.max_rate
+	var/list/high_sell = aquila_exchange_currency(acc1, CURRENCY_SYNDICATE, CURRENCY_NT, low_buy["received"])
+	TEST_ASSERT(high_sell["ok"], "Syndicate -> NT exchange at the highest rate failed: [high_sell["error"]]")
+	TEST_ASSERT(high_sell["received"] < low_buy["spent"], "Buying at the lowest rate and selling at the highest must still lose money")
+	syn_cur.rate_to_nt = old_rate
 
-	// 2. Modyfikatory wypłat: zgon w rejestrze medycznym, więźniowie w brygu, Związek +20%, flaga gatunkowa
+	// 2. Więźniowie w brygu: liczy się tylko cela z kimś spoza ochrony, pusty timer nic nie daje
+	var/obj/machinery/door_timer/brig_timer = allocate(/obj/machinery/door_timer)
+	var/obj/machinery/door/window/brigdoor/cell_door = allocate(/obj/machinery/door/window/brigdoor)
+	brig_timer.doors += WEAKREF(cell_door)
+	brig_timer.timing = TRUE
+	TEST_ASSERT_EQUAL(aquila_count_active_brig_prisoners(TRUE), 0, "A running timer on an empty cell must not count as a prisoner")
+	var/mob/living/carbon/human/prisoner = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	TEST_ASSERT_EQUAL(aquila_count_active_brig_prisoners(TRUE), 1, "A living non-security human in the cell must count as a prisoner")
+
+	var/list/u_res = aquila_join_union(acc1)
+	TEST_ASSERT(u_res["ok"], "Union join should succeed")
+	TEST_ASSERT(acc1.union_member, "union_member should be TRUE")
+	var/old_species_flag = CONFIG_GET(flag/species_payday_modifiers)
+	CONFIG_SET(flag/species_payday_modifiers, FALSE)
+	var/extras = acc1.aquila_compute_payday_extras(100, 1)
+	var/expected_extras = 100 * UNION_PAYDAY_BONUS_RATE + (acc1.account_department == ACCOUNT_SEC ? BRIG_PRISONER_SECURITY_BONUS : 0)
+	TEST_ASSERT_EQUAL(extras, expected_extras, "Payday extras should include +20% union and the occupied-cell brig bonus")
+	qdel(prisoner)
+	qdel(brig_timer)
+	qdel(cell_door)
+	aquila_count_active_brig_prisoners(TRUE)
+
+	// Budżet starcza na pensję, ale nie na dodatek Związku: pensja i tak przechodzi
+	var/datum/bank_account/pay_dep = SSeconomy.get_dep_account(acc1.account_department)
+	TEST_ASSERT(istype(pay_dep), "Missing payroll department account for [acc1.account_department]")
+	var/pay_dep_start = pay_dep.account_balance
+	acc1.paycheck_bonus = 0
+	var/base_pay = acc1.paycheck_amount + (acc1.welfare ? PAYCHECK_WELFARE : 0)
+	pay_dep.adjust_money(base_pay - pay_dep.account_balance)
+	var/bal_before_pay = acc1.account_balance
+	TEST_ASSERT(acc1.payday(1, FALSE), "Payday must go through when the budget covers the base pay but not the extras")
+	TEST_ASSERT_EQUAL(acc1.account_balance, bal_before_pay + base_pay, "The base pay must arrive even when extras bounce")
+
+	// Pensja odbita: składka NFZ i tak trafia do Medbay
+	acc1.insurance_tier = NFZ_INSURANCE_STANDARD
+	pay_dep.adjust_money(-pay_dep.account_balance)
+	var/med_before_bounce = med.account_balance
+	acc1.payday(1, FALSE)
+	TEST_ASSERT_EQUAL(med.account_balance, med_before_bounce + NFZ_INSURANCE_STANDARD_COST, "The NFZ premium must be collected even when the paycheck bounces")
+	acc1.insurance_tier = NFZ_INSURANCE_NONE
+	pay_dep.adjust_money(pay_dep_start - pay_dep.account_balance)
+
+	// Zgon w aktach: bez żywego ciała wypłata wstrzymana, żywy właściciel (np. po klonowaniu) dostaje pensję
 	var/datum/data/record/dead_rec = new()
 	dead_rec.fields["name"] = acc1.account_holder
 	dead_rec.fields["p_stat"] = "*Deceased*"
@@ -44,20 +95,13 @@
 	var/dead_bal = acc1.account_balance
 	TEST_ASSERT(!acc1.payday(1, FALSE), "Payday must skip crew marked *Deceased* in records")
 	TEST_ASSERT_EQUAL(acc1.account_balance, dead_bal, "Deceased crew balance must stay unchanged")
+	var/mob/living/carbon/human/payee = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	payee.mind_initialize()
+	payee.account_id = acc1.account_id
+	TEST_ASSERT(!aquila_is_dead_in_medical_records(acc1), "A living owner must win over a stale *Deceased* record")
 	GLOB.data_core.general -= dead_rec
 	qdel(dead_rec)
 
-	var/list/u_res = aquila_join_union(acc1)
-	TEST_ASSERT(u_res["ok"], "Union join should succeed")
-	TEST_ASSERT(acc1.union_member, "union_member should be TRUE")
-	var/obj/machinery/door_timer/brig_timer = allocate(/obj/machinery/door_timer)
-	brig_timer.timing = TRUE
-	var/sec_pay = acc1.aquila_compute_payday(100, 1)
-	TEST_ASSERT(sec_pay >= 120 + BRIG_PRISONER_SECURITY_BONUS, "Payday should include +20% union and active brig bonus")
-	qdel(brig_timer)
-
-	var/old_species_flag = CONFIG_GET(flag/species_payday_modifiers)
-	CONFIG_SET(flag/species_payday_modifiers, FALSE)
 	TEST_ASSERT_EQUAL(aquila_species_payday_modifier(acc1), 1.0, "Species modifier must be 1.0 when config flag is FALSE")
 	CONFIG_SET(flag/species_payday_modifiers, TRUE)
 	payee.set_species(/datum/species/ipc)
@@ -79,6 +123,11 @@
 	TEST_ASSERT(nfz_res["ok"], "NFZ Premium upgrade should succeed")
 	TEST_ASSERT_EQUAL(med.account_balance, med_before_nfz + NFZ_INSURANCE_PREMIUM_COST, "NFZ premium must credit ACCOUNT_MED")
 	TEST_ASSERT(acc1.aquila_has_nfz_cloning_coverage(), "Premium NFZ should cover cloning cost")
+	acc1.insurance_tier = NFZ_INSURANCE_STANDARD
+	var/med_before_upgrade = med.account_balance
+	var/list/upgrade_res = aquila_set_nfz_insurance(acc1, NFZ_INSURANCE_PREMIUM)
+	TEST_ASSERT(upgrade_res["ok"], "NFZ Standard -> Premium upgrade should succeed")
+	TEST_ASSERT_EQUAL(med.account_balance, med_before_upgrade + NFZ_INSURANCE_PREMIUM_COST - NFZ_INSURANCE_STANDARD_COST, "An NFZ upgrade must charge only the difference")
 	var/list/recs = list(
 		list("name" = "Brak", "nfz_priority" = aquila_get_insurance_priority(NFZ_INSURANCE_NONE)),
 		list("name" = "Standard", "nfz_priority" = aquila_get_insurance_priority(NFZ_INSURANCE_STANDARD)),
@@ -91,10 +140,15 @@
 
 	// 5. Akcje działów: zakup zasila dział, dywidenda powyżej rezerwy, wykup tylko z budżetu działu
 	var/sci_start = sci.account_balance
+	aquila_ensure_dept_stocks()
+	var/datum/aquila_dept_stock/sci_stock = GLOB.aquila_dept_stocks[ACCOUNT_SCI]
+	var/sci_capital_start = sci_stock.capital
+	var/effective_before_buy = sci_stock.effective_balance(sci)
 	var/list/buy_st = aquila_buy_department_stock(acc1, ACCOUNT_SCI, 5)
 	TEST_ASSERT(buy_st["ok"], "Buying 5 SCI stocks failed: [buy_st["error"]]")
-	if(sci.account_balance < AQUILA_STOCK_RESERVE + 2000)
-		sci.adjust_money((AQUILA_STOCK_RESERVE + 2000) - sci.account_balance)
+	TEST_ASSERT_EQUAL(sci_stock.effective_balance(sci), effective_before_buy, "Money paid for shares must not raise the department valuation")
+	if(sci_stock.effective_balance(sci) < AQUILA_STOCK_RESERVE + 2000)
+		sci.adjust_money((AQUILA_STOCK_RESERVE + 2000) - sci_stock.effective_balance(sci))
 	var/bal_before_div = acc1.account_balance
 	var/paid_div = aquila_process_department_stocks(TRUE)
 	TEST_ASSERT(paid_div > 0, "Surplus above 3000 kr. must trigger dividend payout")
@@ -108,6 +162,17 @@
 	TEST_ASSERT(sell_ok["ok"], "Selling stocks back failed: [sell_ok["error"]]")
 	var/list/dept_buy = aquila_buy_department_stock(sci, ACCOUNT_SCI, 1)
 	TEST_ASSERT(!dept_buy["ok"], "Department budget accounts must not buy stocks")
+
+	// Udziały usuniętego konta wracają do puli przy najbliższym przeliczeniu
+	var/datum/bank_account/stock_gone = new("Feature Tester Stock", sec_job)
+	stock_gone.adjust_money(1000)
+	var/gone_key = "[stock_gone.account_id]"
+	var/list/gone_buy = aquila_buy_department_stock(stock_gone, ACCOUNT_SCI, 1)
+	TEST_ASSERT(gone_buy["ok"], "Temporary account must buy a share: [gone_buy["error"]]")
+	qdel(stock_gone)
+	aquila_process_department_stocks(TRUE)
+	TEST_ASSERT(isnull(sci_stock.holdings[gone_key]), "Shares of a deleted account must return to the pool")
+	sci_stock.capital = sci_capital_start
 	sci.adjust_money(sci_start - sci.account_balance)
 
 	// 6. Loteria stacyjna: cała cena losu w puli, zwycięzca bierze pulę
@@ -147,6 +212,24 @@
 	TEST_ASSERT(sc.scratched, "Scratchcard must mark itself scratched on first use")
 	qdel(sc)
 
+	// 8. Karta w bankomacie służy tylko osobie, która ją włożyła; aplikacja Bank nie pamięta konta bez karty
+	var/obj/machinery/personal_atm/atm = allocate(/obj/machinery/personal_atm)
+	atm.machine_stat = NONE
+	var/obj/item/card/id/atm_card = allocate(/obj/item/card/id)
+	atm_card.registered_account = acc2
+	payee.put_in_hands(atm_card)
+	atm.attackby(atm_card, payee)
+	TEST_ASSERT_EQUAL(atm.inserted_card, atm_card, "The ATM must take the inserted card")
+	TEST_ASSERT_EQUAL(atm.resolve_account(payee), acc2, "The person who inserted the card must use its account")
+	var/mob/living/carbon/human/stranger = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	TEST_ASSERT(atm.resolve_account(stranger) != acc2, "A card left in the ATM must not serve someone else")
+	var/datum/computer_file/program/bank/bank_app = new
+	TEST_ASSERT_EQUAL(bank_app.resolve_account(payee), acc1, "The bank app must use the user's own account")
+	TEST_ASSERT(isnull(bank_app.resolve_account(stranger)), "The bank app must not remember the previous user's account")
+	qdel(bank_app)
+	atm.eject_card()
+	qdel(atm_card)
+
 	payee.account_id = null
 	qdel(acc1)
 	qdel(acc2)
@@ -183,6 +266,19 @@
 	uplink.syndicate_tokens = 1
 	TEST_ASSERT(!market.purchase(item.identifier, item.category, SHIPPING_METHOD_LAUNCH, uplink, buyer), "Purchase without enough tokens and without an account must fail")
 	TEST_ASSERT_EQUAL(uplink.syndicate_tokens, 1, "A failed purchase must not take tokens")
+
+	// Płatność żetonami wyłączona: bez konta zakup się nie udaje, a żetony zostają
+	uplink.syndicate_tokens = 50
+	uplink.pay_with_tokens = FALSE
+	TEST_ASSERT(!market.purchase(item.identifier, item.category, SHIPPING_METHOD_LAUNCH, uplink, buyer), "With token payment off and no account the purchase must fail")
+	TEST_ASSERT_EQUAL(uplink.syndicate_tokens, 50, "With token payment off the tokens must stay in the uplink")
+	uplink.syndicate_tokens = 0
+
+	// Uplink zniszczony poza mapą nie tworzy żetonów w nullspace
+	var/obj/item/market_uplink/lost_uplink = new(null)
+	lost_uplink.syndicate_tokens = 5
+	qdel(lost_uplink)
+	TEST_ASSERT_EQUAL(lost_uplink.syndicate_tokens, 0, "Destroying an uplink outside the map must clear its tokens")
 	qdel(item)
 	qdel(market)
 

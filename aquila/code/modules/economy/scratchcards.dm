@@ -1,4 +1,4 @@
-// AQUILA - zdrapki loteryjne (sprzedawane w automatach ShadyCigs i bankomatach, wypłata z rezerwy CentCom)
+// AQUILA - zdrapki loteryjne (sprzedawane w automatach ShadyCigs i bankomatach; wygrana to nowe kredyty, wartość oczekiwana ~13 kr. przy cenie 20 kr.)
 
 #define AQUILA_SCRATCHCARD_PRICE 20
 

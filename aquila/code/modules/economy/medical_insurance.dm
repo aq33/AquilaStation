@@ -35,8 +35,10 @@
 	var/new_cost = aquila_get_insurance_cost(new_tier)
 	if(new_cost > old_cost)
 		var/datum/bank_account/med = SSeconomy?.get_dep_account(ACCOUNT_MED)
-		if(!med?.transfer_money(account, new_cost))
-			return list("ok" = FALSE, "error" = "Brak środków na pierwszą składkę NFZ ([new_cost] kr.).")
+		// Dopłata tylko różnicy: pełną składkę nowego pakietu pobierze najbliższa wypłata
+		var/difference = new_cost - old_cost
+		if(!med?.transfer_money(account, difference))
+			return list("ok" = FALSE, "error" = "Brak środków na dopłatę do pakietu NFZ ([difference] kr.).")
 	account.insurance_tier = new_tier
 	var/label = new_tier == NFZ_INSURANCE_NONE ? "Brak" : (new_tier == NFZ_INSURANCE_STANDARD ? "Standard ([NFZ_INSURANCE_STANDARD_COST] kr./wypłatę)" : "Premium ([NFZ_INSURANCE_PREMIUM_COST] kr./wypłatę)")
 	return list("ok" = TRUE, "msg" = "Zmieniono pakiet NFZ na: [label].")
@@ -92,8 +94,6 @@
 			examine_list += "<span class='nicegreen'>Polisa NFZ: <b>PREMIUM</b> (priorytet klonowania i alert kryt.).</span>"
 		if(NFZ_INSURANCE_STANDARD)
 			examine_list += "<span class='info'>Polisa NFZ: <b>STANDARD</b> (priorytetowe klonowanie).</span>"
-		else
-			examine_list += "<span class='notice'>Polisa NFZ: brak aktywnego pakietu.</span>"
 
 /mob/living/carbon/human/proc/aquila_on_nfz_statchange(datum/source, new_stat)
 	SIGNAL_HANDLER
@@ -106,19 +106,27 @@
 		return
 	acc.next_crit_alert_time = world.time + NFZ_PREMIUM_CRIT_COOLDOWN
 	var/loc_name = get_area_name(src) || "nieznana lokacja"
-	aquila_send_medical_nfz_alert("ALARM NFZ PREMIUM: pacjent [real_name] w stanie krytycznym — lokalizacja: [loc_name].")
+	aquila_send_medical_nfz_alert("ALARM NFZ PREMIUM: pacjent [real_name] w stanie krytycznym — lokalizacja: [loc_name].", src)
 
 GLOBAL_DATUM(aquila_nfz_radio, /obj/item/radio/headset/headset_med)
 
-/proc/aquila_send_medical_nfz_alert(message)
+/// Alert na kanał medyczny: przez system ogłoszeń, a bez niego przez niewidzialne radio przy pacjencie
+/// (sygnał radia liczy poziom z turfa nadajnika, więc radio w nullspace nic by nie wysłało)
+/proc/aquila_send_medical_nfz_alert(message, atom/origin)
 	if(!message)
 		return FALSE
 	if(bitrunning_announce(message, RADIO_CHANNEL_MEDICAL))
 		return TRUE
+	var/turf/origin_turf = get_turf(origin)
+	if(!origin_turf)
+		return FALSE
 	if(QDELETED(GLOB.aquila_nfz_radio))
 		var/obj/item/radio/headset/headset_med/radio = new()
 		radio.subspace_transmission = TRUE
 		radio.freqlock = TRUE
+		radio.invisibility = INVISIBILITY_ABSTRACT
+		radio.anchored = TRUE
 		GLOB.aquila_nfz_radio = radio
+	GLOB.aquila_nfz_radio.forceMove(origin_turf)
 	GLOB.aquila_nfz_radio.talk_into(GLOB.aquila_nfz_radio, message, RADIO_CHANNEL_MEDICAL)
 	return TRUE

@@ -55,9 +55,9 @@
 		shipment_fee = shipping[method]
 	var/price = item.price + shipment_fee
 
-	// Żetony Syndykatu włożone do uplinku mają pierwszeństwo przed kontem bankowym
+	// Żetony Syndykatu włożone do uplinku mają pierwszeństwo przed kontem bankowym, chyba że gracz to wyłączy
 	var/token_cost = CEILING(price / aquila_get_currency_rate(CURRENCY_SYNDICATE), 1)
-	if(uplink.syndicate_tokens >= token_cost)
+	if(uplink.pay_with_tokens && uplink.syndicate_tokens >= token_cost)
 		uplink.syndicate_tokens -= token_cost
 		if(item.buy(uplink, user, method))
 			if(ismob(user))
