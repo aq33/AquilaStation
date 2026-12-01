@@ -125,9 +125,10 @@
 	if(!isliving(target) || source.stat == DEAD || source.faction_check_mob(target))
 		return
 	source.visible_message(span_danger("[source] wybucha!"))
-	explosion(get_turf(source), -1, heavy, light, flame_range = flame)
-	if(!QDELETED(source))
-		source.gib()
+	var/turf/place = get_turf(source)
+	// Bez gib(): wybuch odrzucał flaki, a drift na flakach sypał runtime w core (raport grupy woda)
+	qdel(source)
+	explosion(place, -1, heavy, light, flame_range = flame)
 	return COMPONENT_HOSTILE_NO_ATTACK
 
 /// Lista mobów z tej samej frakcji co ten mob, w zasięgu wzroku (aura stada)
