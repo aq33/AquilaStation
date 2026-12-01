@@ -692,6 +692,7 @@
 #include "code\modules\economy\department_stocks.dm"
 #include "code\modules\economy\lottery.dm"
 #include "code\modules\economy\scratchcards.dm"
+#include "code\modules\economy\jackpots.dm"
 #include "code\modules\economy\personal_atm.dm"
 #include "code\modules\economy\persistent_vault.dm"
 #include "code\modules\economy\vault_terminal.dm"

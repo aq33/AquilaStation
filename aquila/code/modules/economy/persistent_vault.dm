@@ -193,7 +193,7 @@ GLOBAL_VAR_INIT(aquila_vault_test_force_json, FALSE)
 #ifdef UNIT_TESTS
 	if(GLOB.aquila_vault_test_break_write == 2)
 		return FALSE
-	if(GLOB.aquila_vault_test_break_write)
+	if(GLOB.aquila_vault_test_break_write == 1)
 		rustg_file_write("{", path)
 		write_error = TRUE
 #endif

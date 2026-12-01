@@ -37010,5 +37010,15 @@
 "| Sprzedaż żetonów:": "| Token sale:",
 ". Kantor sprzedaje żetony po najwyższym kursie, więc wymiana w obie strony zawsze traci.": ". The exchange sells tokens at the highest rate, so a round-trip exchange always loses money.",
 "1 żet. = ${data.exchange_buy_rate} kr.": "1 tok. = ${data.exchange_buy_rate} cr.",
-"Waluty i Bitrunning": "Currencies & Bitrunning"
+"Waluty i Bitrunning": "Currencies & Bitrunning",
+"<b>Wyniki Loterii Stacyjnej Nanotrasen</b><br><br>Wylosowany numer: <b>[winning_number]</b>. Nikt nie trafił: kumulacja rośnie do <b>[round(GLOB.aquila_lottery_pool)] kr.</b>!": "<b>Nanotrasen Station Lottery Results</b><br><br>Drawn number: <b>[winning_number]</b>. Nobody matched: the jackpot grows to <b>[round(GLOB.aquila_lottery_pool)] cr.</b>!",
+"GRATULACJE! Twój los z numerem [winning_number] wygrał w loterii stacyjnej: +[share] kr.!": "CONGRATULATIONS! Your ticket with number [winning_number] won the station lottery: +[share] cr.!",
+"<b>Wyniki Loterii Stacyjnej Nanotrasen</b><br><br>Wylosowany numer: <b>[winning_number]</b>. Wygrywa: <b>[english_list(winner_names)]</b> ([share] kr. na trafiony los)!": "<b>Nanotrasen Station Lottery Results</b><br><br>Drawn number: <b>[winning_number]</b>. Winners: <b>[english_list(winner_names)]</b> ([share] cr. per matching ticket)!",
+"<span class='nicegreen'><b>KUMULACJA!</b> Trafiasz pole kumulacji zdrapek!</span>": "<span class='nicegreen'><b>JACKPOT!</b> You hit the scratchcard jackpot field!</span>",
+"Twoje numery": "Your numbers",
+"Każdy los dostaje losowy numer od 1 do ${data.lottery_numbers}. Losowanie wybiera jeden numer: trafione losy dzielą pulę po równo. Gdy nikt nie trafi, pula przechodzi na następne losowanie, także w kolejnej rundzie.": "Each ticket gets a random number from 1 to ${data.lottery_numbers}. The draw picks one number: matching tickets split the pool evenly. When nobody matches, the pool rolls over to the next draw, also in the next round.",
+"(pole kumulacji trafia się na 1 zdrapce na 100, a każda zdrapana zdrapka dokłada do niej 5 kr.)": "(the jackpot field appears on 1 scratchcard in 100, and every scratched card adds 5 cr. to it)",
+"<span class='notice'>Kumulacja zdrapek: [AQUILA_SCRATCHCARD_JACKPOT_BASE + round(GLOB.aquila_scratchcard_jackpot)] kr.</span>": "<span class='notice'>Scratchcard jackpot: [AQUILA_SCRATCHCARD_JACKPOT_BASE + round(GLOB.aquila_scratchcard_jackpot)] cr.</span>",
+"Kumulacja": "Jackpot",
+"Kumulacja zdrapek:": "Scratchcard jackpot:"
 }

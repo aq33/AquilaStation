@@ -53,6 +53,9 @@ export type BankData = {
   lottery_ticket_cost: number;
   lottery_tickets_total: number;
   lottery_my_tickets: number;
+  lottery_my_numbers?: number[];
+  lottery_numbers: number;
+  scratchcard_jackpot: number;
   lottery_next_draw_min: number;
   scratchcard_cost: number;
   stocks: StockInfo[];
@@ -441,7 +444,7 @@ export const BankContent = () => {
         <Stack.Item>
           <Section title="Loteria Stacyjna Nanotrasen">
             <LabeledList>
-              <LabeledList.Item label="Aktualna pula nagród">
+              <LabeledList.Item label="Kumulacja">
                 <b>{data.lottery_pool} kr.</b>
               </LabeledList.Item>
               <LabeledList.Item label="Następne losowanie">
@@ -451,7 +454,18 @@ export const BankContent = () => {
                 {data.lottery_my_tickets} z {data.lottery_tickets_total}{' '}
                 wszystkich
               </LabeledList.Item>
+              <LabeledList.Item label="Twoje numery">
+                {data.lottery_my_numbers?.length
+                  ? data.lottery_my_numbers.join(', ')
+                  : 'brak'}
+              </LabeledList.Item>
             </LabeledList>
+            <Box color="label" mt={1}>
+              Każdy los dostaje losowy numer od 1 do {data.lottery_numbers}.
+              Losowanie wybiera jeden numer: trafione losy dzielą pulę po
+              równo. Gdy nikt nie trafi, pula przechodzi na następne losowanie,
+              także w kolejnej rundzie.
+            </Box>
             <Divider />
             <Stack align="center">
               <Stack.Item>
@@ -477,6 +491,11 @@ export const BankContent = () => {
           </Section>
 
           <Section title="Zdrapki „Szczęśliwa Siódemka”">
+            <Box mb={1}>
+              Kumulacja zdrapek: <b>{data.scratchcard_jackpot} kr.</b> (pole
+              kumulacji trafia się na 1 zdrapce na 100, a każda zdrapana
+              zdrapka dokłada do niej 5 kr.)
+            </Box>
             {data.is_atm ? (
               <Button
                 icon="gift"

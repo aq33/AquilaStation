@@ -3,6 +3,7 @@
 /datum/controller/subsystem/economy/Initialize(timeofday)
 	. = ..()
 	aquila_start_job_tasks_timer()
+	aquila_jackpots_load()
 
 /datum/controller/subsystem/economy/fire(resumed = 0)
 	. = ..()

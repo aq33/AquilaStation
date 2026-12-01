@@ -175,18 +175,46 @@
 	sci_stock.capital = sci_capital_start
 	sci.adjust_money(sci_start - sci.account_balance)
 
-	// 6. Loteria stacyjna: cała cena losu w puli, zwycięzca bierze pulę
+	// 6. Loteria stacyjna: cała cena losu w puli, bez trafienia kumulacja, trafione losy dzielą pulę
+	var/old_jackpot_path = GLOB.aquila_jackpot_json_path
+	GLOB.aquila_jackpot_json_path = "data/aquila_jackpots_unit_test.json"
 	GLOB.aquila_lottery_tickets.Cut()
 	GLOB.aquila_lottery_pool = 0
 	var/bought_tix = aquila_buy_lottery_tickets(acc2, 2)
 	TEST_ASSERT_EQUAL(bought_tix, 2, "Should buy 2 lottery tickets")
 	TEST_ASSERT_EQUAL(GLOB.aquila_lottery_pool, 2 * AQUILA_LOTTERY_TICKET_COST, "Lottery pool must hold the full ticket price")
+	TEST_ASSERT_EQUAL(length(aquila_lottery_numbers_for(acc2)), 2, "Each ticket must get a number")
+	GLOB.aquila_lottery_tickets[1]["num"] = 7
+	GLOB.aquila_lottery_tickets[2]["num"] = 8
+	var/acc2_before_miss = acc2.account_balance
+	var/list/miss_draw = aquila_process_lottery(TRUE, 9)
+	TEST_ASSERT(islist(miss_draw) && !length(miss_draw["winners"]), "A draw without a matching number must have no winner")
+	TEST_ASSERT_EQUAL(acc2.account_balance, acc2_before_miss, "A missed draw must not pay anyone")
+	TEST_ASSERT_EQUAL(GLOB.aquila_lottery_pool, 2 * AQUILA_LOTTERY_TICKET_COST, "A missed draw must roll the pool over")
+	TEST_ASSERT_EQUAL(aquila_lottery_total_tickets(), 0, "Tickets must reset after a missed draw")
+
+	// Kumulacja przechodzi na następną rundę: zapis i odczyt pliku
+	GLOB.aquila_scratchcard_jackpot = 35
+	aquila_jackpots_save()
+	GLOB.aquila_lottery_pool = 0
+	GLOB.aquila_scratchcard_jackpot = 0
+	TEST_ASSERT(aquila_jackpots_load(), "Jackpots must load from the saved file")
+	TEST_ASSERT_EQUAL(GLOB.aquila_lottery_pool, 2 * AQUILA_LOTTERY_TICKET_COST, "The lottery jackpot must survive a round restart")
+	TEST_ASSERT_EQUAL(GLOB.aquila_scratchcard_jackpot, 35, "The scratchcard jackpot must survive a round restart")
+	GLOB.aquila_scratchcard_jackpot = 0
+
+	// Dwa losy z trafionym numerem: każdy bierze połowę kumulacji
+	aquila_buy_lottery_tickets(acc2, 2)
+	for(var/list/ticket as anything in GLOB.aquila_lottery_tickets)
+		ticket["num"] = 12
+	var/pool_before_win = GLOB.aquila_lottery_pool
 	var/acc2_before_draw = acc2.account_balance
-	var/list/draw = aquila_process_lottery(TRUE)
-	TEST_ASSERT(islist(draw) && draw["winner"] == acc2, "Guaranteed single-buyer lottery must pay winner")
-	TEST_ASSERT_EQUAL(acc2.account_balance, acc2_before_draw + 2 * AQUILA_LOTTERY_TICKET_COST, "Winner must receive the whole pool")
-	TEST_ASSERT_EQUAL(GLOB.aquila_lottery_pool, 0, "Pool must be empty after the draw")
+	var/list/draw = aquila_process_lottery(TRUE, 12)
+	TEST_ASSERT(islist(draw) && length(draw["winners"]) == 2, "Both matching tickets must win")
+	TEST_ASSERT_EQUAL(acc2.account_balance, acc2_before_draw + 2 * FLOOR(pool_before_win / 2, 1), "Matching tickets must split the whole jackpot")
+	TEST_ASSERT_EQUAL(GLOB.aquila_lottery_pool, pool_before_win - 2 * FLOOR(pool_before_win / 2, 1), "Only the division remainder may stay in the pool")
 	TEST_ASSERT_EQUAL(aquila_lottery_total_tickets(), 0, "Tickets must reset after draw")
+	GLOB.aquila_lottery_pool = 0
 
 	// Konto budżetu działu nie kupi losu i nie traci pieniędzy
 	var/sci_before_lottery = sci.account_balance
@@ -199,18 +227,36 @@
 	gone.adjust_money(AQUILA_LOTTERY_TICKET_COST)
 	TEST_ASSERT_EQUAL(aquila_buy_lottery_tickets(gone, 1), 1, "Temporary account must buy a ticket")
 	qdel(gone)
-	var/list/lost_draw = aquila_process_lottery(TRUE)
-	TEST_ASSERT(isnull(lost_draw), "Draw with a missing winner account must not pay anyone")
+	var/gone_number = GLOB.aquila_lottery_tickets[1]["num"]
+	var/list/lost_draw = aquila_process_lottery(TRUE, gone_number)
+	TEST_ASSERT(islist(lost_draw) && !length(lost_draw["winners"]), "Draw with a missing winner account must not pay anyone")
 	TEST_ASSERT_EQUAL(GLOB.aquila_lottery_pool, AQUILA_LOTTERY_TICKET_COST, "Pool must carry over when the winner account is gone")
 	TEST_ASSERT_EQUAL(aquila_lottery_total_tickets(), 0, "Tickets of the missing account must be cleared")
 	GLOB.aquila_lottery_pool = 0
 
-	// 7. Zdrapki
+	// 7. Zdrapki: każda zdrapana dokłada do kumulacji, pole kumulacji wypłaca 200 kr. i całą kumulację
+	GLOB.aquila_scratchcard_jackpot = 0
 	var/obj/item/scratchcard/sc = allocate(/obj/item/scratchcard)
 	TEST_ASSERT(!sc.scratched, "Fresh scratchcard must not be scratched")
+	sc.forced_roll = 1
 	sc.attack_self(payee)
 	TEST_ASSERT(sc.scratched, "Scratchcard must mark itself scratched on first use")
+	TEST_ASSERT_EQUAL(GLOB.aquila_scratchcard_jackpot, AQUILA_SCRATCHCARD_JACKPOT_SHARE, "A scratched card must feed the jackpot")
 	qdel(sc)
+	var/obj/item/scratchcard/jackpot_card = allocate(/obj/item/scratchcard)
+	jackpot_card.forced_roll = 100
+	jackpot_card.attack_self(payee)
+	var/expected_jackpot = AQUILA_SCRATCHCARD_JACKPOT_BASE + 2 * AQUILA_SCRATCHCARD_JACKPOT_SHARE
+	TEST_ASSERT(jackpot_card.jackpot_won, "Roll 100 must hit the jackpot field")
+	TEST_ASSERT_EQUAL(jackpot_card.prize_won, expected_jackpot, "The jackpot field must pay the base prize plus the whole jackpot")
+	// Bez karty ID wygrana przychodzi jako holożeton w ręce
+	var/obj/item/holochip/jackpot_chip = payee.is_holding_item_of_type(/obj/item/holochip)
+	TEST_ASSERT(jackpot_chip && jackpot_chip.credits == expected_jackpot, "The jackpot must be paid out to the scratcher")
+	qdel(jackpot_chip)
+	TEST_ASSERT_EQUAL(GLOB.aquila_scratchcard_jackpot, 0, "The jackpot must reset after a win")
+	qdel(jackpot_card)
+	fdel(GLOB.aquila_jackpot_json_path)
+	GLOB.aquila_jackpot_json_path = old_jackpot_path
 
 	// 8. Karta w bankomacie służy tylko osobie, która ją włożyła; aplikacja Bank nie pamięta konta bez karty
 	var/obj/machinery/personal_atm/atm = allocate(/obj/machinery/personal_atm)
