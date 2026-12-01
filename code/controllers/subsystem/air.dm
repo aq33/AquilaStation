@@ -422,7 +422,7 @@ SUBSYSTEM_DEF(air)
 		currentrun.len--
 		if(M == null)
 			atmos_machinery.Remove(M)
-		if(!M || (M.process_atmos(wait / (1 SECONDS)) == PROCESS_KILL))
+		if(!M || (!M.aq_waiting_for_pipenet() && M.process_atmos(wait / (1 SECONDS)) == PROCESS_KILL)) // AQ EDIT - urządzenie z szablonu bez zbudowanej sieci czeka (aquila/code/modules/atmospherics/machinery/pipenet_wait.dm)
 			stop_processing_machine(M)
 		if(MC_TICK_CHECK)
 			return
