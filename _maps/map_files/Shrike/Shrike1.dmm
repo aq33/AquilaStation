@@ -2712,10 +2712,6 @@
 /obj/structure/cable,
 /turf/open/floor/plating/rusty_techgrid,
 /area/quartermaster/miningoffice)
-"mo" = (
-/obj/structure/extinguisher_cabinet/east,
-/turf/open/floor/plasteel/dark,
-/area/ai_monitored/security/armory)
 "mp" = (
 /obj/structure/fluff/support_beam{
 	dir = 4
@@ -3464,6 +3460,18 @@
 /obj/item/circuitboard/computer/ship/tactical_computer,
 /turf/open/floor/engine,
 /area/storage/tech)
+"pJ" = (
+/obj/machinery/personal_atm,
+/obj/effect/turf_decal/guideline/guideline_out/blue,
+/obj/effect/turf_decal/guideline/guideline_in/red,
+/turf/open/floor/monofloor{
+	dir = 1
+	},
+/area/hallway/nsv/deck1/frame1/central{
+	lighting_colour_bulb = "#c1e1ff";
+	lighting_colour_night = "#c1e1ff";
+	lighting_colour_tube = "#c1e1ff"
+	})
 "pM" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 1
@@ -3654,11 +3662,6 @@
 	},
 /turf/closed/wall/ship,
 /area/engine/stormdrive/monitor)
-"qr" = (
-/obj/structure/hull_plate,
-/obj/structure/reagent_dispensers/fueltank/cryogenic_fuel,
-/turf/open/floor/engine/airless,
-/area/space/nearstation)
 "qt" = (
 /obj/machinery/disposal/bin,
 /obj/structure/disposalpipe/trunk{
@@ -4928,12 +4931,6 @@
 	dir = 4
 	},
 /area/medical/storage)
-"vO" = (
-/obj/structure/cable/green,
-/obj/machinery/power/apc/auto_name/east,
-/obj/machinery/porta_turret/aq_sentry/loaded/armory,
-/turf/open/floor/plating/rusty_techgrid,
-/area/ai_monitored/security/armory)
 "vP" = (
 /obj/structure/lattice/catwalk,
 /turf/open/floor/plating,
@@ -6309,6 +6306,11 @@
 /obj/machinery/door/firedoor/border_only/directional/east,
 /turf/open/floor/plating/rusty_techgrid,
 /area/engine/armour_pump)
+"Cb" = (
+/obj/structure/extinguisher_cabinet/east,
+/obj/machinery/porta_turret/aq_sentry/loaded/armory,
+/turf/open/floor/plasteel/dark,
+/area/ai_monitored/security/armory)
 "Cd" = (
 /obj/structure/sign/departments/minsky/supply/mining{
 	pixel_x = -30
@@ -6814,6 +6816,22 @@
 	},
 /turf/open/floor/plating/rusty_techgrid,
 /area/maintenance/nsv/deck1/port)
+"Ec" = (
+/obj/machinery/centcom_vault,
+/obj/effect/turf_decal/guideline/guideline_in/red{
+	dir = 8
+	},
+/obj/effect/turf_decal/guideline/guideline_out/blue{
+	dir = 8
+	},
+/turf/open/floor/monofloor{
+	dir = 4
+	},
+/area/hallway/nsv/deck1/frame1/central{
+	lighting_colour_bulb = "#c1e1ff";
+	lighting_colour_night = "#c1e1ff";
+	lighting_colour_tube = "#c1e1ff"
+	})
 "Ek" = (
 /obj/machinery/atmospherics/pipe/simple/supply/visible/layer2{
 	dir = 8
@@ -8729,11 +8747,6 @@
 	},
 /turf/open/floor/plating,
 /area/crew_quarters/heads/captain/private)
-"MM" = (
-/obj/structure/extinguisher_cabinet/east,
-/obj/machinery/porta_turret/aq_sentry/loaded/armory,
-/turf/open/floor/plasteel/dark,
-/area/ai_monitored/security/armory)
 "MP" = (
 /obj/machinery/atmospherics/pipe/simple/supply/visible/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -10197,60 +10210,6 @@
 	lighting_colour_night = "#c1e1ff";
 	lighting_colour_tube = "#c1e1ff"
 	})
-"Sq" = (
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = 5;
-	pixel_y = 6
-	},
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = 2;
-	pixel_y = 3
-	},
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = -1
-	},
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = -4;
-	pixel_y = -3
-	},
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = 5;
-	pixel_y = 6
-	},
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = 5;
-	pixel_y = 6
-	},
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = 2;
-	pixel_y = 3
-	},
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = -1
-	},
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = -4;
-	pixel_y = -3
-	},
-/obj/structure/rack,
-/obj/effect/turf_decal/bot_red/right,
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = 5;
-	pixel_y = 6
-	},
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = 2;
-	pixel_y = 3
-	},
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = -1
-	},
-/obj/item/ammo_box/magazine/glock/lethal{
-	pixel_x = -4;
-	pixel_y = -3
-	},
-/turf/open/floor/plasteel/dark,
-/area/ai_monitored/security/armory)
 "Sr" = (
 /obj/structure/cable/pink,
 /obj/machinery/atmospherics/pipe/simple/supply/visible/layer2{
@@ -46092,7 +46051,7 @@ Wf
 Km
 Wf
 Wf
-Wf
+Ec
 SU
 uD
 Dq
@@ -46350,7 +46309,7 @@ tV
 tV
 sR
 ZD
-oX
+pJ
 vn
 kd
 dS
@@ -49459,7 +49418,7 @@ pd
 vG
 Pw
 uG
-MM
+Cb
 Zd
 vG
 KO

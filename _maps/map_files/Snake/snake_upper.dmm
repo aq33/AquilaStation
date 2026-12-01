@@ -4745,6 +4745,10 @@
 	},
 /turf/open/floor/plasteel,
 /area/science/mixing)
+"rE" = (
+/obj/machinery/personal_atm,
+/turf/open/floor/plating,
+/area/crew_quarters/fitness/recreation)
 "rG" = (
 /obj/machinery/atmospherics/components/unary/portables_connector/visible,
 /obj/machinery/portable_atmospherics/canister/nitrogen,
@@ -6639,10 +6643,6 @@
 /obj/machinery/holopad,
 /turf/open/floor/plasteel,
 /area/quartermaster/storage)
-"Ct" = (
-/obj/machinery/porta_turret/aq_sentry/loaded/armory,
-/turf/open/floor/plasteel,
-/area/ai_monitored/security/armory)
 "Cz" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
@@ -7575,6 +7575,10 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/maintenance/central)
+"GU" = (
+/obj/machinery/porta_turret/aq_sentry/loaded/armory,
+/turf/open/floor/plasteel,
+/area/ai_monitored/security/armory)
 "GX" = (
 /obj/structure/closet{
 	name = "Evidence Closet"
@@ -8076,6 +8080,10 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plasteel,
 /area/maintenance/fore)
+"Jn" = (
+/obj/machinery/centcom_vault,
+/turf/open/floor/carpet/red,
+/area/crew_quarters/theatre)
 "Jp" = (
 /obj/machinery/airalarm/directional/west,
 /obj/structure/cable,
@@ -37532,7 +37540,7 @@ aT
 dO
 fa
 eT
-dL
+rE
 UK
 Yb
 PF
@@ -48326,7 +48334,7 @@ ak
 ak
 ak
 ak
-ak
+Pz
 ak
 ak
 Hl
@@ -48582,7 +48590,7 @@ ak
 ak
 ak
 ak
-Pz
+ak
 ak
 ak
 Kf
@@ -52198,7 +52206,7 @@ cT
 dE
 cT
 dy
-cR
+Jn
 Hl
 zQ
 zQ
@@ -53979,7 +53987,7 @@ yd
 gW
 Pg
 xs
-Ct
+GU
 CO
 gW
 wP
@@ -54236,7 +54244,7 @@ zQ
 gW
 oe
 xs
-Ct
+GU
 CO
 gW
 Af

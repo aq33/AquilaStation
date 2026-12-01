@@ -2864,13 +2864,6 @@
 	name = "nanoweave carpet (puce)"
 	},
 /area/nsv/weapons)
-"ccz" = (
-/obj/effect/spawner/lootdrop/fighter{
-	loot = list(/obj/structure/overmap/small_craft/combat/light = 1, /obj/structure/overmap/small_craft/transport/sabre = 1, /obj/structure/overmap/small_craft/combat/heavy = 1, /obj/structure/fighter_frame = 1, /obj/structure/fighter_frame/heavy = 1, /obj/structure/fighter_frame/utility = 1)
-	},
-/obj/structure/cable,
-/turf/open/floor/engine/airless,
-/area/nsv/hanger)
 "cdE" = (
 /obj/machinery/atmospherics/pipe/manifold/orange/visible{
 	dir = 4
@@ -5519,13 +5512,6 @@
 /obj/machinery/digital_clock/directional/north,
 /turf/open/floor/carpet/ship,
 /area/hallway/upper/primary/starboard)
-"elY" = (
-/mob/living/basic/goat,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
-	dir = 4
-	},
-/turf/open/floor/plasteel/cafeteria,
-/area/crew_quarters/kitchen)
 "emJ" = (
 /obj/effect/turf_decal/delivery,
 /obj/structure/extinguisher_cabinet/south,
@@ -5545,10 +5531,6 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /turf/open/floor/carpet/ship/orange_carpet,
 /area/engine/engineering/reactor_control)
-"enN" = (
-/obj/machinery/gulag_teleporter/intake,
-/turf/open/floor/carpet/police,
-/area/security/brig)
 "eog" = (
 /obj/structure/disposalpipe/segment{
 	dir = 9
@@ -8230,11 +8212,6 @@
 /obj/machinery/light,
 /turf/open/floor/plasteel,
 /area/cargo/lobby)
-"goe" = (
-/obj/machinery/light/floor,
-/obj/structure/overmap/small_craft/combat/light,
-/turf/open/floor/engine/airless,
-/area/nsv/hanger)
 "goz" = (
 /turf/open/floor/engine,
 /area/maintenance/nsv/bunker)
@@ -10419,6 +10396,31 @@
 	},
 /turf/open/floor/carpet/ship/orange_carpet,
 /area/engine/engineering/reactor_control)
+"hYN" = (
+/obj/structure/cable/yellow,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/effect/turf_decal/guideline/guideline_in/blue{
+	icon_state = "guideline_in-s"
+	},
+/obj/effect/turf_decal/guideline/guideline_mid/yellow{
+	icon_state = "guideline_mid-s"
+	},
+/obj/effect/turf_decal/guideline/guideline_in/red{
+	dir = 1;
+	icon_state = "guideline_in-s"
+	},
+/obj/effect/turf_decal/guideline/guideline_mid/purple{
+	dir = 1;
+	icon_state = "guideline_mid-s"
+	},
+/obj/machinery/duct,
+/obj/machinery/complaint_box{
+	pixel_y = -28
+	},
+/turf/open/floor/carpet/ship,
+/area/hallway/nsv/deck1/frame2/port)
 "hYY" = (
 /obj/machinery/light,
 /obj/machinery/status_display/evac/south,
@@ -10853,13 +10855,6 @@
 /obj/machinery/atmospherics/pipe/simple/orange/visible,
 /turf/open/floor/durasteel,
 /area/engine/storage)
-"ipY" = (
-/obj/structure/mineral_door/cell_bars{
-	id = "pw_3"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/turf/open/floor/carpet/ship,
-/area/security/brig)
 "iqd" = (
 /obj/machinery/atmospherics/components/unary/outlet_injector/atmos{
 	dir = 1;
@@ -10867,31 +10862,6 @@
 	},
 /turf/open/floor/engine/vacuum,
 /area/engine/atmos/port_atmos)
-"iqq" = (
-/obj/structure/cable/yellow,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/effect/turf_decal/guideline/guideline_in/blue{
-	icon_state = "guideline_in-s"
-	},
-/obj/effect/turf_decal/guideline/guideline_mid/yellow{
-	icon_state = "guideline_mid-s"
-	},
-/obj/effect/turf_decal/guideline/guideline_in/red{
-	dir = 1;
-	icon_state = "guideline_in-s"
-	},
-/obj/effect/turf_decal/guideline/guideline_mid/purple{
-	dir = 1;
-	icon_state = "guideline_mid-s"
-	},
-/obj/machinery/duct,
-/obj/machinery/complaint_box{
-	pixel_y = -28
-	},
-/turf/open/floor/carpet/ship,
-/area/hallway/nsv/deck1/frame2/port)
 "iqT" = (
 /obj/machinery/computer/monitor{
 	dir = 8
@@ -12531,6 +12501,13 @@
 /obj/machinery/telecomms/relay/preset,
 /turf/open/floor/circuit/telecomms/server,
 /area/tcommsat/server)
+"jCu" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_3"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/turf/open/floor/carpet/ship,
+/area/security/brig)
 "jCR" = (
 /obj/effect/turf_decal/stripes/line,
 /turf/open/floor/engine/airless,
@@ -14102,19 +14079,6 @@
 	},
 /turf/open/floor/carpet/ship,
 /area/ai_monitored/turret_protected/aisat/hallway)
-"kRY" = (
-/obj/machinery/computer/arcade/minesweeper{
-	dir = 4
-	},
-/obj/machinery/camera/autoname{
-	dir = 5
-	},
-/obj/machinery/computer/lore_terminal{
-	pixel_y = 3;
-	pixel_x = -25
-	},
-/turf/open/floor/carpet/ship,
-/area/security/brig)
 "kSM" = (
 /obj/structure/cable/yellow,
 /obj/machinery/door/firedoor/border_only{
@@ -17733,6 +17697,15 @@
 /obj/effect/turf_decal/tile/purple,
 /turf/open/floor/durasteel/techfloor_grid,
 /area/science/xenobiology)
+"nOd" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 10
+	},
+/obj/machinery/duct,
+/mob/living/basic/goat,
+/turf/open/floor/plasteel/cafeteria,
+/area/crew_quarters/kitchen)
 "nOj" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1
@@ -18864,6 +18837,10 @@
 /obj/machinery/refraction_catalogue,
 /turf/open/floor/carpet/ship,
 /area/hydroponics)
+"oRb" = (
+/obj/machinery/gulag_teleporter/intake,
+/turf/open/floor/carpet/police,
+/area/security/brig)
 "oRr" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/orange/visible,
@@ -19170,6 +19147,10 @@
 	},
 /turf/open/floor/monotile/light,
 /area/medical/medbay)
+"peb" = (
+/obj/machinery/porta_turret/aq_sentry/loaded/armory,
+/turf/open/floor/carpet/police,
+/area/ai_monitored/security/armory)
 "peC" = (
 /obj/item/ship_weapon/ammunition/torpedo/plushtide,
 /obj/structure/lattice/catwalk/over/ship/dark,
@@ -19179,6 +19160,13 @@
 	},
 /turf/open/floor/carpet/ship/beige_carpet,
 /area/nsv/weapons/port)
+"peU" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_1"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/turf/open/floor/carpet/ship,
+/area/security/brig)
 "pfn" = (
 /obj/structure/reagent_dispensers/fueltank/cryogenic_fuel,
 /obj/machinery/atmospherics/pipe/simple/orange/visible{
@@ -20159,13 +20147,6 @@
 	},
 /turf/open/floor/carpet/ship,
 /area/hallway/upper/primary/port)
-"pSL" = (
-/obj/structure/mineral_door/cell_bars{
-	id = "pw_1"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/turf/open/floor/carpet/ship,
-/area/security/brig)
 "pTq" = (
 /obj/machinery/space_heater,
 /turf/open/floor/plating,
@@ -21516,6 +21497,12 @@
 	},
 /turf/open/floor/carpet/police,
 /area/security/brig)
+"qYD" = (
+/obj/effect/spawner/lootdrop/fighter{
+	loot = list(/obj/structure/overmap/small_craft/combat/light = 1, /obj/structure/overmap/small_craft/transport/sabre = 1, /obj/structure/overmap/small_craft/combat/heavy = 1, /obj/structure/fighter_frame = 1, /obj/structure/fighter_frame/heavy = 1, /obj/structure/fighter_frame/utility = 1)
+	},
+/turf/open/floor/engine/airless,
+/area/nsv/hanger)
 "qZW" = (
 /obj/machinery/power/rad_collector,
 /turf/open/floor/durasteel,
@@ -24741,6 +24728,13 @@
 	},
 /turf/open/floor/carpet/ship/beige_carpet,
 /area/nsv/weapons/port)
+"tCo" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_2"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/turf/open/floor/carpet/ship,
+/area/security/brig)
 "tDk" = (
 /obj/effect/spawner/lootdrop/techstorage/RnD_secure,
 /obj/effect/spawner/lootdrop/techstorage/AI,
@@ -24804,14 +24798,19 @@
 	},
 /turf/open/floor/carpet/ship/purple_carpet,
 /area/science/lab)
-"tFT" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 10
+"tFO" = (
+/obj/machinery/computer/arcade/minesweeper{
+	dir = 4
 	},
-/obj/machinery/duct,
-/turf/open/floor/plasteel/cafeteria,
-/area/crew_quarters/kitchen)
+/obj/machinery/camera/autoname{
+	dir = 5
+	},
+/obj/machinery/computer/lore_terminal{
+	pixel_y = 3;
+	pixel_x = -25
+	},
+/turf/open/floor/carpet/ship,
+/area/security/brig)
 "tGr" = (
 /obj/structure/extinguisher_cabinet/west,
 /turf/open/floor/carpet/ship,
@@ -24962,6 +24961,10 @@
 	},
 /turf/open/floor/carpet/ship/orange_carpet,
 /area/crew_quarters/heads/chief)
+"tLW" = (
+/obj/machinery/personal_atm,
+/turf/open/floor/carpet/ship,
+/area/hallway/primary/starboard)
 "tMh" = (
 /obj/machinery/suit_storage_unit/pilot,
 /turf/open/floor/durasteel/techfloor_grid,
@@ -25633,6 +25636,15 @@
 	},
 /turf/open/floor/monotile/steel/airless,
 /area/nsv/hanger/mining)
+"uuB" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 4
+	},
+/obj/machinery/computer/order_console/cook{
+	dir = 4
+	},
+/turf/open/floor/plasteel/cafeteria,
+/area/crew_quarters/kitchen)
 "uuM" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 4
@@ -25870,13 +25882,6 @@
 	},
 /turf/open/floor/durasteel/techfloor_grid,
 /area/nsv/hanger/notkmcstupidhanger/pilot)
-"uEX" = (
-/obj/structure/mineral_door/cell_bars{
-	id = "pw_2"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/turf/open/floor/carpet/ship,
-/area/security/brig)
 "uFr" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
@@ -26136,6 +26141,10 @@
 	},
 /turf/open/space/basic,
 /area/space)
+"uSH" = (
+/obj/machinery/centcom_vault,
+/turf/open/floor/carpet/ship,
+/area/hallway/primary/starboard)
 "uSR" = (
 /obj/machinery/shieldgen,
 /obj/machinery/atmospherics/pipe/simple/orange/visible,
@@ -29793,10 +29802,6 @@
 /obj/machinery/light,
 /obj/machinery/power/apc/auto_name/south,
 /obj/structure/cable,
-/turf/open/floor/carpet/police,
-/area/ai_monitored/security/armory)
-"xVV" = (
-/obj/machinery/porta_turret/aq_sentry/loaded/armory,
 /turf/open/floor/carpet/police,
 /area/ai_monitored/security/armory)
 "xWD" = (
@@ -44178,7 +44183,7 @@ jkL
 mmp
 xXX
 dSh
-dSh
+uSH
 ssH
 mpL
 mpL
@@ -44989,7 +44994,7 @@ mOn
 pIU
 iOx
 bDg
-dSh
+tLW
 dWn
 fzC
 whY
@@ -50212,7 +50217,7 @@ nJc
 pnk
 eJl
 bny
-xVV
+peb
 efT
 wcd
 duI
@@ -51623,7 +51628,7 @@ rBn
 kdT
 fVD
 bgZ
-kRY
+tFO
 eZz
 dts
 fgI
@@ -51826,10 +51831,10 @@ kdT
 fVD
 nNC
 cmi
-pSL
+peU
 uGb
 dCz
-enN
+oRb
 hTn
 aSg
 iew
@@ -52241,7 +52246,7 @@ cQF
 bSV
 fVf
 vrq
-iqq
+hYN
 eFF
 pcn
 oZV
@@ -52432,7 +52437,7 @@ kdT
 fVD
 fmp
 cmi
-uEX
+tCo
 hNt
 dCz
 pcB
@@ -53038,7 +53043,7 @@ srq
 iCn
 vzV
 cmi
-ipY
+jCu
 aHl
 opx
 mSc
@@ -54861,7 +54866,7 @@ erP
 nin
 noU
 ues
-elY
+uuB
 kcr
 vZd
 nHl
@@ -55063,7 +55068,7 @@ hBR
 orm
 vUB
 ctm
-tFT
+nOd
 hCm
 dnb
 jMf
@@ -58897,11 +58902,11 @@ vcm
 vcm
 fDn
 oLI
-ccz
+eWn
 gOF
 eWn
 oLI
-oLI
+qYD
 pfn
 eAq
 sWv
@@ -59909,7 +59914,7 @@ uAt
 oLI
 oLI
 oLI
-goe
+aZh
 oLI
 oLI
 oLI
@@ -60112,7 +60117,7 @@ oLI
 oLI
 oLI
 oLI
-oLI
+exz
 oLI
 oLI
 vcm
@@ -60919,7 +60924,7 @@ jCR
 oLI
 oLI
 oLI
-exz
+oLI
 oLI
 oLI
 dqF
@@ -61122,7 +61127,7 @@ aZh
 oLI
 oLI
 oLI
-oLI
+exz
 oLI
 oLI
 vcm
