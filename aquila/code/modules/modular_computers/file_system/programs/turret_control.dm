@@ -47,6 +47,19 @@
 		if(turret.z == here.z && !QDELETED(turret))
 			. += turret
 
+/// Czy karta w komputerze otwiera tę wieżyczkę: jej własny dostęp i dostęp panelu, do którego jest podpięta
+/// (wieżyczki rdzenia SI wymagają panelu z dostępem do uploadu). Silikony, admin-duch i zemagowany komputer przechodzą.
+/datum/computer_file/program/aq_turret_control/proc/can_control(obj/machinery/porta_turret/turret, mob/user)
+	if(issilicon(user) || IsAdminGhost(user) || (computer?.obj_flags & EMAGGED))
+		return TRUE
+	var/obj/item/computer_hardware/card_slot/card_slot = computer?.all_components[MC_CARD]
+	var/list/access = card_slot?.GetAccess()
+	if(!length(access))
+		return FALSE
+	if(turret.cp && !turret.cp.check_access_list(access))
+		return FALSE
+	return turret.check_access_list(access)
+
 /datum/computer_file/program/aq_turret_control/ui_data(mob/user)
 	var/list/data = list()
 	var/list/turrets = list()
@@ -63,7 +76,7 @@
 			"broken" = !!(turret.machine_stat & BROKEN),
 			"unpowered" = !!(turret.machine_stat & NOPOWER),
 			"anchored" = !!turret.anchored,
-			"locked_out" = !!turret.controllock,
+			"locked_out" = !!turret.controllock || !can_control(turret, user),
 			"targets" = targets,
 			"log" = turret.aq_shot_log ? turret.aq_shot_log.Copy() : list(),
 		)
@@ -88,6 +101,9 @@
 		return
 	if(turret.controllock)
 		to_chat(user, "<span class='warning'>[turret] nie odpowiada na polecenia.</span>")
+		return TRUE
+	if(!can_control(turret, user))
+		to_chat(user, "<span class='warning'>Odmowa dostępu: [turret] wymaga innych uprawnień.</span>")
 		return TRUE
 	var/who = user ? key_name(user) : "?"
 	switch(action)

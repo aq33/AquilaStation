@@ -18794,6 +18794,7 @@
 "<span class='warning'>Odmowa dostępu. [name] jest zabezpieczony blokadą DNA.</span>": "<span class='warning'>Access denied. [name] is secured with a DNA lock.</span>",
 "<span class='warning'>Odmowa dostępu.</span>": "<span class='warning'>Access denied.</span>",
 "<span class='warning'>Odmowa dostępu: [src] składa tylko Żandarmeria.</span>": "<span class='warning'>Access denied: only the Military Police can fold [src].</span>",
+"<span class='warning'>Odmowa dostępu: [turret] wymaga innych uprawnień.</span>": "<span class='warning'>Access denied: [turret] requires different clearance.</span>",
 "<span class='warning'>Odmowa dostępu: wyrzut rdzenia wymaga dostępu głównego inżyniera albo kapitana.</span>": "<span class='warning'>Access denied: core ejection requires chief engineer or captain access.</span>",
 "<span class='warning'>Odmowa dostępu</span>": "<span class='warning'>Access denied</span>",
 "<span class='warning'>Odruchowo pstrykasz [lighter.name], próbując skrzesać płomień...</span>": "<span class='warning'>You impulsively strike [lighter.name], trying to start a flame...</span>",

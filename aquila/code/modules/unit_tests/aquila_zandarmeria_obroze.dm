@@ -87,6 +87,7 @@
 
 	// --- Obroża wybuchowa: niezatrzaśnięta nic nie robi, zatrzaśnięta rani głowę (timer wołany ręcznie)
 	var/mob/living/carbon/human/convict = allocate(/mob/living/carbon/human)
+	convict.set_species(/datum/species/golem) // odporny gatunek: same obrażenia głowy by go nie zabiły
 	var/obj/item/clothing/neck/aq_prisoner_collar/explosive/bomb = allocate(/obj/item/clothing/neck/aq_prisoner_collar/explosive)
 	TEST_ASSERT(convict.equip_to_slot_if_possible(bomb, ITEM_SLOT_NECK), "Nie udało się założyć obroży wybuchowej")
 	bomb.set_locked(FALSE)
@@ -98,7 +99,7 @@
 	TEST_ASSERT(bomb.detonation_timer, "Brak odliczania detonacji")
 	TEST_ASSERT(bomb.detonate(), "Zatrzaśnięta obroża nie wybuchła")
 	TEST_ASSERT(QDELETED(bomb), "Obroża została po wybuchu")
-	TEST_ASSERT(convict.getBruteLoss() + convict.getFireLoss() >= 100, "Wybuch obroży nie zranił głowy")
+	TEST_ASSERT_EQUAL(convict.stat, DEAD, "Noszący przeżył wybuch obroży")
 
 #undef TEST_ASSERT
 #undef TEST_ASSERT_NULL

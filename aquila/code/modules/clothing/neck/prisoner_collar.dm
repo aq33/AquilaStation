@@ -290,7 +290,7 @@ GLOBAL_LIST_EMPTY(aq_prisoner_collars)
 			return FALSE
 		if(tgui_alert(user, "Zdetonować obrożę na szyi: [inmate_name || wearer || "nikt"]? Noszący zginie.", "Detonacja obroży", list("Detonuj", "Anuluj")) != "Detonuj")
 			return FALSE
-		if(QDELETED(src))
+		if(QDELETED(src) || !(ACCESS_ARMORY in aq_user_access(user))) // okno mogło wisieć długo
 			return FALSE
 		return start_detonation(user)
 	return ..()
@@ -325,6 +325,11 @@ GLOBAL_LIST_EMPTY(aq_prisoner_collars)
 	new /obj/effect/temp_visual/explosion/fast(get_turf(victim))
 	victim.apply_damage(200, BRUTE, BODY_ZONE_HEAD, forced = TRUE)
 	victim.apply_damage(200, BURN, BODY_ZONE_HEAD, forced = TRUE)
+	// Limit obrażeń głowy i odporne gatunki (golemy) przeżyłyby same obrażenia: ładunek urywa głowę
+	var/obj/item/bodypart/head = victim.get_bodypart(BODY_ZONE_HEAD)
+	head?.dismember()
+	if(victim.stat != DEAD)
+		victim.death()
 	log_combat(victim, victim, "was killed by an explosive prisoner collar")
 	qdel(src)
 	return TRUE

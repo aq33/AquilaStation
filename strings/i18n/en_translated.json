@@ -37718,5 +37718,6 @@
 "Dziesięć nowych broni z amunicją. Sprawdź wygląd w ręku, na plecach i w ekwipunku, dźwięk strzału i tryby ognia (przełącznik trybów). \\": "Ten new weapons with ammo. Check how they look in hand, on the back and in the inventory, the firing sound and the fire modes (fire mode selector). \\",
 "Wpłacono [amount] kr. kaucji.": "Paid [amount] cr. of bail.",
 "Zwrócono [amount] kr. kaucji.": "Refunded [amount] cr. of bail.",
-"<b>Wyroki z poprzednich rund:</b>": "<b>Wyroki z poprzednich rund:</b>"
+"<b>Wyroki z poprzednich rund:</b>": "<b>Wyroki z poprzednich rund:</b>",
+"<span class='warning'>Odmowa dostępu: [turret] wymaga innych uprawnień.</span>": "<span class='warning'>Access denied: [turret] requires different clearance.</span>"
 }

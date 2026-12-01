@@ -86,7 +86,11 @@
 	TEST_ASSERT(!turret.aq_knocked_down && turret.density, "The ST-580 could not be set upright")
 
 	// ===== program „Sterowanie wieżyczkami” =====
-	var/obj/item/modular_computer/tablet/tablet = allocate(/obj/item/modular_computer/tablet, turret_turf)
+	var/obj/item/modular_computer/tablet/pda/tablet = allocate(/obj/item/modular_computer/tablet/pda, turret_turf)
+	var/obj/item/card/id/sec_card = allocate(/obj/item/card/id, turret_turf)
+	sec_card.access = list(ACCESS_SECURITY)
+	var/obj/item/computer_hardware/card_slot/card_slot = tablet.all_components[MC_CARD]
+	TEST_ASSERT(card_slot?.try_insert(sec_card), "The security card did not go into the tablet")
 	var/datum/computer_file/program/aq_turret_control/program = new(tablet)
 	var/list/data = program.ui_data(null)
 	var/list/entry
@@ -108,6 +112,12 @@
 	TEST_ASSERT(!turret.stun_all, "The program did not change the targeting setting")
 	program.ui_act("target", list("ref" = REF(turret), "flag" = "on"), fake_ui, GLOB.default_state)
 	TEST_ASSERT(turret.on, "The program let a forbidden variable be changed")
+	// Wieżyczka pod panelem z dostępem do uploadu SI (rdzeń SI): sama karta Żandarmerii nią nie steruje
+	var/obj/machinery/turretid/ai_panel = allocate(/obj/machinery/turretid, turret_turf)
+	turret.cp = ai_panel
+	program.ui_act("power", list("ref" = REF(turret)), fake_ui, GLOB.default_state)
+	TEST_ASSERT(turret.on, "A security card turned off a turret behind an AI upload panel")
+	turret.cp = null
 	program.ui_act("power", list("ref" = REF(turret)), fake_ui, GLOB.default_state)
 	TEST_ASSERT(!turret.on, "The program did not turn the ST-580 off")
 	qdel(fake_ui)
