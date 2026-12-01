@@ -2847,6 +2847,13 @@
 	},
 /turf/open/floor/plasteel,
 /area/quartermaster/storage)
+"jQ" = (
+/obj/machinery/computer/security/wooden_tv,
+/obj/structure/detectiveboard{
+	pixel_y = 32
+	},
+/turf/open/floor/carpet/police,
+/area/security/detectives_office)
 "jV" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/curtain/obscuring/grey{
@@ -2884,6 +2891,15 @@
 /obj/effect/turf_decal/box,
 /turf/open/floor/circuit/green,
 /area/quartermaster/bitrunning/den)
+"ki" = (
+/obj/structure/cable/multiz,
+/obj/structure/peacekeeper_barricade/metal/plasteel/folding_metal{
+	closed = 1;
+	density = 0;
+	icon_state = "folding_metal_closed_0"
+	},
+/turf/open/floor/engine,
+/area/ai_monitored/security/armory)
 "kp" = (
 /turf/closed/wall/r_wall,
 /area/ai_monitored/turret_protected/ai)
@@ -5445,6 +5461,18 @@
 /obj/machinery/light/small,
 /turf/open/floor/plating,
 /area/medical/morgue)
+"vq" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 8
+	},
+/obj/structure/peacekeeper_barricade/metal/plasteel/folding_metal{
+	closed = 1;
+	density = 0;
+	icon_state = "folding_metal_closed_0"
+	},
+/turf/open/floor/engine,
+/area/ai_monitored/security/armory)
 "vs" = (
 /obj/machinery/door/poddoor/incinerator_toxmix,
 /turf/open/floor/plating/airless,
@@ -6071,6 +6099,19 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plasteel,
 /area/science/mixing)
+"yf" = (
+/obj/structure/rack,
+/obj/item/storage/box/handcuffs,
+/obj/item/storage/box/flashbangs{
+	pixel_x = -2;
+	pixel_y = -2
+	},
+/obj/machinery/light/small,
+/obj/item/stack/sheet/mineral/sandbags{
+	amount = 20
+	},
+/turf/open/floor/engine,
+/area/ai_monitored/security/armory)
 "yg" = (
 /obj/effect/turf_decal/tile/ship/orange{
 	dir = 8
@@ -6119,6 +6160,10 @@
 /obj/structure/hull_plate,
 /turf/open/floor/engine/airless,
 /area/maintenance/fore)
+"yI" = (
+/obj/machinery/sheetifier,
+/turf/open/floor/plasteel/freezer,
+/area/crew_quarters/kitchen/coldroom)
 "yQ" = (
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plating,
@@ -6127,6 +6172,17 @@
 /obj/machinery/holopad,
 /turf/open/floor/plasteel/freezer,
 /area/crew_quarters/kitchen/coldroom)
+"yU" = (
+/obj/machinery/shower{
+	dir = 8
+	},
+/obj/structure/curtain{
+	dir = 8
+	},
+/obj/machinery/duct,
+/obj/structure/drain,
+/turf/open/floor/plasteel/showroomfloor,
+/area/crew_quarters/toilet)
 "yW" = (
 /turf/closed/wall/r_wall{
 	dir = 4
@@ -6796,6 +6852,10 @@
 /obj/effect/landmark/start/cargo_technician,
 /turf/open/floor/plasteel,
 /area/quartermaster/storage)
+"De" = (
+/obj/structure/drain,
+/turf/open/floor/plating,
+/area/medical/morgue)
 "Df" = (
 /obj/effect/spawner/structure/window/reinforced/shutter,
 /turf/open/floor/plating/airless,
@@ -10955,6 +11015,17 @@
 	},
 /turf/open/floor/durasteel/techfloor,
 /area/science/xenobiology)
+"Xu" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 5
+	},
+/obj/structure/cat_house,
+/turf/open/floor/plasteel/dark,
+/area/crew_quarters/heads/cmo)
 "Xw" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/door/airlock/ship/maintenance/defaultaccess,
@@ -38558,7 +38629,7 @@ dL
 dL
 eF
 UK
-vY
+jQ
 zi
 us
 wX
@@ -40353,7 +40424,7 @@ zQ
 zQ
 sZ
 YR
-rt
+De
 po
 Qb
 qz
@@ -43956,7 +44027,7 @@ tM
 Hz
 XV
 HU
-XV
+yI
 tM
 iJ
 zJ
@@ -43967,7 +44038,7 @@ sF
 hW
 ri
 to
-kb
+Xu
 ox
 qY
 Pm
@@ -51416,7 +51487,7 @@ gm
 mV
 ib
 KB
-nW
+yU
 Js
 Js
 bR
@@ -55259,8 +55330,8 @@ zQ
 zQ
 gW
 Bw
-AP
-RY
+vq
+yf
 gW
 gW
 GX
@@ -55516,7 +55587,7 @@ zQ
 zQ
 gW
 Vp
-QO
+ki
 Tk
 gW
 gW

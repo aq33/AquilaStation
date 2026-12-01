@@ -1318,6 +1318,10 @@
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple,
 /turf/open/floor/plating/rusty_techgrid,
 /area/engine/stormdrive)
+"ev" = (
+/obj/machinery/portable_atmospherics/canister/hydrogen,
+/turf/open/floor/plating,
+/area/engine/atmos/port_atmos)
 "ex" = (
 /turf/closed/wall/ship,
 /area/medical/break_room)
@@ -2873,6 +2877,10 @@
 /obj/structure/fluff/support_beam,
 /turf/open/floor/plating/rusty_techgrid,
 /area/maintenance/department/crew_quarters/bar)
+"jC" = (
+/obj/machinery/sheetifier,
+/turf/open/floor/plasteel/checker,
+/area/crew_quarters/kitchen)
 "jF" = (
 /obj/machinery/atmospherics/pipe/simple/supply/visible/layer2{
 	dir = 5
@@ -5544,6 +5552,10 @@
 	lighting_colour_night = "#FF3232";
 	lighting_colour_tube = "#FF3232"
 	})
+"so" = (
+/obj/structure/drain,
+/turf/open/floor/plating,
+/area/medical/morgue)
 "sq" = (
 /obj/machinery/power/apc/auto_name/north,
 /obj/structure/cable/pink,
@@ -8172,6 +8184,14 @@
 	lighting_colour_night = "#c1e1ff";
 	lighting_colour_tube = "#c1e1ff"
 	})
+"AD" = (
+/obj/machinery/shower{
+	dir = 1
+	},
+/obj/machinery/duct,
+/obj/structure/drain,
+/turf/open/floor/plasteel/showroomfloor,
+/area/crew_quarters/toilet/restrooms)
 "AE" = (
 /obj/machinery/atmospherics/components/unary/thermomachine/freezer{
 	dir = 1
@@ -9609,6 +9629,10 @@
 	},
 /turf/open/floor/plating/rusty_techgrid,
 /area/nsv/weapons)
+"Fj" = (
+/obj/machinery/iv_drip/plumbing,
+/turf/open/floor/plasteel,
+/area/medical/nsv)
 "Fk" = (
 /obj/structure/cable/green,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -10358,6 +10382,14 @@
 /obj/structure/cable/pink,
 /turf/open/floor/plating/rusty_techgrid,
 /area/maintenance/nsv/port_substation)
+"HV" = (
+/obj/machinery/atmospherics/pipe/manifold/general/visible{
+	dir = 1
+	},
+/obj/machinery/camera/autoname,
+/obj/machinery/portable_atmospherics/canister/helium,
+/turf/open/floor/plating,
+/area/engine/atmos/port_atmos)
 "HW" = (
 /obj/effect/turf_decal/guideline/guideline_out/yellow{
 	dir = 1
@@ -10622,6 +10654,10 @@
 	lighting_colour_night = "#c1e1ff";
 	lighting_colour_tube = "#c1e1ff"
 	})
+"IU" = (
+/obj/structure/drain,
+/turf/open/floor/plasteel/checker,
+/area/crew_quarters/kitchen)
 "IV" = (
 /turf/open/floor/plasteel/white/corner{
 	dir = 8
@@ -46444,7 +46480,7 @@ zY
 Ai
 CM
 aI
-Gd
+ev
 oz
 PG
 Gd
@@ -46989,7 +47025,7 @@ kh
 PN
 Li
 cZ
-Nn
+Fj
 Nn
 Nn
 Nn
@@ -48237,7 +48273,7 @@ vn
 Es
 Kx
 PG
-vX
+HV
 Xe
 CL
 rQ
@@ -48290,7 +48326,7 @@ xT
 MZ
 GY
 FU
-Sa
+so
 WH
 DY
 dF
@@ -50014,7 +50050,7 @@ al
 Hp
 Om
 ed
-mo
+AD
 Dg
 iS
 ia
@@ -51051,7 +51087,7 @@ lR
 Bf
 lF
 ne
-gr
+IU
 oV
 WZ
 AM
@@ -51304,7 +51340,7 @@ fO
 Zi
 cj
 WZ
-gr
+jC
 gr
 Xb
 Dt

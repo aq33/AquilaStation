@@ -5766,6 +5766,18 @@
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple,
 /turf/open/floor/plating,
 /area/engine/stormdrive/monitor)
+"zy" = (
+/obj/structure/rack,
+/obj/item/storage/box/rubbershot{
+	pixel_y = 5
+	},
+/obj/item/storage/box/rubbershot,
+/obj/effect/turf_decal/bot/right,
+/obj/item/stack/sheet/mineral/sandbags{
+	amount = 20
+	},
+/turf/open/floor/plasteel/dark,
+/area/ai_monitored/security/armory)
 "zF" = (
 /obj/machinery/portable_atmospherics/pump,
 /obj/structure/fluff/support_beam{
@@ -8163,6 +8175,16 @@
 	},
 /turf/open/floor/plating/rusty_techgrid,
 /area/security/brig)
+"JW" = (
+/obj/structure/cable/green,
+/obj/machinery/power/apc/auto_name/east,
+/obj/structure/peacekeeper_barricade/metal/plasteel/folding_metal{
+	closed = 1;
+	density = 0;
+	icon_state = "folding_metal_closed_0"
+	},
+/turf/open/floor/plating/rusty_techgrid,
+/area/ai_monitored/security/armory)
 "JX" = (
 /obj/structure/cable/pink,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -9497,6 +9519,15 @@
 /obj/item/bedsheet/captain,
 /turf/open/floor/carpet/black,
 /area/crew_quarters/heads/captain/private)
+"PJ" = (
+/obj/structure/extinguisher_cabinet/east,
+/obj/structure/peacekeeper_barricade/metal/plasteel/folding_metal{
+	closed = 1;
+	density = 0;
+	icon_state = "folding_metal_closed_0"
+	},
+/turf/open/floor/plasteel/dark,
+/area/ai_monitored/security/armory)
 "PL" = (
 /obj/structure/lattice/catwalk/over/ship,
 /obj/machinery/navbeacon,
@@ -48424,7 +48455,7 @@ qa
 pn
 vG
 dB
-cD
+zy
 KR
 Wy
 vG
@@ -49447,8 +49478,8 @@ ZM
 pd
 vG
 Pw
-uG
-mo
+JW
+PJ
 Zd
 vG
 KO
