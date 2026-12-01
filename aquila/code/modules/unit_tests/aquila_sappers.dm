@@ -37,6 +37,15 @@
 	var/turf/aboard = locate(round(world.maxx / 2), round(world.maxy / 2), ship_level.z_value)
 	TEST_ASSERT_EQUAL(aboard?.get_overmap(), main_ship, "The test turf isn't on the main ship")
 	leader.forceMove(aboard)
+	// Martwa drużyna nie jest ogłaszana, ale sprawdzanie trwa: po ożywieniu ogłoszenie przychodzi
+	leader.set_stat(DEAD)
+	sapper.set_stat(DEAD)
+	var/timers_before = length(team.active_timers)
+	team.announce_when_aboard()
+	TEST_ASSERT(!team.detected, "A dead sapper team was announced")
+	TEST_ASSERT(length(team.active_timers) > timers_before, "A dead sapper team stopped the detection checks for good")
+	leader.set_stat(CONSCIOUS)
+	sapper.set_stat(CONSCIOUS)
 	team.announce_when_aboard()
 	TEST_ASSERT(team.detected, "A sapper aboard the ship should trigger the announcement")
 	team.detected = FALSE

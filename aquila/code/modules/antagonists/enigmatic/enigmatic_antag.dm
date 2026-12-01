@@ -148,7 +148,8 @@
 	for(var/mob/living/carbon/human/listener in hearers)
 		if(listener == speaker || !listener.mind || (listener.mind in members))
 			continue
-		if(listener.stat != CONSCIOUS || HAS_TRAIT(listener, TRAIT_DEAF))
+		// can_hear() łapie też chwilową głuchotę uszu (granat hukowy), której nie widać jako TRAIT_DEAF
+		if(listener.stat != CONSCIOUS || HAS_TRAIT(listener, TRAIT_DEAF) || !listener.can_hear())
 			continue
 		if(listener.has_language(/datum/language/aq_enigmatic))
 			continue

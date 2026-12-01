@@ -85,7 +85,7 @@ GLOBAL_LIST_EMPTY(survey_points)
 		if(length(used) >= wanted || !length(inner))
 			break
 		var/turf/T = pick(inner)
-		if(used[T] || is_planet_hazard_turf(T))
+		if(used[T] || !isopenturf(T) || is_blocked_turf(T, TRUE) || is_planet_hazard_turf(T))
 			continue
 		used[T] = TRUE
 		new /obj/effect/survey_point(T)

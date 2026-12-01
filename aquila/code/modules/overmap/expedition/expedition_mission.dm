@@ -81,6 +81,8 @@ GLOBAL_LIST_EMPTY(expedition_missions)
 	var/datum/map_template/expedition_ruin/template_type = stop_templates[stop_index + 1]
 	var/datum/star_system/found = pick_expedition_system()
 	if(!found)
+		// Załoga widzi w odprawie, że czeka na współrzędne, a nie dawną placówkę
+		brief = "Wyprawa: placówka [stop_index + 1] z [length(stop_templates)]. Dowództwo floty szuka jeszcze układu z jej współrzędnymi; odprawa zmieni się, gdy go znajdzie."
 		message_admins("Cel [name] nie znajduje układu dla placówki [stop_index + 1], ponowi szukanie za [DisplayTimeText(retry_delay)].")
 		addtimer(CALLBACK(src, PROC_REF(next_stop), previous), retry_delay)
 		return FALSE

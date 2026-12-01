@@ -24,11 +24,15 @@ GLOBAL_PROTECT(aq_medal_save_dir)
 /// Wszystkie zapisane medale gracza (lista wpisów: character, medal, name, reason, commender, date, round)
 /proc/aq_load_medals(ckey)
 	var/medal_file = aq_medal_file(ckey)
-	if(!medal_file || !fexists(medal_file))
+	if(!medal_file)
 		return list()
-	var/json_text = file2text(medal_file)
+	var/json_text = fexists(medal_file) ? file2text(medal_file) : null
 	if(!rustg_json_is_valid(json_text))
-		return list()
+		// Zapis przerwany między usunięciem starego pliku a skopiowaniem nowego: nowa treść czeka w pliku .new
+		var/pending_file = file("[medal_file].new")
+		json_text = fexists(pending_file) ? file2text(pending_file) : null
+		if(!rustg_json_is_valid(json_text))
+			return list()
 	var/list/json = json_decode(json_text)
 	var/list/entries = json?["entries"]
 	return islist(entries) ? entries : list()
@@ -37,12 +41,19 @@ GLOBAL_PROTECT(aq_medal_save_dir)
 	var/medal_file = aq_medal_file(ckey)
 	if(!medal_file)
 		return FALSE
-	fdel(medal_file)
+	var/pending_file = file("[medal_file].new")
+	fdel(pending_file)
 	if(!length(entries))
+		fdel(medal_file)
 		return TRUE
 	if(length(entries) > AQ_MEDALS_PER_CKEY)
 		entries = entries.Copy(length(entries) - AQ_MEDALS_PER_CKEY + 1)
-	WRITE_FILE(medal_file, json_encode(list("version" = AQ_MEDAL_PERSISTENCE_VERSION, "entries" = entries)))
+	// Najpierw pełna nowa treść obok, dopiero potem podmiana: przerwany zapis nie kasuje historii (aq_load_medals czyta .new)
+	var/json_text = json_encode(list("version" = AQ_MEDAL_PERSISTENCE_VERSION, "entries" = entries))
+	WRITE_FILE(pending_file, json_text)
+	fdel(medal_file)
+	WRITE_FILE(medal_file, json_text)
+	fdel(pending_file)
 	return TRUE
 
 /// Dopisuje nadany medal do pliku gracza
@@ -62,7 +73,9 @@ GLOBAL_PROTECT(aq_medal_save_dir)
 	return aq_write_medals(ckey, entries)
 
 /// Hak z przypinania medalu (code/modules/clothing/under/accessories.dm)
-/obj/item/clothing/accessory/medal/proc/aq_record_persistent(mob/living/carbon/human/recipient, mob/living/commender, reason, recipient_ckey = recipient?.ckey)
+/obj/item/clothing/accessory/medal/proc/aq_record_persistent(mob/living/carbon/human/recipient, mob/living/commender, reason, recipient_ckey)
+	// Ciało, z którego gracz wyszedł jako duch (także pośmiertny medal), nie ma ckey, ale umysł zna klucz gracza
+	recipient_ckey = recipient_ckey || recipient?.ckey || ckey(recipient?.mind?.key)
 	if(!recipient_ckey || !reason)
 		return
 	aq_save_medal(recipient_ckey, recipient.real_name, src, reason, commender?.real_name)

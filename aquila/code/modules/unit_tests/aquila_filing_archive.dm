@@ -27,6 +27,7 @@
 	report.color = "#ffeedd"
 	report.add_raw_text("Raport: \[___\] kapitan", "Verdana", "#000000", TRUE)
 	report.add_field_input(1, "%sign", "Verdana", "#000000", FALSE, "Jan Kowalski")
+	report.add_field_input("0", "Dział ochrony", "Verdana", "#000000", FALSE, null) // indeks z okna TGUI jest tekstem
 	report.add_stamp("paper121x54 stamp-cap", 10, 20, 90, "stamp-cap")
 	// Teczka z kartką, pusta kartka i rzecz, która nie jest dokumentem
 	var/obj/item/folder/blue/folder = new(cabinet)
@@ -86,7 +87,9 @@
 	var/datum/paper_input/first_input = restored_report.raw_text_inputs[1]
 	TEST_ASSERT(first_input.bold && first_input.font == "Verdana", "Text font and bold were not restored")
 	TEST_ASSERT_EQUAL(restored_report.input_field_count, 1, "The input field count was not rebuilt")
-	TEST_ASSERT_EQUAL(LAZYLEN(restored_report.raw_field_input_data), 1, "The signed field was not restored")
+	TEST_ASSERT_EQUAL(LAZYLEN(restored_report.raw_field_input_data), 2, "The signed field and the field with a text index were not both restored")
+	var/datum/paper_field/text_field = restored_report.raw_field_input_data[2]
+	TEST_ASSERT(text_field.field_index == "0" && text_field.field_data.raw_text == "Dział ochrony", "The field with a text index lost its content")
 	var/datum/paper_field/field = restored_report.raw_field_input_data[1]
 	TEST_ASSERT(field.is_signature && field.field_data.raw_text == "Jan Kowalski", "The signature was not restored")
 	TEST_ASSERT_EQUAL(LAZYLEN(restored_report.raw_stamp_data), 1, "The stamp was not restored")

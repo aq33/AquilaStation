@@ -40,6 +40,10 @@
 
 	// Własna mowa i radio (virtualspeaker z własnym źródłem) zostają bez zmian
 	TEST_ASSERT_EQUAL(listener.aq_hearing_filter(text, listener), text, "Own speech got distorted")
+	// Wspólny dymek z pełnym tekstem omija tylko słuchacza, do którego mowa dociera zniekształcona
+	TEST_ASSERT(listener.aq_hears_distorted(speaker), "Damaged ears should get their own, distorted speech bubble")
+	TEST_ASSERT(!listener.aq_hears_distorted(listener), "Own speech should keep the shared speech bubble")
+	TEST_ASSERT(!speaker.aq_hears_distorted(listener), "Healthy ears should keep the shared speech bubble")
 
 	// Znaki przestankowe zostają przy szumie
 	ears.damage = ears.maxHealth

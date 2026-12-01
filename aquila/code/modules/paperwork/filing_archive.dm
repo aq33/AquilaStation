@@ -153,7 +153,9 @@ GLOBAL_LIST(filing_archive_saved)
 		budget -= length_char(text)
 		paper.add_raw_text(text, input[2], input[3], input[4])
 	for(var/list/field in data["fields"])
-		if(length(field) < 6 || !isnum(field[1]) || !istext(field[2]) || budget <= 0)
+		// Indeks pola z okna TGUI jest tekstem ("0"), z kodu liczbą: oba są poprawne, typ zostaje jak w oryginale
+		var/valid_index = isnum(field[1]) || (istext(field[1]) && !isnull(text2num(field[1])))
+		if(length(field) < 6 || !valid_index || !istext(field[2]) || budget <= 0)
 			continue
 		var/text = copytext_char(field[2], 1, budget + 1)
 		budget -= length_char(text)

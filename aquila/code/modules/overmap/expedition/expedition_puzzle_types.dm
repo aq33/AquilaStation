@@ -308,10 +308,16 @@ GLOBAL_LIST_INIT(expedition_wire_colors, list(
 		return
 	if(action != "discharge")
 		return
+	discharge()
+	return TRUE
+
+/// Przycisk „Rozładuj”: zdejmuje część ładunku; gdy ładunek wypadnie z pasa, licznik utrzymania liczy od zera
+/obj/machinery/computer/expedition_puzzle/capacitor/proc/discharge()
 	charge = max(0, charge - EXPEDITION_CAP_DISCHARGE)
+	if(charge < EXPEDITION_CAP_LOW || charge > EXPEDITION_CAP_HIGH)
+		stable_time = 0
 	playsound(src, 'sound/machines/click.ogg', 40, TRUE)
 	update_appearance()
-	return TRUE
 
 // ===== terminal z hasłami (krzyżówka) =====
 

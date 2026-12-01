@@ -39,6 +39,20 @@
 		return "[template_type]: the crew belongs to [crewman.get_overmap()] instead of the craft"
 	if(!length(craft.shuttle_exit_turfs()))
 		return "[template_type]: the craft has no airlock to leave through"
+	// W locie za śluzą jest próżnia parkingu: śluzy w obrysie kadłuba mają rygle aż do zadokowania
+	if(!length(craft.shuttle_sealed_airlocks))
+		return "[template_type]: no outer airlock got bolted in flight"
+	var/list/sealed = list()
+	for(var/datum/weakref/door_ref as anything in craft.shuttle_sealed_airlocks)
+		var/obj/machinery/door/airlock/door = door_ref.resolve()
+		if(door && !door.locked)
+			return "[template_type]: an outer airlock at [AREACOORD(door)] isn't bolted in flight"
+		if(door)
+			sealed += door
+	craft.shuttle_unseal_airlocks()
+	for(var/obj/machinery/door/airlock/door as anything in sealed)
+		if(door.locked)
+			return "[template_type]: docking didn't unbolt the outer airlock at [AREACOORD(door)]"
 	if(craft.get_fuel() <= 0)
 		return "[template_type]: the craft has no fuel"
 	var/obj/machinery/computer/ship/helm/console/dropship/sabre/arrival/helm
@@ -50,5 +64,26 @@
 		return "[template_type]: the craft has no helm"
 	if(helm.has_overmap() != craft)
 		return "[template_type]: the helm controls [helm.has_overmap()] instead of the craft"
+
+/// AQUILA - kapsuła stworzona w trakcie wczytywania mapy dostaje z szafy timer take_contents() bez argumentu (runtime w CI)
+/datum/unit_test/supplypod_mapload_take_contents
+
+/datum/unit_test/supplypod_mapload_take_contents/Run()
+	var/obj/structure/closet/supplypod/pod = allocate(/obj/structure/closet/supplypod, run_loc_floor_bottom_left)
+	var/obj/item/toy/crayon/red/crayon = allocate(/obj/item/toy/crayon/red, run_loc_floor_bottom_left)
+	var/runtimes_before = GLOB.total_runtimes
+	pod.take_contents() // jak timer z /obj/structure/closet/Initialize(mapload)
+	TEST_ASSERT(GLOB.total_runtimes == runtimes_before, "A supply pod without a holder runtimes on the mapload take_contents()")
+	TEST_ASSERT(crayon.loc == run_loc_floor_bottom_left, "A supply pod grabbed the items under it without a holder")
+
+/// AQUILA - statek przylotu przy celu w rogu mapy nie może się pojawić na samym celu (przycięcie do brzegu)
+/datum/unit_test/antag_arrival_spot_near_edge
+
+/datum/unit_test/antag_arrival_spot_near_edge/Run()
+	var/obj/item/toy/crayon/red/target = allocate(/obj/item/toy/crayon/red, locate(40, 40, run_loc_floor_bottom_left.z))
+	for(var/i in 1 to 20)
+		var/turf/spot = antag_arrival_spot(target)
+		TEST_ASSERT(spot, "No arrival spot near the map edge")
+		TEST_ASSERT(get_dist(spot, target) >= 25, "The arrival spot is [get_dist(spot, target)] tiles from a target in the corner")
 
 #undef TEST_ASSERT

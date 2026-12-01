@@ -3457,6 +3457,7 @@
 
 // PRZYLOT Z MAPY (plan wybranych, etap C 10: Skipjack saperów)
 #include "code\modules\overmap\antag_arrival.dm"
+#include "code\modules\cargo\supplypod_mapload.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_antag_arrival.dm"
 #endif

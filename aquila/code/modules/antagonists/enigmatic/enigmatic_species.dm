@@ -68,6 +68,10 @@
 	if(H.mind)
 		holder.update_atom_languages(H)
 	holder.remove_language(/datum/language/common, understood = FALSE, spoken = TRUE)
+	// Inne języki umysłu (np. z wcześniejszej roli) zostają tylko do rozumienia: kosmita mówi wyłącznie po swojemu
+	for(var/language in holder.spoken_languages.Copy())
+		if(language != /datum/language/aq_enigmatic)
+			holder.remove_language(language, understood = FALSE, spoken = TRUE, source = LANGUAGE_MIND)
 	holder.grant_language(/datum/language/aq_enigmatic, TRUE, TRUE, LANGUAGE_MIND)
 	holder.grant_language(/datum/language/common, TRUE, FALSE, LANGUAGE_MIND)
 	holder.selected_language = /datum/language/aq_enigmatic

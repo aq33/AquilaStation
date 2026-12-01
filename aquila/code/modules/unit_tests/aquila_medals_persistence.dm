@@ -36,6 +36,15 @@
 	TEST_ASSERT_EQUAL(entry["reason"], "Za odwagę na mostku", "Wrong reason saved")
 	TEST_ASSERT_EQUAL(entry["commender"], "Kapitan Testowy", "Wrong commender saved")
 
+	// Pośmiertnie: gracz wyszedł z ciała jako duch, ckey ma tylko umysł
+	var/mob/living/carbon/human/fallen = allocate(/mob/living/carbon/human)
+	fallen.real_name = "Anna Poległa"
+	fallen.mind_initialize()
+	fallen.mind.key = "aqmedalghost"
+	var/obj/item/clothing/accessory/medal/silver/valor/posthumous = allocate(/obj/item/clothing/accessory/medal/silver/valor)
+	posthumous.aq_record_persistent(fallen, captain, "Za poświęcenie")
+	TEST_ASSERT_EQUAL(length(aq_load_medals("aqmedalghost")), 1, "A medal pinned to a body left by its ghost was not saved")
+
 	// Nowa „runda”: ta sama postać dostaje kasetkę z medalem, inna postać tego gracza i inny gracz nic
 	var/obj/item/storage/lockbox/medal/aq_personal/box = aq_build_medal_box("aqmedaltest", "Jan Bohater", get_turf(hero))
 	TEST_ASSERT(box, "No medal box for the awarded character")
@@ -62,6 +71,11 @@
 	entries.Cut(index, index + 1)
 	aq_write_medals("aqmedaltest", entries)
 	TEST_ASSERT_EQUAL(length(aq_load_medals("aqmedaltest")), 49, "Revoked medal is still saved")
+	TEST_ASSERT(!fexists("[AQ_MEDAL_TEST_DIR]aqmedaltest.json.new"), "A finished save left its pending file behind")
+	// Przerwany zapis: stary plik już usunięty, nowa treść czeka tylko w pliku .new
+	fcopy("[AQ_MEDAL_TEST_DIR]aqmedaltest.json", "[AQ_MEDAL_TEST_DIR]aqmedaltest.json.new")
+	fdel("[AQ_MEDAL_TEST_DIR]aqmedaltest.json")
+	TEST_ASSERT_EQUAL(length(aq_load_medals("aqmedaltest")), 49, "An interrupted save lost the medal history")
 
 /datum/unit_test/aquila_medals_persistence/Destroy()
 	fdel(AQ_MEDAL_TEST_DIR)

@@ -197,6 +197,10 @@ GLOBAL_LIST_INIT(aq_psych_trauma_pool, list(
 		return FALSE
 	if(patient.stat != CONSCIOUS)
 		return FALSE
+	// Drugi lekarz mógł w tym czasie skończyć rozmowę z tym samym pacjentem
+	if(world.time < patient.aq_psych_next_therapy)
+		to_chat(user, "<span class='warning'>[patient] właśnie skończył rozmowę z kimś innym.</span>")
+		return FALSE
 	patient.aq_psych_next_therapy = world.time + AQ_PSYCH_THERAPY_COOLDOWN
 	patient.aq_reduce_psych_trauma(AQ_PSYCH_THERAPY_RELIEF)
 	var/cured = FALSE

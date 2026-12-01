@@ -525,6 +525,7 @@
 			continue
 		on_surface++
 		TEST_ASSERT(!is_planet_hazard_turf(T), "A survey point stands on a hazard turf ([T.type])")
+		TEST_ASSERT(isopenturf(T) && !is_blocked_turf(T, TRUE), "A survey point stands on a closed or blocked turf ([T.type])")
 	TEST_ASSERT(on_surface >= 3 && on_surface <= 5, "The planet surface got [on_surface] survey points (expected 3-5)")
 
 /// Ewakuacja stawia schron z kolonistami i zalicza się, gdy trzech jest żywych na okręcie

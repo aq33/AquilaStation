@@ -27,9 +27,13 @@
 	var/datum/team/sappers/team = sapper?.sapper_team
 	if(!team)
 		team = new
-		H.mind.add_antag_datum(/datum/antagonist/sapper/leader, team)
+	// Czas utrzymania ustawiony przed nadaniem roli, żeby powitanie i opis celu mówiły o 2 minutach
 	team.hold_required = 2 MINUTES
 	team.allow_any_zone = TRUE
+	for(var/datum/objective/objective as anything in team.objectives)
+		objective.update_explanation_text()
+	if(!sapper)
+		H.mind.add_antag_datum(/datum/antagonist/sapper/leader, team)
 	team.update_hud()
 	if(!team.zone)
 		H.put_in_hands(new /obj/item/sapper_zone_marker(get_turf(H)))

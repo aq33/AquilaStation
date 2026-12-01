@@ -68,9 +68,37 @@
 	var/shouted = (SPAN_YELL in spans) || copytext(raw_message, -1) == "!"
 	return aq_hearing_obfuscate(raw_message, severity, shouted, splittext(lowertext(real_name), " "))
 
+/// TRUE, gdy ta mowa dociera do moba zniekształcona (uszkodzone uszy, cudza mowa)
+/mob/living/proc/aq_hears_distorted(atom/movable/speaker)
+	if(aq_hearing_loss() <= 0)
+		return FALSE
+	var/atom/movable/real_speaker = speaker
+	if(istype(speaker, /atom/movable/virtualspeaker))
+		var/atom/movable/virtualspeaker/virt = speaker
+		real_speaker = virt.source
+	return real_speaker != src
+
+/mob/living/carbon
+	/// Hear() pyta o własny dymek: wtedy uszkodzony słuch go nie blokuje
+	var/aq_hearing_own_bubble = FALSE
+
+// Wspólny dymek nad mówiącym pokazuje pełny tekst, więc słuchacz z uszkodzonym słuchem dostaje własny z Hear().
+// Dymek tłumaczenia (aq_translation_bubble) jest już tylko dla niego i ma tekst z przefiltrowanego oryginału.
+/mob/living/carbon/should_show_chat_message(atom/movable/speaker, datum/language/message_language, is_emote = FALSE, is_heard = FALSE)
+	. = ..()
+	if(. && is_heard && !is_emote && !aq_hearing_own_bubble && !aq_hearing_translation && aq_hears_distorted(speaker))
+		return FALSE // CHATMESSAGE_CANNOT_HEAR (define lokalny w chatmessage.dm)
+
 /mob/living/carbon/Hear(message, atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, list/spans, list/message_mods = list())
-	if(client)
+	// Tłumacz dostaje już przefiltrowany oryginał, więc tłumaczenie (MODE_AQ_TRANSLATED) nie losuje szumu drugi raz
+	if(client && !message_mods?[MODE_AQ_TRANSLATED] && aq_hears_distorted(speaker))
 		raw_message = aq_hearing_filter(raw_message, speaker, spans)
+		aq_hearing_own_bubble = TRUE
+		var/show_bubble = should_show_chat_message(speaker, message_language, FALSE, is_heard = TRUE)
+		aq_hearing_own_bubble = FALSE
+		if(show_bubble)
+			var/bubble_text = (message_mods && message_mods[MODE_CUSTOM_SAY_ERASE_INPUT]) ? message_mods[MODE_CUSTOM_SAY_EMOTE] : raw_message
+			create_chat_message(speaker, message_language, list(src), bubble_text, spans, message_mods)
 	return ..(message, speaker, message_language, raw_message, radio_freq, spans, message_mods)
 
 #undef AQ_HEARING_NOISE

@@ -29,6 +29,11 @@
 	. = ..()
 	aq_store_weaknesses(H, M?.client?.prefs?.active_character)
 
+// /datum/job/cyborg/after_spawn nie woła ..(), więc cyborg dostaje zapis osobno
+/datum/job/cyborg/after_spawn(mob/living/silicon/robot/R, mob/M)
+	. = ..()
+	aq_store_weaknesses(R, M?.client?.prefs?.active_character)
+
 /// Przenosi słabości z kreatora na umysł nowej postaci i usuwa je z DNA (features postaci kopiują się do DNA)
 /proc/aq_store_weaknesses(mob/living/spawned, datum/character_save/character)
 	if(!spawned?.mind || !character)

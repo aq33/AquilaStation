@@ -70,6 +70,9 @@ GLOBAL_LIST_EMPTY(aq_enigmatic_gifts)
 	if(!donor.mind || !donor.client || donor.stat != CONSCIOUS)
 		to_chat(user, span_warning("Próbka musi być dobrowolna, a [donor] nie jest w stanie się zgodzić."))
 		return
+	if(donor.mind in alien.team?.members)
+		to_chat(user, span_warning("Próbka od kogoś z własnej grupy nic nie wnosi."))
+		return
 	if(alien.team?.has_sample_from(donor.mind))
 		to_chat(user, span_notice("Masz już próbkę od [donor]."))
 		return
@@ -90,6 +93,7 @@ GLOBAL_LIST_EMPTY(aq_enigmatic_gifts)
 		return
 	if(!do_after(user, 2 SECONDS, target = donor))
 		return
-	alien.team?.add_sample(donor.mind)
+	if(!alien.team?.add_sample(donor.mind))
+		return
 	user.visible_message(span_notice("[user] przykłada [src] do ręki [donor]. Urządzenie cicho piszczy."), span_notice("Próbka od [donor] zapisana."))
 	to_chat(donor, span_notice("Czujesz lekkie ukłucie."))

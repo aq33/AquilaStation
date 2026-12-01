@@ -51,6 +51,8 @@
 	ops_hud.join_hud(M)
 	set_antag_hud(M, "synd")
 	M.faction |= FACTION_SYNDICATE
+	// Alert celu należy do ciała: po przeniesieniu umysłu nowe ciało dostaje go tutaj
+	sapper_team?.update_hud()
 
 /datum/antagonist/sapper/remove_innate_effects(mob/living/mob_override)
 	var/mob/living/M = mob_override || owner.current
@@ -58,6 +60,7 @@
 	ops_hud.leave_hud(M)
 	set_antag_hud(M, null)
 	M.faction -= FACTION_SYNDICATE
+	M.clear_alert("sapper_zone")
 
 /datum/antagonist/sapper/greet()
 	to_chat(owner, "<span class='userdanger'>Jesteś saperem Syndykatu!</span>")
@@ -112,17 +115,17 @@
 		return
 	arrive_by_pod(sappers)
 
-/// Po przylocie statkiem ogłoszenie czeka, aż któryś saper wejdzie na okręt (lot i dokowanie trwają różnie długo)
+/// Ogłoszenie czeka, aż któryś żywy saper będzie na okręcie (lot i dokowanie trwają różnie długo). Sprawdza co 30 s,
+/// także gdy cała drużyna chwilowo nie żyje: po ożywieniu sapera załoga i tak dostanie ostrzeżenie.
 /datum/team/sappers/proc/announce_when_aboard()
-	if(detected || zone_secured)
+	if(detected || zone_secured || !length(members))
 		return
 	var/obj/structure/overmap/main_ship = SSstar_system.find_main_overmap()
 	for(var/mob/living/sapper as anything in living_sappers())
 		if(!main_ship || sapper.get_overmap() == main_ship)
 			announce_detection()
 			return
-	if(length(living_sappers()))
-		addtimer(CALLBACK(src, PROC_REF(announce_when_aboard)), 30 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(announce_when_aboard)), 30 SECONDS)
 
 /// Zapasowe wejście: kapsuła desantowa w losowym miejscu okrętu
 /datum/team/sappers/proc/arrive_by_pod(list/mob/living/sappers)
@@ -141,14 +144,17 @@
 		sapper.forceMove(pod)
 	new /obj/effect/pod_landingzone(pick(landing_spots), pod)
 	main_ship?.relay('nsv13/sound/effects/ship/boarding_pod.ogg', "<span class='userdanger'>Słyszysz, jak w kadłub okrętu uderza kapsuła desantowa.</span>")
-	addtimer(CALLBACK(src, PROC_REF(announce_detection)), SAPPER_DETECTION_DELAY)
+	addtimer(CALLBACK(src, PROC_REF(announce_when_aboard)), SAPPER_DETECTION_DELAY)
 
 /// Czy saper może wyznaczyć strefę w tym miejscu (tylko pomieszczenia okrętu)
 /datum/team/sappers/proc/can_claim(turf/T)
 	if(!T || zone)
 		return FALSE
 	var/area/A = get_area(T)
-	return (allow_any_zone || is_station_level(T.z)) && !istype(A, /area/space) && !istype(A, /area/centcom)
+	if(allow_any_zone)
+		return !istype(A, /area/space) && !istype(A, /area/centcom)
+	// Wnętrze promu (też Skipjacka w doku) odlatuje razem ze strefą, więc nie jest przedziałem okrętu
+	return is_station_level(T.z) && !istype(A, /area/space) && !istype(A, /area/centcom) && !istype(A, /area/shuttle)
 
 /// Wyznacza strefę i uruchamia licznik
 /datum/team/sappers/proc/set_zone(area/new_zone)

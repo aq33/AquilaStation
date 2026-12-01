@@ -94,9 +94,12 @@
 	to_chat(user, "<span class='notice'>Zaczynasz sklejać [src] taśmą z drugim magazynkiem.</span>")
 	if(!do_after(user, AQ_MAGAZINE_TAPE_TIME, target = src))
 		return
-	if(!user.is_holding(other) || !aq_can_tape_with(other) || !tape.use(1))
+	if(!user.is_holding(other) || !aq_can_tape_with(other) || tape.get_amount() < 1)
 		return
 	if(!user.temporarilyRemoveItemFromInventory(other))
+		return
+	if(!tape.use(1))
+		user.put_in_hands(other)
 		return
 	aq_tape_together(other)
 	playsound(src, 'sound/surgery/tape_flip.ogg', 50, TRUE)
@@ -130,6 +133,7 @@
 		chambered = null
 	spent.aq_taped_mag = null
 	fresh.forceMove(src)
+	spent.update_icon() // strzelanie nie odświeża ikony magazynka, a podkład pary bierze jego wygląd
 	spent.aq_update_tape_visuals()
 	magazine = fresh
 	spent.forceMove(fresh)

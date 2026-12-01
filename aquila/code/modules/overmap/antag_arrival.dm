@@ -116,11 +116,24 @@
 	return null
 
 /// Pole overmapy, na którym pojawia się statek: ANTAG_ARRIVAL_DISTANCE od celu w losowym kierunku, poza brzegiem poziomu
+/// Losowy kierunek; przy celu blisko brzegu obraca go co 15 stopni, aż przycięcie do brzegu nie skróci odległości.
+/// W ostateczności bierze kierunek, który zostawia statek najdalej od celu.
 /proc/antag_arrival_spot(obj/structure/overmap/target)
-	var/angle = rand(0, 359)
-	var/x = clamp(round(target.x + ANTAG_ARRIVAL_DISTANCE * sin(angle)), ANTAG_ARRIVAL_EDGE, world.maxx - ANTAG_ARRIVAL_EDGE)
-	var/y = clamp(round(target.y + ANTAG_ARRIVAL_DISTANCE * cos(angle)), ANTAG_ARRIVAL_EDGE, world.maxy - ANTAG_ARRIVAL_EDGE)
-	return locate(x, y, target.z)
+	var/turf/best
+	var/best_dist = -1
+	var/start_angle = rand(0, 359)
+	for(var/step in 0 to 23)
+		var/angle = (start_angle + step * 15) % 360
+		var/x = clamp(round(target.x + ANTAG_ARRIVAL_DISTANCE * sin(angle)), ANTAG_ARRIVAL_EDGE, world.maxx - ANTAG_ARRIVAL_EDGE)
+		var/y = clamp(round(target.y + ANTAG_ARRIVAL_DISTANCE * cos(angle)), ANTAG_ARRIVAL_EDGE, world.maxy - ANTAG_ARRIVAL_EDGE)
+		var/turf/spot = locate(x, y, target.z)
+		var/dist = get_dist(spot, target)
+		if(dist >= ANTAG_ARRIVAL_DISTANCE - 1)
+			return spot
+		if(dist > best_dist)
+			best = spot
+			best_dist = dist
+	return best
 
 /**
  * Przylot z mapy: statek z szablonu pojawia się na overmapie w układzie celu, a załoga stoi w jego wnętrzu.

@@ -28,6 +28,8 @@
 	var/obj/docking_port/stationary/shuttle_home_port
 	/// Prywatny port w rezerwacji, na którym czeka wnętrze w locie
 	var/obj/docking_port/stationary/shuttle_craft_spot/shuttle_parking
+	/// Śluzy w obrysie kadłuba zaryglowane na czas lotu (wnętrze stoi wtedy na parkingu w próżni rezerwacji), jako weakrefy
+	var/list/shuttle_sealed_airlocks
 	var/datum/turf_reservation/shuttle_parking_reservation
 	/// Przesunięcia pól wnętrza względem mobilnego portu (do szukania miejsca do lądowania)
 	var/list/hull_offsets
@@ -133,6 +135,7 @@
 	var/turf/T = shuttle_anchor_turf()
 	if(T)
 		forceMove(T)
+	shuttle_unseal_airlocks()
 
 /obj/structure/overmap/small_craft/transport/proc/shuttle_unhide()
 	shuttle_docked_at = null
@@ -140,6 +143,44 @@
 	mouse_opacity = initial(mouse_opacity)
 	invisibility = initial(invisibility)
 	resistance_flags = initial(resistance_flags)
+	shuttle_seal_airlocks()
+
+/// W locie za śluzą zewnętrzną jest próżnia parkingu w rezerwacji, a nie okręt: śluzy w obrysie kadłuba dostają rygle,
+/// a wysiada się dopiero po zadokowaniu (exit() i shuttle_leave()). Rygle zdejmuje tylko z drzwi, które sam zaryglował.
+/obj/structure/overmap/small_craft/transport/proc/shuttle_seal_airlocks()
+	if(!shuttle_port)
+		return
+	var/list/hull = list()
+	for(var/turf/T as anything in shuttle_hull_turfs(shuttle_port))
+		hull[T] = TRUE
+	for(var/turf/T as anything in hull)
+		var/obj/machinery/door/airlock/door = locate() in T
+		if(!door || door.locked || door.protected_door)
+			continue
+		var/outer = FALSE
+		for(var/direction in GLOB.cardinals)
+			var/turf/neighbour = get_step(T, direction)
+			if(!neighbour || !hull[neighbour])
+				outer = TRUE
+				break
+		if(!outer)
+			continue
+		var/datum/weakref/door_ref = WEAKREF(door)
+		LAZYADD(shuttle_sealed_airlocks, door_ref)
+		INVOKE_ASYNC(src, PROC_REF(shuttle_seal_airlock), door, door_ref)
+
+/obj/structure/overmap/small_craft/transport/proc/shuttle_seal_airlock(obj/machinery/door/airlock/door, datum/weakref/door_ref)
+	if(!door.density)
+		door.close()
+	// Prom mógł zadokować, zanim drzwi się domknęły
+	if(!QDELETED(door) && (door_ref in shuttle_sealed_airlocks))
+		door.bolt()
+
+/obj/structure/overmap/small_craft/transport/proc/shuttle_unseal_airlocks()
+	for(var/datum/weakref/door_ref as anything in shuttle_sealed_airlocks)
+		var/obj/machinery/door/airlock/door = door_ref.resolve()
+		door?.unbolt()
+	shuttle_sealed_airlocks = null
 
 /obj/structure/overmap/small_craft/transport/can_move()
 	if(shuttle_docked_at)

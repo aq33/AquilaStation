@@ -53,7 +53,18 @@
 	bank_a.charge = 100
 	bank_a.process(1)
 	TEST_ASSERT_EQUAL(bank_a.charge, 0, "An overcharged bank didn't discharge")
+	// Rozładowanie poza pas przerywa utrzymanie, w pasie (75 -> 45) je zostawia
+	bank_b.charge = 50
+	bank_b.stable_time = 44
+	bank_b.discharge()
+	TEST_ASSERT_EQUAL(bank_b.stable_time, 0, "Discharging out of the band kept the hold timer")
+	bank_b.charge = 75
+	bank_b.stable_time = 44
+	bank_b.discharge()
+	TEST_ASSERT_EQUAL(bank_b.stable_time, 44, "Discharging inside the band reset the hold timer")
+	bank_a.charge = 50
 	bank_a.stable_time = 1000
+	bank_b.stable_time = 0
 	TEST_ASSERT(!bank_a.check_group(), "The capacitors solved with one bank out of the band")
 	bank_b.stable_time = 1000
 	TEST_ASSERT(bank_a.check_group(), "The capacitors didn't solve with both banks holding")
