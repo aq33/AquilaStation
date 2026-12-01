@@ -61,3 +61,7 @@
 	build_path = /obj/item/aq_breathalyzer
 	category = list("Medical Designs")
 	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL | DEPARTMENTAL_FLAG_SECURITY
+
+/datum/techweb_node/subdermal_implants/New()
+	. = ..()
+	design_ids += "aq_breathalyzer"
