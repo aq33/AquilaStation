@@ -96,5 +96,32 @@
 	SEND_SIGNAL(biter, COMSIG_PARENT_ATTACKBY)
 	TEST_ASSERT(get_turf(biter) != start, "Mob nie odskoczył po trafieniu")
 
+
+/// Gasi ogień i przywraca powietrze planszy po testach fauny z ogniem i wybuchami (smok, żółciowiec, zarodnik, żaba
+/// samobójca). Destroy testu nie usuwa efektów, więc ogniska i nagrzany gaz zostawały dla kolejnych testów
+/// (worek prochu w aquila_ammo_cookoff nie stygł na kaflu o 563 K)
+/datum/unit_test/proc/planet_fauna_put_out_fires()
+	var/list/room = block(run_loc_floor_bottom_left, run_loc_floor_top_right)
+	for(var/turf/open/room_turf in room)
+		if(room_turf.active_hotspot)
+			qdel(room_turf.active_hotspot)
+	aquila_test_reset_air(room)
+
+/datum/unit_test/planet_fauna_wulkan_ash_whelp/Destroy()
+	. = ..()
+	planet_fauna_put_out_fires()
+
+/datum/unit_test/planet_fauna_wulkan_bileworm/Destroy()
+	. = ..()
+	planet_fauna_put_out_fires()
+
+/datum/unit_test/planet_fauna_mglista_burst_and_split/Destroy()
+	. = ..()
+	planet_fauna_put_out_fires()
+
+/datum/unit_test/planet_fauna_woda_frogs/Destroy()
+	. = ..()
+	planet_fauna_put_out_fires()
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL
