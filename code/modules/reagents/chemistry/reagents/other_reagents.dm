@@ -95,6 +95,7 @@
 /datum/reagent/blood/reaction_turf(turf/T, reac_volume)//splash the blood all over the place
 	if(!istype(T))
 		return
+	aq_spill_cloud(T, reac_volume) // AQ EDIT - rozlana krew z chorobą powietrzną uwalnia chmurę patogenów
 	if(reac_volume < 3)
 		return
 

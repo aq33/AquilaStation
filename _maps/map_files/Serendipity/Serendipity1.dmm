@@ -4660,29 +4660,6 @@
 	},
 /turf/closed/wall/r_wall/ship,
 /area/crew_quarters/heads/cmo)
-"om" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/effect/turf_decal/tile/ship/green{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/ship/green,
-/obj/machinery/doorButtons/airlock_controller{
-	idExterior = "virology_exterior";
-	idInterior = "virology_interior";
-	idSelf = "virology_airlock_control";
-	name = "Virology Access Console";
-	pixel_x = 23;
-	pixel_y = 36;
-	req_access_txt = "39"
-	},
-/obj/machinery/duct,
-/obj/machinery/atmospherics/pipe/simple/orange/hidden,
-/turf/open/floor/plasteel/tiled/light,
-/area/medical/virology)
 "on" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -10066,22 +10043,6 @@
 	},
 /turf/open/floor/carpet,
 /area/crew_quarters/heads/xo)
-"GY" = (
-/obj/item/book/manual/wiki/infections,
-/obj/item/reagent_containers/spray/cleaner,
-/obj/structure/table/glass/plasma,
-/obj/machinery/requests_console{
-	department = "Virology";
-	name = "Virology Requests Console";
-	pixel_x = -32;
-	receive_ore_updates = 1
-	},
-/obj/effect/turf_decal/tile/ship/green{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/ship/green,
-/turf/open/floor/plasteel/tiled/light,
-/area/medical/virology)
 "GZ" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment{
@@ -11015,6 +10976,23 @@
 /obj/item/wrench/medical,
 /turf/open/floor/plasteel/tiled/light,
 /area/medical/apothecary)
+"Kr" = (
+/obj/item/book/manual/wiki/infections,
+/obj/item/reagent_containers/spray/cleaner,
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table/glass/plasma,
+/obj/machinery/requests_console{
+	department = "Virology";
+	name = "Virology Requests Console";
+	pixel_x = -32;
+	receive_ore_updates = 1
+	},
+/obj/effect/turf_decal/tile/ship/green{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/ship/green,
+/turf/open/floor/plasteel/tiled/light,
+/area/medical/virology)
 "Ks" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -11841,6 +11819,30 @@
 /obj/machinery/duct,
 /turf/open/floor/carpet/police,
 /area/security/main)
+"Nt" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/effect/turf_decal/tile/ship/green{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/ship/green,
+/obj/machinery/doorButtons/airlock_controller{
+	idExterior = "virology_exterior";
+	idInterior = "virology_interior";
+	idSelf = "virology_airlock_control";
+	name = "Virology Access Console";
+	pixel_x = 23;
+	pixel_y = 36;
+	req_access_txt = "39"
+	},
+/obj/machinery/duct,
+/obj/machinery/atmospherics/pipe/simple/orange/hidden,
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/plasteel/tiled/light,
+/area/medical/virology)
 "Nv" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -42029,7 +42031,7 @@ TT
 Gz
 wF
 GM
-GY
+Kr
 EP
 He
 mi
@@ -42284,7 +42286,7 @@ zo
 Mx
 GD
 Bx
-om
+Nt
 kI
 KP
 sA

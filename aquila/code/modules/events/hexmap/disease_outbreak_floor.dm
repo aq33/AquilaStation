@@ -1,7 +1,8 @@
 // AQUILA - Skażone pomieszczenie: w pustym pomieszczeniu okrętu pojawiają się plamy krwi i wymiocin zarażające przeziębieniem albo grypą (port z CHOMPStation2 modular_chomp/code/modules/event/infectedroom.dm)
 // As in CHOMP: up to 10 tries to find an unoccupied ship area (crew quarters, medbay, maintenance, holodeck, engine
 // rooms, construction and shuttles excluded), 5-10 contaminated decals on its free floors and a level 7 biohazard
-// warning naming the area 1-5 minutes later (CHOMP waits up to 50 minutes). CHOMP uses the virus of its outbreak event
+// warning 1-5 minutes later (CHOMP waits up to 50 minutes and names the area; ours does not, the crew has to find
+// the room, e.g. with pathology glasses that show the pathogen clouds over the first three stains). CHOMP uses the virus of its outbreak event
 // and also spawns macrophage mobs; we have neither, so the decals carry a mild, curable disease (common cold or flu,
 // both cured with spaceacillin) through the infective component and there are only blood and vomit stains. Cleaning
 // a stain removes the infection.
@@ -88,11 +89,12 @@
 			if(!stain)
 				continue
 		stain.AddComponent(/datum/component/infective, list(chosen_disease))
+		if(length(.) < 3) // the first stains also give off a drifting pathogen cloud (virology/pathogen_cloud.dm)
+			aquila_spawn_pathogen_cloud(stain_turf, list(chosen_disease), 75)
 		. += stain
 		stains++
 
 /datum/round_event/aquila_hex_disease_outbreak_floor/announce(fake)
 	if(!target_area && !fake)
 		return
-	var/area_name = target_area ? target_area.name : get_area_name(GLOB.areas_by_type[pick(GLOB.the_station_areas)])
-	priority_announce("Potwierdzono zagrożenie biologiczne 7. stopnia na pokładzie okrętu. Źródło skażenia: [area_name]. Cała załoga ma opanować ognisko choroby.", "Skażenie biologiczne: [area_name]", ANNOUNCER_OUTBREAK7)
+	priority_announce("Potwierdzono zagrożenie biologiczne 7. stopnia na pokładzie okrętu. Źródła skażenia nie udało się zlokalizować. Załoga ma odnaleźć i opanować ognisko choroby.", "Skażenie biologiczne", ANNOUNCER_OUTBREAK7)

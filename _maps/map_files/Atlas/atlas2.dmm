@@ -3058,6 +3058,21 @@
 /obj/machinery/duct,
 /turf/open/floor/monotile/steel,
 /area/hallway/nsv/deck1/hallway)
+"gJ" = (
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table/glass,
+/obj/item/storage/box/syringes{
+	pixel_x = -4
+	},
+/obj/item/storage/box/beakers{
+	pixel_x = 2;
+	pixel_y = 2
+	},
+/obj/machinery/light,
+/obj/machinery/firealarm/directional/south,
+/obj/item/radio/intercom/directional/west,
+/turf/open/floor/monotile/light,
+/area/medical/virology)
 "gM" = (
 /obj/structure/lattice/catwalk/over/ship,
 /obj/structure/cable,
@@ -3802,6 +3817,36 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/bridge/cic)
+"jg" = (
+/obj/effect/turf_decal/tile/green{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/green{
+	dir = 8
+	},
+/obj/machinery/doorButtons/airlock_controller{
+	idExterior = "virology_airlock_exterior";
+	idInterior = "virology_airlock_interior";
+	idSelf = "virology_airlock_control";
+	name = "Virology Access Console";
+	pixel_x = -38;
+	pixel_y = 26;
+	req_access_txt = "39"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/cable,
+/obj/machinery/doorButtons/access_button{
+	idDoor = "virology_airlock_interior";
+	idSelf = "virology_airlock_control";
+	name = "Virology Access Button";
+	pixel_x = -26;
+	pixel_y = 26;
+	req_access_txt = "39"
+	},
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/monotile/dark,
+/area/medical/virology)
 "ji" = (
 /obj/structure/curtain/obscuring/grey{
 	icon_state = "closed";
@@ -8520,35 +8565,6 @@
 "Bd" = (
 /turf/open/floor/wood,
 /area/crew_quarters/theatre)
-"Be" = (
-/obj/effect/turf_decal/tile/green{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/green{
-	dir = 8
-	},
-/obj/machinery/doorButtons/airlock_controller{
-	idExterior = "virology_airlock_exterior";
-	idInterior = "virology_airlock_interior";
-	idSelf = "virology_airlock_control";
-	name = "Virology Access Console";
-	pixel_x = -38;
-	pixel_y = 26;
-	req_access_txt = "39"
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/cable,
-/obj/machinery/doorButtons/access_button{
-	idDoor = "virology_airlock_interior";
-	idSelf = "virology_airlock_control";
-	name = "Virology Access Button";
-	pixel_x = -26;
-	pixel_y = 26;
-	req_access_txt = "39"
-	},
-/turf/open/floor/monotile/dark,
-/area/medical/virology)
 "Bh" = (
 /obj/effect/turf_decal/tile/ship/half/green{
 	dir = 8
@@ -12055,20 +12071,6 @@
 /obj/item/choice_beacon/music,
 /turf/open/floor/wood,
 /area/crew_quarters/theatre)
-"MG" = (
-/obj/structure/table/glass,
-/obj/item/storage/box/syringes{
-	pixel_x = -4
-	},
-/obj/item/storage/box/beakers{
-	pixel_x = 2;
-	pixel_y = 2
-	},
-/obj/machinery/light,
-/obj/machinery/firealarm/directional/south,
-/obj/item/radio/intercom/directional/west,
-/turf/open/floor/monotile/light,
-/area/medical/virology)
 "MH" = (
 /obj/structure/lattice/catwalk/over/ship,
 /obj/machinery/door/firedoor/border_only{
@@ -51500,7 +51502,7 @@ WR
 vN
 Fg
 PZ
-MG
+gJ
 cp
 cL
 cL
@@ -51754,7 +51756,7 @@ nX
 Kl
 np
 RR
-Be
+jg
 ex
 bd
 mQ

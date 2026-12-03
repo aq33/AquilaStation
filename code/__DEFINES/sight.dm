@@ -4,8 +4,8 @@
 
 #define SEE_INVISIBLE_LIVING 25
 
-//#define SEE_INVISIBLE_LEVEL_ONE 35 //currently unused
-//#define INVISIBILITY_LEVEL_ONE 35 //currently unused
+#define INVISIBILITY_PATHOGEN_CLOUD 35 // AQ EDIT - niewidzialne chmury patogenów
+#define SEE_INVISIBLE_PATHOGEN 35 // AQ EDIT - widzenie chmur patogenów w okularach patologicznych
 
 //#define SEE_INVISIBLE_LEVEL_TWO 45 //currently unused
 //#define INVISIBILITY_LEVEL_TWO 45 //currently unused
