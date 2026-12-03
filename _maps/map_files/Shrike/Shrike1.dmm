@@ -4446,31 +4446,6 @@
 "uc" = (
 /turf/closed/wall/ship,
 /area/maintenance/department/crew_quarters/dorms)
-"ud" = (
-/obj/item/reagent_containers/dropper{
-	pixel_x = 5;
-	pixel_y = -2
-	},
-/obj/structure/table/glass,
-/obj/item/book/manual/wiki/chemistry{
-	pixel_x = 5;
-	pixel_y = 5
-	},
-/obj/item/storage/box/syringes{
-	pixel_x = -7;
-	pixel_y = 3
-	},
-/obj/item/storage/box/beakers/large_mix{
-	pixel_x = -10
-	},
-/obj/item/reagent_containers/dropper{
-	pixel_x = 5
-	},
-/obj/machinery/duct,
-/turf/open/floor/plasteel/white/corner{
-	dir = 8
-	},
-/area/medical/storage)
 "uf" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -8206,6 +8181,32 @@
 	lighting_colour_night = "#c1e1ff";
 	lighting_colour_tube = "#c1e1ff"
 	})
+"Kd" = (
+/obj/item/reagent_containers/dropper{
+	pixel_x = 5;
+	pixel_y = -2
+	},
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table/glass,
+/obj/item/book/manual/wiki/chemistry{
+	pixel_x = 5;
+	pixel_y = 5
+	},
+/obj/item/storage/box/syringes{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/obj/item/storage/box/beakers/large_mix{
+	pixel_x = -10
+	},
+/obj/item/reagent_containers/dropper{
+	pixel_x = 5
+	},
+/obj/machinery/duct,
+/turf/open/floor/plasteel/white/corner{
+	dir = 8
+	},
+/area/medical/storage)
 "Kl" = (
 /turf/closed/wall/ship,
 /area/tcommsat/server)
@@ -8518,6 +8519,15 @@
 	},
 /turf/open/floor/monotile/dark/airless,
 /area/space/nearstation)
+"LK" = (
+/obj/machinery/atmospherics/pipe/simple/supply/visible/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/cable/green,
+/obj/structure/disposalpipe/segment,
+/obj/machinery/duct,
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/plating/rusty_techgrid,
+/area/medical/storage)
 "LL" = (
 /obj/machinery/telecomms/server/presets/service,
 /turf/open/floor/circuit/telecomms/mainframe,
@@ -42014,7 +42024,7 @@ VB
 gt
 AX
 xg
-ud
+Kd
 vE
 WV
 JZ
@@ -42271,7 +42281,7 @@ vE
 OG
 sw
 Dx
-Tj
+LK
 ND
 uF
 RE

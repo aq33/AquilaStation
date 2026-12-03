@@ -187,10 +187,14 @@
 	var/stress_level = istype(stressed) && stressed.aq_psych_trauma_desc() // medical/psych_trauma.dm
 	if(stress_level)
 		body += list(aq_injury(stress_level, "Rozmowa terapeutyczna z lekarzem, psykodyna, dobry nastrój", null, 1))
+	var/visible_diseases = 0 // a hidden disease must not show through the immunity line either
 	for(var/datum/disease/disease as anything in target.diseases)
 		if(disease.visibility_flags & HIDDEN_SCANNER)
 			continue
+		visible_diseases++
 		body += list(aq_injury("[disease.name] ([disease.form], [disease.spread_text])", disease.cure_text || "Nieznane", "[disease.stage]/[disease.max_stages]"))
+	if(!dead && (visible_diseases || advanced))
+		body += list(aq_injury("Odporność organizmu: [aquila_immunity_status_text(target)]", "Łóżko, sen, sytość, ciepło, krio, spacyklina, rosół", null, 1))
 
 	// AquilaMed 5: infection, pulse and torn organs, the same lines as the text scan (the text gives the treatment)
 	if(!dead)
