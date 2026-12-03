@@ -3627,6 +3627,12 @@
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_xenobio_nauka_c.dm"
 #endif
+// NAUKA C: anomality i psychotronika
+#include "code\modules\research\anomalites.dm"
+#include "code\modules\research\psychotronics.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_anomalites.dm"
+#endif
 // NAUKA C: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
