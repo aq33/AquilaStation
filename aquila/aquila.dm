@@ -2045,6 +2045,7 @@
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_machines.dm"
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_lab_machines.dm"
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_analyzer.dm"
+#include "code\modules\xenoarchaeology\tools\xenoarchaeology_harvester.dm"
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_tracker.dm"
 #include "code\modules\xenoarchaeology\traits\_misc.dm"
 #include "code\modules\xenoarchaeology\traits\_xenoartifact_traits.dm"
