@@ -91,7 +91,7 @@
 /datum/unit_test/aquila_zandarmeria_saper/proc/make_prisoner(datum/aq_prisoner_order/order, index)
 	var/mob/living/carbon/human/prisoner = allocate(/mob/living/carbon/human)
 	prisoner.real_name = "Więzień Testowy [index] [rand(1000, 9999)]"
-	while(find_record("name", prisoner.real_name, GLOB.data_core.general)) // Destroy usuwa rekordy po nazwie: tylko własne
+	while(find_record("name", prisoner.real_name, GLOB.data_core.general) || find_record("name", prisoner.real_name, GLOB.data_core.security)) // Destroy usuwa rekordy po nazwie: tylko własne
 		prisoner.real_name = "Więzień Testowy [index] [rand(1000, 9999)]"
 	prisoner.name = prisoner.real_name
 	prisoner_names += prisoner.real_name

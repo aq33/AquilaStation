@@ -76,16 +76,23 @@
 
 /// Zasuwa kraty i zamyka zamek (gdy ktoś stoi w przejściu, kraty zostają otwarte)
 /obj/structure/mineral_door/cell_bars/proc/close_and_lock()
-	aq_release_pending = FALSE
-	Close()
-	if(aq_release_pending) // wyrok skończył się w trakcie zasuwania: kraty wracają otwarte
-		aq_release_pending = FALSE
-		locked = FALSE
-		if(!door_opened)
-			Open()
-		return
-	if(!door_opened)
+	if(Close() && !door_opened)
 		locked = TRUE
+
+/// Zasuwanie (kluczem, ręką albo z zegara). Zwraca FALSE, gdy w trakcie zasuwania skończył się wyrok:
+/// wtedy kraty wracają otwarte, a close_and_lock ich nie rygluje
+/obj/structure/mineral_door/cell_bars/Close()
+	if(isSwitchingStates || !door_opened)
+		return ..()
+	aq_release_pending = FALSE
+	..()
+	if(!aq_release_pending)
+		return TRUE
+	aq_release_pending = FALSE
+	locked = FALSE
+	if(!door_opened)
+		Open()
+	return FALSE
 
 /// Start wyroku na zegarze celi
 /obj/structure/mineral_door/cell_bars/proc/timer_lock()
@@ -97,7 +104,7 @@
 /// Koniec wyroku na zegarze celi
 /obj/structure/mineral_door/cell_bars/proc/timer_release()
 	locked = FALSE
-	if(isSwitchingStates) // w trakcie zasuwania: close_and_lock otworzy je po skończeniu
+	if(isSwitchingStates && door_opened) // w trakcie zasuwania (door_opened zmienia się na końcu): Close otworzy je po skończeniu
 		aq_release_pending = TRUE
 		return
 	if(!door_opened)

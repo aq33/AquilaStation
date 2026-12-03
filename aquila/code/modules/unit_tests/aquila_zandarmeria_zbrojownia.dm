@@ -82,6 +82,7 @@
 	GLOB.aq_armory_authorized_at -= 5 MINUTES
 	first.trigger_event(officer)
 	TEST_ASSERT(GLOB.aq_armory_authorized, "a second confirmation of the same request revoked the armory authorization")
+	TEST_ASSERT(first.aq_armory_request_used, "the confirmed armory request was not marked as used")
 	GLOB.aq_armory_authorized_at += 5 MINUTES
 
 	TEST_ASSERT(locker.allowed(officer), "a security card does not open the armory locker after the authorization")
