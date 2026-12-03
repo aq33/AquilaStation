@@ -23,7 +23,6 @@
 		/obj/item/xenoa_battery/advanced = 1,
 		/obj/item/xenoa_battery/super = 1,
 		/obj/item/xenoa_battery/bluespace = 1,
-		/obj/item/xenoartifact = 2,
 		/obj/item/clothing/gloves/artifact_pinchers = 1,
 		/obj/item/clothing/glasses/science = 1,
 		/obj/item/multitool = 1,
@@ -44,6 +43,9 @@
 		list(/datum/xenoartifact_trait/activator/sturdy, /datum/xenoartifact_trait/major/charging, /datum/xenoartifact_trait/malfunction/toxic),
 		list(/datum/xenoartifact_trait/activator/sturdy, /datum/xenoartifact_trait/major/sprinkling, /datum/xenoartifact_trait/malfunction/ticking),
 	)
+	//Dwa losowe artefakty (poza listą items, bo test komory liczy też podtypy z setup)
+	for(var/i in 1 to 2)
+		new /obj/item/xenoartifact(spot)
 	for(var/list/traits as anything in presets)
 		var/obj/item/xenoartifact/no_traits/artifact = new(spot)
 		artifact.AddComponent(/datum/component/xenoartifact, XENOA_BLUESPACE, traits, TRUE, TRUE, FALSE)
