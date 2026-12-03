@@ -39,6 +39,7 @@
 	max_heat_protection_temperature = FIRE_SUIT_MAX_TEMP_PROTECT //Same as an emergency firesuit. Not ideal for extended exposure.
 	armor = list("melee" = 30, "bullet" = 10, "laser" = 10, "energy" = 15, "bomb" = 100, "bio" = 100, "rad" = 60, "fire" = 60, "acid" = 80, "stamina" = 30, "bleed" = 70)
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/aquila/hazard_suit
+	actions_types = list(/datum/action/item_action/toggle_helmet, /datum/action/item_action/hev_artifact_protection)
 	var/morphine_cooldown = 0
 	var/morphine_cooldown_duration = 500
 
@@ -63,7 +64,8 @@
 
 /obj/item/clothing/suit/space/hardsuit/aquila/hazard_suit/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/anti_artifact, INFINITY, FALSE, 100) //skopiowane od rd hardsuita od nich, nie wiem po co to -sandmann
+	//Ochrona przed artefaktami (nauka PR A): blokuje dotyk i bycie celem, z komunikatem i przełącznikiem (xenoarchaeology/misc/hev.dm)
+	AddComponent(/datum/component/anti_artifact, INFINITY, FALSE, 100, null, CALLBACK(src, PROC_REF(artifact_blocked)))
 
 /obj/item/clothing/suit/space/hardsuit/aquila/hazard_suit/Initialize(mapload)
 	. = ..()

@@ -134,5 +134,23 @@
 	TEST_ASSERT(findtext(report, "<b>Usterki:</b> 1"), "Raport nie podaje liczby usterek: [report]")
 	TEST_ASSERT(!findtext(report, "Sturdy"), "Raport zdradza aktywator: [report]")
 
+/// AQUILA - nauka PR A: HEV z włączoną ochroną blokuje dotyk artefaktu, po wyłączeniu przełącznikiem już nie
+/datum/unit_test/aquila_xenoarch_hev
+
+/datum/unit_test/aquila_xenoarch_hev/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/carbon/human/scientist = allocate(/mob/living/carbon/human, origin)
+	var/obj/item/clothing/suit/space/hardsuit/aquila/hazard_suit/science/suit = allocate(/obj/item/clothing/suit/space/hardsuit/aquila/hazard_suit/science, origin)
+	scientist.equip_to_slot(suit, ITEM_SLOT_OCLOTHING)
+	TEST_ASSERT(scientist.wear_suit == suit, "Nie udało się założyć HEV naukowca")
+	var/obj/item/artifact = aquila_xenoa_test_artifact(src, origin, list(/datum/xenoartifact_trait/activator/sturdy, /datum/xenoartifact_trait/major/freezing))
+	var/datum/component/xenoartifact/artifact_component = artifact.GetComponent(/datum/component/xenoartifact)
+	var/datum/xenoartifact_trait/activator/sturdy/sturdy = locate() in artifact_component.traits_catagories[TRAIT_PRIORITY_ACTIVATOR]
+	TEST_ASSERT(!sturdy.trigger_artifact(scientist, XENOA_ACTIVATION_TOUCH), "HEV z włączoną ochroną nie zablokował dotyku")
+	TEST_ASSERT(!artifact_component.use_cooldown_timer, "Artefakt aktywował się mimo ochrony HEV")
+	suit.toggle_artifact_protection(scientist)
+	TEST_ASSERT(sturdy.trigger_artifact(scientist, XENOA_ACTIVATION_TOUCH), "HEV z wyłączoną ochroną dalej blokuje dotyk")
+	TEST_ASSERT(artifact_component.use_cooldown_timer, "Artefakt nie aktywował się po wyłączeniu ochrony")
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_NOTNULL

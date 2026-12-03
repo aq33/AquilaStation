@@ -27789,11 +27789,7 @@
 	},
 /obj/structure/table/reinforced,
 /obj/item/xenoartifact,
-/obj/item/clothing/gloves/artifact_pinchers,
-/obj/item/clothing/gloves/artifact_pinchers{
-	pixel_y = 5;
-	pixel_x = 9
-	},
+/obj/item/clothing/suit/space/hardsuit/aquila/hazard_suit/science,
 /turf/open/floor/monotile/dark,
 /area/science)
 "xei" = (

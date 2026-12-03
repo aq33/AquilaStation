@@ -2033,6 +2033,7 @@
 #include "code\modules\xenoarchaeology\component\xenoartifact.dm"
 #include "code\modules\xenoarchaeology\component\stimuli.dm"
 #include "code\modules\xenoarchaeology\misc\exports.dm"
+#include "code\modules\xenoarchaeology\misc\hev.dm"
 #include "code\modules\xenoarchaeology\misc\integration.dm"
 #include "code\modules\xenoarchaeology\misc\items.dm"
 #include "code\modules\xenoarchaeology\misc\pearl.dm"

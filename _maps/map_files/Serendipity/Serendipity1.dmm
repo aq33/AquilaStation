@@ -1548,7 +1548,7 @@
 	},
 /obj/structure/table/glass/plasma,
 /obj/item/xenoarchaeology_labeler,
-/obj/item/clothing/gloves/artifact_pinchers,
+/obj/item/clothing/suit/space/hardsuit/aquila/hazard_suit/science,
 /obj/item/sticky_note_pile,
 /obj/item/xenoartifact,
 /obj/item/xenoartifact/tutorial,
