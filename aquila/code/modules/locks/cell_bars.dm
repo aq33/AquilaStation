@@ -22,8 +22,8 @@
 	sheetAmount = 6
 	/// Zamek zamknięty (ma znaczenie tylko przy zasuniętych kratach)
 	var/locked = TRUE
-	/// Wyrok skończył się w trakcie zasuwania krat (close_and_lock otwiera je po zasunięciu)
-	var/aq_release_pending = FALSE
+	/// Żądanie zegara z czasu animacji krat: TRUE otworzyć, FALSE zamknąć, null brak
+	var/aq_timer_request
 	/// Zegar celi, który zamyka i otwiera kraty
 	var/id
 	COOLDOWN_DECLARE(rattle_cooldown)
@@ -76,29 +76,34 @@
 
 /// Zasuwa kraty i zamyka zamek (gdy ktoś stoi w przejściu, kraty zostają otwarte)
 /obj/structure/mineral_door/cell_bars/proc/close_and_lock()
-	if(Close() && !door_opened)
+	Close()
+	if(!door_opened)
 		locked = TRUE
 
-/// Zasuwanie (kluczem, ręką albo z zegara). Zwraca FALSE, gdy w trakcie zasuwania skończył się wyrok:
-/// wtedy kraty wracają otwarte, a close_and_lock ich nie rygluje
+// Żądanie zegara złożone w trakcie animacji krat czeka na jej koniec, a liczy się ostatnie
+/obj/structure/mineral_door/cell_bars/Open()
+	. = ..()
+	aq_apply_timer_request()
+
 /obj/structure/mineral_door/cell_bars/Close()
-	if(isSwitchingStates || !door_opened)
-		return ..()
-	aq_release_pending = FALSE
-	..()
-	if(!aq_release_pending)
-		return TRUE
-	aq_release_pending = FALSE
-	locked = FALSE
-	if(!door_opened)
-		Open()
-	return FALSE
+	. = ..()
+	aq_apply_timer_request()
+
+/// Wykonuje żądanie zegara, które czekało na koniec animacji
+/obj/structure/mineral_door/cell_bars/proc/aq_apply_timer_request()
+	if(isnull(aq_timer_request) || isSwitchingStates)
+		return
+	var/request = aq_timer_request
+	aq_timer_request = null
+	if(request)
+		timer_release()
+	else
+		timer_lock()
 
 /// Start wyroku na zegarze celi
 /obj/structure/mineral_door/cell_bars/proc/timer_lock()
-	aq_release_pending = FALSE // nowy wyrok unieważnia zwolnienie czekające na koniec zasuwania
-	if(isSwitchingStates && door_opened) // w trakcie zasuwania: po zasunięciu zostają zamknięte
-		locked = TRUE
+	if(isSwitchingStates)
+		aq_timer_request = FALSE
 		return
 	if(door_opened)
 		close_and_lock()
@@ -108,8 +113,8 @@
 /// Koniec wyroku na zegarze celi
 /obj/structure/mineral_door/cell_bars/proc/timer_release()
 	locked = FALSE
-	if(isSwitchingStates && door_opened) // w trakcie zasuwania (door_opened zmienia się na końcu): Close otworzy je po skończeniu
-		aq_release_pending = TRUE
+	if(isSwitchingStates)
+		aq_timer_request = TRUE
 		return
 	if(!door_opened)
 		Open()

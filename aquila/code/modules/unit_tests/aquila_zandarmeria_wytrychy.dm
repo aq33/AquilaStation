@@ -130,14 +130,25 @@
 	bars.use_key(picker)
 	TEST_ASSERT(bars.locked, "klucz zamyka zasunięte kraty")
 
-	// Regresja z review: kolejność żądań zegara w trakcie zasuwania (stan animacji ustawiony ręcznie, bez czekania)
+	// Regresja z review: żądania zegara w trakcie animacji czekają na jej koniec, liczy się ostatnie (stan animacji ustawiony ręcznie)
 	bars.door_opened = TRUE
-	bars.isSwitchingStates = TRUE
+	bars.isSwitchingStates = TRUE // zasuwanie
 	bars.timer_release()
-	TEST_ASSERT(bars.aq_release_pending && !bars.locked, "koniec wyroku w trakcie zasuwania nie czeka na otwarcie krat")
+	TEST_ASSERT(bars.aq_timer_request == TRUE && !bars.locked, "koniec wyroku w trakcie zasuwania nie czeka na otwarcie krat")
 	bars.timer_lock()
-	TEST_ASSERT(!bars.aq_release_pending && bars.locked, "nowy wyrok w trakcie zasuwania nie skasował czekającego zwolnienia")
+	TEST_ASSERT(bars.aq_timer_request == FALSE, "nowy wyrok w trakcie zasuwania nie zastąpił zwolnienia")
 	bars.isSwitchingStates = FALSE
+	bars.door_opened = FALSE // koniec zasuwania
+	bars.aq_apply_timer_request()
+	TEST_ASSERT(isnull(bars.aq_timer_request) && bars.locked && !bars.door_opened, "po zasunięciu nowy wyrok nie zostawił krat zamkniętych")
+	bars.isSwitchingStates = TRUE // otwieranie po zwolnieniu
+	bars.timer_lock()
+	TEST_ASSERT(bars.aq_timer_request == FALSE, "nowy wyrok w trakcie otwierania nie czeka na koniec animacji")
+	bars.timer_release()
+	bars.isSwitchingStates = FALSE
+	bars.door_opened = TRUE // koniec otwierania
+	bars.aq_apply_timer_request()
+	TEST_ASSERT(isnull(bars.aq_timer_request) && !bars.locked && bars.door_opened, "zwolnienie po nowym wyroku nie zostawiło krat otwartych")
 	bars.door_opened = FALSE
 
 #undef TEST_ASSERT
