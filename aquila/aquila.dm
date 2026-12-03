@@ -2037,6 +2037,7 @@
 #include "code\modules\xenoarchaeology\misc\hev.dm"
 #include "code\modules\xenoarchaeology\misc\integration.dm"
 #include "code\modules\xenoarchaeology\misc\items.dm"
+#include "code\modules\xenoarchaeology\misc\cursed.dm"
 #include "code\modules\xenoarchaeology\misc\pearl.dm"
 #include "code\modules\xenoarchaeology\misc\tutorial.dm"
 #include "code\modules\xenoarchaeology\tools\console\xenoarchaeology_console.dm"
