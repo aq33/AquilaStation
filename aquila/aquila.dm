@@ -3621,6 +3621,12 @@
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_nanites_nauka_c.dm"
 #endif
+// NAUKA C: ksenobiologia (wiek szlamów, karmnik)
+#include "code\modules\research\xenobiology\slime_age.dm"
+#include "code\modules\research\xenobiology\slime_feeder.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_xenobio_nauka_c.dm"
+#endif
 // NAUKA C: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
