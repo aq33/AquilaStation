@@ -4890,7 +4890,7 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 
 | EN | PL | rodzaj/uwagi |
 |---|---|---|
-| strange rock | dziwna skała | ż; skała z znaleziskiem z żył na planetach i asteroidach |
+| strange rock | dziwna skała | ż; skała ze znaleziskiem z żył na planetach i asteroidach |
 | boulder | głaz | m; kruchy, kryje duży artefakt albo zwykły artefakt |
 | large artifact | duży artefakt | m; autokloner, obcy replikator, giga wiertło, poduszkowiec obcych, głodny posąg, wielki kryształ bluespace, wielki kryształ energii |
 | excavation hammer / brush | młotek / pędzel wykopaliskowy | m; skuwanie i odsłanianie |

@@ -79,11 +79,11 @@ GLOBAL_LIST_INIT(excavation_recover_loot, list(
 
 /// Losuje stopień znaleziska: 50 / 37 / 13%
 /proc/excavation_roll_tier()
-	switch(rand(1, 100))
-		if(1 to 50)
-			return EXCAVATION_TIER_COMMON
-		if(51 to 87)
-			return EXCAVATION_TIER_UNCOMMON
+	var/roll = rand(1, 100)
+	if(roll <= 50)
+		return EXCAVATION_TIER_COMMON
+	if(roll <= 87)
+		return EXCAVATION_TIER_UNCOMMON
 	return EXCAVATION_TIER_RARE
 
 /// Losuje typ znaleziska danego stopnia
