@@ -178,5 +178,26 @@
 	var/mob/living/basic/mouse/mouse = allocate(/mob/living/basic/mouse, run_loc_floor_bottom_left)
 	TEST_ASSERT(!scanner.has_data_source(mouse), "A discoverable mob was also treated as a data source")
 
+/// Każda technologia B.E.P.I.S. ma dysk z prawidłowym węzłem, więc może wypaść z nagród bitrunningu
+/datum/unit_test/aquila_bepis_disks
+
+/datum/unit_test/aquila_bepis_disks/Run()
+	var/list/disk_nodes = list()
+	for(var/obj/item/disk/tech_disk/research/disk_type as anything in subtypesof(/obj/item/disk/tech_disk/research))
+		var/node_id = initial(disk_type.node_id)
+		if(!node_id)
+			continue
+		TEST_ASSERT(SSresearch.techweb_node_by_id(node_id) != SSresearch.error_node, "Research disk [disk_type] points at a missing node [node_id]")
+		disk_nodes[node_id] = disk_type
+	for(var/node_id in GLOB.bepis_node_ids)
+		TEST_ASSERT(SSresearch.techweb_node_by_id(node_id) != SSresearch.error_node, "B.E.P.I.S. node [node_id] does not exist")
+		TEST_ASSERT(disk_nodes[node_id], "B.E.P.I.S. node [node_id] has no research disk, so bitrunning can never give it")
+	// Dysk odsłania tylko swój węzeł: świeży techweb dysku nie niesie cudzych badań
+	var/obj/item/disk/tech_disk/research/mod_experimental/disk = allocate(/obj/item/disk/tech_disk/research/mod_experimental)
+	TEST_ASSERT(!disk.stored_research.hidden_nodes["mod_experimental"], "The disk did not unhide its node")
+	TEST_ASSERT(disk.stored_research.hidden_nodes["sticky_basic"], "The disk unhid a node it does not carry")
+	var/obj/item/disk/tech_disk/research/random/random_disk = allocate(/obj/item/disk/tech_disk/research/random)
+	TEST_ASSERT(QDELETED(random_disk) || random_disk.node_id, "Random research disk picked no node")
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

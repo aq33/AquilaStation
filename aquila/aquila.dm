@@ -3615,6 +3615,7 @@
 #include "code\modules\research\telescience\telesci_pad.dm"
 #include "code\modules\research\telescience\telesci_console.dm"
 #include "code\modules\research\discovery_data.dm"
+#include "code\modules\research\bepis_disks.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_nauka_d.dm"
 #endif
