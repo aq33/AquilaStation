@@ -2096,6 +2096,7 @@
 #include "code\modules\xenoarchaeology\traits\malfunction\strip.dm"
 #include "code\modules\xenoarchaeology\traits\malfunction\trauma.dm"
 #include "code\modules\xenoarchaeology\traits\malfunction\vomit.dm"
+#include "code\modules\xenoarchaeology\traits\malfunction\aquila_malfunctions.dm"
 #include "code\modules\xenoarchaeology\traits\minors\_minors.dm"
 #include "code\modules\xenoarchaeology\traits\minors\aerodynamic.dm"
 #include "code\modules\xenoarchaeology\traits\minors\anchor.dm"
