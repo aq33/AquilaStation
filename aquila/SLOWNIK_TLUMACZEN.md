@@ -4163,6 +4163,115 @@ Oznaczenia w kolumnie uwag:
 | bomb squad (Syndicate) | oddział saperów Syndykatu | m; nowe |
 | abandoned IPC | porzucony IPC | m; nowe |
 
+### 8c. Fauna planet (aq33/AquilaStation#744)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| diyaab | diyaab | nowe |
+| shantak | shantak | nowe |
+| big shantak | przywódca shantaków | nowe |
+| yithian | yithianin | nowe |
+| tindalos | tindalos | nowe |
+| minor amaros | mały amaros | nowe |
+| man-eating plant | roślina ludożerna | nowe |
+| plant mutant | zmutowany od zarodników | nowe |
+| meteor heart | serce meteoru | nowe |
+| space bat swarm | rój kosmicznych nietoperzy | nowe |
+| space tick | kosmiczny kleszcz | nowe |
+| space pike | kosmiczny szczupak | nowe |
+| space wasp | kosmiczna osa | nowe |
+| moon bee | pszczoła księżycowa | nowe |
+| space worm segment | segment kosmicznego robaka | nowe |
+| space worm | kosmiczny robak | nowe |
+| icemoon fox | lis lodowy | nowe |
+| arctic fox | lis polarny | nowe |
+| grenade penguin | pingwin z granatem | nowe |
+| juvenile arctic lobstrosity | młode arktyczne homarzysko | nowe |
+| rabble | motłoch | nowe |
+| snow rabble | motłoch śnieżny | nowe |
+| samak | samak | nowe |
+| stoat | gronostaj | nowe |
+| stoat kit | młody gronostaj | nowe |
+| space yeti | kosmiczny yeti | nowe |
+| super space yeti | superkosmiczny yeti | nowe |
+| gelatinous cube | kostka galaretowata | nowe |
+| Sholean grapes | kiście sholeańskie | nowe |
+| floating thing | unoszący się stwór | nowe |
+| plasma spore | zarodnik plazmowy | nowe |
+| zeq | zeq | nowe |
+| zeq queen | królowa zeq | nowe |
+| zeq duchess | księżna zeq | nowe |
+| zeqling | zeqlątko | nowe |
+| molder | pleśniak | nowe |
+| aberrant flesh | zdeformowane mięso | nowe |
+| Syndicate drone | dron Syndykatu | nowe |
+| Syndicate hunter-killer drone | dron łowca-zabójca Syndykatu | nowe |
+| Syndicate artillery drone | dron artyleryjski Syndykatu | nowe |
+| Syndicate railgun drone | dron z railgunem Syndykatu | nowe |
+| Syndicate salvage drone | dron złomiarski Syndykatu | nowe |
+| \improper Syndicate ED-209(+1) Robot | \improper Robot ED-209(+1) Syndykatu | nowe |
+| looter shipbreaker | szabrownik rozbiórkowy | nowe |
+| laser looter shipbreaker | szabrownik rozbiórkowy z laserem | nowe |
+| banded snake | wąż pasiasty | nowe |
+| fennec | fenek | nowe |
+| ferret | fretka | nowe |
+| Bandito | Bandito | nowe |
+| mutant lizard | zmutowana jaszczurka | nowe |
+| ore crab | krab rudny | nowe |
+| quartz crab | krab kwarcowy | nowe |
+| iron crab | krab żelazny | nowe |
+| coal crab | krab węglowy | nowe |
+| silver crab | krab srebrny | nowe |
+| gold crab | krab złoty | nowe |
+| uranium crab | krab uranowy | nowe |
+| bananium crab | krab bananowy | nowe |
+| rock worm | robak skalny | nowe |
+| giant scorpion | wielki skorpion | nowe |
+| looter | szabrownik | nowe |
+| big looter | wielki szabrownik | nowe |
+| heavy looter | ciężki szabrownik | nowe |
+| axe looter | szabrownik z toporem | nowe |
+| looter gunner | szabrownik strzelec | nowe |
+| ranged hivebot | hivebot strzelec | nowe |
+| rapid hivebot | szybkostrzelny hivebot | nowe |
+| laser hivebot | laserowy hivebot | nowe |
+| ionic hivebot | jonowy hivebot | nowe |
+| ember hivebot | żarowy hivebot | nowe |
+| guard hivebot | hivebot strażnik | nowe |
+| armored hivebot | pancerny hivebot | nowe |
+| riot hivebot | hivebot do tłumienia zamieszek | nowe |
+| commander hivebot | hivebot dowódca | nowe |
+| malfunctioning military robot | zepsuty robot wojskowy | nowe |
+| glockroach | glokaluch | nowe |
+| gangroach | gangaluch | nowe |
+| mobroach | mafialuch | nowe |
+| bloodroach | krwawy karaluch | nowe |
+| diseased rat | chory szczur | nowe |
+| cancer mouse | rakowa mysz | nowe |
+| seal | foka | nowe |
+| seal pup | foczka | nowe |
+| seal matriarch | matriarchini fok | nowe |
+| walrus | mors | nowe |
+| sharkminnow | rekinek | nowe |
+| cosmoshark | kosmorekin | nowe |
+| whale | wieloryb | nowe |
+| small fish | mała ryba | nowe |
+| pike | szczupak | nowe |
+| shark | rekin | nowe |
+| eel | węgorz | nowe |
+| giant crab | olbrzymi krab | nowe |
+| carcinus | karcynus | nowe |
+| trash frog | śmieciowa żaba | nowe |
+| crazy frog | szalona żaba | nowe |
+| suicide frog | żaba samobójca | nowe |
+| ash whelp | młody smok popielny | nowe |
+| bileworm | żółciowiec | nowe |
+| vileworm | plugawiec | nowe |
+| chasm lobstrosity | homarzysko otchłani | nowe |
+| juvenile chasm lobstrosity | młode homarzysko otchłani | nowe |
+| magma crab | krab magmowy | nowe |
+| deep magma crab | głębinowy krab magmowy | nowe |
+
 ## 9. Obszary i pomieszczenia (nazwy `/area`)
 
 Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych klocków. Wielka litera w każdym członie (jak w istniejących nazwach).
