@@ -35,6 +35,7 @@
 		"excavation_sampler",
 		"excavation_spectrometer",
 		"excavation_suspension",
+		"excavation_reconstructor",
 	)
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 4000)
 	export_price = 4000
@@ -197,6 +198,14 @@
 	desc = "Płytka drukowana generatora pola, które chroni kruche znaleziska."
 	id = "excavation_suspension"
 	build_path = /obj/item/circuitboard/machine/suspension_generator
+	category = list("Research Machinery")
+	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
+
+/datum/design/board/excavation_reconstructor
+	name = "Projekt maszyny (rekonstruktor)"
+	desc = "Płytka drukowana rekonstruktora, który odtwarza wymarłe gatunki ze skamielin."
+	id = "excavation_reconstructor"
+	build_path = /obj/item/circuitboard/machine/excavation_reconstructor
 	category = list("Research Machinery")
 	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
 

@@ -194,5 +194,59 @@
 	QDEL_LIST(shipment)
 	qdel(contract)
 
+/// Szkielet z czaszki i kości jest kompletny i wart więcej niż jego części
+/datum/unit_test/aquila_excavation_skeleton
+
+/datum/unit_test/aquila_excavation_skeleton/Run()
+	var/turf/T = run_loc_floor_bottom_left
+	var/obj/item/excavation_fossil/skull/skull = allocate(/obj/item/excavation_fossil/skull)
+	var/obj/structure/excavation_skeleton/skeleton = new(T, skull)
+	TEST_ASSERT_EQUAL(skeleton.species, skull.species, "Szkielet nie przejął gatunku czaszki")
+	var/parts_value = skull.fossil_value
+	qdel(skull)
+	while(!skeleton.is_complete())
+		var/obj/item/excavation_fossil/bone/bone = new(T)
+		parts_value += bone.fossil_value
+		skeleton.add_bone(bone)
+	TEST_ASSERT_EQUAL(skeleton.icon_state, "skel", "Kompletny szkielet nie zmienił wyglądu")
+	TEST_ASSERT(skeleton.item_price > parts_value, "Kompletny szkielet nie jest wart więcej niż części")
+	var/datum/export/excavation/export = new
+	TEST_ASSERT(export.applies_to(skeleton, ALL), "Szkieletu nie da się sprzedać")
+	qdel(skeleton)
+
+/// Rekonstruktor: dwie czaszki jednego gatunku dają wymarłe zwierzę, skamieniała roślina daje nasiona
+/datum/unit_test/aquila_excavation_reconstructor
+
+/datum/unit_test/aquila_excavation_reconstructor/Run()
+	var/turf/T = run_loc_floor_bottom_left
+	var/obj/machinery/excavation_reconstructor/reconstructor = allocate(/obj/machinery/excavation_reconstructor)
+	for(var/i in 1 to 2)
+		var/obj/item/excavation_fossil/skull/horned/skull = new(T)
+		skull.species = PREHISTORIC_SAMAK
+		reconstructor.add_fossil(skull)
+	TEST_ASSERT_EQUAL(reconstructor.genomes[PREHISTORIC_SAMAK], PREHISTORIC_GENOME_FRAGMENTS, "Dwie czaszki nie dały pełnego genomu")
+	var/mob/living/basic/prehistoric/samak/samak = reconstructor.reconstruct(PREHISTORIC_SAMAK)
+	TEST_ASSERT(istype(samak) && !QDELETED(samak), "Rekonstruktor nie odtworzył samaka ze skamielin")
+	TEST_ASSERT(!reconstructor.genomes[PREHISTORIC_SAMAK], "Rekonstruktor nie zużył genomu")
+	TEST_ASSERT(isnull(reconstructor.reconstruct(PREHISTORIC_SAMAK)), "Rekonstruktor odtworzył zwierzę bez genomu")
+	qdel(samak)
+
+	var/obj/item/excavation_fossil/plant/plant = new(T)
+	var/list/before = T.contents.Copy()
+	reconstructor.add_fossil(plant)
+	var/found_seeds = FALSE
+	for(var/atom/movable/thing as anything in T.contents - before)
+		if(is_type_in_list(thing, GLOB.prehistoric_seed_types))
+			found_seeds = TRUE
+		qdel(thing)
+	TEST_ASSERT(found_seeds, "Skamieniała roślina nie dała nasion prehistorycznych")
+
+	// Każde wymarłe zwierzę da się utworzyć
+	for(var/species in GLOB.prehistoric_animal_types)
+		var/animal_type = GLOB.prehistoric_animal_types[species]
+		var/mob/living/animal = new animal_type(T)
+		TEST_ASSERT(!QDELETED(animal), "Nie udało się utworzyć [animal_type]")
+		qdel(animal)
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL
