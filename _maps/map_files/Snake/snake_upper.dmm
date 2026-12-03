@@ -2497,6 +2497,12 @@
 /obj/effect/decal/cleanable/oil,
 /turf/open/floor/plasteel/dark,
 /area/space)
+"ir" = (
+/obj/machinery/power/apc/auto_name/east,
+/obj/structure/cable,
+/obj/machinery/vending/donksofttoyvendor,
+/turf/open/floor/wood,
+/area/crew_quarters/theatre)
 "it" = (
 /obj/structure/disposalpipe/segment{
 	dir = 9
@@ -3574,10 +3580,6 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/maintenance/central)
-"mx" = (
-/obj/item/storage/aq_st580_case,
-/turf/open/floor/plasteel,
-/area/ai_monitored/security/armory)
 "my" = (
 /obj/machinery/porta_turret/ai,
 /obj/structure/cable,
@@ -4773,6 +4775,10 @@
 /obj/effect/turf_decal/tile/ship/orange,
 /turf/open/floor/plasteel/white,
 /area/medical/apothecary)
+"rN" = (
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/plasteel,
+/area/ai_monitored/security/armory)
 "rR" = (
 /obj/machinery/suit_storage_unit/standard_unit,
 /obj/structure/extinguisher_cabinet/south,
@@ -5725,12 +5731,6 @@
 /obj/machinery/airalarm/directional/east,
 /turf/open/floor/plasteel,
 /area/science/mixing)
-"wy" = (
-/obj/machinery/power/apc/auto_name/east,
-/obj/structure/cable,
-/obj/machinery/vending/donksofttoyvendor,
-/turf/open/floor/wood,
-/area/crew_quarters/theatre)
 "wA" = (
 /obj/machinery/firealarm/directional/west,
 /obj/item/food/cornchips{
@@ -8922,13 +8922,6 @@
 /obj/item/pen/fourcolor,
 /turf/open/floor/circuit,
 /area/ai_monitored/turret_protected/ai)
-"Nt" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/camera/autoname,
-/turf/open/floor/plasteel/white,
-/area/medical/virology)
 "Nv" = (
 /obj/structure/cable,
 /obj/machinery/power/apc/auto_name/south,
@@ -9178,6 +9171,14 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/maintenance/central)
+"Oy" = (
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table,
+/obj/machinery/reagentgrinder,
+/obj/item/radio/intercom/directional/south,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/floor/plasteel/white,
+/area/medical/virology)
 "Oz" = (
 /turf/open/floor/plasteel,
 /area/maintenance/fore)
@@ -9486,6 +9487,14 @@
 	},
 /turf/open/floor/carpet/purple,
 /area/crew_quarters/heads/hor)
+"PZ" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/camera/autoname,
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/plasteel/white,
+/area/medical/virology)
 "Qb" = (
 /turf/closed/wall/steel,
 /area/medical/morgue)
@@ -10042,13 +10051,6 @@
 /obj/structure/cable,
 /turf/open/floor/plasteel/techmaint,
 /area/science/robotics)
-"Sw" = (
-/obj/structure/table,
-/obj/machinery/reagentgrinder,
-/obj/item/radio/intercom/directional/south,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel/white,
-/area/medical/virology)
 "Sx" = (
 /obj/structure/closet/secure_closet/freezer/kitchen,
 /obj/machinery/firealarm/directional/north,
@@ -44497,7 +44499,7 @@ Ui
 gK
 LK
 mb
-Sw
+Oy
 UB
 oI
 zQ
@@ -44753,7 +44755,7 @@ nN
 nN
 hu
 JA
-Nt
+PZ
 dA
 gc
 Ez
@@ -52971,7 +52973,7 @@ Hl
 lE
 gp
 KB
-wy
+ir
 cT
 dG
 du
@@ -53988,7 +53990,7 @@ yd
 gW
 Pg
 xs
-mx
+rN
 CO
 gW
 wP
@@ -54245,7 +54247,7 @@ zQ
 gW
 oe
 xs
-mx
+rN
 CO
 gW
 Af

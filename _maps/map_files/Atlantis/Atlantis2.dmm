@@ -2957,6 +2957,11 @@
 	},
 /turf/open/floor/plating,
 /area/maintenance/nsv/deck1/port)
+"cCl" = (
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table,
+/turf/open/floor/carpet/ship,
+/area/medical/virology)
 "cCn" = (
 /obj/effect/turf_decal/tile/blue{
 	dir = 1
@@ -17671,6 +17676,10 @@
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ai_monitored/nuke_storage)
+"ruc" = (
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/monotile/light,
+/area/medical/virology)
 "run" = (
 /obj/structure/cable,
 /obj/machinery/door/firedoor/border_only{
@@ -18435,10 +18444,6 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/quartermaster/miningdock)
-"sil" = (
-/obj/structure/table,
-/turf/open/floor/carpet/ship,
-/area/medical/virology)
 "sio" = (
 /turf/open/floor/monotile/dark,
 /area/crew_quarters/cafeteria)
@@ -62094,7 +62099,7 @@ hLe
 qrv
 ioi
 qVG
-fLZ
+ruc
 fLZ
 sKN
 cvE
@@ -62347,7 +62352,7 @@ vyx
 gDe
 hRA
 cvE
-sil
+cCl
 qrv
 ayy
 cvE

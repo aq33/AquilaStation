@@ -4826,6 +4826,27 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | vibing scanners | skanery wajbu | m mn.; nowe |
 | task module (Secbuddy) | moduł zadań | m; nowe |
 | bot elevator | winda dla botów | ż; istniejące |
+
+## Wirusologia (nowy moduł SS13)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| pathogen cloud | chmura patogenów | ż; suchy aerozol niosący szczepy w powietrzu |
+| pathology glasses | okulary patologiczne | pl; HUD medyczny + widzenie chmur patogenów |
+| Vitals Scanning Pad | mata skanująca parametry życiowe | ż; skan przejściowy z maptextem w śluzie |
+| immune overload | awaryjne przeładowanie odporności | n; wypalanie słabych chorób przez rad lub wysoką gorączkę |
+| Genetic Template | Szablon genetyczny | m; objaw nadający korzystną mutację |
+| Necrotic Resurrection | Martwicze wskrzeszenie | n; objaw wskrzeszenia, raz na nosiciela |
+| Inotropical Hyperfunction | Hiperfunkcja inotropowa | ż; adrenalina ratunkowa do 20 j., ponad to uszkodzenie serca |
+| Neural Blockade | Blokada neuronalna | ż; spowolnienie na wczesnych stadiach, oksykodon w 5. |
+| Alien Hand Syndrome | Zespół obcej ręki | m; samoczynne użycie trzymanego przedmiotu / przycisków |
+| Wild Snaps | Dzikie pstryknięcia | n mn.; narastające pstrykanie do wybuchu |
+| Projectile Bee Egg Sneezing | Kichanie pszczelimi jajami | n; wystrzeliwanie pszczelich jaj przy kichaniu |
+| Black Goo | Czarna maź | ż; ukryty przed MedHUD mutagen 7x szybszy na zwłokach |
+| Vastantes Carnes | Vastantes Carnes | łac.; choroba prionowa ukryta przed MedHUD |
+| Lycancoughy | Likankaszel | m; wykasływanie pluszaków i szczeniaków corgi |
+| Crab Cancer | Rak krabi | m; chitynowe zwyrodnienie (lek: spacyklina/mutadon) |
+| Carpellosis / Gastritium / Nebula Nausea | Karpelloza / Gastrytium / Mgławicowe mdłości | ż / n / n mn.; zatrucia podłogowe |
 | survey scanner | skaner pomiarowy | m; nowe (planety, shiptest-ss13/Shiptest#2103) |
 | survey point | punkt pomiarowy | m; nowe |
 | post-traumatic stress | stres pourazowy | m; nowe (licznik traumy psychicznej, analizator zdrowia) |

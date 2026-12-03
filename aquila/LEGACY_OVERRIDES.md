@@ -1565,6 +1565,27 @@ Kod: `aquila/code/datums/memory/`, makra w `aquila/code/__DEFINES/memory.dm` (do
 
 Other memories come from overrides with `..()` in `aquila/code/datums/memory/memory_hooks.dm` (death, gib, pet death, megafauna kill, slip, fire, dismemberment, spaghetti, grenade/syndicate bomb/nuke arming, bomb defusal, supermatter, vending machine crush, russian roulette, revolution, captain spare code, quirks) and direct calls in Aquila files (tg surgery, heretic ritual, fishing, DNA infuser, prisoner transfer event). Human `examine()` does not send `COMSIG_PARENT_EXAMINE`, so tattoos on the owner are shown by an `examine()` override in `tattoo.dm` instead of the tg signal.
 
+## Nowa wirusologia (chmury patogenów, odporność, choroby, okulary i mata)
+
+Kod: `aquila/code/modules/virology/` (`pathogen_cloud.dm`, `immunity.dm`, `cargo_virology.dm`, `virology_devices.dm`), `aquila/code/datums/diseases/aquila_special_diseases.dm`, `aquila/code/datums/diseases/advance/symptoms/aquila_viro_symptoms.dm`, `aquila/code/game/objects/items/devices/health_analyzer_ui.dm`. Testy: `aquila_viro_clouds_and_glasses`, `aquila_viro_zero_stage_prob`, `aquila_viro_immunity_and_overload`, `aquila_viro_symptoms_and_diseases`, `aquila_viro_devices_and_cargo`.
+
+| Hook / Edit | Location | Feature |
+|---|---|---|
+| `INVISIBILITY_PATHOGEN_CLOUD` (35), `SEE_INVISIBLE_PATHOGEN` (35) (`AQ EDIT` lines) | `code/__DEFINES/sight.dm` | Dedykowana warstwa widzialności dla chmur patogenów (poniżej widzialności duchów = 60). |
+| `TRAIT_PATHOGEN_VISION`, `TRAIT_VIRO_PARANOIA` (`AQ EDIT` block) | `code/__DEFINES/traits.dm` | Cechy okularów patologicznych i halucynacji paranoi. |
+| `aquila_disease_immunity_multiplier()` w `stage_act()` (`AQ EDIT` lines) | `code/datums/diseases/_disease.dm` | Mnożnik odporności organizmu: mnoży `stage_prob`, dzieli `cure_chance`. Bez zaokrągleń i bez minimum, więc `stage_prob = 0` zostaje zerem. |
+| `aquila_spawn_pathogen_cloud()` w `spread()` w miejscu pętli po `ohearers()` (`AQ EDIT` block) | `code/datums/diseases/_disease.dm` | Zarażanie powietrzne idzie tylko przez dryfującą chmurę. Usunięte losowanie zarażenia każdego w zasięgu; `disease_air_spread_walk()` zostaje w core nieużywane. |
+| `aq_spill_cloud()` w `/datum/reagent/blood/reaction_turf()` (`AQ EDIT` line) | `code/modules/reagents/chemistry/reagents/other_reagents.dm` | Rozlana krew uwalnia chmurę tylko z chorób z `DISEASE_SPREAD_AIRBORNE`. |
+| `floor_contaminated`, sygnały `COMSIG_MOVABLE_MOVED` / `COMSIG_MOVABLE_THROW_LANDED` / `COMSIG_COMPONENT_CLEAN_ACT`, reset przy grillowaniu oraz wywołanie `aquila_check_floor_food_disease()` w `TakeBite()` (`AQ EDIT` lines/blocks) | `code/datums/components/food/edible.dm` | Choroby podłogowe: jedzenie upuszczone z rąk albo rzucone na kafel z plamą, jeden rzut na posiłek. Procki obsługi są w `aquila_special_diseases.dm`. |
+| Fermentacja zwykłych odczynników/wody w etanol oraz `TRAIT_DRUNK_HEALING` przy `resistance >= 8` w `/datum/symptom/alcohol` (`AQ EDIT` blocks) | `code/datums/diseases/advance/symptoms/alcohol.dm` | Rozszerzenie Zespołu autobrowaru zamiast duplikacji osobnego objawu. |
+| Poprawka składni `istype(O, /obj/item/reagent_containers)` (`AQ EDIT` line) | `code/modules/cargo/bounties/virus.dm` | Naprawa błędu z upstreamu w `applies_to()` i otwarcie podtypów `vaccine_goal` / `beneficial_goal`. |
+| `glasses = /obj/item/clothing/glasses/hud/health/pathology` (`AQ EDIT` line) | `code/modules/jobs/job_types/virologist.dm` | Startowe okulary patologiczne dla wirusologa. |
+| Projekty `"pathology_glasses"`, `"vitals_scanning_pad"` (`biotech`) (`AQ EDIT` line) | `code/modules/research/techweb/all_nodes.dm` | Druk okularów i płyty maty z drzewka badań. |
+
+Nadpisania z `..()` w `aquila/` (bez zmian w core): `/obj/item/reagent_containers/glass/bottle/throw_impact()` (rzucona pełna fiolka pęka) i `/turf/open/examine()` (opis chmury dla okularów patologicznych) w `pathogen_cloud.dm`; `/datum/reagent/uranium/radium/on_mob_life()` i `/mob/living/carbon/human/Life()` (przeładowanie odporności) w `immunity.dm`; `/mob/living/carbon/human/examine()` (paranoja) i `/datum/disease/advance/random/New()` (bez Dzikich pstryknięć w losowych chorobach) w `aquila_viro_symptoms.dm`; `/mob/living/basic/bat/Initialize()` i `/mob/living/basic/bat/melee_attack()` (nosicielstwo COVID-19), `/datum/supply_pack/medical/virus/New()` (kultura Raka krabiego w skrzyni wirusów) w `aquila_special_diseases.dm`; chmury nad pierwszymi plamami i ogłoszenie bez nazwy pomieszczenia w `aquila/code/modules/events/hexmap/disease_outbreak_floor.dm`.
+
+Pełne nadpisanie bez `..()`: `/datum/disease/lycancoughy/has_cure()` (lekiem jest dowolny podtyp etanolu, a bazowe `has_reagent()` porównuje dokładny typ).
+
 ## Wybrane pomysły, etap A (core hooks)
 
 | Hook | Location | Feature |

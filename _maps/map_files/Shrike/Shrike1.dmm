@@ -1340,6 +1340,15 @@
 	},
 /turf/open/floor/plating,
 /area/maintenance/nsv/deck1/port)
+"fZ" = (
+/obj/machinery/atmospherics/pipe/simple/supply/visible/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/cable/green,
+/obj/structure/disposalpipe/segment,
+/obj/machinery/duct,
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/plating/rusty_techgrid,
+/area/medical/storage)
 "ga" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/visible/layer2{
@@ -3045,6 +3054,22 @@
 /obj/structure/lattice/catwalk,
 /turf/open/floor/plating,
 /area/engine/stormdrive/monitor)
+"nM" = (
+/obj/machinery/centcom_vault,
+/obj/effect/turf_decal/guideline/guideline_in/red{
+	dir = 8
+	},
+/obj/effect/turf_decal/guideline/guideline_out/blue{
+	dir = 8
+	},
+/turf/open/floor/monofloor{
+	dir = 4
+	},
+/area/hallway/nsv/deck1/frame1/central{
+	lighting_colour_bulb = "#c1e1ff";
+	lighting_colour_night = "#c1e1ff";
+	lighting_colour_tube = "#c1e1ff"
+	})
 "nN" = (
 /obj/structure/railing{
 	dir = 4
@@ -3460,18 +3485,6 @@
 /obj/item/circuitboard/computer/ship/tactical_computer,
 /turf/open/floor/engine,
 /area/storage/tech)
-"pJ" = (
-/obj/machinery/personal_atm,
-/obj/effect/turf_decal/guideline/guideline_out/blue,
-/obj/effect/turf_decal/guideline/guideline_in/red,
-/turf/open/floor/monofloor{
-	dir = 1
-	},
-/area/hallway/nsv/deck1/frame1/central{
-	lighting_colour_bulb = "#c1e1ff";
-	lighting_colour_night = "#c1e1ff";
-	lighting_colour_tube = "#c1e1ff"
-	})
 "pM" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 1
@@ -4449,31 +4462,6 @@
 "uc" = (
 /turf/closed/wall/ship,
 /area/maintenance/department/crew_quarters/dorms)
-"ud" = (
-/obj/item/reagent_containers/dropper{
-	pixel_x = 5;
-	pixel_y = -2
-	},
-/obj/structure/table/glass,
-/obj/item/book/manual/wiki/chemistry{
-	pixel_x = 5;
-	pixel_y = 5
-	},
-/obj/item/storage/box/syringes{
-	pixel_x = -7;
-	pixel_y = 3
-	},
-/obj/item/storage/box/beakers/large_mix{
-	pixel_x = -10
-	},
-/obj/item/reagent_containers/dropper{
-	pixel_x = 5
-	},
-/obj/machinery/duct,
-/turf/open/floor/plasteel/white/corner{
-	dir = 8
-	},
-/area/medical/storage)
 "uf" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -5484,6 +5472,18 @@
 	},
 /turf/open/floor/plating/rusty_techgrid,
 /area/ai_monitored/turret_protected/ai_upload_foyer)
+"yl" = (
+/obj/machinery/personal_atm,
+/obj/effect/turf_decal/guideline/guideline_out/blue,
+/obj/effect/turf_decal/guideline/guideline_in/red,
+/turf/open/floor/monofloor{
+	dir = 1
+	},
+/area/hallway/nsv/deck1/frame1/central{
+	lighting_colour_bulb = "#c1e1ff";
+	lighting_colour_night = "#c1e1ff";
+	lighting_colour_tube = "#c1e1ff"
+	})
 "yp" = (
 /obj/machinery/atmospherics/pipe/simple/supply/visible/layer2{
 	dir = 8
@@ -5986,6 +5986,11 @@
 /obj/effect/landmark/start/ai,
 /turf/open/floor/engine,
 /area/ai_monitored/turret_protected/ai)
+"At" = (
+/obj/structure/extinguisher_cabinet/east,
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/plasteel/dark,
+/area/ai_monitored/security/armory)
 "Av" = (
 /obj/machinery/firealarm/directional/west,
 /obj/structure/table/glass,
@@ -6811,22 +6816,6 @@
 	},
 /turf/open/floor/plating/rusty_techgrid,
 /area/maintenance/nsv/deck1/port)
-"Ec" = (
-/obj/machinery/centcom_vault,
-/obj/effect/turf_decal/guideline/guideline_in/red{
-	dir = 8
-	},
-/obj/effect/turf_decal/guideline/guideline_out/blue{
-	dir = 8
-	},
-/turf/open/floor/monofloor{
-	dir = 4
-	},
-/area/hallway/nsv/deck1/frame1/central{
-	lighting_colour_bulb = "#c1e1ff";
-	lighting_colour_night = "#c1e1ff";
-	lighting_colour_tube = "#c1e1ff"
-	})
 "Ek" = (
 /obj/machinery/atmospherics/pipe/simple/supply/visible/layer2{
 	dir = 8
@@ -7416,11 +7405,6 @@
 /obj/machinery/door/firedoor/border_only/directional/west,
 /turf/open/floor/plating/rusty_techgrid,
 /area/ai_monitored/turret_protected/ai_upload)
-"GI" = (
-/obj/structure/extinguisher_cabinet/east,
-/obj/item/storage/aq_st580_case,
-/turf/open/floor/plasteel/dark,
-/area/ai_monitored/security/armory)
 "GN" = (
 /turf/open/floor/plating,
 /area/engine/armour_pump)
@@ -8781,6 +8765,32 @@
 "MS" = (
 /turf/closed/wall/r_wall/ship,
 /area/maintenance/disposal)
+"MT" = (
+/obj/item/reagent_containers/dropper{
+	pixel_x = 5;
+	pixel_y = -2
+	},
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table/glass,
+/obj/item/book/manual/wiki/chemistry{
+	pixel_x = 5;
+	pixel_y = 5
+	},
+/obj/item/storage/box/syringes{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/obj/item/storage/box/beakers/large_mix{
+	pixel_x = -10
+	},
+/obj/item/reagent_containers/dropper{
+	pixel_x = 5
+	},
+/obj/machinery/duct,
+/turf/open/floor/plasteel/white/corner{
+	dir = 8
+	},
+/area/medical/storage)
 "MW" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/visible/layer4{
 	dir = 4
@@ -41956,7 +41966,7 @@ VB
 gt
 AX
 xg
-ud
+MT
 vE
 WV
 JZ
@@ -42213,7 +42223,7 @@ vE
 OG
 sw
 Dx
-Tj
+fZ
 ND
 uF
 RE
@@ -46051,7 +46061,7 @@ Wf
 Km
 Wf
 Wf
-Ec
+nM
 SU
 uD
 Dq
@@ -46309,7 +46319,7 @@ tV
 tV
 sR
 ZD
-pJ
+yl
 vn
 kd
 dS
@@ -49418,7 +49428,7 @@ pd
 vG
 Pw
 uG
-GI
+At
 Zd
 vG
 KO
