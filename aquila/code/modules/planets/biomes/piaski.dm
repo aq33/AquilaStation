@@ -31,17 +31,37 @@
 	/mob/living/basic/migo = 20,\
 	/mob/living/basic/mining/goliath/rockplanet = 30,\
 	/mob/living/simple_animal/hostile/asteroid/elite/broodmother_child/rockplanet = 50,\
+	/mob/living/basic/mining/rockworm = 15,\
+	/mob/living/basic/ore_crab/iron = 10,\
+	/mob/living/basic/ore_crab/coal = 8,\
+	/mob/living/basic/ore_crab/silver = 4,\
+	/mob/living/basic/ore_crab/gold = 3,\
+	/mob/living/basic/ore_crab/uranium = 2,\
+	/mob/living/basic/ore_crab/bananium = 1,\
 )
 #define PLANET_SAND_FAUNA list(\
 	/mob/living/basic/mining/goliath/whitesands/random = 50,\
 	/mob/living/basic/mining/basilisk/whitesands = 40,\
 	/mob/living/basic/mining/legion/random = 30,\
 	/obj/effect/spawner/lootdrop/planet_hermit = 25,\
+	/mob/living/basic/mining/scorpion = 15,\
+	/mob/living/basic/pet/fox/fennec = 10,\
+	/mob/living/basic/ore_crab/quartz = 10,\
+	/mob/living/basic/trooper/looter = 4,\
+	/mob/living/basic/trooper/looter/crusher = 2,\
 )
 #define PLANET_DESERT_FAUNA list(\
 	/mob/living/basic/mining/antlion = 100,\
 	/mob/living/basic/lizard = 20,\
 	/mob/living/basic/mining/antlion/mega = 10,\
+	/mob/living/basic/mining/scorpion = 25,\
+	/mob/living/basic/mutant_lizard = 8,\
+	/mob/living/basic/pet/fox/fennec = 15,\
+	/mob/living/basic/pet/ferret = 8,\
+	/mob/living/basic/trooper/looter = 6,\
+	/mob/living/basic/trooper/looter/big = 3,\
+	/mob/living/basic/trooper/looter/axe = 4,\
+	/mob/living/basic/trooper/looter/ranged = 3,\
 )
 
 // Planeta skalista
@@ -205,6 +225,12 @@
 		/mob/living/basic/mining/goliath/rockplanet = 30,
 		/mob/living/simple_animal/hostile/asteroid/elite/broodmother_child/rockplanet = 50,
 		/mob/living/basic/mining/goldgrub = 20,
+		/mob/living/basic/mining/rockworm = 20,
+		/mob/living/basic/ore_crab/iron = 10,
+		/mob/living/basic/ore_crab/quartz = 8,
+		/mob/living/basic/ore_crab/coal = 6,
+		/mob/living/basic/ore_crab/gold = 2,
+		/mob/living/basic/ore_crab/uranium = 2,
 	)
 
 /datum/planet_biome/cave/rock/wet
@@ -429,6 +455,10 @@
 		/mob/living/basic/mining/basilisk/whitesands = 40,
 		/mob/living/basic/mining/legion/random = 30,
 		/mob/living/basic/mining/goldgrub = 10,
+		/mob/living/basic/mining/rockworm = 20,
+		/mob/living/basic/ore_crab/quartz = 8,
+		/mob/living/basic/ore_crab/iron = 6,
+		/mob/living/basic/ore_crab/gold = 2,
 	)
 
 /datum/planet_biome/cave/sand/deep
@@ -532,7 +562,11 @@
 /datum/planet_biome/shrouded
 	open_turf_types = list(/turf/open/floor/plating/asteroid/shrouded = 1)
 	flora_spawn_chance = 0
-	mob_spawn_chance = 0
+	mob_spawn_chance = 0.2
+	mob_spawn_list = list(
+		/mob/living/basic/floating_thing = 2,
+		/mob/living/basic/plasma_spore = 1,
+	)
 	feature_spawn_chance = 0.1
 	feature_spawn_list = list(
 		/obj/structure/vein/shrouded = 4,
@@ -543,8 +577,20 @@
 /datum/planet_biome/cave/shrouded
 	open_turf_types = list(/turf/open/floor/plating/asteroid/shrouded = 1)
 	closed_turf_types = list(/turf/closed/mineral/random/shrouded = 1)
-	mob_spawn_chance = 0.5
-	mob_spawn_list = list(/mob/living/basic/mining/royalcrab = 10)
+	mob_spawn_chance = 1
+	mob_spawn_list = list(
+		/mob/living/basic/mining/royalcrab = 10,
+		/mob/living/basic/molder = 10,
+		/mob/living/basic/aberrant_flesh = 3,
+		/mob/living/basic/aberrant_flesh/golem = 3,
+		/mob/living/basic/aberrant_flesh/clamp = 3,
+		/mob/living/basic/aberrant_flesh/lover = 3,
+		/mob/living/basic/ooze = 5,
+		/mob/living/basic/ooze/gelatinous = 3,
+		/mob/living/basic/ooze/grapes = 3,
+		/mob/living/basic/floating_thing = 4,
+		/mob/living/basic/plasma_spore = 3,
+	)
 	feature_spawn_chance = 0.4
 	feature_spawn_list = list(
 		/obj/structure/vein/shrouded = 6,
