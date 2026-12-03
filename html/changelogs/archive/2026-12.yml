@@ -133,3 +133,21 @@
   - rscadd: 'Kodeks: przewinienia dyscyplinarne.'
   - rscadd: Wyroki od 15 minut pokazują się w aktach postaci w kolejnych rundach.
   - imageadd: Sprite'y planera zarzutów, projektora nakazu i skrzynki skarg.
+'2026-12-03':
+  Joker66613:
+  - rscadd: Chorzy na choroby powietrzne wypuszczają dryfujące chmury patogenów. Widać
+      je w okularach patologicznych, a usuwa środek czyszczący.
+  - rscadd: Okulary patologiczne dla wirusologa i mata skanująca parametry życiowe
+      w wirusologii.
+  - rscadd: 'Odporność organizmu: odpoczynek w łóżku, sytość, ciepło i rosół spowalniają
+      chorobę, głód, zimno i brud ją przyspieszają.'
+  - rscadd: 'Osiem nowych objawów wirusów oraz nowe choroby: Czarna maź, Vastantes
+      Carnes, Likankaszel, Rak krabi, COVID-19 i choroby z jedzenia upuszczonego na
+      brudną podłogę.'
+  - rscadd: Cargo skupuje szczepionki (do 4 butelek na szczep) i ma dwa nowe zlecenia
+      na wirusy.
+  - balance: Choroby powietrzne nie zarażają już losowo wszystkich w zasięgu dwóch
+      kratek, tylko przez chmurę.
+  - balance: Rad albo bardzo wysoka gorączka wypalają słabe choroby kosztem zdrowia.
+  - tweak: Ogłoszenie o skażonym pomieszczeniu nie podaje już jego nazwy.
+  - bugfix: Zlecenia Cargo na wirusy poprawnie rozpoznają pojemniki.
