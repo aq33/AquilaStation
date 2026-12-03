@@ -2117,6 +2117,7 @@
 #include "code\modules\xenoarchaeology\traits\minors\signaller.dm"
 #include "code\modules\xenoarchaeology\traits\minors\slippery.dm"
 #include "code\modules\xenoarchaeology\traits\minors\sticky.dm"
+#include "code\modules\xenoarchaeology\traits\minors\aquila_minors.dm"
 #include "code\modules\vending\sticker.dm"
 // Botanika z Bee (BeeStation/BeeStation-Hornet#14133)
 #include "code\modules\botany\_compat.dm"

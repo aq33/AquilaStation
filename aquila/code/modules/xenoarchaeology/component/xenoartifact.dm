@@ -48,6 +48,9 @@
 
 	///States
 	var/calcified = FALSE
+	///aquila: opóźnienie działania cech po aktywacji (właściwość Delayed)
+	var/trigger_delay = 0
+	var/delayed_trigger_timer
 	var/calibrated = FALSE
 	var/atom/movable/artifact_particle_holder/calibrated_holder
 
@@ -130,14 +133,22 @@
 	return ..()
 
 ///Used to trigger all our traits in order
-/datum/component/xenoartifact/proc/trigger(force)
+/datum/component/xenoartifact/proc/trigger(force, delayed = FALSE)
 	//Timer logic
 	if((use_cooldown_timer || cooldown_override) && !force)
 		return
 	//aquila: w zamkniętym kontenerze anomalii artefakt nie działa
 	if(is_contained())
 		return
-	else if(use_cooldown_timer)
+	//aquila: właściwość Delayed odpala cechy kilka sekund po aktywacji
+	if(trigger_delay && !delayed)
+		if(delayed_trigger_timer)
+			return
+		delayed_trigger_timer = addtimer(CALLBACK(src, PROC_REF(trigger), TRUE, TRUE), trigger_delay, TIMER_STOPPABLE)
+		playsound(get_turf(parent), 'sound/machines/buzz-sigh.ogg', 20, TRUE)
+		return
+	delayed_trigger_timer = null
+	if(use_cooldown_timer)
 		reset_timer(use_cooldown_timer)
 	//Sound hint
 	if(play_hint_sound)
