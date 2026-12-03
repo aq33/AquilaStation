@@ -4885,3 +4885,18 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | scratchcard | zdrapka | ż; los w automatach ShadyCigs i bankomatach |
 | CentCom vault | Sejf CentCom | m; persystentna skrytka per `ckey` |
 | department stocks | giełda działów | ż; udziały działów wypłacające kwartalne dywidendy |
+
+## Ksenoarcheologia: pracownia i artefakty (nauka, PR A)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| heating pad | mata grzewcza | ż; bodziec ciepła i zimna (Monke) |
+| impact pad | płyta udarowa | ż; bodziec uderzenia, pomiar drgań (Goon) |
+| pitching machine | wyrzutnia | ż; bodziec rzutu (Goon) |
+| zapper | zapper | m; cewka Tesli, bodziec prądu (Monke) |
+| artifact x-ray | rentgen artefaktów | m; bodziec promieniowania, wykrywa usterki |
+| stimulus | bodziec | m; to, co maszyna podaje artefaktowi |
+| anomaly analyzer | analizator anomalii | m; rodzina efektu, zasięg, usterki, niestabilność |
+| anomaly container | kontener anomalii | m; artefakt w środku nie działa |
+| effect family | rodzina efektu | ż; organiczna, psioniczna, elektromagnetyczna, energetyczna, bluespace, syntezy, nekrotyczna, bierna |
+| activator / major / minor / malfunction | aktywator / efekt / właściwość / usterka | etykiety cech (Sturdy, Cold…) zostają po angielsku |

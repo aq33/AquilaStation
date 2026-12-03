@@ -95,3 +95,39 @@
 #define TECHWEB_TIER_2_POINTS 80
 #define EXPLORATION_TRACKING "exploration_tracking"
 #define LOWEST_EVER_PLANE -200
+
+// Bodźce z maszyn pracowni (nauka, PR A): maszyna podaje bodziec, artefakt reaguje, jeśli ma pasujący aktywator
+#define XENOA_STIMULUS_IMPACT "impact"
+#define XENOA_STIMULUS_THROW "throw"
+#define XENOA_STIMULUS_PRESSURE "pressure"
+#define XENOA_STIMULUS_HEAT "heat"
+#define XENOA_STIMULUS_COLD "cold"
+#define XENOA_STIMULUS_SHOCK "shock"
+#define XENOA_STIMULUS_RADIATION "radiation"
+#define XENOA_STIMULUS_GAS "gas"
+#define XENOA_STIMULUS_MICROWAVE "microwave"
+
+///Wynik apply_stimulus(): brak pasującego aktywatora
+#define XENOA_STIMULUS_RESULT_NONE 0
+///Artefakt zareagował i się aktywował
+#define XENOA_STIMULUS_RESULT_REACTED 1
+///Pasujący aktywator, ale artefakt się jeszcze ładuje
+#define XENOA_STIMULUS_RESULT_RESTING 2
+///Artefakt zwapniony albo zamknięty w kontenerze anomalii
+#define XENOA_STIMULUS_RESULT_BLOCKED 3
+
+// Rodziny efektów (analizator anomalii)
+#define XENOA_FAMILY_ORGANIC "organiczna"
+#define XENOA_FAMILY_PSIONIC "psioniczna"
+#define XENOA_FAMILY_ELECTROMAGNETIC "elektromagnetyczna"
+#define XENOA_FAMILY_ENVIRONMENT "energetyczna"
+#define XENOA_FAMILY_BLUESPACE "bluespace"
+#define XENOA_FAMILY_SYNTHESIS "syntezy"
+#define XENOA_FAMILY_NECROTIC "nekrotyczna"
+#define XENOA_FAMILY_PASSIVE "bierna"
+
+///Rzadkość groźnych efektów i usterek (D65, D66: rzadziej niż pozostałe)
+#define XENOA_TRAIT_WEIGHT_DANGEROUS 15
+#define XENOA_TRAIT_HINT_MACHINE(X) list("icon" = "flask", "desc" = "Tę cechę budzi w pracowni maszyna: [X].")
+///Pojemnik, w którym artefakt nie działa (kontener anomalii)
+#define TRAIT_XENOA_CONTAINER "xenoa_container"

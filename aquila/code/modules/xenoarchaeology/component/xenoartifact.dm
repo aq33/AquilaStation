@@ -104,6 +104,9 @@
 	material_description = get_material_desc()
 	//Setup description stuff
 	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examined))
+	//aquila: bodziec z mikrofalówki (stimuli.dm)
+	if(isitem(parent))
+		RegisterSignal(parent, COMSIG_ITEM_MICROWAVE_ACT, PROC_REF(on_microwave))
 
 /datum/component/xenoartifact/Destroy(force)
 	if(!QDELETED(parent))
@@ -130,6 +133,9 @@
 /datum/component/xenoartifact/proc/trigger(force)
 	//Timer logic
 	if((use_cooldown_timer || cooldown_override) && !force)
+		return
+	//aquila: w zamkniętym kontenerze anomalii artefakt nie działa
+	if(is_contained())
 		return
 	else if(use_cooldown_timer)
 		reset_timer(use_cooldown_timer)
@@ -204,6 +210,9 @@
 		return
 	//Anti-artifact check
 	if(anti_check(target, type) && !force)
+		return
+	//aquila: zamknięty w kontenerze anomalii nie obiera celów
+	if(is_contained())
 		return
 	//Prexisting check
 	if((target in targets) && !force)

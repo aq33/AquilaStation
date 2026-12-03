@@ -2031,6 +2031,7 @@
 #include "code\modules\medical\triage.dm"
 #include "code\modules\xenoarchaeology\component\materials.dm"
 #include "code\modules\xenoarchaeology\component\xenoartifact.dm"
+#include "code\modules\xenoarchaeology\component\stimuli.dm"
 #include "code\modules\xenoarchaeology\misc\exports.dm"
 #include "code\modules\xenoarchaeology\misc\integration.dm"
 #include "code\modules\xenoarchaeology\misc\items.dm"
@@ -2041,6 +2042,7 @@
 #include "code\modules\xenoarchaeology\tools\nuclear_wand.dm"
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_labeler.dm"
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_machines.dm"
+#include "code\modules\xenoarchaeology\tools\xenoarchaeology_lab_machines.dm"
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_tracker.dm"
 #include "code\modules\xenoarchaeology\traits\_misc.dm"
 #include "code\modules\xenoarchaeology\traits\_xenoartifact_traits.dm"
@@ -2050,7 +2052,6 @@
 #include "code\modules\xenoarchaeology\traits\activators\item_key.dm"
 #include "code\modules\xenoarchaeology\traits\activators\observational.dm"
 #include "code\modules\xenoarchaeology\traits\activators\pitched.dm"
-#include "code\modules\xenoarchaeology\traits\activators\signal.dm"
 #include "code\modules\xenoarchaeology\traits\activators\sturdy.dm"
 #include "code\modules\xenoarchaeology\traits\activators\weighted.dm"
 #include "code\modules\xenoarchaeology\traits\majors\_majors.dm"
@@ -3609,6 +3610,12 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
+
+// NAUKA: PRACOWNIA I ARTEFAKTY (PR A)
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_xenoarch_lab.dm"
+#endif
+// NAUKA PR A: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
