@@ -3645,6 +3645,8 @@
 #include "code\modules\psionics\precognition_events.dm"
 #include "code\modules\psionics\powers_telepathy.dm"
 #include "code\modules\psionics\powers_mindread.dm"
+#include "code\modules\psionics\powers_coercion.dm"
+#include "code\modules\psionics\powers_mind.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_psionics.dm"
 #endif
