@@ -248,6 +248,9 @@
 	var/mob/living/carbon/M = user
 	if(iscarbon(user) && M.can_see_reagents() || isobserver(user))
 		examine_text += "<span class='notice'>[parent] wygląda na wykonany z materiału o cechach: [trim(material_description)].</span>"
+	//aquila: pochodzenie artefaktu widać na oko (origins.dm)
+	if(artifact_material.examine_hint)
+		examine_text += "<span class='notice'>[artifact_material.examine_hint]</span>"
 	//Special case for observers that shows all the traits
 	if(isobserver(user))
 		for(var/i in traits_catagories)

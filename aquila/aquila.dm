@@ -2030,6 +2030,7 @@
 // Tagi triage (potrzebują definicji naklejek z bloku wyżej)
 #include "code\modules\medical\triage.dm"
 #include "code\modules\xenoarchaeology\component\materials.dm"
+#include "code\modules\xenoarchaeology\component\origins.dm"
 #include "code\modules\xenoarchaeology\component\xenoartifact.dm"
 #include "code\modules\xenoarchaeology\component\stimuli.dm"
 #include "code\modules\xenoarchaeology\misc\exports.dm"
