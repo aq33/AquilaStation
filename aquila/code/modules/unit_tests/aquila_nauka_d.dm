@@ -146,5 +146,37 @@
 	C.x_off = saved[3]
 	C.y_off = saved[4]
 
+/// Skaner odkryć czyta dane bez okazu: ekstrakt szlama raz na rodzaj, raport z autopsji według tego, czym zadano rany
+/datum/unit_test/aquila_discovery_data_scan
+
+/datum/unit_test/aquila_discovery_data_scan/Run()
+	var/obj/item/discovery_scanner/scanner = allocate(/obj/item/discovery_scanner)
+	var/datum/techweb/web = allocate(/datum/techweb)
+	scanner.linked_techweb = web
+	var/before = web.research_points[TECHWEB_POINT_TYPE_DISCOVERY] || 0
+
+	var/obj/item/slime_extract/grey/extract = allocate(/obj/item/slime_extract/grey)
+	TEST_ASSERT(scanner.has_data_source(extract), "Slime extract has no data for the discovery scanner")
+	TEST_ASSERT(scanner.data_scan(null, extract) > 0, "First scan of a grey extract gave no points")
+	var/obj/item/slime_extract/grey/second = allocate(/obj/item/slime_extract/grey)
+	TEST_ASSERT_EQUAL(scanner.data_scan(null, second), 0, "Second grey extract gave points again")
+	TEST_ASSERT((web.research_points[TECHWEB_POINT_TYPE_DISCOVERY] || 0) > before, "Discovery points were not added to the techweb")
+
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/obj/item/bodypart/chest = body.get_bodypart(BODY_ZONE_CHEST)
+	chest.aq_add_wound_entry("rana cięta/kłuta (nóż kuchenny), 12 obr.")
+	chest.aq_add_wound_entry("postrzał (kaliber 9mm), 20 obr.")
+	var/list/sources = body.aq_autopsy_wound_sources()
+	TEST_ASSERT(("nóż kuchenny" in sources) && ("kaliber 9mm" in sources), "Autopsy sources were not read from the wound log: [sources.Join(", ")]")
+	var/obj/item/paper/report = allocate(/obj/item/paper)
+	report.aq_autopsy_sources = sources
+	TEST_ASSERT_EQUAL(length(scanner.new_data_on(report)), 2, "Autopsy report should give one datapoint per weapon")
+	scanner.data_scan(null, report)
+	TEST_ASSERT_EQUAL(length(scanner.new_data_on(report)), 0, "Autopsy report data was not marked as scanned")
+
+	// Okaz z komponentem obsługuje sam komponent, nie źródła danych
+	var/mob/living/basic/mouse/mouse = allocate(/mob/living/basic/mouse, run_loc_floor_bottom_left)
+	TEST_ASSERT(!scanner.has_data_source(mouse), "A discoverable mob was also treated as a data source")
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL
