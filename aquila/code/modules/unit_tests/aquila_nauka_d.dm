@@ -199,5 +199,56 @@
 	var/obj/item/disk/tech_disk/research/random/random_disk = allocate(/obj/item/disk/tech_disk/research/random)
 	TEST_ASSERT(QDELETED(random_disk) || random_disk.node_id, "Random research disk picked no node")
 
+/// Teleskop: namiar daje krąg odległości, trafienie w krąg sygnału odkrywa ukryty układ
+/datum/unit_test/aquila_telescope_ping
+
+/datum/unit_test/aquila_telescope_ping/Run()
+	var/datum/star_system/system = SSstar_system.systems[1]
+	TEST_ASSERT(system, "No star systems in the test round")
+	var/was_hidden = system.hidden
+	system.hidden = TRUE
+	var/obj/machinery/computer/telescope/scope = allocate(/obj/machinery/computer/telescope, run_loc_floor_bottom_left)
+	var/datum/telescope_signal/signal = new(system, "system")
+	signal.loc_x = 50
+	signal.loc_y = 50
+	signal.size = 10
+	GLOB.telescope_signals[signal.id] = signal
+	scope.tracking_id = signal.id
+
+	TEST_ASSERT(!scope.ping(90, 90, null), "A far ping discovered the signal")
+	TEST_ASSERT_EQUAL(length(scope.pings), 1, "A missed ping did not leave a distance circle")
+	var/list/circle = scope.pings[1]
+	TEST_ASSERT(circle[3] >= sqrt(40 ** 2 + 40 ** 2), "The distance circle is smaller than the real distance")
+	TEST_ASSERT(scope.ping(53, 46, null), "A ping inside the signal circle did not discover it")
+	TEST_ASSERT(signal.discovered, "The signal is not marked as discovered")
+	TEST_ASSERT(!system.hidden, "Discovering a hidden system did not reveal it on the FTL map")
+	TEST_ASSERT(isnull(scope.print_disk(signal, null)), "The telescope printed a coordinates disk for a star system")
+
+	GLOB.telescope_signals -= signal.id
+	system.hidden = was_hidden
+
+/// Teleporter dalekiego zasięgu z celem w pokoju testowym: wysyła i ściąga to, co stoi na nim i w celu
+/obj/machinery/long_range_teleporter/unit_test
+	var/turf/test_target
+
+/obj/machinery/long_range_teleporter/unit_test/destination_turf(place)
+	return test_target
+
+/datum/unit_test/aquila_long_range_teleporter
+
+/datum/unit_test/aquila_long_range_teleporter/Run()
+	var/turf/home = run_loc_floor_bottom_left
+	var/obj/machinery/long_range_teleporter/unit_test/lrt = allocate(/obj/machinery/long_range_teleporter/unit_test, home)
+	lrt.machine_stat &= ~(NOPOWER|BROKEN)
+	lrt.test_target = locate(home.x + 3, home.y + 2, home.z)
+	lrt.destinations["Planeta testowa"] = WEAKREF(lrt)
+	var/obj/item/paper/cargo = allocate(/obj/item/paper, home)
+	TEST_ASSERT(lrt.teleport("Planeta testowa", FALSE, null, TRUE), "The long-range teleporter refused to send")
+	TEST_ASSERT_EQUAL(get_turf(cargo), lrt.test_target, "Cargo was not sent to the discovered place")
+	TEST_ASSERT_EQUAL(get_turf(lrt), home, "The teleporter sent itself")
+	TEST_ASSERT(lrt.teleport("Planeta testowa", TRUE, null, TRUE), "The long-range teleporter refused to receive")
+	TEST_ASSERT_EQUAL(get_turf(cargo), home, "Cargo was not pulled back from the discovered place")
+
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

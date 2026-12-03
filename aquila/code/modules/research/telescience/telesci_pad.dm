@@ -92,13 +92,13 @@ GLOBAL_LIST_INIT(telesci_bad_receive_major, list("mutatearea", "areascatter", "m
 /obj/machinery/telesci_pad/proc/is_ready()
 	return !(machine_stat & (NOPOWER|BROKEN)) && !panel_open && !recharging
 
-/// Ruchome rzeczy z pola, które teleport może zabrać (bez padu, efektów, duchów i przykręconych rzeczy)
-/obj/machinery/telesci_pad/proc/movables_on(turf/T, atom/exclude)
+/// Ruchome rzeczy z pola, które teleport może zabrać (bez efektów, duchów, przykręconych rzeczy i tych z exclude)
+/proc/telesci_movables_on(turf/T, list/exclude)
 	. = list()
 	if(!T)
 		return
 	for(var/atom/movable/AM as anything in T.contents.Copy())
-		if(AM == src || AM == exclude || QDELETED(AM))
+		if(QDELETED(AM) || (AM in exclude))
 			continue
 		if(iseffect(AM) || isobserver(AM) || iscameramob(AM))
 			continue
@@ -108,20 +108,26 @@ GLOBAL_LIST_INIT(telesci_bad_receive_major, list("mutatearea", "areascatter", "m
 				continue
 		. += AM
 
-/// Przerzuca rzeczy z pola na pole i zapisuje to w logu. Zwraca listę przeniesionych
-/obj/machinery/telesci_pad/proc/move_stuff(turf/source, turf/dest, mob/user, atom/exclude, verb_text)
+/// Przerzuca rzeczy z pola na pole i zapisuje to w logu (logger: maszyna, w której log śledztwa ląduje). Zwraca przeniesione
+/proc/telesci_move_stuff(turf/source, turf/dest, mob/user, list/exclude, verb_text, atom/logger)
 	. = list()
 	if(!source || !dest)
 		return
 	var/list/names = list()
-	for(var/atom/movable/AM as anything in movables_on(source, exclude))
+	for(var/atom/movable/AM as anything in telesci_movables_on(source, exclude))
 		if(do_teleport(AM, dest, 0, no_effects = length(.) > 0, channel = TELEPORT_CHANNEL_BLUESPACE))
 			. += AM
 			names += ismob(AM) ? key_name(AM) : "[AM.name]"
 	var/what = length(names) ? names.Join(", ") : "nothing"
-	var/log_text = "[key_name(user)] [verb_text] [what] from [AREACOORD(source)] to [AREACOORD(dest)] with a telepad"
+	var/log_text = "[key_name(user)] [verb_text] [what] from [AREACOORD(source)] to [AREACOORD(dest)] with [logger ? logger.name : "telescience"]"
 	log_game(log_text)
-	investigate_log(log_text, INVESTIGATE_TELESCI)
+	logger?.investigate_log(log_text, INVESTIGATE_TELESCI)
+
+/obj/machinery/telesci_pad/proc/movables_on(turf/T, atom/exclude)
+	return telesci_movables_on(T, list(src, exclude))
+
+/obj/machinery/telesci_pad/proc/move_stuff(turf/source, turf/dest, mob/user, atom/exclude, verb_text)
+	return telesci_move_stuff(source, dest, user, list(src, exclude), verb_text, src)
 
 /// Wyślij: to, co stoi na padzie, ląduje w celu
 /obj/machinery/telesci_pad/proc/teleport_send(turf/target, mob/user)
