@@ -206,9 +206,14 @@ GLOBAL_LIST_INIT(psionic_mutation_powers, list(
 		psi_rank = text2num(pickweight(list("2" = 50, "3" = 30, "4" = 15, "5" = 5)))
 	else
 		psi_rank = min(psi_rank + 1, PSI_MAX_RANK)
-	var/new_power = length(psi_powers) < PSI_MAX_POWERS ? pick_psionic_power() : null
-	if(new_power)
-		add_psionic_power(new_power)
+	var/new_power
+	for(var/attempt in 1 to 5) // mutacja może się nie przyjąć (rasa, konflikt), wtedy losujemy inną moc
+		if(length(psi_powers) >= PSI_MAX_POWERS)
+			break
+		var/candidate = pick_psionic_power()
+		if(candidate && add_psionic_power(candidate))
+			new_power = candidate
+			break
 	to_chat(src, span_boldnotice("[first ? "Twój umysł budzi się." : "Twój umysł sięga głębiej."] Czujesz noosferę wokół siebie[new_power ? " i nową moc" : ""]. Ranga psioniczna: [psi_rank]."))
 	SSpsionics.adjust_glimmer(rand(20, 40), "przebudzenie ([source])")
 	log_game("[key_name(src)] psionically awakened (rank [psi_rank], source: [source], new power: [new_power || "none"])")

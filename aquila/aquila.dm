@@ -3654,6 +3654,8 @@
 #include "code\modules\psionics\powers_constructs.dm"
 #include "code\modules\psionics\powers_meta.dm"
 #include "code\modules\psionics\powers_body.dm"
+#include "code\modules\psionics\psionics_misc.dm"
+#include "code\modules\psionics\glimmer.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_psionics.dm"
 #endif

@@ -109,5 +109,68 @@
 	TEST_ASSERT(!patient.has_psionic_potential(), "Sundering left the potential gene")
 	TEST_ASSERT_EQUAL(length(patient.dna.mutation_index), blocks, "Sundering changed the number of genome blocks")
 
+/// AQUILA - NAUKA C (PSI3–PSI5, PSI7): migotanie w granicach, cisza mocy ucisza psioników, sonda daje punkty i podnosi
+/// migotanie, drenaż je obniża, toksyna łamiąca umysł odbiera moce, olej lotofagów losuje tyle samo mocy od nowa,
+/// tłumik psioniczny chroni
+/datum/unit_test/aquila_glimmer
+
+/datum/unit_test/aquila_glimmer/Run()
+	var/old_glimmer = SSpsionics.glimmer
+	SSpsionics.adjust_glimmer(-GLIMMER_MAX * 2, null)
+	TEST_ASSERT_EQUAL(SSpsionics.glimmer, 0, "The glimmer went below zero")
+	SSpsionics.adjust_glimmer(GLIMMER_MAX * 2, null)
+	TEST_ASSERT_EQUAL(SSpsionics.glimmer, GLIMMER_MAX, "The glimmer went over the maximum")
+
+	// cisza mocy
+	var/mob/living/carbon/human/psion = allocate(/mob/living/carbon/human)
+	psion.give_psionic_potential()
+	psion.psionic_awaken("test")
+	psion.psionic_awaken("test")
+	var/datum/action/cooldown/spell/psionic/psionic_radar/power = new(psion)
+	power.Grant(psion)
+	SSpsionics.adjust_glimmer(-GLIMMER_MAX, null)
+	SSpsionics.adjust_glimmer(500, null)
+	TEST_ASSERT_EQUAL(SSpsionics.run_noosphere_event("cisza mocy"), "cisza mocy", "The forced noosphere event did not run")
+	TEST_ASSERT(SSpsionics.glimmer < 500, "The noosphere event did not lower the glimmer")
+	TEST_ASSERT(!power.can_cast_spell(FALSE), "A psion can use powers during the noosphere silence")
+	REMOVE_TRAIT(psion, TRAIT_PSIONIC_SUPPRESSED, "noosphere_silence")
+	qdel(power)
+
+	// sonda i drenaż
+	var/obj/machinery/psionic_prober/prober = allocate(/obj/machinery/psionic_prober)
+	prober.set_machine_stat(NONE)
+	var/points_before = SSresearch.science_tech.research_points[TECHWEB_POINT_TYPE_GENERIC]
+	var/glimmer_before = SSpsionics.glimmer
+	prober.process(20)
+	TEST_ASSERT(SSresearch.science_tech.research_points[TECHWEB_POINT_TYPE_GENERIC] > points_before, "The glimmer prober gave no research points")
+	TEST_ASSERT_EQUAL(SSpsionics.glimmer, glimmer_before + 2, "The glimmer prober did not raise the glimmer by 1 per 10 s")
+	var/obj/machinery/psionic_drain/drain = allocate(/obj/machinery/psionic_drain)
+	drain.set_machine_stat(NONE)
+	drain.process(30)
+	TEST_ASSERT_EQUAL(SSpsionics.glimmer, glimmer_before - 1, "The glimmer drain did not lower the glimmer by 1 per 10 s")
+
+	// olej lotofagów losuje tyle samo mocy od nowa
+	var/powers_before = length(psion.psi_powers)
+	TEST_ASSERT(lotophagoi_effect(psion), "Lotophagoi oil did nothing to an awakened psion")
+	TEST_ASSERT_EQUAL(length(psion.psi_powers), powers_before, "Lotophagoi oil changed the number of powers")
+	var/mob/living/carbon/human/sleeper = allocate(/mob/living/carbon/human)
+	sleeper.give_psionic_potential()
+	TEST_ASSERT(lotophagoi_effect(sleeper) && sleeper.psi_rank >= 2, "Lotophagoi oil did not awaken a dormant carrier")
+
+	// toksyna łamiąca umysł odbiera moce, gen zostaje
+	psion.reagents.add_reagent(/datum/reagent/toxin/mindbreaker, 10)
+	var/datum/reagent/toxin/mindbreaker/toxin = psion.reagents.has_reagent(/datum/reagent/toxin/mindbreaker)
+	toxin.on_mob_life(psion)
+	TEST_ASSERT(!length(psion.psi_powers), "Mindbreaker toxin did not remove psionic powers")
+	TEST_ASSERT(psion.has_psionic_potential(), "Mindbreaker toxin removed the potential gene")
+
+	// tłumik psioniczny
+	var/mob/living/carbon/human/dampened = allocate(/mob/living/carbon/human)
+	dampened.add_quirk(/datum/quirk/psionic_dampener)
+	TEST_ASSERT(dampened.psionic_shielded(), "The psionic dampener quirk does not shield")
+	TEST_ASSERT(!dampened.give_psionic_potential(), "A psionic dampener got the potential gene")
+
+	SSpsionics.adjust_glimmer(old_glimmer - SSpsionics.glimmer, null)
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL
