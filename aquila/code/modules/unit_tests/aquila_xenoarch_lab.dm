@@ -104,5 +104,35 @@
 		TEST_ASSERT(label in found, "Brak aktywatora [label] w puli")
 	TEST_ASSERT(length(found) == length(expected), "Pula aktywatorów ma [length(found)] pozycji zamiast [length(expected)]: [jointext(found, ", ")]")
 
+/// AQUILA - nauka PR A: w zamkniętym kontenerze anomalii artefakt nie działa, po otwarciu działa
+/datum/unit_test/aquila_xenoarch_container
+
+/datum/unit_test/aquila_xenoarch_container/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	var/obj/structure/closet/crate/xenoartifact_container/crate = allocate(/obj/structure/closet/crate/xenoartifact_container, origin)
+	var/obj/item/artifact = aquila_xenoa_test_artifact(src, origin, list(/datum/xenoartifact_trait/activator/sturdy, /datum/xenoartifact_trait/major/freezing))
+	var/datum/component/xenoartifact/artifact_component = artifact.GetComponent(/datum/component/xenoartifact)
+	artifact.forceMove(crate)
+	TEST_ASSERT(!crate.opened, "Kontener anomalii nie jest zamknięty")
+	artifact_component.trigger()
+	TEST_ASSERT(!artifact_component.use_cooldown_timer, "Artefakt w zamkniętym kontenerze się aktywował")
+	TEST_ASSERT(artifact_component.apply_stimulus(XENOA_STIMULUS_IMPACT) == XENOA_STIMULUS_RESULT_BLOCKED, "Bodziec doszedł do artefaktu w kontenerze")
+	crate.open()
+	TEST_ASSERT(artifact.loc == origin, "Otwarty kontener nie wypuścił artefaktu")
+	artifact_component.trigger()
+	TEST_ASSERT(artifact_component.use_cooldown_timer, "Artefakt po wyjęciu z kontenera się nie aktywował")
+
+/// AQUILA - nauka PR A: analizator podaje rodzinę efektu i usterki, ale nie zdradza aktywatora
+/datum/unit_test/aquila_xenoarch_analyzer
+
+/datum/unit_test/aquila_xenoarch_analyzer/Run()
+	var/obj/item/artifact = aquila_xenoa_test_artifact(src, run_loc_floor_bottom_left, list(/datum/xenoartifact_trait/activator/sturdy, /datum/xenoartifact_trait/major/emp, /datum/xenoartifact_trait/malfunction/vomit))
+	var/datum/component/xenoartifact/artifact_component = artifact.GetComponent(/datum/component/xenoartifact)
+	var/report = xenoa_analysis_report(artifact, artifact_component)
+	TEST_ASSERT(findtext(report, XENOA_FAMILY_ELECTROMAGNETIC), "Raport nie podaje rodziny efektu: [report]")
+	TEST_ASSERT(findtext(report, "obszar"), "Raport nie podaje, że EMP działa obszarowo: [report]")
+	TEST_ASSERT(findtext(report, "<b>Usterki:</b> 1"), "Raport nie podaje liczby usterek: [report]")
+	TEST_ASSERT(!findtext(report, "Sturdy"), "Raport zdradza aktywator: [report]")
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_NOTNULL

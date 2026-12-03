@@ -355,4 +355,4 @@
 // dopisane, żeby zmiany upstreamu w tym węźle nadal działały
 /datum/techweb_node/anomaly/New()
 	. = ..()
-	design_ids += list("xenoa_heating_pad", "xenoa_impact_pad", "xenoa_pitcher", "xenoa_zapper", "xenoa_xray")
+	design_ids += list("xenoa_heating_pad", "xenoa_impact_pad", "xenoa_pitcher", "xenoa_zapper", "xenoa_xray", "xenoa_analyzer")
