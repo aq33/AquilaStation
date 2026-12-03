@@ -19,6 +19,18 @@ GLOBAL_LIST_INIT(excavation_loot, list(
 	),
 	"[EXCAVATION_TIER_RARE]" = list(
 		/obj/item/xenoartifact = 10,
+		/obj/item/excavation_broken/tech = 8,
+		/obj/item/excavation_broken/weapon = 4,
+	),
+))
+
+/// Co wychodzi z odzyskiwacza: rodzaj uszkodzonego znaleziska -> typ -> waga
+GLOBAL_LIST_INIT(excavation_recover_loot, list(
+	"weapon" = list(
+		/obj/item/gun/energy/laser/retro = 10,
+	),
+	"tech" = list(
+		/obj/item/stock_parts/cell/high = 10,
 	),
 ))
 

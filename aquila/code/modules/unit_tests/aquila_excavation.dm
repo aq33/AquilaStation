@@ -69,8 +69,43 @@
 				TEST_ASSERT(isnull(found), "Spawner [find_type] nie zniknął")
 			else
 				TEST_ASSERT(istype(found, find_type), "Nie udało się utworzyć [find_type]")
+	// Bez efektów: na tym kafelku leży znacznik obszaru testów
 	for(var/atom/movable/leftover in T)
-		if(!ismob(leftover))
+		if(!ismob(leftover) && !iseffect(leftover))
 			qdel(leftover)
+
+/// Kopacz odsłania znalezisko, badacz daje punkty badań i odkryć, odzyskiwacz naprawia uszkodzone znalezisko
+/datum/unit_test/aquila_excavation_machines
+
+/datum/unit_test/aquila_excavation_machines/Run()
+	var/turf/T = run_loc_floor_bottom_left
+	var/obj/machinery/excavation/digger/digger = allocate(/obj/machinery/excavation/digger)
+	var/obj/item/excavation_rock/rock = new(digger, /obj/item/excavation_fossil/shell, EXCAVATION_TIER_COMMON)
+	digger.process_item(rock)
+	TEST_ASSERT(QDELETED(rock), "Kopacz nie skuł skały")
+	var/obj/item/excavation_fossil/shell/shell = locate() in T
+	TEST_ASSERT(shell, "Kopacz nie wydał znaleziska")
+
+	var/obj/machinery/excavation/researcher/researcher = allocate(/obj/machinery/excavation/researcher)
+	var/before_generic = SSresearch.science_tech.research_points[TECHWEB_POINT_TYPE_GENERIC] || 0
+	var/before_discovery = SSresearch.science_tech.research_points[TECHWEB_POINT_TYPE_DISCOVERY] || 0
+	var/expected = shell.research_value
+	shell.forceMove(researcher)
+	researcher.process_item(shell)
+	TEST_ASSERT(QDELETED(shell), "Badacz nie zużył skamieliny")
+	TEST_ASSERT((SSresearch.science_tech.research_points[TECHWEB_POINT_TYPE_GENERIC] || 0) - before_generic == expected, "Badacz nie dał punktów badań skamieliny")
+	TEST_ASSERT((SSresearch.science_tech.research_points[TECHWEB_POINT_TYPE_DISCOVERY] || 0) > before_discovery, "Badacz nie dał punktów odkryć")
+
+	var/obj/machinery/excavation/recoverer/recoverer = allocate(/obj/machinery/excavation/recoverer)
+	for(var/category in GLOB.excavation_recover_loot)
+		var/obj/item/excavation_broken/broken = new(recoverer)
+		broken.category = category
+		var/list/before = T.contents.Copy()
+		recoverer.process_item(broken)
+		TEST_ASSERT(QDELETED(broken), "Odzyskiwacz nie zużył uszkodzonego znaleziska ([category])")
+		var/list/new_things = T.contents - before
+		TEST_ASSERT(length(new_things), "Odzyskiwacz nie wydał przedmiotu z rodzaju [category]")
+		for(var/atom/movable/thing as anything in new_things)
+			qdel(thing)
 
 #undef TEST_ASSERT
