@@ -250,5 +250,74 @@
 	TEST_ASSERT_EQUAL(get_turf(cargo), home, "Cargo was not pulled back from the discovered place")
 
 
+/// Pad kwantowy z powierzchni wraca obok padu, z którym jest połączony (albo który jest połączony z nim)
+/datum/unit_test/planet_surface_mechanics/proc/check_quantum_pad_rescue(obj/structure/overmap/planet/planet)
+	var/turf/ground = planet_ground_turf(planet.surface)
+	var/obj/machinery/quantumpad/home_pad = new(run_loc_floor_bottom_left)
+	var/obj/machinery/quantumpad/away_pad = new(ground)
+	away_pad.linked_pad = home_pad
+	var/obj/machinery/quantumpad/home_pad2 = new(locate(run_loc_floor_bottom_left.x + 4, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z))
+	var/obj/machinery/quantumpad/away_pad2 = new(ground)
+	home_pad2.linked_pad = away_pad2
+	var/list/moved = planet.surface.rescue_quantum_pads()
+	TEST_ASSERT((away_pad in moved) && (away_pad2 in moved), "Quantum pads on the surface were not rescued")
+	TEST_ASSERT(get_dist(away_pad, home_pad) <= 1 && away_pad.z == home_pad.z, "A pad didn't return next to the pad it is linked to")
+	TEST_ASSERT(get_dist(away_pad2, home_pad2) <= 1 && away_pad2.z == home_pad2.z, "A pad didn't return next to the pad linked to it")
+	TEST_ASSERT(!(home_pad in moved), "A pad on the ship was moved")
+	qdel(away_pad)
+	qdel(away_pad2)
+	qdel(home_pad)
+	qdel(home_pad2)
+
+/// Katalog gatunków: pierwsze zwierzę i roślina z planety dają punkty, kolejne tego samego gatunku już nie
+/datum/unit_test/planet_surface_mechanics/proc/check_species_catalog(obj/structure/overmap/planet/planet)
+	var/turf/ground = planet_ground_turf(planet.surface)
+	var/list/old_catalog = GLOB.planet_species_catalog.Copy()
+	GLOB.planet_species_catalog.Cut()
+	var/mob/living/basic/butterfly/bug = new(ground)
+	var/mob/living/basic/butterfly/bug2 = new(ground)
+	var/obj/structure/flora/ausbushes/bush = new(ground)
+	var/mob/living/basic/butterfly/ship_bug = new(run_loc_floor_bottom_left)
+	TEST_ASSERT(species_catalog_add(bug) > 0, "A new animal species gave no research points")
+	TEST_ASSERT_EQUAL(species_catalog_add(bug2), 0, "The same species was catalogued twice")
+	TEST_ASSERT(species_catalog_add(bush) > 0, "A new plant species gave no research points")
+	TEST_ASSERT_EQUAL(species_catalog_add(ship_bug), 0, "An animal on the ship was catalogued as planet fauna")
+	TEST_ASSERT_EQUAL(length(GLOB.planet_species_catalog), 2, "The catalogue has a wrong number of species")
+	qdel(bug)
+	qdel(bug2)
+	qdel(bush)
+	qdel(ship_bug)
+	GLOB.planet_species_catalog = old_catalog
+
+/// Stopy: receptury w węźle, ściana z arkusza na dźwigarze i cechy ścian (kwas, termit, wybuch)
+/datum/unit_test/aquila_alloys
+
+/datum/unit_test/aquila_alloys/Run()
+	var/datum/techweb_node/node = SSresearch.techweb_node_by_id("adv_mining")
+	for(var/design_id in list("aq_uranium_steel", "aq_acidproof_alloy", "aq_thermosteel"))
+		TEST_ASSERT(design_id in node.design_ids, "Alloy design [design_id] is missing from the advanced mining node")
+		var/datum/design/design = SSresearch.techweb_design_by_id(design_id)
+		TEST_ASSERT(design.build_type & PROTOLATHE, "Alloy design [design_id] can't be printed in a protolathe")
+		var/obj/item/stack/sheet/sheet_type = design.build_path
+		var/turf/closed/wall/wall_type = initial(sheet_type.walltype)
+		TEST_ASSERT(ispath(wall_type, /turf/closed/wall), "Alloy [sheet_type] has no wall")
+		TEST_ASSERT_EQUAL(initial(wall_type.sheet_type), sheet_type, "Wall [wall_type] doesn't give back its alloy")
+
+	var/turf/spot = locate(run_loc_floor_bottom_left.x + 2, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z)
+	var/old_type = spot.type
+	var/obj/item/stack/sheet/aquila_alloy/acidproof/acid_sheet = allocate(/obj/item/stack/sheet/aquila_alloy/acidproof)
+	var/turf/closed/wall/wall = spot.PlaceOnTop(acid_sheet.walltype)
+	TEST_ASSERT(!wall.acid_act(1000, 1000), "Acid stuck to the acid-proof wall")
+	wall = wall.ChangeTurf(/turf/closed/wall/mineral/diamond/aquila_thermosteel)
+	var/datum/component/thermite/thermite = wall.AddComponent(/datum/component/thermite, 100)
+	TEST_ASSERT_EQUAL(thermite.amount, 0, "Thermite can burn through a thermosteel wall")
+	wall = wall.ChangeTurf(/turf/closed/wall/mineral/iron/aquila_uranium_steel)
+	wall.ex_act(EXPLODE_HEAVY)
+	wall.ex_act(EXPLODE_HEAVY)
+	TEST_ASSERT(istype(spot, /turf/closed/wall/mineral/iron/aquila_uranium_steel), "Two heavy explosions broke a uranium steel wall")
+	spot.ScrapeAway()
+	TEST_ASSERT_EQUAL(spot.type, old_type, "The test room floor wasn't restored")
+
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

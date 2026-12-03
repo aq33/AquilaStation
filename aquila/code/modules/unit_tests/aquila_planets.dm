@@ -408,6 +408,8 @@
 	check_evacuation_mission(planet)
 	check_site_fallback(planet)
 	check_spacevine_cap(planet)
+	check_quantum_pad_rescue(planet)
+	check_species_catalog(planet)
 	// Ostatnie: przenosi planetę do nullspace i może zwolnić powierzchnię
 	check_corpse_keeps_surface(planet)
 	planet.surface.unload()

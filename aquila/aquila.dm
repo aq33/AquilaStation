@@ -3617,6 +3617,9 @@
 #include "code\modules\research\telescience\telescope.dm"
 #include "code\modules\research\discovery_data.dm"
 #include "code\modules\research\bepis_disks.dm"
+#include "code\modules\research\alloys.dm"
+#include "code\modules\planets\planet_quantum_pads.dm"
+#include "code\modules\planets\species_catalog.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_nauka_d.dm"
 #endif
