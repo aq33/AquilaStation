@@ -114,6 +114,7 @@
 /// Sługa psionika (moc Zniewolenie). Uwalnia go toksyna łamiąca umysł.
 /datum/antagonist/psionic_thrall
 	name = "Sługa psionika"
+	banning_key = ROLE_BRAINWASHED
 	roundend_category = "słudzy psioników"
 	antagpanel_category = "Psionika"
 	show_in_antagpanel = TRUE

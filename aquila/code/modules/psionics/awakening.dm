@@ -26,7 +26,11 @@
 		return FALSE
 	COOLDOWN_START(src, psi_next_attempt, 30 MINUTES * psi_rank)
 	adjustOrganLoss(ORGAN_SLOT_BRAIN, rand(20, 40))
-	gain_trauma_type(BRAIN_TRAUMA_SEVERE, TRAUMA_RESILIENCE_SURGERY)
+	// część losowych traum odrzuca nosiciela (np. brak kończyny albo odporność), więc losuj ponownie
+	for(var/attempt in 1 to 5)
+		gain_trauma_type(BRAIN_TRAUMA_SEVERE, TRAUMA_RESILIENCE_SURGERY)
+		if(has_trauma_type(BRAIN_TRAUMA_SEVERE, TRAUMA_RESILIENCE_SURGERY))
+			break
 	return TRUE
 
 /// Ponad 100 obrażeń mózgu: 20%
