@@ -131,3 +131,8 @@
 #define XENOA_TRAIT_HINT_MACHINE(X) list("icon" = "flask", "desc" = "Tę cechę budzi w pracowni maszyna: [X].")
 ///Pojemnik, w którym artefakt nie działa (kontener anomalii)
 #define TRAIT_XENOA_CONTAINER "xenoa_container"
+
+///aquila: flagi materiałów dla nowych cech: zwykłe (wszystkie materiały) i groźne (bez bluespace z technicznych, bez bananium)
+#define XENOA_TRAITS_ALL (XENOA_BLUESPACE_TRAIT | XENOA_PLASMA_TRAIT | XENOA_URANIUM_TRAIT | XENOA_BANANIUM_TRAIT | XENOA_PEARL_TRAIT)
+#define XENOA_TRAITS_DANGEROUS (XENOA_PLASMA_TRAIT | XENOA_URANIUM_TRAIT | XENOA_PEARL_TRAIT)
+#define TRAIT_XENOA_APPRAISED "xenoa_appraised"
