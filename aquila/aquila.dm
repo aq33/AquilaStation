@@ -3612,7 +3612,9 @@
 
 // NAUKA B: WYKOPALISKA (dziwne skały, narzędzia, maszyny, głazy, skamieliny, rekonstruktor, misja)
 #include "code\__DEFINES\excavation.dm"
+#include "code\modules\xenoarchaeology\excavation\boulder.dm"
 #include "code\modules\xenoarchaeology\excavation\excavatable.dm"
+#include "code\modules\xenoarchaeology\excavation\field_tools.dm"
 #include "code\modules\xenoarchaeology\excavation\finds_bay.dm"
 #include "code\modules\xenoarchaeology\excavation\finds_goon.dm"
 #include "code\modules\xenoarchaeology\excavation\finds_rare.dm"

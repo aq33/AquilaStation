@@ -116,4 +116,52 @@
 		for(var/atom/movable/thing as anything in new_things)
 			qdel(thing)
 
+/// Głaz: ściana ze stanowiskiem wydaje głaz, próbka trafia do spektrometru, w polu zawieszenia odsłania się duży artefakt
+/datum/unit_test/aquila_excavation_boulder
+
+/datum/unit_test/aquila_excavation_boulder/Run()
+	var/turf/T = run_loc_floor_bottom_left
+	var/turf/wall_turf = locate(T.x + 1, T.y, T.z)
+	var/old_type = wall_turf.type
+	var/turf/closed/mineral/wall = wall_turf.ChangeTurf(/turf/closed/mineral)
+	wall.mark_excavation_site(0, /obj/structure/excavation_artifact/replicator)
+	TEST_ASSERT(excavation_nearest_anomaly(T, 10) == wall, "Licznik anomalii nie wskazał ściany z głazem")
+	wall.gets_drilled()
+	var/obj/structure/excavation_boulder/boulder = locate() in wall_turf
+	TEST_ASSERT(boulder, "Ściana z głazem nie wydała głazu")
+	TEST_ASSERT(excavation_nearest_anomaly(T, 10) == boulder, "Licznik anomalii nie wskazał głazu")
+	boulder.forceMove(T)
+	wall_turf.ChangeTurf(old_type)
+
+	var/datum/component/excavatable/dig = boulder.GetComponent(/datum/component/excavatable)
+	TEST_ASSERT(dig?.delicate, "Głaz nie jest kruchy")
+	dig.find_type = /obj/structure/excavation_artifact/replicator
+	var/obj/item/excavation_sample/sample = allocate(/obj/item/excavation_sample)
+	sample.take_from(boulder, dig)
+	var/report = excavation_spectrometer_report(sample)
+	TEST_ASSERT(findtext(report, /obj/structure/excavation_artifact/replicator::name), "Wydruk spektrometru nie podaje znaleziska")
+	TEST_ASSERT(findtext(report, "pole zawieszenia"), "Wydruk spektrometru nie ostrzega przed kruchością")
+
+	var/obj/effect/suspension_field/field = allocate(/obj/effect/suspension_field)
+	TEST_ASSERT(excavation_suspended(T), "Pole zawieszenia nie osłania pola")
+	dig.dug_depth = dig.item_depth
+	dig.reveal(null)
+	TEST_ASSERT(QDELETED(boulder), "Głaz nie zniknął po odsłonięciu")
+	var/obj/structure/excavation_artifact/replicator/replicator = locate() in T
+	TEST_ASSERT(replicator, "Głaz w polu zawieszenia nie wydał dużego artefaktu")
+	qdel(replicator)
+	qdel(field)
+
+	// Każdy duży artefakt z każdego typu planety da się utworzyć
+	var/list/big_types = list()
+	for(var/planet_path in typesof(/datum/planet_type))
+		var/datum/planet_type/planet_type = new planet_path
+		for(var/big_type in planet_type.get_excavation_artifacts())
+			big_types |= big_type
+	TEST_ASSERT(length(big_types) >= 8, "Za mało dużych artefaktów w głazach: [length(big_types)]")
+	for(var/big_type in big_types)
+		var/atom/movable/big = new big_type(T)
+		TEST_ASSERT(!QDELETED(big), "Nie udało się utworzyć [big_type]")
+		qdel(big)
+
 #undef TEST_ASSERT

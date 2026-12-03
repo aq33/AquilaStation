@@ -22,7 +22,7 @@
 	STR.max_w_class = WEIGHT_CLASS_NORMAL
 	STR.max_items = capacity
 	STR.max_combined_w_class = capacity * WEIGHT_CLASS_NORMAL
-	STR.can_hold = typecacheof(list(/obj/item/excavation_rock, /obj/item/excavation_fossil, /obj/item/excavation_broken))
+	STR.can_hold = typecacheof(list(/obj/item/excavation_rock, /obj/item/excavation_fossil, /obj/item/excavation_broken, /obj/item/excavation_sample))
 
 /obj/item/storage/bag/excavation/equipped(mob/user)
 	. = ..()
@@ -81,6 +81,9 @@
 	STR.max_combined_w_class = 30
 	STR.can_hold = typecacheof(list(
 		/obj/item/excavation_tool,
+		/obj/item/excavation_locator,
+		/obj/item/excavation_sampler,
+		/obj/item/excavation_sample,
 		/obj/item/gps,
 		/obj/item/t_scanner/adv_mining_scanner,
 		/obj/item/mining_scanner,

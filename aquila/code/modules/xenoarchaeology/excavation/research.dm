@@ -31,6 +31,10 @@
 		"excavation_brush_adv",
 		"excavation_scanner_adv",
 		"excavation_bag_adv",
+		"excavation_locator",
+		"excavation_sampler",
+		"excavation_spectrometer",
+		"excavation_suspension",
 	)
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 4000)
 	export_price = 4000
@@ -160,6 +164,42 @@
 	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
 
 /// Zestaw ksenoarcheologa z zaopatrzenia: narzędzia na start, zanim nauka zbada węzeł
+/datum/design/excavation_locator
+	name = "Licznik anomalii"
+	desc = "Wykrywacz, który wskazuje najbliższy głaz z dużym artefaktem."
+	id = "excavation_locator"
+	build_type = PROTOLATHE
+	materials = list(/datum/material/iron = 1000, /datum/material/glass = 500, /datum/material/silver = 500)
+	build_path = /obj/item/excavation_locator
+	category = list("Tool Designs")
+	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE | DEPARTMENTAL_FLAG_CARGO
+
+/datum/design/excavation_sampler
+	name = "Próbnik rdzeniowy"
+	desc = "Wiertło do pobierania próbek z głazów i dziwnych skał."
+	id = "excavation_sampler"
+	build_type = PROTOLATHE | AUTOLATHE
+	materials = list(/datum/material/iron = 800, /datum/material/glass = 200)
+	build_path = /obj/item/excavation_sampler
+	category = list("Tool Designs")
+	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE | DEPARTMENTAL_FLAG_CARGO
+
+/datum/design/board/excavation_spectrometer
+	name = "Projekt maszyny (spektrometr)"
+	desc = "Płytka drukowana spektrometru, który bada próbki skał."
+	id = "excavation_spectrometer"
+	build_path = /obj/item/circuitboard/machine/excavation_spectrometer
+	category = list("Research Machinery")
+	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
+
+/datum/design/board/excavation_suspension
+	name = "Projekt maszyny (generator pola zawieszenia)"
+	desc = "Płytka drukowana generatora pola, które chroni kruche znaleziska."
+	id = "excavation_suspension"
+	build_path = /obj/item/circuitboard/machine/suspension_generator
+	category = list("Research Machinery")
+	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
+
 /datum/supply_pack/science/excavation
 	name = "Zestaw ksenoarcheologa"
 	desc = "Dwa pasy ksenoarcheologa z młotkiem, pędzlem, taśmą, skanerem głębokości i GPS oraz dwie torby wykopaliskowe."
