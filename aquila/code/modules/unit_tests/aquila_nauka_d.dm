@@ -13,6 +13,39 @@
 	console.sector_key = sector?.get_key()
 	return console
 
+/// Przełączenie konsoli na inny telepad w trakcie rozgrzewki anuluje strzał (także A → B → A), a ładowanie kończy się na padzie, który strzelał
+/datum/unit_test/aquila_telesci_pad_switch
+
+/datum/unit_test/aquila_telesci_pad_switch/Run()
+	var/turf/pad_turf = run_loc_floor_bottom_left
+	var/obj/machinery/computer/telescience/console = telesci_setup(pad_turf)
+	var/obj/machinery/telesci_pad/pad_a = console.pad
+	var/obj/machinery/telesci_pad/pad_b = allocate(/obj/machinery/telesci_pad, locate(pad_turf.x + 3, pad_turf.y, pad_turf.z))
+	pad_b.machine_stat &= ~(NOPOWER|BROKEN)
+	var/turf/target = locate(pad_turf.x + 2, pad_turf.y + 2, pad_turf.z)
+	var/datum/telesci_sector/sector = console.current_sector()
+	var/obj/item/paper/cargo = allocate(/obj/item/paper, pad_turf)
+
+	// A → B → A w trakcie rozgrzewki: strzał przygotowany na A nie odpala
+	var/serial = console.link_serial
+	console.link_pad(pad_b)
+	console.link_pad(pad_a)
+	console.finish_fire(pad_a, serial, "send", null, target, list(), sector, null, "test")
+	TEST_ASSERT_EQUAL(get_turf(cargo), pad_turf, "A shot fired after the console was relinked during warm-up")
+
+	// Bez przełączenia strzał odpala z A
+	console.finish_fire(pad_a, console.link_serial, "send", null, target, list(), sector, null, "test")
+	TEST_ASSERT_EQUAL(get_turf(cargo), target, "A shot without relinking did not fire")
+
+	// Ładowanie kończy się na padzie, który strzelał, a nie na obecnie połączonym
+	pad_a.recharging = TRUE
+	pad_b.recharging = TRUE
+	console.link_pad(pad_b)
+	console.recharged(pad_a)
+	TEST_ASSERT(!pad_a.recharging, "The pad that fired stayed in recharge")
+	TEST_ASSERT(pad_b.recharging, "Recharge finished on the newly linked pad instead of the one that fired")
+	pad_b.recharging = FALSE
+
 /// Wzór Goona: dwa strzały próbne wystarczą, żeby wyliczyć mnożnik i przesunięcie, a trzeci trafia dokładnie w kratkę
 /datum/unit_test/aquila_telesci_goon_formula
 

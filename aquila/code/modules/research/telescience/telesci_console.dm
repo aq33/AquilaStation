@@ -37,6 +37,8 @@
 	var/datum/weakref/beacon_ref
 	/// Ostatnie strzały i skany, najnowszy na początku
 	var/list/shot_log = list()
+	/// Rośnie przy każdej zmianie połączenia z telepadem; strzał z rozgrzewki odpala się tylko przy tej samej wartości (także po A → B → A)
+	var/link_serial = 0
 
 /obj/machinery/computer/telescience/Destroy()
 	if(pad)
@@ -63,7 +65,9 @@
 		pad.update_appearance()
 	if(new_pad.console && new_pad.console != src)
 		new_pad.console.pad = null
+		new_pad.console.link_serial++
 	pad = new_pad
+	link_serial++
 	pad.console = src
 	pad.update_appearance()
 	ui_update()
@@ -71,6 +75,7 @@
 /obj/machinery/computer/telescience/proc/pad_deleted(obj/machinery/telesci_pad/old_pad)
 	if(pad == old_pad)
 		pad = null
+		link_serial++
 		ui_update()
 
 /obj/machinery/computer/telescience/proc/add_log(text)
@@ -166,10 +171,10 @@
 	flick("pad1", firing_pad)
 	playsound(firing_pad, 'sound/weapons/flash.ogg', 25, TRUE)
 	if(instant)
-		finish_fire(firing_pad, mode, user, target, bad_axes, sector, exclude, label)
+		finish_fire(firing_pad, link_serial, mode, user, target, bad_axes, sector, exclude, label)
 		firing_pad.recharging = FALSE
 	else
-		addtimer(CALLBACK(src, PROC_REF(finish_fire), firing_pad, mode, user, target, bad_axes, sector, exclude, label), TELESCI_WARMUP)
+		addtimer(CALLBACK(src, PROC_REF(finish_fire), firing_pad, link_serial, mode, user, target, bad_axes, sector, exclude, label), TELESCI_WARMUP)
 		addtimer(CALLBACK(src, PROC_REF(recharged), firing_pad), TELESCI_WARMUP + TELESCI_RECHARGE)
 	return TRUE
 
@@ -179,10 +184,10 @@
 		firing_pad.recharging = FALSE
 	ui_update()
 
-/obj/machinery/computer/telescience/proc/finish_fire(obj/machinery/telesci_pad/firing_pad, mode, mob/user, turf/target, list/bad_axes, datum/telesci_sector/sector, atom/exclude, label)
+/obj/machinery/computer/telescience/proc/finish_fire(obj/machinery/telesci_pad/firing_pad, serial, mode, mob/user, turf/target, list/bad_axes, datum/telesci_sector/sector, atom/exclude, label)
 	if(QDELETED(firing_pad))
 		return
-	if(pad != firing_pad)
+	if(pad != firing_pad || serial != link_serial)
 		add_log("Strzał przerwany: konsolę połączono z innym telepadem w trakcie rozgrzewki.")
 		return
 	var/mode_text = mode == TELESCI_SEND ? "Wysłanie" : (mode == TELESCI_RECEIVE ? "Ściągnięcie" : "Portal")
