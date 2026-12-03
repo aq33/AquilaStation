@@ -96,6 +96,10 @@
 
 /// Start wyroku na zegarze celi
 /obj/structure/mineral_door/cell_bars/proc/timer_lock()
+	aq_release_pending = FALSE // nowy wyrok unieważnia zwolnienie czekające na koniec zasuwania
+	if(isSwitchingStates && door_opened) // w trakcie zasuwania: po zasunięciu zostają zamknięte
+		locked = TRUE
+		return
 	if(door_opened)
 		close_and_lock()
 	else
