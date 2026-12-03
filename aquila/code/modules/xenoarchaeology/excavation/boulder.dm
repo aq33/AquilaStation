@@ -37,7 +37,7 @@ GLOBAL_LIST_EMPTY(excavation_boulders)
 
 /obj/structure/excavation_boulder/proc/on_revealed(datum/source, atom/movable/found, mob/user)
 	SIGNAL_HANDLER
-	excavation_mark_origin(found, origin_planet?.resolve())
+	excavation_mark_origin(found, origin_planet?.resolve(), TRUE)
 
 /turf/closed/mineral/drop_excavation_boulder(obj/structure/overmap/planet/planet)
 	GLOB.excavation_boulder_walls -= src

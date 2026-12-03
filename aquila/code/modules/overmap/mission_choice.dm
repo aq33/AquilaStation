@@ -48,6 +48,7 @@ GLOBAL_LIST_INIT(mission_choice_names, list(
 	"planet_survey" = "Badanie planety",
 	"planet_evacuation" = "Ewakuacja kolonii",
 	"planet_drill" = "Odwiert",
+	"planet_excavation" = "Wykopaliska",
 	"expedition" = "Wyprawa",
 ))
 

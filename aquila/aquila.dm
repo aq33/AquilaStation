@@ -3621,6 +3621,7 @@
 #include "code\modules\xenoarchaeology\excavation\fossils.dm"
 #include "code\modules\xenoarchaeology\excavation\loot.dm"
 #include "code\modules\xenoarchaeology\excavation\machines.dm"
+#include "code\modules\xenoarchaeology\excavation\mission.dm"
 #include "code\modules\xenoarchaeology\excavation\research.dm"
 #include "code\modules\xenoarchaeology\excavation\storage.dm"
 #include "code\modules\xenoarchaeology\excavation\strange_rock.dm"

@@ -1,6 +1,7 @@
 // AQUILA - wykopaliska (nauka, PR B): skuwanie dziwnej skały, tabela łupów, maszyny i rekonstruktor.
 // Makra TEST_ASSERT są #undef na końcu code/modules/unit_tests/_unit_tests.dm, więc test ma własne kopie.
 #define TEST_ASSERT(assertion, reason) if (!(assertion)) { return Fail("Assertion failed: [reason || "No reason"]") }
+#define TEST_ASSERT_EQUAL(a, b, message) do { var/lhs = a; var/rhs = b; if (lhs != rhs) { return Fail("Expected [isnull(lhs) ? "null" : lhs] to be equal to [isnull(rhs) ? "null" : rhs].[message ? " [message]" : ""]") } } while (FALSE)
 
 /// Skucie dokładnie do głębokości i pędzel dają znalezisko, a skucie za głęboko je niszczy
 /datum/unit_test/aquila_excavation_dig
@@ -164,4 +165,34 @@
 		TEST_ASSERT(!QDELETED(big), "Nie udało się utworzyć [big_type]")
 		qdel(big)
 
+/// Misja Wykopaliska liczy znaleziska z planety celu, a zlecenie przyjmuje skamieliny
+/datum/unit_test/aquila_excavation_mission
+
+/datum/unit_test/aquila_excavation_mission/Run()
+	var/turf/T = run_loc_floor_bottom_left
+	// Planeta celu i inna planeta (wystarczy dowolny obiekt jako odnośnik)
+	var/obj/target_planet = allocate(/obj/item/paper)
+	var/obj/other_planet = allocate(/obj/item/paper)
+	var/obj/item/excavation_fossil/bone/first = allocate(/obj/item/excavation_fossil/bone)
+	var/obj/item/excavation_fossil/skull/second = allocate(/obj/item/excavation_fossil/skull)
+	var/obj/item/excavation_fossil/shell/foreign = allocate(/obj/item/excavation_fossil/shell)
+	excavation_mark_origin(first, target_planet)
+	excavation_mark_origin(second, target_planet)
+	excavation_mark_origin(foreign, other_planet)
+	TEST_ASSERT_EQUAL(excavation_mission_progress(target_planet), 2, "Misja źle liczy skamieliny z planety celu")
+	var/obj/structure/excavation_artifact/replicator/big = allocate(/obj/structure/excavation_artifact/replicator)
+	excavation_mark_origin(big, target_planet, TRUE)
+	TEST_ASSERT(excavation_mission_progress(target_planet) >= 3, "Duży artefakt z głazu nie zalicza misji")
+
+	var/datum/aq_contract/delivery/fossil/contract = new
+	contract.setup()
+	var/list/shipment = list()
+	for(var/i in 1 to contract.amount)
+		shipment += new /obj/item/excavation_fossil/bone(T)
+	TEST_ASSERT(contract.check_shipment(shipment), "Zlecenie nie przyjęło skamielin")
+	TEST_ASSERT(!contract.check_shipment(shipment.Copy(2)), "Zlecenie przyjęło za mało skamielin")
+	QDEL_LIST(shipment)
+	qdel(contract)
+
 #undef TEST_ASSERT
+#undef TEST_ASSERT_EQUAL

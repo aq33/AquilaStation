@@ -35,12 +35,12 @@
 	excavation_mark_origin(found, origin_planet?.resolve())
 
 /// Zapamiętuje planetę pochodzenia na znalezisku (misja Wykopaliska liczy znaleziska z celu)
-/proc/excavation_mark_origin(atom/movable/found, obj/structure/overmap/planet)
+/proc/excavation_mark_origin(atom/movable/found, obj/structure/overmap/planet, from_boulder = FALSE)
 	if(!found || !planet)
 		return
 	var/datum/component/excavation_origin/origin = found.GetComponent(/datum/component/excavation_origin)
 	if(!origin)
-		found.AddComponent(/datum/component/excavation_origin, planet)
+		found.AddComponent(/datum/component/excavation_origin, planet, from_boulder)
 
 /// Planeta, na której leży pole (powierzchnia planety w rezerwacji)
 /proc/excavation_planet_at(turf/T)
@@ -50,15 +50,26 @@
 	var/obj/structure/overmap/planet/planet = reservation?.overmap_fallback
 	return istype(planet) ? planet : null
 
+/// Znaleziska z zapisaną planetą pochodzenia (misja Wykopaliska)
+GLOBAL_LIST_EMPTY(excavation_origin_finds)
+
 /// Pochodzenie znaleziska z planety
 /datum/component/excavation_origin
 	dupe_mode = COMPONENT_DUPE_UNIQUE
 	var/datum/weakref/planet_ref
+	/// Duży artefakt z głazu (sam zalicza misję Wykopaliska)
+	var/from_boulder = FALSE
 
-/datum/component/excavation_origin/Initialize(obj/structure/overmap/planet)
+/datum/component/excavation_origin/Initialize(obj/structure/overmap/planet, from_boulder = FALSE)
 	if(!ismovable(parent))
 		return COMPONENT_INCOMPATIBLE
 	planet_ref = WEAKREF(planet)
+	src.from_boulder = from_boulder
+	GLOB.excavation_origin_finds += src
+
+/datum/component/excavation_origin/Destroy(force)
+	GLOB.excavation_origin_finds -= src
+	return ..()
 
 /datum/component/excavation_origin/proc/get_planet()
 	return planet_ref?.resolve()
