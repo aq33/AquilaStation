@@ -33,6 +33,10 @@
 		cuffed = null
 		cuffs = null
 		return FALSE
+	if(cuffs.trashtype) // jednorazowe opaski wracają zużyte, jak przy skuwaniu człowieka
+		var/obj/item/restraints/handcuffs/used = new cuffs.trashtype()
+		qdel(cuffs)
+		cuffs = used
 	cuffs.moveToNullspace()
 	ADD_TRAIT(cuffed, TRAIT_NODROP, AQ_CUFFED_ITEM_TRAIT)
 	RegisterSignal(cuffed, list(COMSIG_ITEM_DROPPED, COMSIG_PARENT_QDELETING), PROC_REF(release))

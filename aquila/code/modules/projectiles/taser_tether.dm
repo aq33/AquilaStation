@@ -13,6 +13,8 @@
 
 #define AQ_MOVESPEED_TASED "aq_tased"
 #define AQ_MOVESPEED_TASING "aq_tasing"
+/// Strzelec razi kogoś (źródło: REF statusu)
+#define TRAIT_AQ_TASING "aq_tasing"
 
 /obj/item/gun/ballistic/tazer
 	desc = "Broń obezwładniająca opracowana przez CzanekCorp. Wystrzeliwuje elektrody na przewodzie (zasięg 4 metry): dopóki trzymasz paralizator i widzisz cel, razi go przez 8 sekund, a cel nie odejdzie dalej niż 6 metrów. Prawy przycisk (przy intencjach: rozbrajanie) zrywa połączenie. Po każdym strzale kasetę trzeba wymienić ręcznie."
@@ -142,6 +144,7 @@
 	RegisterSignal(firer, COMSIG_PARENT_QDELETING, PROC_REF(on_link_lost))
 	RegisterSignal(firer, COMSIG_MOB_CLICKON, PROC_REF(user_cancel_tase))
 	RegisterSignal(firer, COMSIG_MOVABLE_MOVED, PROC_REF(recalculate_distance))
+	ADD_TRAIT(firer, TRAIT_AQ_TASING, REF(src))
 	firer.add_movespeed_modifier(AQ_MOVESPEED_TASING, TRUE, 0, override = TRUE, multiplicative_slowdown = 1)
 	tase_line = firer.Beam(owner, icon_state = "electrodes", icon = 'aquila/icons/effects/taser_beam.dmi', time = INFINITY, maxdistance = tase_range, beam_sleep_time = 1)
 	RegisterSignal(tase_line, COMSIG_PARENT_QDELETING, PROC_REF(on_link_lost))
@@ -155,7 +158,10 @@
 
 /datum/status_effect/aq_tased/on_remove()
 	var/mob/living/firer = firer_ref?.resolve()
-	firer?.remove_movespeed_modifier(AQ_MOVESPEED_TASING)
+	if(firer)
+		REMOVE_TRAIT(firer, TRAIT_AQ_TASING, REF(src))
+		if(!HAS_TRAIT(firer, TRAIT_AQ_TASING)) // dwa X24 naraz: spowolnienie do końca ostatniego rażenia
+			firer.remove_movespeed_modifier(AQ_MOVESPEED_TASING)
 	owner.remove_movespeed_modifier(AQ_MOVESPEED_TASED)
 	if(tase_line)
 		UnregisterSignal(tase_line, COMSIG_PARENT_QDELETING)
@@ -292,3 +298,4 @@
 
 #undef AQ_MOVESPEED_TASED
 #undef AQ_MOVESPEED_TASING
+#undef TRAIT_AQ_TASING

@@ -102,7 +102,7 @@ GLOBAL_LIST_INIT(lockpicking_turn_sounds, list(
 		GLOB.lockpicking_by_target -= target
 	if(owner_client)
 		UnregisterSignal(owner_client, list(COMSIG_CLIENT_MOUSEDOWN, COMSIG_CLIENT_MOUSEUP))
-		var/atom/movable/plane_master_controller/game_controller = owner_client.mob?.hud_used?.plane_master_controllers[PLANE_MASTERS_GAME]
+		var/atom/movable/plane_master_controller/game_controller = user?.hud_used?.plane_master_controllers[PLANE_MASTERS_GAME] // ten sam HUD, do którego dodano filtr
 		game_controller?.remove_filter("lockpicking_blur")
 		owner_client = null
 	if(user)
@@ -375,17 +375,14 @@ GLOBAL_LIST_INIT(lockpicking_turn_sounds, list(
 	if(!isnull(difficulty))
 		. += span_notice("Zamek: [lockpick_difficulty_name(difficulty)].")
 
-// Kajdanki: metalowe da się otworzyć wytrychem (opaski i kable nie mają zamka)
+// Kajdanki: metalowe da się otworzyć wytrychem (opaski, kable, taśma i atrapy nie mają zamka)
 
 /obj/item/restraints/handcuffs/proc/lockpickable()
-	return TRUE
-
-/obj/item/restraints/handcuffs/cable/lockpickable()
-	return FALSE
+	return restraint_strength > 0
 
 /mob/living/carbon/lockpick_difficulty(mob/living/user)
 	var/obj/item/restraints/handcuffs/cuffs = handcuffed
-	if(!istype(cuffs) || !cuffs.lockpickable())
+	if(!istype(cuffs) || !cuffs.lockpickable() || buckled) // przypiętemu clear_cuffs kajdanek nie zdejmie
 		return null
 	return LOCKPICK_DIFFICULTY_NOVICE
 

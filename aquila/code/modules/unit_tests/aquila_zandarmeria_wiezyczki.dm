@@ -125,10 +125,15 @@
 
 	// ===== złożenie i skrzynia ze zbrojowni =====
 	turret.aq_rounds = 120
+	turret.obj_integrity = 50
 	var/obj/item/aq_st580/refolded = turret.aq_fold()
 	allocated += refolded
 	TEST_ASSERT(QDELETED(turret) && istype(refolded), "The ST-580 did not fold into an item")
 	TEST_ASSERT_EQUAL(refolded.aq_rounds, 120, "The folded ST-580 lost its rounds")
+	// Regresja z review: złożenie nie naprawia uszkodzeń
+	var/obj/machinery/porta_turret/aq_st580/redeployed = refolded.aq_deploy(run_loc_floor_top_right, NORTH)
+	allocated += redeployed
+	TEST_ASSERT_EQUAL(redeployed.obj_integrity, 50, "Folding and redeploying repaired the ST-580")
 	var/obj/item/storage/aq_st580_case/case = allocate(/obj/item/storage/aq_st580_case, origin)
 	var/turrets_in_case = 0
 	var/boxes_in_case = 0

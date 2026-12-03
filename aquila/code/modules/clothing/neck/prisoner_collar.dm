@@ -288,9 +288,10 @@ GLOBAL_LIST_EMPTY(aq_prisoner_collars)
 		if(!(ACCESS_ARMORY in aq_user_access(user)))
 			to_chat(user, "<span class='warning'>Detonacja wymaga dostępu do zbrojowni.</span>")
 			return FALSE
+		var/mob/living/confirmed_wearer = wearer
 		if(tgui_alert(user, "Zdetonować obrożę na szyi: [inmate_name || wearer || "nikt"]? Noszący zginie.", "Detonacja obroży", list("Detonuj", "Anuluj")) != "Detonuj")
 			return FALSE
-		if(QDELETED(src) || !(ACCESS_ARMORY in aq_user_access(user))) // okno mogło wisieć długo
+		if(QDELETED(src) || wearer != confirmed_wearer || !(ACCESS_ARMORY in aq_user_access(user))) // okno mogło wisieć długo, a obrożę ktoś przełożył
 			return FALSE
 		return start_detonation(user)
 	return ..()
@@ -310,6 +311,13 @@ GLOBAL_LIST_EMPTY(aq_prisoner_collars)
 	playsound(src, 'sound/items/timer.ogg', 50, FALSE)
 	detonation_timer = addtimer(CALLBACK(src, PROC_REF(detonate)), AQ_COLLAR_DETONATION_DELAY, TIMER_STOPPABLE)
 	return TRUE
+
+/// Zdjęta w trakcie odliczania (po odblokowaniu): odliczanie przepada, nie przechodzi na kolejnego noszącego
+/obj/item/clothing/neck/aq_prisoner_collar/explosive/on_removed()
+	if(detonation_timer)
+		deltimer(detonation_timer)
+		detonation_timer = null
+	return ..()
 
 /// Koniec odliczania: obrażenia głowy, bez wybuchu terenu
 /obj/item/clothing/neck/aq_prisoner_collar/explosive/proc/detonate()
@@ -357,6 +365,9 @@ GLOBAL_LIST_EMPTY(aq_prisoner_collars)
 
 // ---------------------------------------------------------------- pilot
 
+/// Kolejny numer pilota obroży
+GLOBAL_VAR_INIT(aq_collar_remote_next_id, 100)
+
 /obj/item/aq_collar_remote
 	name = "pilot obroży więziennych"
 	desc = "Pilot do obroży więziennych. Uderz nim obrożę, żeby ją sparować. Steruje tylko sparowanymi obrożami i wymaga dostępu do aresztu (detonacja: do zbrojowni)."
@@ -368,7 +379,7 @@ GLOBAL_LIST_EMPTY(aq_prisoner_collars)
 
 /obj/item/aq_collar_remote/Initialize(mapload)
 	. = ..()
-	remote_id = rand(100, 999)
+	remote_id = GLOB.aq_collar_remote_next_id++ // unikalny: obroża sparowana z jednym pilotem nie słucha drugiego
 
 /obj/item/aq_collar_remote/examine(mob/user)
 	. = ..()

@@ -30,6 +30,9 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	uses = 4
 
+/// Broń ładowana szybkim ogniwem (źródło: REF ogniwa)
+#define TRAIT_AQ_QUICK_CELL_RELOADING "aq_quick_cell_reloading"
+
 /obj/item/aq_quick_cell/examine(mob/user)
 	. = ..()
 	. += "<span class='notice'>Zostało ładowań: <b>[uses]</b>.</span>"
@@ -49,7 +52,7 @@
 	if(uses <= 0)
 		to_chat(user, "<span class='warning'>[src] jest już wyczerpane.</span>")
 		return FALSE
-	if(reloading)
+	if(reloading || HAS_TRAIT(gun, TRAIT_AQ_QUICK_CELL_RELOADING)) // drugie ogniwo nie ładuje tej samej broni naraz
 		return FALSE
 	if(!gun.cell || gun.selfcharge || gun.use_cyborg_cell || !gun.can_charge || gun.dead_cell)
 		to_chat(user, "<span class='warning'>[gun] nie przyjmie ładunku z [src].</span>")
@@ -64,6 +67,7 @@
 	if(!can_recharge(gun, user))
 		return FALSE
 	reloading = TRUE
+	ADD_TRAIT(gun, TRAIT_AQ_QUICK_CELL_RELOADING, REF(src))
 	var/obj/item/stock_parts/cell/gun_cell = gun.cell
 	var/old_charge = gun_cell.charge
 	gun_cell.charge = 0 // w trakcie ładowania broń nie strzela
@@ -73,6 +77,8 @@
 		"<span class='notice'>Wpinasz [src] w [gun]...</span>")
 	var/success = do_after(user, reload_time, TRUE, gun)
 	reloading = FALSE
+	if(!QDELETED(gun))
+		REMOVE_TRAIT(gun, TRAIT_AQ_QUICK_CELL_RELOADING, REF(src))
 	if(QDELETED(gun_cell))
 		return FALSE
 	if(!success || QDELETED(src) || QDELETED(gun) || gun.cell != gun_cell)
@@ -87,6 +93,8 @@
 	playsound(gun, 'sound/machines/twobeep.ogg', 50, TRUE)
 	to_chat(user, "<span class='notice'>[gun] jest w pełni naładowana. W [src] zostało ładowań: [uses].</span>")
 	return TRUE
+
+#undef TRAIT_AQ_QUICK_CELL_RELOADING
 
 /datum/design/aq_quick_cell
 	name = "Szybkie ogniwo"

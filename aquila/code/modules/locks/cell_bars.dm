@@ -22,6 +22,8 @@
 	sheetAmount = 6
 	/// Zamek zamknięty (ma znaczenie tylko przy zasuniętych kratach)
 	var/locked = TRUE
+	/// Wyrok skończył się w trakcie zasuwania krat (close_and_lock otwiera je po zasunięciu)
+	var/aq_release_pending = FALSE
 	/// Zegar celi, który zamyka i otwiera kraty
 	var/id
 	COOLDOWN_DECLARE(rattle_cooldown)
@@ -74,7 +76,14 @@
 
 /// Zasuwa kraty i zamyka zamek (gdy ktoś stoi w przejściu, kraty zostają otwarte)
 /obj/structure/mineral_door/cell_bars/proc/close_and_lock()
+	aq_release_pending = FALSE
 	Close()
+	if(aq_release_pending) // wyrok skończył się w trakcie zasuwania: kraty wracają otwarte
+		aq_release_pending = FALSE
+		locked = FALSE
+		if(!door_opened)
+			Open()
+		return
 	if(!door_opened)
 		locked = TRUE
 
@@ -88,6 +97,9 @@
 /// Koniec wyroku na zegarze celi
 /obj/structure/mineral_door/cell_bars/proc/timer_release()
 	locked = FALSE
+	if(isSwitchingStates) // w trakcie zasuwania: close_and_lock otworzy je po skończeniu
+		aq_release_pending = TRUE
+		return
 	if(!door_opened)
 		Open()
 

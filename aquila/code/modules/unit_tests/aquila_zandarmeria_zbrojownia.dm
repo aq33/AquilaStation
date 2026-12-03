@@ -78,6 +78,11 @@
 	TEST_ASSERT(head_started, "a command card could not start the armory authorization")
 	TEST_ASSERT(!same_card_authorized, "the same card swiped twice authorized the armory")
 	TEST_ASSERT(GLOB.aq_armory_authorized, "two different cards did not authorize the armory")
+	// Regresja z review: drugie potwierdzenie tego samego żądania (trzecie urządzenie w oknie 2 s) nie przełącza stanu
+	GLOB.aq_armory_authorized_at -= 5 MINUTES
+	first.trigger_event(officer)
+	TEST_ASSERT(GLOB.aq_armory_authorized, "a second confirmation of the same request revoked the armory authorization")
+	GLOB.aq_armory_authorized_at += 5 MINUTES
 
 	TEST_ASSERT(locker.allowed(officer), "a security card does not open the armory locker after the authorization")
 	TEST_ASSERT(!outside_locker.allowed(officer), "the authorization opened an armory-access locker outside the armory")

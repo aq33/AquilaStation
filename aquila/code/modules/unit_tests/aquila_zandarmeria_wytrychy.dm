@@ -100,6 +100,20 @@
 	prisoner.handcuffed = zipties
 	prisoner.update_handcuffed()
 	TEST_ASSERT_NULL(prisoner.lockpick_difficulty(prisoner), "opasek zaciskowych nie otwiera się wytrychem")
+	// Regresja z review: taśma i atrapa kajdanek nie mają zamka, a przypiętemu wytrych nic nie da
+	for(var/no_lock_type in list(/obj/item/restraints/handcuffs/tape, /obj/item/restraints/handcuffs/fake))
+		var/obj/item/restraints/handcuffs/no_lock = allocate(no_lock_type)
+		no_lock.forceMove(prisoner)
+		prisoner.handcuffed = no_lock
+		TEST_ASSERT_NULL(prisoner.lockpick_difficulty(prisoner), "[no_lock_type] otwiera się wytrychem")
+	var/obj/item/restraints/handcuffs/chair_cuffs = allocate(/obj/item/restraints/handcuffs)
+	chair_cuffs.forceMove(prisoner)
+	prisoner.handcuffed = chair_cuffs
+	var/obj/structure/chair/chair = allocate(/obj/structure/chair, prisoner.loc)
+	chair.buckle_mob(prisoner, TRUE)
+	TEST_ASSERT_NULL(prisoner.lockpick_difficulty(prisoner), "wytrych zaczyna przy kajdankach przypiętego do krzesła")
+	chair.unbuckle_mob(prisoner, TRUE)
+	prisoner.handcuffed = zipties
 
 	// Kraty celi: zamknięte na klucz nie otwierają się ręką, wytrych otwiera zamek, klucz zamyka
 	var/obj/structure/mineral_door/cell_bars/bars = allocate(/obj/structure/mineral_door/cell_bars)

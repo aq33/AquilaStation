@@ -62,6 +62,13 @@ GLOBAL_LIST_EMPTY(aq_gun_registry)
 	if(. && orderer)
 		aq_register_guns_in(., orderer, "zamówienie")
 
+// Drobne zamówienia lecą wspólną skrzynią: płatne z konta należą do płacącego (misc_own to właściciel konta),
+// a wspólna skrzynia ładowni nie zna zamawiających, więc broń trafia do rejestru jako ładowni
+/datum/supply_order/generateCombo(miscbox, misc_own, misc_contents)
+	. = ..()
+	if(miscbox)
+		aq_register_guns_in(miscbox, misc_own == "Cargo" ? "Ładownia" : misc_own, "zamówienie")
+
 /// Wpisy rejestru do okna rekordów ochrony
 /proc/aq_gun_registry_ui_data()
 	var/list/out = list()

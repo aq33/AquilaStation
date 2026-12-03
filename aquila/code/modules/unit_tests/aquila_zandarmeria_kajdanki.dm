@@ -120,6 +120,18 @@
 	TEST_ASSERT(!porter.has_status_effect(/datum/status_effect/aq_cuffed_item), "losing the arm did not remove the cuffed item")
 	TEST_ASSERT(!porter.is_holding(toolbox), "the cuffed toolbox stayed in a lost hand")
 
+	// Regresja z review: opaski przykuwają raz, po zdjęciu wracają zużyte
+	var/mob/living/carbon/human/ziptier = allocate(/mob/living/carbon/human, get_step(run_loc_floor_bottom_left, EAST))
+	var/obj/item/storage/lockbox/zip_box = allocate(/obj/item/storage/lockbox)
+	var/obj/item/restraints/handcuffs/cable/zipties/zipties = allocate(/obj/item/restraints/handcuffs/cable/zipties)
+	ziptier.put_in_hands(zip_box)
+	ziptier.put_in_hands(zipties)
+	var/datum/status_effect/aq_cuffed_item/zip_effect = ziptier.apply_status_effect(/datum/status_effect/aq_cuffed_item, zip_box, zipties)
+	TEST_ASSERT(!QDELETED(zip_effect), "zipties could not cuff the lockbox")
+	TEST_ASSERT(QDELETED(zipties), "fresh zipties survived cuffing an item")
+	TEST_ASSERT(istype(zip_effect.cuffs, /obj/item/restraints/handcuffs/cable/zipties/used), "zipties cuffing an item did not become used")
+	allocated += zip_effect.cuffs
+
 	// A11 (/vg/): skuwanie dwóch osób, jedna ciągnie drugą, przecięcie rozkuwa obie
 	var/turf/start = get_step(get_step(run_loc_floor_bottom_left, EAST), EAST)
 	var/mob/living/carbon/human/first = allocate(/mob/living/carbon/human, start)

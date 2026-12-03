@@ -66,6 +66,10 @@ GLOBAL_VAR_INIT(aq_armory_authorized_at, 0)
 
 // ---- Urządzenie uwierzytelniania kartą ----
 
+/obj/machinery/keycard_auth
+	/// Stan zbrojowni, o który prosi żądanie z tego urządzenia
+	var/aq_armory_target = FALSE
+
 /// Wywoływane z ui_act (AQ EDIT w keycard_authentication.dm). Pierwsza karta musi mieć dostęp dowództwa albo zbrojowni.
 /obj/machinery/keycard_auth/proc/aq_request_armory_auth(obj/item/card/id/swipe_id)
 	if(event_source)
@@ -77,6 +81,7 @@ GLOBAL_VAR_INIT(aq_armory_authorized_at, 0)
 	if(GLOB.aq_armory_authorized && !aq_armory_can_revoke())
 		to_chat(usr, "<span class='warning'>Autoryzację zbrojowni można odwołać najwcześniej 5 minut po jej nadaniu.</span>")
 		return FALSE
+	aq_armory_target = !GLOB.aq_armory_authorized
 	sendEvent(AQ_KEYCARD_ARMORY_AUTH, swipe_id)
 	return TRUE
 
@@ -84,7 +89,7 @@ GLOBAL_VAR_INIT(aq_armory_authorized_at, 0)
 	var/armory_event = (event == AQ_KEYCARD_ARMORY_AUTH)
 	. = ..()
 	if(armory_event)
-		aq_set_armory_authorization(!GLOB.aq_armory_authorized, triggerer, confirmer)
+		aq_set_armory_authorization(aq_armory_target, triggerer, confirmer) // stan z żądania: drugie potwierdzenie tego samego żądania nic nie zmienia
 
 /obj/machinery/keycard_auth/ui_data(mob/user)
 	. = ..()

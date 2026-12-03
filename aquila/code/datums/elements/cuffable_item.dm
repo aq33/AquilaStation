@@ -64,7 +64,8 @@
 		return
 	if(QDELETED(source) || QDELETED(cuffs) || !user.is_holding(source) || !user.is_holding(cuffs))
 		return
-	if(user.apply_status_effect(/datum/status_effect/aq_cuffed_item, source, cuffs))
+	var/datum/status_effect/aq_cuffed_item/cuffed_effect = user.apply_status_effect(/datum/status_effect/aq_cuffed_item, source, cuffs)
+	if(!QDELETED(cuffed_effect)) // nieudane on_apply zwraca usunięty status
 		user.visible_message(span_notice("[user] przykuwa [source] kajdankami do nadgarstka."), span_notice("Przykuwasz [source] do nadgarstka."))
 		log_game("[key_name(user)] cuffed [source] to their wrist at [AREACOORD(user)]")
 		return

@@ -82,7 +82,10 @@ export const Minesweeper = (props) => {
                       key={x}
                       cell={cell}
                       onClick={() =>
-                        act(flagMode ? 'flag' : 'press', { x: x + 1, y: y + 1 })
+                        act(flagMode && started ? 'flag' : 'press', {
+                          x: x + 1,
+                          y: y + 1,
+                        })
                       }
                     />
                   ))}

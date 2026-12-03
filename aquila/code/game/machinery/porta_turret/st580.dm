@@ -157,6 +157,8 @@
 	var/turf/source_turf = get_turf(src)
 	if(!source_turf || get_dist(source_turf, target) > scan_range || !aq_in_sector(target))
 		return FALSE
+	if(aq_is_friendly(target)) // cel mógł dostać kartę Żandarmerii w trakcie serii
+		return FALSE
 	if(aq_radial)
 		setDir(get_dir(src, target))
 	aq_rounds--
@@ -254,16 +256,20 @@
 	if(!allowed(user))
 		to_chat(user, "<span class='warning'>Odmowa dostępu: [src] składa tylko Żandarmeria.</span>")
 		return
+	if(machine_stat & BROKEN)
+		to_chat(user, "<span class='warning'>[src] jest zniszczona i nie da się jej złożyć.</span>")
+		return
 	user.visible_message("<span class='notice'>[user] składa [src].</span>", "<span class='notice'>Składasz [src]...</span>")
-	if(!do_after(user, AQ_ST580_DEPLOY_TIME, target = src))
+	if(!do_after(user, AQ_ST580_DEPLOY_TIME, target = src) || QDELETED(src) || (machine_stat & BROKEN))
 		return
 	var/obj/item/aq_st580/folded = aq_fold()
 	user.put_in_hands(folded)
 
-/// Składa wieżyczkę do przedmiotu (z amunicją). Zwraca przedmiot.
+/// Składa wieżyczkę do przedmiotu (z amunicją i uszkodzeniami). Zwraca przedmiot.
 /obj/machinery/porta_turret/aq_st580/proc/aq_fold()
 	var/obj/item/aq_st580/folded = new(drop_location())
 	folded.aq_rounds = aq_rounds
+	folded.aq_integrity = obj_integrity
 	folded.update_icon()
 	qdel(src)
 	return folded
@@ -279,6 +285,8 @@
 	custom_materials = list(/datum/material/iron = 10000, /datum/material/glass = 2000)
 	/// Naboje w bębnie
 	var/aq_rounds = AQ_ST580_MAX_ROUNDS
+	/// Wytrzymałość wieżyczki przy złożeniu (null: nowa, pełna)
+	var/aq_integrity
 
 /obj/item/aq_st580/update_icon_state()
 	. = ..()
@@ -330,6 +338,8 @@
 	var/obj/machinery/porta_turret/aq_st580/turret = new(target_turf)
 	turret.setDir(facing)
 	turret.aq_rounds = aq_rounds
+	if(!isnull(aq_integrity))
+		turret.obj_integrity = min(aq_integrity, turret.max_integrity)
 	turret.update_icon()
 	qdel(src)
 	return turret
