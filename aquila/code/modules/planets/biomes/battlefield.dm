@@ -102,7 +102,17 @@
 		/obj/effect/spawner/lootdrop/waste/mine = 2,
 	)
 	feature_spawn_chance = 0.2
-	mob_spawn_chance = 0
+	// Drony i szabrownicy krążący nad polem bitwy (garnizony ruin dochodzą osobno)
+	mob_spawn_chance = 0.3
+	mob_spawn_list = list(
+		/mob/living/basic/syndicate_drone = 10,
+		/mob/living/basic/syndicate_drone/hunter_killer = 3,
+		/mob/living/basic/syndicate_drone/artillery = 3,
+		/mob/living/basic/syndicate_drone/salvage = 5,
+		/mob/living/basic/syndicate_drone/railgun = 1,
+		/mob/living/basic/trooper/looter/ranged/space = 6,
+		/mob/living/basic/trooper/looter/ranged/space/laser = 4,
+	)
 
 /datum/planet_biome/battlefield/dense
 	flora_spawn_chance = 80
@@ -124,8 +134,12 @@
 		/obj/structure/spacevine/dead = 5,
 	)
 	flora_spawn_chance = 10
-	mob_spawn_chance = 0.05
-	mob_spawn_list = list(/mob/living/simple_animal/hostile/spider/giant/tarantula = 1)
+	mob_spawn_chance = 0.1
+	mob_spawn_list = list(
+		/mob/living/simple_animal/hostile/spider/giant/tarantula = 1,
+		/mob/living/basic/snake/banded = 1,
+		/mob/living/basic/snake/banded/harmless = 1,
+	)
 
 /// Wyschnięte dno morza z żyłami (Shiptest: dry_seafloor/battlefield, żyły pustyni)
 /datum/planet_biome/battlefield/seafloor

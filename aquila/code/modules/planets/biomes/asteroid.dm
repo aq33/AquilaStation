@@ -93,7 +93,10 @@
 
 /// Przestrzeń z ławicami karpi
 /datum/planet_biome/asteroid/carp
-	mob_spawn_list = list(/mob/living/basic/carp = 1)
+	mob_spawn_list = list(
+		/mob/living/basic/carp = 5,
+		/mob/living/basic/carp/ksiezyc_pike = 1,
+	)
 	mob_spawn_chance = 1
 
 /// Bryła asteroidy (Shiptest: cave/asteroid/vanilla)
@@ -121,6 +124,10 @@
 		/mob/living/basic/mining/basilisk = 25,
 		/mob/living/basic/mining/hivelord = 25,
 		/mob/living/basic/mining/goldgrub = 10,
+		/mob/living/basic/ksiezyc_space_worm/head = 8,
+		/mob/living/basic/bat/ksiezyc_swarm = 15,
+		/mob/living/basic/ksiezyc_space_tick = 15,
+		/mob/living/basic/ksiezyc_meteor_heart = 2,
 	)
 	flora_spawn_chance = 2
 	feature_spawn_chance = 1
@@ -149,6 +156,7 @@
 	mob_spawn_list = list(
 		/mob/living/basic/carp = 25,
 		/mob/living/basic/carp/mega = 30,
+		/mob/living/basic/carp/ksiezyc_pike = 5,
 	)
 	flora_spawn_chance = 2
 	feature_spawn_chance = 10

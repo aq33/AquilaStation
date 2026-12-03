@@ -162,3 +162,14 @@
   - rscadd: Alkomat dla Żandarmerii i medyków.
   - imageadd: Sprite lampy UV.
   - soundadd: Dźwięki tropu w trybie noir.
+  - rscadd: 'Każdy typ planety ma nową faunę: około 110 nowych zwierząt i potworów
+      (yeti, samaki, żółciowce, shantaki, roślina ludożerna, zeq, szlamy, foki i morsy,
+      rekiny i węgorze, kraby rudne, drony Syndykatu, hiveboty, kosmiczny robak i
+      wiele innych).'
+  - rscadd: Księżyc, pole bitwy, gazowy olbrzym, płycizny i powierzchnia planety mglistej
+      mają wreszcie własną faunę.
+  - rscadd: Moby wodne pływają tylko w wodzie i duszą się na lądzie; część mobów ma
+      pancerz, pożera bezwładne ofiary albo odskakuje po trafieniu.
+  - imageadd: Ikony fauny z tgstation, Baystation12, Polarisa, Goonstation, SS14,
+      Skyrata, Bubberstation i Monkestation.
+  - soundadd: Dźwięki yeti, rośliny ludożernej, fok, dronów i innych stworzeń.
