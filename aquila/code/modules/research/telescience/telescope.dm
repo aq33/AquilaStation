@@ -250,6 +250,8 @@ GLOBAL_LIST_EMPTY(telescope_signals)
 	circuit = /obj/item/circuitboard/machine/long_range_teleporter
 	/// Wczytane miejsca: nazwa => weakref celu
 	var/list/destinations = list()
+	/// Kratka, na którą ostatnio wysłano ekipę do danego miejsca: ściąganie bierze z niej, a nie z nowo wylosowanej
+	var/list/sent_turfs = list()
 	var/busy = FALSE
 
 /obj/machinery/long_range_teleporter/attackby(obj/item/I, mob/user, params)
@@ -300,6 +302,12 @@ GLOBAL_LIST_EMPTY(telescope_signals)
 	if(!target)
 		say("Brak połączenia z celem: [place]. Miejsce musi być w tym samym układzie, a powierzchnia planety gotowa.")
 		return FALSE
+	var/turf/sent = sent_turfs[place]
+	if(receiving)
+		if(sent && sent.z == target.z)
+			target = sent
+	else
+		sent_turfs[place] = target
 	busy = TRUE
 	flick("lrport-act", src)
 	playsound(src, 'sound/magic/blink.ogg', 60, TRUE)

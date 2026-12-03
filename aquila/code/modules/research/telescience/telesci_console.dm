@@ -82,14 +82,14 @@
 /obj/machinery/computer/telescience/proc/current_sectors()
 	return telesci_sectors_for(src)
 
-/// Wybrany sektor, a gdy zniknął z listy, pierwszy z listy
+/// Wybrany sektor. Pierwszy z listy tylko przy pierwszym wyborze; gdy wybrany zniknął, null do ponownego wyboru
 /obj/machinery/computer/telescience/proc/current_sector(list/sectors)
 	if(!sectors)
 		sectors = current_sectors()
 	for(var/datum/telesci_sector/S as anything in sectors)
 		if(S.get_key() == sector_key)
 			return S
-	if(length(sectors))
+	if(isnull(sector_key) && length(sectors))
 		var/datum/telesci_sector/first = sectors[1]
 		sector_key = first.get_key()
 		return first
@@ -156,26 +156,34 @@
 		sector = telesci_sector_of_turf(target, current_sectors())
 	else
 		sector = current_sector()
+		if(!sector)
+			add_log("Błąd: wybrany sektor jest niedostępny. Wybierz sektor ponownie.")
+			return FALSE
 		target = coords_target(sector, bad_axes)
 		label = "[coords_text()] ([sector ? sector.name : "brak sektora"])"
-	pad.recharging = TRUE
-	flick("pad1", pad)
-	playsound(pad, 'sound/weapons/flash.ogg', 25, TRUE)
+	var/obj/machinery/telesci_pad/firing_pad = pad
+	firing_pad.recharging = TRUE
+	flick("pad1", firing_pad)
+	playsound(firing_pad, 'sound/weapons/flash.ogg', 25, TRUE)
 	if(instant)
-		finish_fire(mode, user, target, bad_axes, sector, exclude, label)
-		pad.recharging = FALSE
+		finish_fire(firing_pad, mode, user, target, bad_axes, sector, exclude, label)
+		firing_pad.recharging = FALSE
 	else
-		addtimer(CALLBACK(src, PROC_REF(finish_fire), mode, user, target, bad_axes, sector, exclude, label), TELESCI_WARMUP)
-		addtimer(CALLBACK(src, PROC_REF(recharged)), TELESCI_WARMUP + TELESCI_RECHARGE)
+		addtimer(CALLBACK(src, PROC_REF(finish_fire), firing_pad, mode, user, target, bad_axes, sector, exclude, label), TELESCI_WARMUP)
+		addtimer(CALLBACK(src, PROC_REF(recharged), firing_pad), TELESCI_WARMUP + TELESCI_RECHARGE)
 	return TRUE
 
-/obj/machinery/computer/telescience/proc/recharged()
-	if(!QDELETED(pad))
-		pad.recharging = FALSE
+/// Koniec ładowania telepadu, który strzelał (nie tego, który jest teraz połączony)
+/obj/machinery/computer/telescience/proc/recharged(obj/machinery/telesci_pad/firing_pad)
+	if(!QDELETED(firing_pad))
+		firing_pad.recharging = FALSE
 	ui_update()
 
-/obj/machinery/computer/telescience/proc/finish_fire(mode, mob/user, turf/target, list/bad_axes, datum/telesci_sector/sector, atom/exclude, label)
-	if(QDELETED(pad))
+/obj/machinery/computer/telescience/proc/finish_fire(obj/machinery/telesci_pad/firing_pad, mode, mob/user, turf/target, list/bad_axes, datum/telesci_sector/sector, atom/exclude, label)
+	if(QDELETED(firing_pad))
+		return
+	if(pad != firing_pad)
+		add_log("Strzał przerwany: konsolę połączono z innym telepadem w trakcie rozgrzewki.")
 		return
 	var/mode_text = mode == TELESCI_SEND ? "Wysłanie" : (mode == TELESCI_RECEIVE ? "Ściągnięcie" : "Portal")
 	if(!target)
