@@ -1,0 +1,11 @@
+// AQUILA - testy nowej fauny planet (moby_03_plan_portu), grupy wg typów planet
+#include "aquila_planet_fauna_wulkan.dm"
+#include "aquila_planet_fauna_lod.dm"
+#include "aquila_planet_fauna_dzungla.dm"
+#include "aquila_planet_fauna_woda.dm"
+#include "aquila_planet_fauna_pustynia.dm"
+#include "aquila_planet_fauna_mglista.dm"
+#include "aquila_planet_fauna_smietnisko.dm"
+#include "aquila_planet_fauna_pole.dm"
+#include "aquila_planet_fauna_ksiezyc.dm"
+#include "aquila_planet_fauna_framework.dm"

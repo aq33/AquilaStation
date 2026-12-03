@@ -1,0 +1,11 @@
+// AQUILA - fauna planet (moby_03_plan_portu): wspólne klocki i grupy wg typów planet
+#include "_framework.dm"
+#include "wulkan\_index.dm"
+#include "lod\_index.dm"
+#include "dzungla\_index.dm"
+#include "woda\_index.dm"
+#include "pustynia\_index.dm"
+#include "mglista\_index.dm"
+#include "smietnisko\_index.dm"
+#include "pole\_index.dm"
+#include "ksiezyc\_index.dm"

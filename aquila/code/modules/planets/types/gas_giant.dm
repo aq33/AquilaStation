@@ -130,7 +130,15 @@
 	open_turf_types = list(/turf/open/chasm/gas_giant = 1)
 	flora_spawn_chance = 0
 	feature_spawn_chance = 0
-	mob_spawn_chance = 0
+	// Same latające stworzenia: nad przepaścią nic innego się nie utrzyma
+	mob_spawn_chance = 0.1
+	mob_spawn_list = list(
+		/mob/living/basic/floating_thing = 4,
+		/mob/living/basic/plasma_spore = 3,
+		/mob/living/basic/zeq = 4,
+		/mob/living/basic/zeq/alt = 2,
+		/mob/living/basic/zeq/queen = 1,
+	)
 
 /datum/planet_biome/gas_giant/plasma
 	open_turf_types = list(/turf/open/chasm/gas_giant/plasma = 1)
