@@ -48,6 +48,8 @@ GLOBAL_LIST_INIT(excavation_loot, list(
 		/obj/item/excavation_wand/staff_light/shadow = 2,
 		/obj/item/excavation_wand/staff_light/animalize = 1,
 		/obj/item/storage/backpack/holding/excavation = 2,
+		/obj/effect/spawner/excavation_alien_tool = 3,
+		/obj/item/bedsheet/excavation_invisibility = 1,
 	),
 ))
 
@@ -60,11 +62,17 @@ GLOBAL_LIST_INIT(excavation_recover_loot, list(
 		/obj/item/excavation_alien_blade = 8,
 		/obj/item/gun/energy/excavation_alien = 6,
 		/obj/item/spear/excavation_tele = 5,
+		/obj/item/melee/sabre/excavation_cutlass = 5,
+		/obj/item/shield/riot/buckler/excavation = 5,
+		/obj/item/melee/sabre/excavation_rapier = 4,
+		/obj/item/excavation_phase_claws = 3,
+		/obj/item/melee/sabre/excavation_burning = 2,
 	),
 	"tech" = list(
 		/obj/item/stock_parts/cell/excavation_alien = 8,
 		/obj/item/stock_parts/cell/excavation_crystal = 6,
 		/obj/item/pickaxe/excavation_alien = 6,
+		/obj/effect/spawner/excavation_alien_tool = 6,
 		/obj/item/excavation_activator_key = 4,
 	),
 ))

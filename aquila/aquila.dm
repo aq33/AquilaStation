@@ -3615,6 +3615,7 @@
 #include "code\modules\xenoarchaeology\excavation\excavatable.dm"
 #include "code\modules\xenoarchaeology\excavation\finds_bay.dm"
 #include "code\modules\xenoarchaeology\excavation\finds_goon.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_rare.dm"
 #include "code\modules\xenoarchaeology\excavation\fossils.dm"
 #include "code\modules\xenoarchaeology\excavation\loot.dm"
 #include "code\modules\xenoarchaeology\excavation\machines.dm"
