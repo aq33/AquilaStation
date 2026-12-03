@@ -3633,6 +3633,12 @@
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_anomalites.dm"
 #endif
+// NAUKA C: narządy obcych w infuserze DNA (Paradise)
+#include "code\game\machinery\dna_infuser\organ_sets\xeno_organs.dm"
+#include "code\game\machinery\dna_infuser\infuser_entries_xeno.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_xeno_infusion.dm"
+#endif
 // NAUKA C: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
