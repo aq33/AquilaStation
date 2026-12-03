@@ -133,3 +133,32 @@
   - rscadd: 'Kodeks: przewinienia dyscyplinarne.'
   - rscadd: Wyroki od 15 minut pokazują się w aktach postaci w kolejnych rundach.
   - imageadd: Sprite'y planera zarzutów, projektora nakazu i skrzynki skarg.
+'2026-12-03':
+  Joker66613:
+  - rscadd: Chorzy na choroby powietrzne wypuszczają dryfujące chmury patogenów. Widać
+      je w okularach patologicznych, a usuwa środek czyszczący.
+  - rscadd: Okulary patologiczne dla wirusologa i mata skanująca parametry życiowe
+      w wirusologii.
+  - rscadd: 'Odporność organizmu: odpoczynek w łóżku, sytość, ciepło i rosół spowalniają
+      chorobę, głód, zimno i brud ją przyspieszają.'
+  - rscadd: 'Osiem nowych objawów wirusów oraz nowe choroby: Czarna maź, Vastantes
+      Carnes, Likankaszel, Rak krabi, COVID-19 i choroby z jedzenia upuszczonego na
+      brudną podłogę.'
+  - rscadd: Cargo skupuje szczepionki (do 4 butelek na szczep) i ma dwa nowe zlecenia
+      na wirusy.
+  - balance: Choroby powietrzne nie zarażają już losowo wszystkich w zasięgu dwóch
+      kratek, tylko przez chmurę.
+  - balance: Rad albo bardzo wysoka gorączka wypalają słabe choroby kosztem zdrowia.
+  - tweak: Ogłoszenie o skażonym pomieszczeniu nie podaje już jego nazwy.
+  - bugfix: Zlecenia Cargo na wirusy poprawnie rozpoznają pojemniki.
+  - rscadd: Skaner detektywa podaje przybliżony wiek odcisków, krwi i włókien.
+  - rscadd: Mydłem albo szmatą (prawy przycisk, 12 s) można zatrzeć ślady na przedmiocie;
+      zostaje ślad czyszczenia widoczny w skanerze.
+  - rscadd: Lampa UV w szafce detektywa ujawnia zmytą krew w promieniu 3 kratek.
+  - rscadd: 'Tryb noir na fedorze detektywa: świat czarno-biały, ślady na czerwono.'
+  - rscadd: 'BloodTrak: świeża krew wskazuje właściciela.'
+  - rscadd: 'Okulary śledcze: widać, na co patrzą ludzie wokół.'
+  - rscadd: Pluskwa detektywa ma mikrofon; w uplinku pluskwa w paczce papierosów.
+  - rscadd: Alkomat dla Żandarmerii i medyków.
+  - imageadd: Sprite lampy UV.
+  - soundadd: Dźwięki tropu w trybie noir.
