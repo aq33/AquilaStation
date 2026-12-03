@@ -3624,6 +3624,7 @@
 // NAUKA: PRACOWNIA I ARTEFAKTY (PR A)
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_xenoarch_lab.dm"
+#include "code\modules\unit_tests\aquila_xenoarch_traits.dm"
 #endif
 // NAUKA PR A: koniec
 
