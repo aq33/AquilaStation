@@ -147,6 +147,9 @@
 	mob_spawn_list = list(
 		/mob/living/basic/crab = 7,
 		/mob/living/basic/mining/lobstrosity/beach = 5,
+		/mob/living/basic/giant_crab = 1,
+		/mob/living/basic/crab/carcinus = 1,
+		/mob/living/basic/frog/crazy = 2,
 	)
 
 /datum/planet_biome/beach/dense
@@ -171,12 +174,28 @@
 		/obj/structure/flora/ash/seaweed = 1,
 		/obj/structure/flora/ash/algae = 1,
 	)
-	mob_spawn_chance = 0
+	mob_spawn_chance = 1
+	mob_spawn_list = list(
+		/mob/living/basic/planet_fish = 6,
+		/mob/living/basic/planet_fish/grump = 2,
+		/mob/living/basic/planet_fish/judge = 1,
+		/mob/living/basic/planet_fish/pike = 3,
+		/mob/living/basic/axolotl = 2,
+		/mob/living/basic/planet_shark = 1,
+		/mob/living/basic/planet_shark/eel = 2,
+	)
 
 /// Głębia: trzeba płynąć
 /datum/planet_biome/ocean/deep
 	open_turf_types = list(/turf/open/water/planet/beach/deep = 1)
 	flora_spawn_chance = 0
+	mob_spawn_list = list(
+		/mob/living/basic/planet_shark = 4,
+		/mob/living/basic/planet_fish/pike = 3,
+		/mob/living/basic/planet_shark/eel = 2,
+		/mob/living/basic/carp/sharkminnow = 1,
+		/mob/living/basic/aquila_void_fauna/space_whale/planet = 1,
+	)
 
 /// Dżungla przy plaży (Shiptest: /datum/biome/beach_jungle)
 /datum/planet_biome/beach_jungle
@@ -202,6 +221,10 @@
 		/mob/living/carbon/monkey = 6,
 		/mob/living/basic/chicken = 4,
 		/obj/effect/spawner/lootdrop/jungle_chicken_flock = 1,
+		/mob/living/basic/frog/crazy = 3,
+		/mob/living/basic/frog/crazy/rare = 1,
+		/mob/living/basic/snake/banded = 2,
+		/mob/living/basic/snake/banded/harmless = 2,
 	)
 
 /// Jaskinie plaży (Shiptest: /datum/biome/cave/beach)
