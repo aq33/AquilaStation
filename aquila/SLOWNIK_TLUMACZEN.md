@@ -4885,3 +4885,25 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | scratchcard | zdrapka | ż; los w automatach ShadyCigs i bankomatach |
 | CentCom vault | Sejf CentCom | m; persystentna skrytka per `ckey` |
 | department stocks | giełda działów | ż; udziały działów wypłacające kwartalne dywidendy |
+
+## Wykopaliska (ksenoarcheologia terenowa, nauka PR B)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| strange rock | dziwna skała | ż; skała z znaleziskiem z żył na planetach i asteroidach |
+| boulder | głaz | m; kruchy, kryje duży artefakt albo zwykły artefakt |
+| large artifact | duży artefakt | m; autokloner, obcy replikator, giga wiertło, poduszkowiec obcych, głodny posąg, wielki kryształ bluespace, wielki kryształ energii |
+| excavation hammer / brush | młotek / pędzel wykopaliskowy | m; skuwanie i odsłanianie |
+| measuring tape | taśma miernicza | ż |
+| depth scanner | skaner głębokości | m |
+| anomaly locator | licznik anomalii | m; wskazuje głazy |
+| core sampler | próbnik rdzeniowy | m; próbka do spektrometru |
+| suspension field (generator) | pole zawieszenia (generator pola zawieszenia) | n; chroni kruche znaleziska |
+| automatic digger | kopacz automatyczny | m |
+| find researcher | badacz znalezisk | m; punkty badań i odkryć |
+| find recoverer | odzyskiwacz znalezisk | m; naprawia uszkodzone znaleziska |
+| reconstructor | rekonstruktor | m; wymarłe zwierzęta ze skamielin |
+| fossil | skamielina | ż; kość, czaszka, czaszka z rogami, muszla, roślina |
+| genome fragment | fragment genomu | m |
+| samak, diyaab, shantak, yithian, tindalos | samak, diyaab, shantak, yithian, tindalos | m; nazwy własne wymarłych gatunków (Bay) bez zmian |
+| dig site | stanowisko wykopalisk | n; misja „Wykopaliska” |
