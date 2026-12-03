@@ -72,6 +72,9 @@
 	for(var/mob/living/prey in range(1, src))
 		if(prey == src || prey.stat != DEAD || !(isbasicmob(prey) || isanimal(prey)))
 			continue
+		// Ciało gracza (także po wyjściu ducha) zostaje do wskrzeszenia
+		if(prey.mind || prey.key)
+			continue
 		visible_message(span_warning("[src] pożera ciało [prey]!"))
 		var/obj/effect/decal/remains/xeno/bones = new(get_turf(prey))
 		bones.desc += " Wyglądają, jakby należały do: [prey.name]."

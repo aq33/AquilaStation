@@ -57,6 +57,8 @@
 	var/growth_per_meal = 10
 	/// Health it can grow up to
 	var/max_growth_health = 300
+	/// Kiedy może znowu zawarczeć
+	var/next_snarl = 0
 
 /mob/living/basic/maneater/Initialize(mapload)
 	. = ..()
@@ -138,17 +140,14 @@
 
 /// Goon: on spotting prey the plant snarls now and then (10%, at most every 15 s)
 /datum/ai_planning_subtree/maneater_snarl
-	/// When it can snarl again
-	var/static/list/next_snarl = list()
 
 /datum/ai_planning_subtree/maneater_snarl/SelectBehaviors(datum/ai_controller/controller, delta_time)
-	var/mob/living/pawn = controller.pawn
-	if(!isliving(controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]) || pawn.stat != CONSCIOUS)
+	var/mob/living/basic/maneater/pawn = controller.pawn
+	if(!istype(pawn) || !isliving(controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]) || pawn.stat != CONSCIOUS)
 		return
-	var/pawn_ref = REF(pawn)
-	if(next_snarl[pawn_ref] > world.time || !prob(10))
+	if(pawn.next_snarl > world.time || !prob(10))
 		return
-	next_snarl[pawn_ref] = world.time + 15 SECONDS
+	pawn.next_snarl = world.time + 15 SECONDS
 	pawn.visible_message(span_danger("[pawn] warczy!"))
 	playsound(pawn, 'aquila/sound/planets/fauna/dzungla/maneater_snarl.ogg', 60, TRUE)
 
@@ -193,8 +192,10 @@
 	if(get_dist(owner, victim) <= 1)
 		victim.Knockdown(1 SECONDS)
 		return
+	var/turf/current = get_turf(victim)
 	var/turf/next = get_step_towards(victim, owner)
-	if(!next || next.density)
+	// Pnącza nie przeciągają przez okna, śluzy, stoły ani kraty
+	if(!next || next.density || current.LinkBlockedWithAccess(next, victim) || is_blocked_turf(next, TRUE) || is_fauna_hazard_turf(next))
 		return
 	victim.forceMove(next)
 	addtimer(CALLBACK(src, PROC_REF(pull_step), victim), 2)

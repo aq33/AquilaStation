@@ -93,7 +93,14 @@
 
 	var/turf/start = get_turf(biter)
 	biter.AddElement(/datum/element/hit_dodge, 100)
-	SEND_SIGNAL(biter, COMSIG_PARENT_ATTACKBY)
+	var/obj/item/kitchen/knife/blade = allocate(/obj/item/kitchen/knife, run_loc_floor_bottom_left)
+	// Użycie przedmiotu poza trybem walki (karmienie, skan) to nie cios
+	victim.combat_mode = FALSE
+	SEND_SIGNAL(biter, COMSIG_PARENT_ATTACKBY, blade, victim)
+	TEST_ASSERT_EQUAL(get_turf(biter), start, "Mob odskoczył przed przedmiotem użytym bez trybu walki")
+	victim.combat_mode = TRUE
+	SEND_SIGNAL(biter, COMSIG_PARENT_ATTACKBY, blade, victim)
+	victim.combat_mode = FALSE
 	TEST_ASSERT(get_turf(biter) != start, "Mob nie odskoczył po trafieniu")
 
 

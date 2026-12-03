@@ -63,9 +63,18 @@
 	var/limbs_before = length(victim.bodyparts)
 	TEST_ASSERT(yeti.bite_off_limb(victim), "The yeti could not bite off a limb")
 	TEST_ASSERT_EQUAL(length(victim.bodyparts), limbs_before - 1, "The yeti's bite did not take a limb")
-	victim.death()
 	var/datum/component/devour/devour = yeti.GetComponent(/datum/component/devour)
 	TEST_ASSERT(devour, "The yeti cannot devour")
+	// Stojącego nie połyka, powalonego (sparaliżowanego) tak
+	var/mob/living/carbon/human/standing = allocate(/mob/living/carbon/human, get_step(run_loc_floor_bottom_left, NORTH))
+	devour.on_attack(yeti, standing, TRUE)
+	TEST_ASSERT(!devour.devouring, "The yeti started devouring a standing target")
+	standing.Paralyze(5 SECONDS)
+	devour.on_attack(yeti, standing, TRUE)
+	TEST_ASSERT(devour.devouring, "The yeti did not start devouring a knocked down target")
+	devour.finish_devour(standing)
+	TEST_ASSERT_EQUAL(standing.loc, yeti, "The yeti did not devour the knocked down target")
+	victim.death()
 	devour.on_attack(yeti, victim, TRUE)
 	devour.finish_devour(victim)
 	TEST_ASSERT_EQUAL(victim.loc, yeti, "The yeti did not devour its helpless target")
@@ -91,6 +100,12 @@
 	TEST_ASSERT(QDELETED(prey), "The samak did not eat the corpse next to it")
 	TEST_ASSERT(samak.hunger < 600, "Eating did not sate the samak")
 	TEST_ASSERT(locate(/obj/effect/decal/remains/xeno) in get_step(run_loc_floor_bottom_left, NORTH), "The samak left no bones")
+	// Ciało gracza zostaje do wskrzeszenia
+	var/mob/living/basic/crab/player_body = allocate(/mob/living/basic/crab, get_step(run_loc_floor_bottom_left, EAST))
+	player_body.mind_initialize()
+	player_body.death()
+	samak.eat_corpses()
+	TEST_ASSERT(!QDELETED(player_body), "The samak ate the body of a player")
 	TEST_ASSERT(samak.getarmor(null, "melee") > 0, "The samak has no armour against melee")
 
 /// The grenade penguin is armed by using it in hand; the stoat steals a loose item; the snow rabble regenerates and leaves
@@ -124,7 +139,9 @@
 	TEST_ASSERT(isturf(loot.loc), "The dead stoat did not drop its loot")
 	qdel(theft)
 	var/mob/living/basic/stoat/kit/kit = allocate(/mob/living/basic/stoat/kit, run_loc_floor_top_right)
-	TEST_ASSERT(kit.GetComponent(/datum/component/growth_and_differentiation), "The stoat kit does not grow up")
+	var/datum/component/growth_and_differentiation/kit_growth = kit.GetComponent(/datum/component/growth_and_differentiation)
+	TEST_ASSERT(kit_growth, "The stoat kit does not grow up")
+	TEST_ASSERT(isnull(kit_growth.growth_probability), "The stoat kit also grows by chance and skips its 20 minutes")
 
 	var/mob/living/basic/mining/legion/lesser/snow/rabble = allocate(/mob/living/basic/mining/legion/lesser/snow, run_loc_floor_bottom_left)
 	rabble.ai_controller.set_ai_status(AI_STATUS_OFF)

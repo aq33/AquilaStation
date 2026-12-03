@@ -104,6 +104,12 @@
 	devour.finish_devour(victim)
 	TEST_ASSERT_EQUAL(victim.loc, plant, "The plant did not swallow the helpless victim")
 	TEST_ASSERT(plant.maxHealth > max_before, "Swallowing a victim did not make the plant grow")
+	// Pnącza nie przeciągają przez okno
+	var/mob/living/carbon/human/behind_glass = allocate(/mob/living/carbon/human, locate(start.x, start.y + 3, start.z))
+	allocate(/obj/structure/window/fulltile, locate(start.x, start.y + 2, start.z))
+	for(var/i in 1 to plant.vines.vine_range)
+		plant.vines.pull_step(behind_glass)
+	TEST_ASSERT_EQUAL(behind_glass.y, start.y + 3, "The vines pulled the victim through a window")
 	plant.death()
 	TEST_ASSERT(isturf(victim.loc), "The swallowed victim did not fall out of the dead plant")
 

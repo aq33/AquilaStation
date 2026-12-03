@@ -169,7 +169,8 @@
 		return
 	var/turf/current = get_turf(victim)
 	var/turf/next = get_step(current, shark.dir)
-	if(!next || next.density || current.LinkBlockedWithAccess(next, victim) || is_blocked_turf(next, TRUE))
+	// Bez wciągania na lawę, w przepaść ani w kosmos
+	if(!next || next.density || current.LinkBlockedWithAccess(next, victim) || is_blocked_turf(next, TRUE) || is_fauna_hazard_turf(next))
 		stop_dragging()
 		return
 	shark.forceMove(next)

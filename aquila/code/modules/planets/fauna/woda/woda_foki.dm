@@ -41,7 +41,7 @@
 	unsuitable_atmos_damage = 0
 	minimum_survivable_temperature = 150
 	gold_core_spawnable = FRIENDLY_SPAWN
-	butcher_results = list(/obj/item/food/meat/slab = 3, /obj/item/stack/sheet/animalhide/generic = 4)
+	butcher_results = list(/obj/item/food/meat/slab/seal = 3, /obj/item/stack/sheet/animalhide/generic = 4)
 	ai_controller = /datum/ai_controller/basic_controller/woda_seal
 	/// Odgłos foki
 	var/seal_sound = 'aquila/sound/planets/fauna/woda/sealgroan.ogg'
@@ -98,11 +98,16 @@
 		other_seal.visible_message(span_notice("[other_seal] [pick("jęczy", "skowyczy")]!"))
 		step_away(other_seal, src)
 
-/// Foka zjada każdą przekąskę i się leczy; przekąska z foki ją przeraża
+/// Mięso z foki: foki się go boją
+/obj/item/food/meat/slab/seal
+	name = "mięso foki"
+	desc = "Ciemny, tłusty płat mięsa foki."
+
+/// Foka zjada każdą przekąskę podaną poza trybem walki i się leczy; mięso foki ją przeraża
 /mob/living/basic/seal/attackby(obj/item/attacking_item, mob/living/user, params)
-	if(stat != CONSCIOUS || client || !istype(attacking_item, /obj/item/food))
+	if(stat != CONSCIOUS || client || !istype(attacking_item, /obj/item/food) || user.combat_mode)
 		return ..()
-	if(findtext(lowertext(attacking_item.name), "fok"))
+	if(istype(attacking_item, /obj/item/food/meat/slab/seal))
 		visible_message(span_notice("[src] [pick("jęczy", "skowyczy")]!"), null)
 		visible_message(span_notice("[src] przestrasza się [attacking_item]!"))
 		step_away(src, user)
@@ -141,7 +146,7 @@
 	melee_damage = 1
 	speak_emote = list("świergocze", "szczeka")
 	death_message = "wydaje ostatnie, słabe gruchnięcie i pada."
-	butcher_results = list(/obj/item/food/meat/slab = 1, /obj/item/stack/sheet/animalhide/generic = 2)
+	butcher_results = list(/obj/item/food/meat/slab/seal = 1, /obj/item/stack/sheet/animalhide/generic = 2)
 	seal_sound = 'aquila/sound/planets/fauna/woda/sealegg.ogg'
 	defends_herd = FALSE
 	ai_controller = /datum/ai_controller/basic_controller/woda_seal/pup
@@ -171,7 +176,7 @@
 	damage_coeff = list(BRUTE = 0.4, BURN = 0.4, TOX = 1, CLONE = 1, STAMINA = 0, OXY = 1)
 	melee_damage = 4
 	gold_core_spawnable = NO_SPAWN
-	butcher_results = list(/obj/item/food/meat/slab = 4, /obj/item/stack/sheet/animalhide/generic = 6)
+	butcher_results = list(/obj/item/food/meat/slab/seal = 4, /obj/item/stack/sheet/animalhide/generic = 6)
 	ai_controller = /datum/ai_controller/basic_controller/woda_seal/matriarch
 
 /mob/living/basic/seal/matriarch/Initialize(mapload)

@@ -22,6 +22,15 @@
 	send_item_attack_message(I, user)
 	var/armor = run_armor_check(null, "melee", armour_penetration = I.armour_penetration, silent = TRUE)
 	apply_damage(I.force, I.damtype, null, armor)
+	// Jak w /mob/living/attacked_by: krew na broni, podłodze i napastniku, jeśli cios przebił pancerz
+	if(I.damtype == BRUTE && armor < 100 && prob(33))
+		I.add_mob_blood(src)
+		add_splatter_floor(get_turf(src))
+		if(get_dist(user, src) <= 1)
+			user.add_mob_blood(src)
+			if(ishuman(user))
+				var/mob/living/carbon/human/dirtyboy = user
+				dirtyboy.adjust_hygiene(-10)
 	return TRUE
 
 /// Mob żyje tylko w wodzie: nie wychodzi z niej sam, a poza nią się dusi
@@ -46,6 +55,10 @@
 /// Czy na tym polu jest woda
 /proc/is_water_turf(turf/place)
 	return istype(place, /turf/open/water) || istype(place, /turf/open/floor/plating/beach/water)
+
+/// Czy na to pole nie wolno wciągać ofiary (lawa, przepaść, kosmos, otwarta przestrzeń)
+/proc/is_fauna_hazard_turf(turf/place)
+	return islava(place) || ischasm(place) || isgroundlessturf(place)
 
 /datum/element/water_bound/proc/on_pre_move(mob/living/source, atom/new_loc)
 	SIGNAL_HANDLER
@@ -84,6 +97,10 @@
 	src.light = light
 	src.flame = flame
 	src.delete_body = delete_body
+	// Basic moba usuwa samo death() po zakończeniu (DEL_ON_DEATH), a nie handler w jego środku
+	if(delete_body && isbasicmob(target))
+		var/mob/living/basic/basic_target = target
+		basic_target.basic_mob_flags |= DEL_ON_DEATH
 	RegisterSignal(target, COMSIG_LIVING_DEATH, PROC_REF(on_death))
 
 /datum/element/death_explosion/Detach(datum/source)
@@ -95,9 +112,13 @@
 	var/turf/place = get_turf(source)
 	if(!place)
 		return
+	// Wybuch chwilę później: sąsiednie moby z tym elementem (zarodniki) wybuchają łańcuchem po kolei, a nie rekurencyjnie w death()
+	addtimer(CALLBACK(src, PROC_REF(burst), place), 0.2 SECONDS)
+	if(delete_body && !isbasicmob(source))
+		QDEL_IN(source, 0)
+
+/datum/element/death_explosion/proc/burst(turf/place)
 	explosion(place, devastation, heavy, light, flame_range = flame)
-	if(delete_body && !QDELETED(source))
-		qdel(source)
 
 /// Mob wybucha, gdy dosięgnie celu (żaba samobójca)
 /datum/element/explode_on_attack
@@ -152,11 +173,19 @@
 	if(!isliving(target))
 		return ELEMENT_INCOMPATIBLE
 	src.chance = chance
-	RegisterSignal(target, list(COMSIG_ATOM_BULLET_ACT, COMSIG_PARENT_ATTACKBY), PROC_REF(on_hit))
+	RegisterSignal(target, COMSIG_ATOM_BULLET_ACT, PROC_REF(on_hit))
+	RegisterSignal(target, COMSIG_PARENT_ATTACKBY, PROC_REF(on_attackby))
 
 /datum/element/hit_dodge/Detach(datum/source)
 	UnregisterSignal(source, list(COMSIG_ATOM_BULLET_ACT, COMSIG_PARENT_ATTACKBY))
 	return ..()
+
+/// Unik tylko przed ciosem: karmienie, skan czy inne użycie przedmiotu bez combat mode go nie wywołuje
+/datum/element/hit_dodge/proc/on_attackby(mob/living/source, obj/item/attacking_item, mob/living/user)
+	SIGNAL_HANDLER
+	if(!istype(attacking_item) || !attacking_item.force ||(attacking_item.item_flags & NOBLUDGEON) || !isliving(user) || !user.combat_mode)
+		return
+	on_hit(source)
 
 /datum/element/hit_dodge/proc/on_hit(mob/living/source)
 	SIGNAL_HANDLER
@@ -236,7 +265,7 @@
 	if(devouring || !isliving(target) || source.stat != CONSCIOUS)
 		return
 	var/mob/living/victim = target
-	if(victim.stat < UNCONSCIOUS || victim.mob_size > source.mob_size || victim.anchored)
+	if(!is_devour_helpless(victim) || victim.mob_size > source.mob_size || victim.anchored)
 		return
 	devouring = TRUE
 	source.visible_message(span_danger("[source] zaczyna połykać [victim]!"), span_danger("Zaczynasz połykać [victim]."))
@@ -245,7 +274,7 @@
 /datum/component/devour/proc/finish_devour(mob/living/victim)
 	devouring = FALSE
 	var/mob/living/basic/source = parent
-	if(QDELETED(source) || QDELETED(victim) || source.stat != CONSCIOUS || !source.Adjacent(victim) || victim.stat < UNCONSCIOUS)
+	if(QDELETED(source) || QDELETED(victim) || source.stat != CONSCIOUS || !source.Adjacent(victim) || !is_devour_helpless(victim))
 		return
 	source.visible_message(span_danger("[source] połyka [victim] w całości!"))
 	playsound(source, 'sound/effects/splat.ogg', 50, TRUE)
@@ -259,6 +288,10 @@
 	for(var/mob/living/victim in source)
 		if(victim.stat != DEAD)
 			victim.adjustBruteLoss(digest_damage * delta_time)
+
+/// Bezwładna ofiara: nieprzytomna, martwa albo leżąca bez możliwości wstania (powalona, sparaliżowana, wyczerpana)
+/proc/is_devour_helpless(mob/living/victim)
+	return victim.stat >= UNCONSCIOUS || !(victim.mobility_flags & MOBILITY_STAND)
 
 /// Wszystko, co połknięte, wypada na ziemię
 /datum/component/devour/proc/release_all()

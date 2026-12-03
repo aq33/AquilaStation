@@ -137,7 +137,15 @@
 	TEST_ASSERT_EQUAL(crab.health, crab_health - 14, "The crab shell does not soak 30% of a melee hit")
 	// Karcynus ignoruje słabe ciosy
 	var/mob/living/basic/crab/carcinus/carcinus = allocate(/mob/living/basic/crab/carcinus, run_loc_floor_bottom_left)
-	TEST_ASSERT_EQUAL(carcinus.force_threshold, 9, "The carcinus has no damage threshold")
+	var/obj/item/weak = allocate(/obj/item/kitchen/knife, run_loc_floor_bottom_left)
+	weak.force = 5
+	var/carcinus_health = carcinus.health
+	carcinus.attackby(weak, victim)
+	TEST_ASSERT_EQUAL(carcinus.health, carcinus_health, "A weak weapon hit hurt the carcinus")
+	weak.force = 20
+	victim.changeNext_move(0)
+	carcinus.attackby(weak, victim)
+	TEST_ASSERT(carcinus.health < carcinus_health, "A strong weapon hit did not hurt the carcinus")
 
 /// Żaba samobójca wybucha przy ataku, a od wypatrzenia ofiary żyje tylko chwilę
 /datum/unit_test/planet_fauna_woda_frogs
@@ -189,6 +197,15 @@
 			snack.name = "kawałek mięsa"
 		adult.attackby(snack, attacker)
 	TEST_ASSERT(adult.health > health_before, "Feeding did not heal the seal")
+	// Mięsa foki nie je, a w trybie walki przekąska to cios
+	var/obj/item/food/meat/slab/seal/seal_meat = allocate(/obj/item/food/meat/slab/seal, run_loc_floor_bottom_left)
+	adult.attackby(seal_meat, attacker)
+	TEST_ASSERT(!QDELETED(seal_meat), "The seal ate seal meat")
+	var/obj/item/food/weapon_snack = allocate(/obj/item/food/meat/slab, run_loc_floor_bottom_left)
+	attacker.combat_mode = TRUE
+	adult.attackby(weapon_snack, attacker)
+	attacker.combat_mode = FALSE
+	TEST_ASSERT(!QDELETED(weapon_snack), "The seal ate food from someone in combat mode")
 	// Foczka dorasta w fokę
 	var/datum/component/growth_and_differentiation/growth = pup.GetComponent(/datum/component/growth_and_differentiation)
 	TEST_ASSERT(growth, "The seal pup does not grow up")
@@ -230,6 +247,16 @@
 	TEST_ASSERT_EQUAL(shark.loc, victim.loc, "The cosmoshark is not dragging along with the human")
 	shark.tackle.stop_dragging()
 	TEST_ASSERT(!shark.tackle.steps_left, "The cosmoshark keeps dragging after letting go")
+	// Na lawę nie wlecze
+	var/turf/hazard = get_step(victim, shark.dir)
+	var/old_turf_type = hazard.type
+	hazard.ChangeTurf(/turf/open/lava/smooth)
+	var/turf/victim_turf = victim.loc
+	shark.tackle.start_dragging(victim, 3)
+	shark.tackle.drag_step()
+	TEST_ASSERT_EQUAL(victim.loc, victim_turf, "The cosmoshark dragged the human onto lava")
+	shark.tackle.stop_dragging()
+	hazard.ChangeTurf(old_turf_type)
 	var/datum/gas_mixture/air = shark.loc.return_air()
 	var/plasma_before = air.get_moles(GAS_PLASMA)
 	shark.death()

@@ -95,6 +95,12 @@
 	var/mob/living/carbon/victim
 	/// Do kiedy trzyma ofiarę
 	var/grab_end_time = 0
+	/// Zdrowie przy poprzednim ticku, żeby wykryć obrażenia
+	var/last_health
+	/// Kiedy ostatnio oberwał
+	var/last_hurt_time = 0
+	/// Ile czasu bez obrażeń, zanim krab się uspokoi
+	var/calm_down_delay = 20 SECONDS
 	/// Obrażenia miażdżenia co sekundę trzymania
 	var/grab_damage = 6
 	/// Szansa, że kolejny atak zaciśnie szczypce mocniej
@@ -140,8 +146,11 @@
 	if(stat == DEAD)
 		return
 	process_grab(delta_time)
-	// Zdrowy krab traci po chwili zainteresowanie napastnikami
-	if(health > maxHealth / 1.5 && length(ai_controller?.blackboard[BB_BASIC_MOB_RETALIATE_LIST]) && DT_PROB(10, delta_time))
+	if(health < last_health)
+		last_hurt_time = world.time
+	last_health = health
+	// Zdrowy krab traci zainteresowanie napastnikami, gdy przez chwilę nikt go nie rani (nie w środku walki)
+	if(health > maxHealth / 1.5 && world.time > last_hurt_time + calm_down_delay && length(ai_controller?.blackboard[BB_BASIC_MOB_RETALIATE_LIST]) && DT_PROB(10, delta_time))
 		calm_down()
 
 /// Miażdży trzymaną ofiarę albo ją puszcza
@@ -243,13 +252,17 @@
 	maxHealth = 200
 	health = 200
 	melee_damage = 15
-	force_threshold = 9
 	can_be_held = FALSE
 	density = FALSE
 	combat_mode = TRUE
 	faction = list("crabs")
 	gold_core_spawnable = NO_SPAWN
 	ai_controller = /datum/ai_controller/basic_controller/woda_retaliate
+
+/mob/living/basic/crab/carcinus/Initialize(mapload)
+	. = ..()
+	// Próg działa na broń i na ataki zwierząt (sama zmienna force_threshold blokuje tylko te drugie)
+	AddElement(/datum/element/damage_threshold, 9)
 
 /// Zwierzę, które oddaje temu, kto je zaatakował
 /datum/ai_controller/basic_controller/woda_retaliate
