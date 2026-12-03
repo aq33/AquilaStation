@@ -151,3 +151,14 @@
   - balance: Rad albo bardzo wysoka gorączka wypalają słabe choroby kosztem zdrowia.
   - tweak: Ogłoszenie o skażonym pomieszczeniu nie podaje już jego nazwy.
   - bugfix: Zlecenia Cargo na wirusy poprawnie rozpoznają pojemniki.
+  - rscadd: Skaner detektywa podaje przybliżony wiek odcisków, krwi i włókien.
+  - rscadd: Mydłem albo szmatą (prawy przycisk, 12 s) można zatrzeć ślady na przedmiocie;
+      zostaje ślad czyszczenia widoczny w skanerze.
+  - rscadd: Lampa UV w szafce detektywa ujawnia zmytą krew w promieniu 3 kratek.
+  - rscadd: 'Tryb noir na fedorze detektywa: świat czarno-biały, ślady na czerwono.'
+  - rscadd: 'BloodTrak: świeża krew wskazuje właściciela.'
+  - rscadd: 'Okulary śledcze: widać, na co patrzą ludzie wokół.'
+  - rscadd: Pluskwa detektywa ma mikrofon; w uplinku pluskwa w paczce papierosów.
+  - rscadd: Alkomat dla Żandarmerii i medyków.
+  - imageadd: Sprite lampy UV.
+  - soundadd: Dźwięki tropu w trybie noir.
