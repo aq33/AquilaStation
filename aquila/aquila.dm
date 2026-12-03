@@ -3610,6 +3610,17 @@
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
 
+// NAUKA D: planety i maszyny (telenauka Goona, punkty badań, B.E.P.I.S. w bitrunningu, teleskop, skaner planet, stopy)
+#include "code\modules\research\telescience\telesci_sectors.dm"
+#include "code\modules\research\telescience\telesci_pad.dm"
+#include "code\modules\research\telescience\telesci_console.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_nauka_d.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_0_nauka_d.dm"
+// NAUKA D: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"

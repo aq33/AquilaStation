@@ -1,0 +1,150 @@
+// AQUILA - testy PR-a „Nauka: planety i maszyny” (telenauka Goona, B.E.P.I.S. w bitrunningu, teleskop, skaner planet, stopy)
+// The upstream assert macros are #undef'd at the end of code/modules/unit_tests/_unit_tests.dm, so this modular test carries its own copies
+#define TEST_ASSERT(assertion, reason) if (!(assertion)) { return Fail("Assertion failed: [reason || "No reason"]") }
+#define TEST_ASSERT_EQUAL(a, b, message) if ((a) != (b)) { return Fail("Expected [isnull(a) ? "null" : a] to be equal to [isnull(b) ? "null" : b]. [message]") }
+
+/// Telepad z konsolą na polu testowym, zasilane i połączone
+/datum/unit_test/proc/telesci_setup(turf/pad_turf)
+	var/obj/machinery/telesci_pad/pad = allocate(/obj/machinery/telesci_pad, pad_turf)
+	var/obj/machinery/computer/telescience/console = allocate(/obj/machinery/computer/telescience, locate(pad_turf.x + 1, pad_turf.y, pad_turf.z))
+	pad.machine_stat &= ~(NOPOWER|BROKEN)
+	console.link_pad(pad)
+	var/datum/telesci_sector/sector = telesci_sector_of_turf(pad_turf, console.current_sectors())
+	console.sector_key = sector?.get_key()
+	return console
+
+/// Wzór Goona: dwa strzały próbne wystarczą, żeby wyliczyć mnożnik i przesunięcie, a trzeci trafia dokładnie w kratkę
+/datum/unit_test/aquila_telesci_goon_formula
+
+/datum/unit_test/aquila_telesci_goon_formula/Run()
+	var/datum/telesci_calibration/C = GLOB.telesci_calibration
+	var/list/saved = list(C.x_mult, C.y_mult, C.x_off, C.y_off)
+	C.x_mult = 2
+	C.x_off = 37
+	C.y_mult = 4
+	C.y_off = 5
+
+	var/turf/pad_turf = run_loc_floor_bottom_left
+	var/obj/machinery/computer/telescience/console = telesci_setup(pad_turf)
+	TEST_ASSERT(console.pad, "Console did not link to the telepad")
+	TEST_ASSERT(console.current_sector(), "Console has no sector for the test level")
+
+	// Dwa strzały próbne: gracz wpisuje dowolne liczby i odczytuje GPS-em, gdzie wylądowało
+	var/list/derived = list()
+	for(var/axis in list("x", "y"))
+		var/mult = axis == "x" ? C.x_mult : C.y_mult
+		var/off = axis == "x" ? C.x_off : C.y_off
+		var/e1 = 30
+		var/e2 = 40
+		var/r1 = C.real_coord(e1, mult, off)
+		var/r2 = C.real_coord(e2, mult, off)
+		var/found_mult = (r2 - r1) / (e2 - e1)
+		var/found_off = e1 * found_mult - r1
+		TEST_ASSERT_EQUAL(found_mult, mult, "Two trial shots on the [axis] axis gave the wrong multiplier")
+		TEST_ASSERT_EQUAL(found_off, off, "Two trial shots on the [axis] axis gave the wrong offset")
+		derived[axis] = list(found_mult, found_off)
+
+	var/turf/target = locate(pad_turf.x + 2, pad_turf.y + 2, pad_turf.z)
+	console.entered_x = (target.x + derived["x"][2]) / derived["x"][1]
+	console.entered_y = (target.y + derived["y"][2]) / derived["y"][1]
+	var/obj/item/paper/cargo = allocate(/obj/item/paper, pad_turf)
+	TEST_ASSERT(console.fire("send", null, TRUE), "Telepad refused to fire")
+	TEST_ASSERT_EQUAL(get_turf(cargo), target, "Paper sent with derived coordinates did not land on the exact tile")
+
+	// Ściągnięcie z tej samej kratki wraca na pad
+	TEST_ASSERT(console.fire("receive", null, TRUE), "Telepad refused to receive")
+	TEST_ASSERT_EQUAL(get_turf(cargo), pad_turf, "Paper received from the exact tile did not come back to the pad")
+
+	C.x_mult = saved[1]
+	C.y_mult = saved[2]
+	C.x_off = saved[3]
+	C.y_off = saved[4]
+
+/// Skok FTL okrętu głównego losuje nowe wartości wzoru
+/datum/unit_test/aquila_telesci_recalibration
+
+/datum/unit_test/aquila_telesci_recalibration/Run()
+	var/datum/telesci_calibration/C = GLOB.telesci_calibration
+	var/obj/structure/overmap/main = SSstar_system.find_main_overmap()
+	TEST_ASSERT(main, "No main overmap in the test round")
+	C.x_off = -1 // randomize() nigdy tego nie da
+	C.y_off = -1
+	telesci_ship_jumped(main, main.current_system)
+	TEST_ASSERT(C.x_off >= 0 && C.y_off >= 0, "FTL jump of the main ship did not recalibrate the telescience console")
+	TEST_ASSERT(C.x_mult in list(1, 2, 4), "Recalibration picked an invalid X multiplier [C.x_mult]")
+	C.x_off = -1
+	var/old_role = main.role
+	main.role = NORMAL_OVERMAP
+	telesci_ship_jumped(main, null)
+	main.role = old_role
+	TEST_ASSERT_EQUAL(C.x_off, -1, "Jump of a ship that is not the main one recalibrated the console")
+	C.randomize()
+
+/// Nadajnik: teleport trafia dokładnie w jego kratkę bez wzoru, a ściąganie bierze to, co na niej stoi, bez nadajnika
+/datum/unit_test/aquila_telesci_beacon
+
+/datum/unit_test/aquila_telesci_beacon/Run()
+	var/turf/pad_turf = run_loc_floor_bottom_left
+	var/obj/machinery/computer/telescience/console = telesci_setup(pad_turf)
+	var/turf/beacon_turf = locate(pad_turf.x + 3, pad_turf.y + 1, pad_turf.z)
+	var/obj/item/beacon/B = allocate(/obj/item/beacon, beacon_turf)
+	TEST_ASSERT(B in telesci_beacons(), "Enabled beacon is missing from the console list")
+	console.tab = "beacon"
+	console.beacon_ref = WEAKREF(B)
+	// Kalibracja nie ma znaczenia dla nadajnika
+	console.entered_x = 0.37
+	console.entered_y = -5
+
+	var/obj/item/paper/cargo = allocate(/obj/item/paper, pad_turf)
+	TEST_ASSERT(console.fire("send", null, TRUE), "Telepad refused to fire at the beacon")
+	TEST_ASSERT_EQUAL(get_turf(cargo), beacon_turf, "Paper sent to the beacon did not land on its tile")
+
+	var/mob/living/carbon/human/miner = allocate(/mob/living/carbon/human, beacon_turf)
+	TEST_ASSERT(console.fire("receive", null, TRUE), "Telepad refused to receive from the beacon")
+	TEST_ASSERT_EQUAL(get_turf(miner), pad_turf, "Human standing on the beacon was not pulled to the pad")
+	TEST_ASSERT_EQUAL(get_turf(B), beacon_turf, "The beacon itself was pulled together with the cargo")
+
+	B.attack_self(miner)
+	TEST_ASSERT(!(B in telesci_beacons()), "Disabled beacon is still on the console list")
+
+/// Złe współrzędne (ułamek po przeliczeniu, poza sektorem) i każdy efekt uboczny nie rzucają runtime'ów
+/datum/unit_test/aquila_telesci_bad_coords
+
+/datum/unit_test/aquila_telesci_bad_coords/Run()
+	var/datum/telesci_calibration/C = GLOB.telesci_calibration
+	var/list/saved = list(C.x_mult, C.y_mult, C.x_off, C.y_off)
+	C.x_mult = 4
+	C.y_mult = 1
+	C.x_off = 0
+	C.y_off = 0
+	var/turf/pad_turf = run_loc_floor_bottom_left
+	var/obj/machinery/computer/telescience/console = telesci_setup(pad_turf)
+	var/list/bad = list()
+	console.entered_x = 0.3 // 1,2: ułamek
+	console.entered_y = 100000 // poza mapą
+	TEST_ASSERT(isnull(console.coords_target(console.current_sector(), bad)), "Fractional coordinates resolved to a tile")
+	TEST_ASSERT(("X" in bad) && ("Y" in bad), "Bad axes were not reported: [bad.Join(",")]")
+	for(var/mode in list("send", "receive", "portal"))
+		TEST_ASSERT(console.fire(mode, null, TRUE), "Telepad refused to fire on bad coordinates ([mode])")
+	console.scan(null)
+
+	var/list/before = list()
+	for(var/mob/living/L in range(12, pad_turf))
+		before += L
+	var/list/effects = GLOB.telesci_bad_send_minor + GLOB.telesci_bad_send_medium + GLOB.telesci_bad_send_major + GLOB.telesci_bad_receive_minor + GLOB.telesci_bad_receive_medium + GLOB.telesci_bad_receive_major
+	for(var/effect in uniqueList(effects))
+		console.pad.bad_effect(effect, console.current_sector())
+	// Sprzątanie: przywołane stworzenia i ogień
+	for(var/mob/living/L in range(12, pad_turf))
+		if(!(L in before) && !L.client)
+			qdel(L)
+	for(var/obj/effect/hotspot/H in range(12, pad_turf))
+		qdel(H)
+
+	C.x_mult = saved[1]
+	C.y_mult = saved[2]
+	C.x_off = saved[3]
+	C.y_off = saved[4]
+
+#undef TEST_ASSERT
+#undef TEST_ASSERT_EQUAL
