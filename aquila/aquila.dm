@@ -3610,6 +3610,21 @@
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
 
+// NAUKA B: WYKOPALISKA (dziwne skały, narzędzia, maszyny, głazy, skamieliny, rekonstruktor, misja)
+#include "code\__DEFINES\excavation.dm"
+#include "code\modules\xenoarchaeology\excavation\excavatable.dm"
+#include "code\modules\xenoarchaeology\excavation\fossils.dm"
+#include "code\modules\xenoarchaeology\excavation\loot.dm"
+#include "code\modules\xenoarchaeology\excavation\strange_rock.dm"
+#include "code\modules\xenoarchaeology\excavation\suspension.dm"
+#include "code\modules\xenoarchaeology\excavation\tools.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_excavation.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_0_nauka_b.dm"
+// NAUKA B: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
