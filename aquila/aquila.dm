@@ -3624,7 +3624,7 @@
 #include "code\modules\unit_tests\aquila_nauka_d.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_0_nauka_d.dm"
+#include "code\modules\test_chamber\kits\pr_746_nauka_d.dm"
 // NAUKA D: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
