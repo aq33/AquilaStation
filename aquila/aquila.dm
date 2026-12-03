@@ -3625,11 +3625,15 @@
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
 
+
 // NAUKA: PRACOWNIA I ARTEFAKTY (PR A)
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_xenoarch_lab.dm"
 #include "code\modules\unit_tests\aquila_xenoarch_traits.dm"
+#include "code\modules\unit_tests\aquila_xenoarch_gear.dm"
 #endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_0_nauka_a.dm"
 // NAUKA PR A: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,

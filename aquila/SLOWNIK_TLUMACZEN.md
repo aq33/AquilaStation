@@ -4900,3 +4900,12 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | anomaly container | kontener anomalii | m; artefakt w środku nie działa |
 | effect family | rodzina efektu | ż; organiczna, psioniczna, elektromagnetyczna, energetyczna, bluespace, syntezy, nekrotyczna, bierna |
 | activator / major / minor / malfunction | aktywator / efekt / właściwość / usterka | etykiety cech (Sturdy, Cold…) zostają po angielsku |
+| malfunction warning | ostrzeżenie usterki | n; brzęczenie i iskry 3 s przed działaniem nowej usterki |
+| Timed Countdown Device (T.C.D.) | Ładunek z Odliczaniem | m; usterka-bomba, warianty Δ Σ Ω Ψ Φ, rozbrajanie multitoolem |
+| effect harvester | zbieracz efektów | m; kopiuje efekt do baterii, artefakt traci stabilność |
+| anomaly battery | bateria anomalii | ż; poziomy: zwykła, zaawansowana, super, bluespace'owa |
+| anomaly utilizer | utylizator anomalii | m; odpala efekt z baterii z bliska |
+| artifact origin | pochodzenie artefaktu | n; starożytny, marsjański, czarodziejski, pradawny (eldritch), prekursorów (Goon) |
+| cursed item | przeklęty przedmiot | m; klątwa kultu albo heretyka, zdejmuje ją kapelan |
+| item demon | demon (w przedmiocie) | m; świadomość w przeklętym przedmiocie, gra nim duch |
+| anomaly stone | kamień anomalii | m; noszony na pasie, do 3 naraz: żelazny węzeł, błękitny pryzmat, ołowiana łza, krwawnik, bursztynowe serce, turkusowy filtr, ognisty kolec, nocne oko, żółta gąbka |
