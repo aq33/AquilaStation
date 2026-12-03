@@ -326,7 +326,8 @@
 		var/datum/species/old_species = victim.dna?.species?.type
 		if(!(old_species in species_options))
 			continue
-		victim.set_species(pick(species_options - old_species))
+		//set_species może spać (sloty dłoni), więc poza sygnałem
+		INVOKE_ASYNC(victim, TYPE_PROC_REF(/mob, set_species), pick(species_options - old_species))
 		to_chat(victim, "<span class='warning'>Twoje ciało zmienia kształt!</span>")
 		addtimer(CALLBACK(victim, TYPE_PROC_REF(/mob, set_species), old_species), 1 MINUTES)
 	xenoa_finish()
@@ -702,7 +703,7 @@
 	for(var/mob/living/carbon/human/victim in xenoa_focus_living())
 		victim.visible_message("<span class='danger'>Z [component_parent.parent] wysuwają się obce narzędzia i wbijają w [victim]!</span>", "<span class='userdanger'>Obce narzędzia wbijają się w twoje ciało!</span>")
 		playsound(get_turf(victim), 'sound/weapons/circsawhit.ogg', 50, TRUE)
-		victim.emote("scream")
+		INVOKE_ASYNC(victim, TYPE_PROC_REF(/mob, emote), "scream")
 		switch(rand(1, 3))
 			if(1)
 				var/obj/item/organ/new_organ_type = pick(organs)
@@ -742,12 +743,18 @@
 		if(copies >= 2 || !victim.has_dna())
 			break
 		copies++
-		var/mob/living/carbon/human/copy = new(get_turf(component_parent.parent))
-		victim.dna.transfer_identity(copy, TRUE)
-		copy.real_name = victim.real_name
-		copy.name = victim.real_name
-		copy.updateappearance(mutcolor_update = TRUE)
-		copy.domutcheck()
-		copy.visible_message("<span class='danger'>[component_parent.parent] wypluwa nagą kopię [victim]!</span>")
+		//transfer_identity może spać (zmiana rasy), więc poza sygnałem
+		INVOKE_ASYNC(src, PROC_REF(make_copy), victim, get_turf(component_parent.parent))
 		xenoa_log(victim, "skopiował")
 	xenoa_finish()
+
+/datum/xenoartifact_trait/major/duplicating/proc/make_copy(mob/living/carbon/human/victim, turf/where)
+	if(QDELETED(victim) || !where || !component_parent)
+		return
+	var/mob/living/carbon/human/copy = new(where)
+	victim.dna.transfer_identity(copy, TRUE)
+	copy.real_name = victim.real_name
+	copy.name = victim.real_name
+	copy.updateappearance(mutcolor_update = TRUE)
+	copy.domutcheck()
+	copy.visible_message("<span class='danger'>[component_parent.parent] wypluwa nagą kopię [victim]!</span>")

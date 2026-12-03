@@ -258,6 +258,9 @@
 /obj/item/xenoarchaeology_labeler/debug
 	alt_click_loot = FALSE
 
+/obj/item/xenoa_utilizer
+	alt_click_loot = FALSE
+
 /obj/machinery/advanced_airlock_controller
 	alt_click_loot = FALSE
 

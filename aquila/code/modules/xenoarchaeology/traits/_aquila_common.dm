@@ -11,6 +11,7 @@
 
 /// Kafel artefaktu
 /datum/xenoartifact_trait/proc/xenoa_turf()
+	RETURN_TYPE(/turf)
 	return get_turf(component_parent?.parent)
 
 /// Żywe istoty w zasięgu artefaktu (domyślnie zasięg celowania artefaktu), bez martwych
