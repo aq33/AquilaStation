@@ -38593,5 +38593,8 @@
 "butelka oleju lotofagów": "bottle of lotophagoi oil",
 "Gęsty, słodki olej o fioletowym połysku.": "A thick, sweet oil with a purple sheen.",
 "butelka toksyny łamiącej umysł": "bottle of mindbreaker toxin",
-"Łagodny halucynogen, który odbiera psionikom moce.": "A mild hallucinogen that takes powers away from psions."
+"Łagodny halucynogen, który odbiera psionikom moce.": "A mild hallucinogen that takes powers away from psions.",
+"Anomalit": "Anomalite",
+"anomalit": "anomalite",
+"anomalit ([lowertext(power_name)])": "anomalite ([lowertext(power_name)])"
 }
