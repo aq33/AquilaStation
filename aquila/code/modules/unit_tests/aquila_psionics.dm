@@ -60,5 +60,54 @@
 		TEST_ASSERT_EQUAL(SSevents.foresee_next_event(), foreseen, "A second vision foresaw a different event")
 	SSevents.foreseen_event = old_foreseen
 
+/// AQUILA - NAUKA C (PSI1): każda moc ma dziedzinę i nazwę, 6 mocy jest tylko dla antagonistów i załoga ich nie losuje,
+/// naprawa ciała leczy, wyssanie ucisza moce celu, zerwanie zabiera gen bez psucia genomu
+/datum/unit_test/aquila_psionic_powers
+
+/datum/unit_test/aquila_psionic_powers/Run()
+	var/antag_powers = 0
+	for(var/datum/action/cooldown/spell/psionic/power_path as anything in subtypesof(/datum/action/cooldown/spell/psionic))
+		TEST_ASSERT(initial(power_path.psi_domain), "[power_path] has no psionic domain")
+		TEST_ASSERT(initial(power_path.name) != "Moc psioniczna", "[power_path] has no name of its own")
+		if(initial(power_path.psi_antag_only))
+			antag_powers++
+			TEST_ASSERT(!(power_path in GLOB.psionic_power_domains), "The antagonist-only power [power_path] is in the crew pool")
+			TEST_ASSERT(power_path in GLOB.psionic_antag_power_domains, "The antagonist-only power [power_path] is not in the antagonist pool")
+	TEST_ASSERT_EQUAL(antag_powers, 6, "Wrong number of antagonist-only psionic powers")
+
+	var/mob/living/carbon/human/healer = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human)
+	healer.give_psionic_potential()
+	healer.psi_rank = 3
+	for(var/i in 1 to 20)
+		TEST_ASSERT(!(healer.pick_psionic_power() in GLOB.psionic_antag_power_domains), "A crew psion rolled an antagonist-only power")
+
+	// naprawa ciała leczy rany osoby obok
+	patient.adjustBruteLoss(30)
+	var/datum/action/cooldown/spell/psionic/mend/mend = new(healer)
+	mend.Grant(healer)
+	mend.Activate(patient)
+	TEST_ASSERT(patient.getBruteLoss() < 30, "Body mending did not heal the patient")
+	qdel(mend)
+
+	// wyssanie ucisza moce przebudzonego celu
+	patient.give_psionic_potential()
+	patient.psi_rank = 2
+	var/datum/action/cooldown/spell/psionic/psionic_radar/victim_power = new(patient)
+	victim_power.Grant(patient)
+	TEST_ASSERT(victim_power.can_cast_spell(FALSE), "An awakened psion cannot use a power before the drain")
+	var/datum/action/cooldown/spell/psionic/psi_drain/drain = new(healer)
+	drain.Grant(healer)
+	drain.Activate(patient)
+	TEST_ASSERT(!victim_power.can_cast_spell(FALSE), "A drained psion can still use powers")
+	qdel(drain)
+	qdel(victim_power)
+
+	// zerwanie zabiera gen, a genom zostaje tej samej długości
+	var/blocks = length(patient.dna.mutation_index)
+	patient.remove_psionic_potential()
+	TEST_ASSERT(!patient.has_psionic_potential(), "Sundering left the potential gene")
+	TEST_ASSERT_EQUAL(length(patient.dna.mutation_index), blocks, "Sundering changed the number of genome blocks")
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

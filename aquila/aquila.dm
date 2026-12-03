@@ -3651,6 +3651,9 @@
 #include "code\modules\psionics\powers_translocation.dm"
 #include "code\modules\psionics\powers_energistics.dm"
 #include "code\modules\psionics\powers_redaction.dm"
+#include "code\modules\psionics\powers_constructs.dm"
+#include "code\modules\psionics\powers_meta.dm"
+#include "code\modules\psionics\powers_body.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_psionics.dm"
 #endif
