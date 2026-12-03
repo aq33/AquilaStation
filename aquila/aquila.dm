@@ -3647,6 +3647,8 @@
 #include "code\modules\psionics\powers_mindread.dm"
 #include "code\modules\psionics\powers_coercion.dm"
 #include "code\modules\psionics\powers_mind.dm"
+#include "code\modules\psionics\powers_kinesis.dm"
+#include "code\modules\psionics\powers_translocation.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_psionics.dm"
 #endif
