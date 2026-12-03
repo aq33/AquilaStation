@@ -1,6 +1,6 @@
-/datum/test_chamber_kit/pr_nauka_a
+/datum/test_chamber_kit/pr_749
 	name = "Nauka: pracownia i artefakty"
-	pr = "aq33/AquilaStation#0"
+	pr = "aq33/AquilaStation#749"
 	description = "Pracownia: połóż artefakt na macie grzewczej, płycie udarowej, w wyrzutni, rentgenie i zapperze i sprawdź, który bodziec go budzi. \
 		Analizator pokazuje rodzinę efektu i stabilność. Zamknięty kontener anomalii blokuje artefakt, HEV naukowca z włączoną ochroną blokuje dotyk. \
 		Efekty: artefakt leczący (25 na rodzaj obrażeń), artefakt z usterką Toxic (najpierw iskry i brzęczenie, wstrzyknięcie po 3 s) i Ładunek z Odliczaniem \
@@ -34,7 +34,7 @@
 		/obj/item/xenoa_stone/regen = 1,
 	)
 
-/datum/test_chamber_kit/pr_nauka_a/setup(list/spawned, list/turfs, turf/center, mob/user)
+/datum/test_chamber_kit/pr_749/setup(list/spawned, list/turfs, turf/center, mob/user)
 	. = ..()
 	var/turf/spot = turfs[min(length(items) + 1, length(turfs))]
 	//Artefakty z ustalonymi cechami

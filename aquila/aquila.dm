@@ -3633,7 +3633,7 @@
 #include "code\modules\unit_tests\aquila_xenoarch_gear.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_0_nauka_a.dm"
+#include "code\modules\test_chamber\kits\pr_749_nauka_a.dm"
 // NAUKA PR A: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
