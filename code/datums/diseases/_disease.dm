@@ -75,15 +75,16 @@
 
 	stage = min(stage, max_stages)
 
+	var/imm_mult = L.aquila_disease_immunity_multiplier() // AQ EDIT - odporność organizmu: spowalnia chorobę, przyspiesza lek (prob() przyjmuje ułamki, 0 zostaje zerem)
 	if(!cure)
-		if(prob(stage_prob))
+		if(prob(stage_prob * imm_mult)) // AQ EDIT
 			update_stage(min(stage + 1,max_stages))
 	else
-		if(prob(cure_chance))
+		if(prob(cure_chance / imm_mult)) // AQ EDIT
 			update_stage(max(stage - 1, 1))
 
 	if(disease_flags & CURABLE)
-		if(cure && prob(cure_chance))
+		if(cure && prob(cure_chance / imm_mult)) // AQ EDIT
 			cure()
 
 /datum/disease/proc/update_stage(new_stage)
@@ -118,10 +119,10 @@
 
 	var/turf/T = affected_mob.loc
 	if(istype(T))
-		for(var/mob/living/carbon/C in ohearers(spread_range, affected_mob))
-			var/turf/V = get_turf(C)
-			if(disease_air_spread_walk(T, V))
-				C.AirborneContractDisease(src, force_spread)
+		// AQ EDIT START - zamiast losowania zarażenia w zasięgu nosiciel wypuszcza dryfującą chmurę patogenów (aquila/code/modules/virology/pathogen_cloud.dm); większy zasięg = gęstsza chmura, zakryte usta nie wypuszczają nic (także przy kichaniu)
+		if(affected_mob.CanSpreadAirborneDisease())
+			aquila_spawn_pathogen_cloud(T, list(src), clamp(35 + spread_range * 10, 55, 110))
+		// AQ EDIT END
 
 /proc/disease_air_spread_walk(turf/start, turf/end)
 	if(!start || !end)
