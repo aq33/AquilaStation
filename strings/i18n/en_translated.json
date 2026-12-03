@@ -38230,7 +38230,7 @@
 "Alkomat": "Breathalyzer",
 "[finger][A.aq_trace_age(\"print\", finger)]": "[finger][A.aq_trace_age(\"print\", finger)]",
 "[fiber][A.aq_trace_age(\"fiber\", fiber)]": "[fiber][A.aq_trace_age(\"fiber\", fiber)]",
-"[residue] ([cleaning[residue] >= GSR_FAINT_TIME ? \"słabe\" : \"wyraźne\"])": "[residue] ([cleaning[residue] >= GSR_FAINT_TIME ? \"słabe\" : \"wyraźne\"])",
+"[residue] ([cleaning[residue] >= GSR_FAINT_TIME ? \"słabe\" : \"wyraźne\"])": "[residue] ([cleaning[residue] >= GSR_FAINT_TIME ? \"faint\" : \"clear\"])",
 "słabe": "faint",
 "wyraźne": "clear",
 " i ": " and ",

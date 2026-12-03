@@ -83473,7 +83473,7 @@
 "[removed] zostaje wyrwany z cienia!": "[removed] is pulled from the shadows!",
 "[removing_organ] wyrywa się z klatki piersiowej [carbon_owner]!": "[carbon_owner]'s [removing_organ] rips itself out of `[carbon_owner.p_their()] chest!",
 "[renamer.username] zmienia nazwę kanału z [title] na [newtitle]": "[renamer.username] has changed channel title from [title] to [newtitle]",
-"[residue] ([cleaning[residue] >= GSR_FAINT_TIME ? \"słabe\" : \"wyraźne\"])": "[residue] ([cleaning[residue] >= GSR_FAINT_TIME ? \"słabe\" : \"wyraźne\"])",
+"[residue] ([cleaning[residue] >= GSR_FAINT_TIME ? \"słabe\" : \"wyraźne\"])": "[residue] ([cleaning[residue] >= GSR_FAINT_TIME ? \"faint\" : \"clear\"])",
 "[restraint] na [cast_on] pęka!": "[restraint] on [cast_on] shatter!",
 "[restraints] jest za twarde!": "[restraints] is too tough!",
 "[reward * SSeconomy.bounty_modifier] kr.": "[reward * SSeconomy.bounty_modifier] Credits",
