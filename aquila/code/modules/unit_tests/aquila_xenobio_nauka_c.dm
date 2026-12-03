@@ -48,6 +48,19 @@
 	TEST_ASSERT(slime.age_up(), "Old slime did not age")
 	TEST_ASSERT_EQUAL(slime.cores, 8, "Elder slime has wrong core count")
 	TEST_ASSERT(!slime.age_up(), "Elder slime aged past the last stage")
+	// kolejne odświeżenie nazwy (np. zmiana koloru) nie dokleja przedrostka drugi raz
+	slime.update_name()
+	slime.update_name()
+	TEST_ASSERT(findtext(slime.name, "prastary szlam") && !findtext(slime.name, "praprastary"), "Elder slime name broke after renaming: [slime.name]")
+	// śmierć odmładza szlama, więc cofa też wiek
+	slime.death()
+	TEST_ASSERT(!slime.is_adult, "Test setup: a dead adult slime did not rejuvenate")
+	TEST_ASSERT_EQUAL(slime.slime_age, 0, "A rejuvenated slime kept its age")
+	TEST_ASSERT_EQUAL(slime.cores, 1, "A rejuvenated slime kept the extra cores of its age")
+	TEST_ASSERT(!findtext(slime.name, "stary szlam"), "A rejuvenated slime is still named old: [slime.name]")
+	for(var/mob/living/simple_animal/slime/rabid in range(1, run_loc_floor_bottom_left))
+		if(rabid != slime)
+			qdel(rabid)
 
 	// Stary szlam dzieli się na 6 młodych (4 zwykłe + 2)
 	var/mob/living/simple_animal/slime/old_slime = allocate(/mob/living/simple_animal/slime, run_loc_floor_bottom_left, "grey", TRUE)

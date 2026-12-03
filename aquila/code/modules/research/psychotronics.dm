@@ -105,7 +105,8 @@
 		return FALSE
 
 /obj/item/neuromod/telepathy/apply_neuromod(mob/living/carbon/human/user)
-	return user.dna.add_mutation(/datum/mutation/telepathy, MUT_OTHER) != FALSE
+	user.dna.add_mutation(/datum/mutation/telepathy, MUT_OTHER)
+	return !!user.dna.check_mutation(/datum/mutation/telepathy) // add_mutation zwraca null także wtedy, gdy mutacja się nie przyjęła
 
 /obj/item/neuromod/language
 	name = "neuromod języka"
@@ -135,7 +136,7 @@
 		to_chat(user, span_warning("Znasz już wszystkie języki, których ten neuromod może nauczyć."))
 		return FALSE
 	var/choice = tgui_input_list(user, "Którego języka ma nauczyć neuromod?", "Neuromod języka", named)
-	if(!choice || QDELETED(src))
+	if(!choice || QDELETED(src) || loc != user || !can_apply(user)) // okno wyboru zostaje otwarte, neuromod mógł zmienić właściciela
 		return FALSE
 	user.grant_language(named[choice], TRUE, TRUE, LANGUAGE_MIND)
 	to_chat(user, span_notice("W głowie układają ci się słowa i reguły języka: [choice]."))

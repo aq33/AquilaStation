@@ -60,6 +60,8 @@
 	var/emotion = tgui_input_list(owner, "Jaką emocję podsunąć?", name, good_emotions + bad_emotions)
 	if(!emotion || QDELETED(cast_on) || QDELETED(owner))
 		return
+	if(!psi_can_affect(cast_on)) // folia założona w trakcie wyboru
+		return
 	if(emotion in good_emotions)
 		cast_on.add_mood_event("psionic_suggestion", /datum/mood_event/psionic_suggestion, emotion)
 	else

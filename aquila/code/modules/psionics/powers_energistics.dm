@@ -52,6 +52,14 @@
 	flag = "energy"
 	range = 9
 
+/// Pocisk leci na kliknięty kafel, więc osłonę sprawdza dopiero przy trafieniu: rozprasza się na osłoniętym umyśle
+/obj/item/projectile/psionic_bolt/prehit_pierce(atom/target)
+	var/mob/living/victim = target
+	if(istype(victim) && victim.psionic_shielded())
+		to_chat(victim, span_notice("Czujesz, jak coś muska twój umysł i odbija się od osłony."))
+		return PROJECTILE_DELETE_WITHOUT_HITTING
+	return ..()
+
 /// Piorun (Aurora, Lightning): wyładowanie w cel
 /datum/action/cooldown/spell/psionic/lightning
 	name = "Piorun"

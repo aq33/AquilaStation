@@ -56,7 +56,7 @@
 	var/turf/my_turf = get_turf(owner)
 	var/list/minds = list()
 	for(var/mob/living/carbon/human/person in GLOB.alive_mob_list)
-		if(person == owner || !person.mind || person.z != my_turf.z)
+		if(person == owner || !person.mind || person.z != my_turf.z || person.psionic_shielded()) // osłonięty nie zdradza obecności
 			continue
 		minds[person.real_name] = person
 	if(!length(minds))

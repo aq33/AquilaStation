@@ -86,9 +86,12 @@
 	cooldown_time = 300 SECONDS
 	glimmer_min = 20
 	glimmer_max = 40
+	/// Ofiara, która przeszła 8 s oczekiwania; cast zniewala tylko ją
+	var/datum/weakref/enthrall_target
 
 /datum/action/cooldown/spell/psionic/enthrall/before_cast(atom/cast_on)
 	. = ..()
+	enthrall_target = null
 	if(. & SPELL_CANCEL_CAST)
 		return
 	var/mob/living/carbon/human/victim = owner.pulling
@@ -98,13 +101,20 @@
 	if(!psi_can_affect(victim) || victim.mind.has_antag_datum(/datum/antagonist/psionic_thrall))
 		return . | SPELL_CANCEL_CAST
 	to_chat(victim, span_userdanger("Coś obcego wdziera się w twoje myśli!"))
-	if(!do_after(owner, 8 SECONDS, target = victim))
+	if(!do_after(owner, 8 SECONDS, target = victim, extra_checks = CALLBACK(src, PROC_REF(still_holding), victim)))
 		return . | SPELL_CANCEL_CAST
+	enthrall_target = WEAKREF(victim)
+
+/// Chwyt nie przeszedł na kogoś innego w trakcie oczekiwania
+/datum/action/cooldown/spell/psionic/enthrall/proc/still_holding(mob/living/victim)
+	return owner?.pulling == victim
 
 /datum/action/cooldown/spell/psionic/enthrall/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/victim = owner.pulling
-	if(!istype(victim) || !victim.mind || !owner.mind)
+	var/mob/living/carbon/human/waited = enthrall_target?.resolve()
+	enthrall_target = null
+	if(!istype(victim) || victim != waited || !victim.mind || !owner.mind)
 		return
 	var/datum/antagonist/psionic_thrall/thrall = new
 	thrall.master = owner.mind

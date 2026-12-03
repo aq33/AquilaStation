@@ -45,7 +45,7 @@ GLOBAL_LIST_INIT(anomalite_powers, list(
 		return
 	if(tgui_alert(user, "Obudzić rdzeń w anomalita? Rdzeń zostanie zużyty, jeśli zgłosi się duch.", "Anomalit", list("Tak", "Nie")) != "Tak")
 		return
-	if(QDELETED(src) || loc != user)
+	if(QDELETED(src) || loc != user || anomalite_polling) // drugie okno potwierdzenia nie odpali drugiej ankiety
 		return
 	INVOKE_ASYNC(src, PROC_REF(poll_anomalite), user)
 
@@ -179,7 +179,8 @@ GLOBAL_LIST_INIT(anomalite_powers, list(
 		if(/obj/item/assembly/signaler/anomaly/bluespace)
 			if(!target_turf || target_turf.density || !(target_turf in view(7, src)))
 				return FALSE
-			do_teleport(src, target_turf, 0, channel = TELEPORT_CHANNEL_BLUESPACE)
+			if(!do_teleport(src, target_turf, 0, channel = TELEPORT_CHANNEL_BLUESPACE))
+				return FALSE
 		if(/obj/item/assembly/signaler/anomaly/vortex)
 			for(var/atom/movable/pulled in orange(3, src))
 				if(pulled.anchored || pulled == src || !(isitem(pulled) || isliving(pulled)))
@@ -223,7 +224,7 @@ GLOBAL_LIST_INIT(anomalite_powers, list(
 			victim.apply_damage(12, BURN)
 			playsound(victim, 'sound/items/welder.ogg', 30, TRUE)
 		if(/obj/item/assembly/signaler/anomaly/transfusion)
-			if(!iscarbon(victim))
+			if(!iscarbon(victim) || victim.blood_volume >= BLOOD_VOLUME_NORMAL) // nie obcina nadwyżki (szlamoczłowiek zbiera ją do podziału)
 				return FALSE
 			victim.blood_volume = min(victim.blood_volume + 40, BLOOD_VOLUME_NORMAL)
 			Beam(victim, icon_state = "drainbeam", time = 5)

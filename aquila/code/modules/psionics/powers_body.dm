@@ -66,7 +66,7 @@
 	log_combat(owner, cast_on, "flurry kicked")
 
 /datum/action/cooldown/spell/psionic/flurry/proc/kick(mob/living/target)
-	if(QDELETED(target) || QDELETED(owner) || !owner.Adjacent(target))
+	if(QDELETED(target) || QDELETED(owner) || !owner.Adjacent(target) || target.psionic_shielded()) // osłona założona w trakcie serii
 		return
 	owner.do_attack_animation(target, ATTACK_EFFECT_KICK)
 	target.apply_damage(4 + psi_rank(), BRUTE)

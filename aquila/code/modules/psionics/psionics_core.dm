@@ -29,6 +29,8 @@
 #define PSI_MAX_POWERS 3
 /// Najwięcej prób budzenia urazem na rundę (D72)
 #define PSI_MAX_TRAUMA_ATTEMPTS 3
+/// Uraz w tym czasie od ataku zadanego samemu sobie nie budzi (samookaleczenie)
+#define PSI_SELF_HARM_WINDOW (10 SECONDS)
 #define PSI_MAX_RANK 5
 
 #define GLIMMER_MAX 1000
@@ -148,7 +150,8 @@ GLOBAL_LIST_INIT(psionic_mutation_powers, list(
 	if(ispath(power_type, /datum/mutation))
 		if(!has_dna() || dna.check_mutation(power_type))
 			return FALSE
-		if(!dna.add_mutation(power_type, MUT_OTHER))
+		dna.add_mutation(power_type, MUT_OTHER) // zwraca null także przy sukcesie, więc sprawdzamy wynik
+		if(!dna.check_mutation(power_type))
 			return FALSE
 	else
 		var/datum/action/cooldown/spell/psionic/power = new power_type(src)
@@ -260,6 +263,22 @@ GLOBAL_LIST_INIT(psionic_mutation_powers, list(
 			to_chat(owner, span_warning("Coś na twojej głowie albo w twoim umyśle tłumi moc."))
 		return FALSE
 	return TRUE
+
+/// Cisza noosfery i wyssanie uciszają też moce psioniczne z mutacji (telepatia, piro- i kriokineza itd.), nie tylko akcje psioniczne
+/obj/effect/proc_holder/spell/cast_check(skipcharge = 0, mob/user = usr)
+	if(user && HAS_TRAIT(user, TRAIT_PSIONIC_SUPPRESSED) && is_psionic_power_of(user))
+		to_chat(user, span_warning("Noosfera milczy. Nie możesz teraz użyć mocy."))
+		return FALSE
+	return ..()
+
+/// Czy to zaklęcie pochodzi z mutacji, którą psionik dostał jako moc
+/obj/effect/proc_holder/spell/proc/is_psionic_power_of(mob/living/carbon/psion)
+	if(!istype(psion))
+		return FALSE
+	for(var/datum/mutation/power_type as anything in psion.psi_powers)
+		if(ispath(power_type, /datum/mutation) && initial(power_type.power) == type)
+			return TRUE
+	return FALSE
 
 /datum/action/cooldown/spell/psionic/after_cast(atom/cast_on)
 	. = ..()

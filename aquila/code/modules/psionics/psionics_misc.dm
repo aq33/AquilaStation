@@ -12,16 +12,20 @@
 	gain_text = "<span class='notice'>Słyszysz cichy szum cudzych myśli.</span>"
 	lose_text = "<span class='warning'>Szum cudzych myśli cichnie.</span>"
 	medical_record_text = "Pacjent zgłasza zdolność przesyłania myśli. Badanie genetyczne potwierdza aktywną telepatię."
+	/// Quirk sam nadał telepatię (przy usunięciu nie zabiera telepatii z genetyki ani neuromodu)
+	var/telepathy_granted = FALSE
 
 /datum/quirk/psionic_telepath/add()
 	var/mob/living/carbon/holder = quirk_holder
-	if(istype(holder) && holder.has_dna())
+	if(istype(holder) && holder.has_dna() && !holder.dna.check_mutation(/datum/mutation/telepathy))
 		holder.dna.add_mutation(/datum/mutation/telepathy, MUT_OTHER)
+		telepathy_granted = !!holder.dna.check_mutation(/datum/mutation/telepathy)
 
 /datum/quirk/psionic_telepath/remove()
 	var/mob/living/carbon/holder = quirk_holder
-	if(istype(holder) && holder.has_dna())
+	if(telepathy_granted && istype(holder) && holder.has_dna())
 		holder.dna.remove_mutation(/datum/mutation/telepathy)
+	telepathy_granted = FALSE
 
 /// Tłumik psioniczny (Bubberstation): odporność na moce, ale bez szansy na własne
 /datum/quirk/psionic_dampener

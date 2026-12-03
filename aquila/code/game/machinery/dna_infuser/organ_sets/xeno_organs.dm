@@ -49,7 +49,7 @@
 
 /datum/status_effect/organ_set_bonus/lava_fauna
 	id = "organ_set_bonus_lava_fauna"
-	organs_needed = 4
+	organs_needed = 3 // narządy zestawu zajmują tylko 3 sloty: wyrostek, serce i nerki
 	bonus_activate_text = "<span class='notice'>Narządy fauny lawy zgrywają się ze sobą! Żar i pył przestają ci szkodzić.</span>"
 	bonus_deactivate_text = "<span class='notice'>Twoje ciało traci zahartowanie fauny lawy.</span>"
 	bonus_traits = list(TRAIT_RESISTHEAT, TRAIT_ASHSTORM_IMMUNE)
@@ -264,6 +264,8 @@
 	icon_state = "organ16"
 	/// o ile wzrosły obrażenia pięści
 	var/punch_bonus = 0
+	/// gatunek, któremu dodano premię (set_species tworzy nowy, więc odejmujemy od tego samego)
+	var/datum/weakref/bonus_species
 
 /obj/item/organ/liver/xeno_sharp/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
 	. = ..()
@@ -274,11 +276,13 @@
 		human_owner.apply_damage(20, BRUTE, BODY_ZONE_CHEST)
 	punch_bonus = 4
 	human_owner.dna.species.punchdamage += punch_bonus
+	bonus_species = WEAKREF(human_owner.dna.species)
 
 /obj/item/organ/liver/xeno_sharp/Remove(mob/living/carbon/M, special = FALSE)
-	if(punch_bonus && ishuman(M))
-		var/mob/living/carbon/human/human_owner = M
-		human_owner.dna.species.punchdamage -= punch_bonus
+	var/datum/species/boosted = bonus_species?.resolve()
+	if(punch_bonus && boosted)
+		boosted.punchdamage -= punch_bonus
+	bonus_species = null
 	punch_bonus = 0
 	return ..()
 
@@ -558,14 +562,6 @@
 	icon_state = "hiero[rand(1, 2)]"
 	AddElement(/datum/element/organ_set_bonus, /datum/status_effect/organ_set_bonus/necropolis)
 
-/// Górnik upojony krwią: rdzeń przeładowany (tylko IPC, w miejscu baterii)
-/obj/item/organ/stomach/battery/ipc/xeno_supercharged
-	name = "rdzeń przeładowany"
-	desc = "Przeładowana bateria z ciała górnika. Może zdetonować nadmiar energii wokół nosiciela."
-	icon = 'aquila/icons/dna_infuser/xeno_organs.dmi'
-	icon_state = "organ9"
-	xeno_action_types = list(/datum/action/cooldown/mob_cooldown/xeno_organ/detonate)
-
 //-- Akcje narządów --//
 
 /datum/action/cooldown/mob_cooldown/xeno_organ
@@ -825,19 +821,5 @@
 		return FALSE
 	do_teleport(victim, get_turf(victim), 3, channel = TELEPORT_CHANNEL_BLUESPACE)
 	log_combat(owner, victim, "blinked with a xeno organ")
-	StartCooldown()
-	return TRUE
-
-/datum/action/cooldown/mob_cooldown/xeno_organ/detonate
-	name = "Detonacja"
-	desc = "Uwalnia nadmiar energii: wybuch wokół ciebie, przed którym przez chwilę jesteś odporny."
-	cooldown_time = 5 MINUTES
-
-/datum/action/cooldown/mob_cooldown/xeno_organ/detonate/Activate(atom/target)
-	ADD_TRAIT(owner, TRAIT_BOMBIMMUNE, REF(src))
-	empulse(get_turf(owner), 0, 2)
-	explosion(get_turf(owner), 0, 0, 1, 2)
-	addtimer(TRAIT_CALLBACK_REMOVE(owner, TRAIT_BOMBIMMUNE, REF(src)), 2 SECONDS)
-	log_combat(owner, owner, "detonated a supercharged core")
 	StartCooldown()
 	return TRUE

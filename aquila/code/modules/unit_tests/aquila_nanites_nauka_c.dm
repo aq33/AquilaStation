@@ -108,10 +108,35 @@
 	emote_target.activated = FALSE
 	winker_nanites.add_program(null, emote_target)
 	emote_target.activation_code = 7
+	emote_sensor.on_process() // czujnik działa, gdy jego efekt pasywny jest włączony (reguły spełnione)
 	winker.emote("wink", intentional = FALSE)
 	TEST_ASSERT(!emote_target.activated, "Emote sensor reacted to a forced emote")
 	winker.emote("wink", intentional = TRUE)
 	TEST_ASSERT(emote_target.activated, "Emote sensor did not react to an intentional wink")
+
+	// Macka: gdy w trakcie wbijania zapas spadł poniżej kosztu, nic nie przechodzi; przy zapasie 200 → 150
+	var/mob/living/carbon/human/donor = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/datum/component/nanites/donor_nanites = donor.AddComponent(/datum/component/nanites, 150)
+	var/obj/item/nanite_injection_tentacle/tentacle = allocate(/obj/item/nanite_injection_tentacle)
+	TEST_ASSERT(!tentacle.transfer_nanites(recipient, donor, donor_nanites, FALSE), "The nanite tentacle transferred nanites it could not pay for")
+	TEST_ASSERT(!recipient.GetComponent(/datum/component/nanites), "The recipient got nanites although the donor could not pay 200")
+	TEST_ASSERT_EQUAL(donor_nanites.nanite_volume, 150, "A failed nanite transfer still took nanites from the donor")
+	donor_nanites.adjust_nanites(null, 250)
+	TEST_ASSERT(tentacle.transfer_nanites(recipient, donor, donor_nanites, FALSE), "The nanite tentacle did not transfer with enough nanites")
+	var/datum/component/nanites/recipient_nanites = recipient.GetComponent(/datum/component/nanites)
+	TEST_ASSERT_EQUAL(recipient_nanites?.nanite_volume, 150, "The recipient did not get 150 nanites")
+
+	// Dwie kopie programu grawitacji dzieliłyby jeden element, więc nowa zastępuje starą (unique)
+	var/mob/living/carbon/human/floater = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/datum/component/nanites/floater_nanites = floater.AddComponent(/datum/component/nanites, 400)
+	var/datum/nanite_program/gravity/first_gravity = new
+	floater_nanites.add_program(null, first_gravity)
+	floater_nanites.add_program(null, new /datum/nanite_program/gravity)
+	var/gravity_programs = 0
+	for(var/datum/nanite_program/gravity/installed in floater_nanites.programs)
+		gravity_programs++
+	TEST_ASSERT(QDELETED(first_gravity) && gravity_programs == 1, "Two gravity programs ran side by side ([gravity_programs])")
 
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

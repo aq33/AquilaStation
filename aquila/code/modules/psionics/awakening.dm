@@ -13,8 +13,9 @@
 	// antagoniści, dla których ciało jest zasobem, nie budzą się z urazów (B.6)
 	if(mind?.has_antag_datum(/datum/antagonist/changeling) || mind?.has_antag_datum(/datum/antagonist/darkspawn))
 		return FALSE
-	if(lastattackerckey && lastattackerckey == ckey)
-		return FALSE // samookaleczenie się nie liczy
+	// samookaleczenie się nie liczy; lastattackerckey nie jest zerowane, więc liczy się tylko świeży atak (ten uraz)
+	if(lastattackerckey && lastattackerckey == ckey && world.time - last_attacked_time < PSI_SELF_HARM_WINDOW)
+		return FALSE
 	if(psi_trauma_attempts >= PSI_MAX_TRAUMA_ATTEMPTS || !COOLDOWN_FINISHED(src, psi_next_attempt))
 		return FALSE
 	psi_trauma_attempts++

@@ -21,12 +21,14 @@
 	var/slimeman_declined = FALSE
 
 /mob/living/simple_animal/slime/update_name()
+	// wracamy do nazwy dorosłego, żeby bazowe update_name ją rozpoznało (kolor), i dokładamy dokładnie jeden przedrostek wieku
+	name = replacetext(replacetext(name, "prastary szlam", "dorosły szlam"), "stary szlam", "dorosły szlam")
 	. = ..()
 	switch(slime_age)
 		if(SLIME_AGE_OLD)
 			name = replacetext(name, "dorosły szlam", "stary szlam")
 		if(SLIME_AGE_ELDER)
-			name = replacetext(replacetext(name, "dorosły szlam", "prastary szlam"), "stary szlam", "prastary szlam")
+			name = replacetext(name, "dorosły szlam", "prastary szlam")
 	real_name = name
 
 /mob/living/simple_animal/slime/examine(mob/user)
@@ -37,6 +39,15 @@
 		if(SLIME_AGE_ELDER)
 			. += span_notice("To prastary szlam: ogromny, bardzo silny i pełen rdzeni.")
 
+/// Śmierć dorosłego szlama odmładza go (death() robi z niego młodego), więc cofa też wiek i jego premie
+/mob/living/simple_animal/slime/death(gibbed)
+	if(!gibbed && is_adult && stat != DEAD && slime_age)
+		resize = (slime_age == SLIME_AGE_OLD) ? 1 / 1.25 : 1 / 1.75
+		slime_age = SLIME_AGE_NORMAL
+		cores = initial(cores)
+		update_transform()
+	return ..()
+
 /mob/living/simple_animal/slime/Reproduce()
 	if(stat || !is_adult || amount_grown < SLIME_EVOLUTION_THRESHOLD || GLOB.total_slimes >= CONFIG_GET(number/max_slimes))
 		return ..()
@@ -46,7 +57,7 @@
 		age_up()
 		return
 	if(slime_age == SLIME_AGE_ELDER && !slimeman_declined)
-		if(mind || key)
+		if(key) // gracz w ciele; sam pozostawiony umysł bez gracza nie wystarczy
 			become_slimeperson(null)
 			return
 		INVOKE_ASYNC(src, PROC_REF(poll_slimeperson))
@@ -119,12 +130,12 @@
 	slimeperson.dna.features["mcolor"] = slime_hex[colour] || "7FFF7F"
 	slimeperson.update_body()
 	slimeperson.update_hair()
-	if(mind)
+	if(ghost) // duch z ankiety ma pierwszeństwo przed pozostawionym, nieaktywnym umysłem
+		slimeperson.key = ghost.key
+	else if(mind)
 		mind.transfer_to(slimeperson)
 	else if(key)
 		slimeperson.key = key
-	else if(ghost)
-		slimeperson.key = ghost.key
 	visible_message(span_warning("[src] wydłuża się, wypuszcza kończyny i przybiera kształt człekokształtnej istoty!"))
 	to_chat(slimeperson, span_notice("Jesteś szlamoczłowiekiem, który wyrósł z prastarego szlama. Pamiętasz niewiele poza głodem i ciepłem pracowni ksenobiologii."))
 	slimeperson.log_message("became a slimeperson from an elder slime ([colour])", LOG_GAME)

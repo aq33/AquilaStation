@@ -185,6 +185,13 @@
 		return
 	psion.apply_status_effect(/datum/status_effect/psionic_armor)
 
+/// Odebranie mocy (toksyna, olej lotofagów) zdejmuje też działający pancerz
+/datum/action/cooldown/spell/psionic/psi_armor/Remove(mob/remove_from)
+	var/mob/living/psion = remove_from
+	if(istype(psion))
+		psion.remove_status_effect(/datum/status_effect/psionic_armor)
+	return ..()
+
 /datum/status_effect/psionic_armor
 	id = "psionic_armor"
 	duration = -1

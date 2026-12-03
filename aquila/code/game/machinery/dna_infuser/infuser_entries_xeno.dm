@@ -209,7 +209,7 @@ GLOBAL_LIST_INIT(xeno_generic_organs, list(
 /datum/infuser_entry/xeno/goliath
 	name = "Goliat"
 	infuse_mob_name = "goliaty"
-	desc = "Macki goliata wyrastają spod podłogi i chwytają przedmioty. Część zestawu „Fauna lawy”: 4 jego narządy dają odporność na gorąco i burze popiołu."
+	desc = "Macki goliata wyrastają spod podłogi i chwytają przedmioty. Część zestawu „Fauna lawy”: 3 jego narządy dają odporność na gorąco i burze popiołu."
 	qualities = list("chwytna macka", "zestaw fauny lawy")
 	input_obj_or_mob = list(/mob/living/basic/mining/goliath, /obj/item/crusher_trophy/goliath_tentacle)
 	special_organs = list(/obj/item/organ/appendix/xeno_tendril)
@@ -221,7 +221,7 @@ GLOBAL_LIST_INIT(xeno_generic_organs, list(
 /datum/infuser_entry/xeno/watcher
 	name = "Obserwator"
 	infuse_mob_name = "obserwatory"
-	desc = "Ścięgna obserwatora da się wyciągnąć jako więzy. Część zestawu „Fauna lawy”: 4 jego narządy dają odporność na gorąco i burze popiołu."
+	desc = "Ścięgna obserwatora da się wyciągnąć jako więzy. Część zestawu „Fauna lawy”: 3 jego narządy dają odporność na gorąco i burze popiołu."
 	qualities = list("więzy ze ścięgien", "zestaw fauny lawy")
 	input_obj_or_mob = list(/mob/living/basic/mining/watcher, /obj/item/crusher_trophy/watcher_wing)
 	special_organs = list(/obj/item/organ/kidneys/xeno_sinew)
@@ -233,7 +233,7 @@ GLOBAL_LIST_INIT(xeno_generic_organs, list(
 /datum/infuser_entry/xeno/hivelord
 	name = "Hivelord"
 	infuse_mob_name = "hivelordy"
-	desc = "Nadaktywny narząd hivelorda leczy rany kosztem głodu. Część zestawu „Fauna lawy”: 4 jego narządy dają odporność na gorąco i burze popiołu."
+	desc = "Nadaktywny narząd hivelorda leczy rany kosztem głodu. Część zestawu „Fauna lawy”: 3 jego narządy dają odporność na gorąco i burze popiołu."
 	qualities = list("powolne leczenie", "głód", "zestaw fauny lawy")
 	input_obj_or_mob = list(/mob/living/basic/mining/hivelord)
 	special_organs = list(/obj/item/organ/heart/xeno_hyperactive)
@@ -245,7 +245,7 @@ GLOBAL_LIST_INIT(xeno_generic_organs, list(
 /datum/infuser_entry/xeno/goldgrub
 	name = "Złotopędrak"
 	infuse_mob_name = "złotopędraki"
-	desc = "Procesor metaliczny złotopędraka pozwala jeść arkusze metalu. Część zestawu „Fauna lawy”: 4 jego narządy dają odporność na gorąco i burze popiołu."
+	desc = "Procesor metaliczny złotopędraka pozwala jeść arkusze metalu. Część zestawu „Fauna lawy”: 3 jego narządy dają odporność na gorąco i burze popiołu."
 	qualities = list("jedzenie metalu", "zestaw fauny lawy")
 	input_obj_or_mob = list(/mob/living/basic/mining/goldgrub)
 	special_organs = list(/obj/item/organ/kidneys/xeno_metallic)
@@ -257,7 +257,7 @@ GLOBAL_LIST_INIT(xeno_generic_organs, list(
 /datum/infuser_entry/xeno/basilisk
 	name = "Bazyliszek"
 	infuse_mob_name = "bazyliszki"
-	desc = "Narząd potny bazyliszka ciągle chłodzi ciało. Część zestawu „Fauna lawy”: 4 jego narządy dają odporność na gorąco i burze popiołu."
+	desc = "Narząd potny bazyliszka ciągle chłodzi ciało. Część zestawu „Fauna lawy”: 3 jego narządy dają odporność na gorąco i burze popiołu."
 	qualities = list("chłodzenie ciała", "zestaw fauny lawy")
 	input_obj_or_mob = list(/mob/living/basic/mining/basilisk)
 	special_organs = list(/obj/item/organ/kidneys/xeno_sweating)
@@ -269,7 +269,7 @@ GLOBAL_LIST_INIT(xeno_generic_organs, list(
 /datum/infuser_entry/xeno/ice_demon
 	name = "Demon lodu"
 	infuse_mob_name = "demony lodu"
-	desc = "Narząd drżący demona lodu ciągle ogrzewa ciało. Część zestawu „Fauna lawy”: 4 jego narządy dają odporność na gorąco i burze popiołu."
+	desc = "Narząd drżący demona lodu ciągle ogrzewa ciało. Część zestawu „Fauna lawy”: 3 jego narządy dają odporność na gorąco i burze popiołu."
 	qualities = list("ogrzewanie ciała", "zestaw fauny lawy")
 	input_obj_or_mob = list(/mob/living/basic/mining/ice_demon)
 	special_organs = list(/obj/item/organ/kidneys/xeno_shivering)
@@ -281,7 +281,7 @@ GLOBAL_LIST_INIT(xeno_generic_organs, list(
 /datum/infuser_entry/xeno/legion
 	name = "Legion"
 	infuse_mob_name = "legiony"
-	desc = "Wijący się narząd legionu szybciej odnawia siły kosztem głodu. Część zestawu „Fauna lawy”: 4 jego narządy dają odporność na gorąco i burze popiołu."
+	desc = "Wijący się narząd legionu szybciej odnawia siły kosztem głodu. Część zestawu „Fauna lawy”: 3 jego narządy dają odporność na gorąco i burze popiołu."
 	qualities = list("szybsza regeneracja sił", "zestaw fauny lawy")
 	input_obj_or_mob = list(/mob/living/basic/mining/legion, /obj/item/crusher_trophy/legion_skull)
 	special_organs = list(/obj/item/organ/heart/xeno_squirming)
@@ -376,23 +376,6 @@ GLOBAL_LIST_INIT(xeno_generic_organs, list(
 	infusion_desc = "świetliście"
 	tier = DNA_MUTANT_TIER_TWO
 	analyzer_price = 55
-
-/datum/infuser_entry/xeno/blood_drunk_miner
-	name = "Górnik upojony krwią"
-	infuse_mob_name = "górnik upojony krwią (megafauna)"
-	desc = "Przeładowany rdzeń górnika pasuje tylko do IPC, w miejsce baterii. Inni dostają narządy ogólne."
-	qualities = list("detonacja (tylko IPC)")
-	input_obj_or_mob = list(/mob/living/simple_animal/hostile/megafauna/blood_drunk_miner, /obj/item/crusher_trophy/miner_eye)
-	special_organs = list(/obj/item/organ/stomach/battery/ipc/xeno_supercharged)
-	infusion_desc = "wybuchowo"
-	tier = DNA_MUTANT_TIER_TWO
-	analyzer_price = 80
-
-/datum/infuser_entry/xeno/blood_drunk_miner/get_output_organs(mob/living/carbon/human/target, atom/movable/infused_from)
-	. = ..()
-	if(!isipc(target))
-		. -= /obj/item/organ/stomach/battery/ipc/xeno_supercharged
-		. -= /obj/item/organ/stomach/battery/ipc/xeno_supercharged
 
 /// D75: ksenomorf z naszymi narządami obcych (nie z Paradise)
 /datum/infuser_entry/xeno/xenomorph

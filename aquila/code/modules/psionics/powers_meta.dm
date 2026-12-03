@@ -59,6 +59,8 @@
 	cooldown_time = 30 SECONDS
 	glimmer_min = 3
 	glimmer_max = 8
+	/// Licznik rzutów: każdy rzut ma własne źródło cechy, więc timer wcześniejszego nie zdejmuje późniejszego tłumienia
+	var/drain_count = 0
 
 /datum/action/cooldown/spell/psionic/psi_drain/cast(mob/living/cast_on)
 	. = ..()
@@ -68,8 +70,9 @@
 		to_chat(owner, span_warning("[cast_on] nie ma w sobie mocy do wyssania."))
 		return
 	var/duration = rand(30, 60) SECONDS
-	ADD_TRAIT(victim, TRAIT_PSIONIC_SUPPRESSED, REF(src))
-	addtimer(TRAIT_CALLBACK_REMOVE(victim, TRAIT_PSIONIC_SUPPRESSED, REF(src)), duration)
+	var/source = "[REF(src)]_[++drain_count]"
+	ADD_TRAIT(victim, TRAIT_PSIONIC_SUPPRESSED, source)
+	addtimer(TRAIT_CALLBACK_REMOVE(victim, TRAIT_PSIONIC_SUPPRESSED, source), duration)
 	to_chat(victim, span_userdanger("Ktoś wysysa z ciebie moc! Noosfera milknie."))
 	to_chat(owner, span_notice("Wysysasz moc z [victim]."))
 	log_combat(owner, victim, "psionically drained")

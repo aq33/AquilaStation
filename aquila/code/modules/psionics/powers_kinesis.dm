@@ -52,11 +52,17 @@
 		to_chat(owner, span_warning("Nie masz w dłoni niczego, czym dałoby się rzucić."))
 		return
 	owner.dropItemToGround(thrown, silent = TRUE)
-	if(isliving(cast_on) && get_dist(owner, cast_on) <= 7)
-		var/mob/living/victim = cast_on
-		victim.apply_damage(max(10, thrown.throwforce) + psi_rank() * 2, BRUTE)
-		log_combat(owner, victim, "psionically hurled [thrown] at")
-	thrown.throw_at(cast_on, 7, 4, owner)
+	if(isliving(cast_on))
+		log_combat(owner, cast_on, "psionically hurled [thrown] at")
+	// obrażenia zadaje samo trafienie (hitby z throwforce), więc na czas lotu podbijamy throwforce i przywracamy je po lądowaniu
+	var/old_throwforce = thrown.throwforce
+	thrown.throwforce = max(10, old_throwforce) + psi_rank() * 2
+	if(!thrown.throw_at(cast_on, 7, 4, owner, callback = CALLBACK(src, PROC_REF(restore_throwforce), thrown, old_throwforce)))
+		thrown.throwforce = old_throwforce
+
+/datum/action/cooldown/spell/psionic/kinetic_throw/proc/restore_throwforce(obj/item/thrown, old_throwforce)
+	if(!QDELETED(thrown))
+		thrown.throwforce = old_throwforce
 
 /// Uchwyt (Aurora, Grip): unieruchamia cel, a przy randze 4+ też go ściska
 /datum/action/cooldown/spell/psionic/grip
@@ -150,7 +156,8 @@
 	anchored = TRUE
 	/// Psionik, którego nie ściąga
 	var/datum/weakref/creator
-	var/pulls_left = 10
+	/// Sekundy do zniknięcia (liczone przez delta_time, nie przez liczbę wywołań)
+	var/time_left = 10
 
 /obj/effect/psionic_singularity/Initialize(mapload, mob/living/caster)
 	. = ..()
@@ -162,7 +169,8 @@
 	return ..()
 
 /obj/effect/psionic_singularity/process(delta_time)
-	if(pulls_left-- <= 0)
+	time_left -= delta_time
+	if(time_left < 0)
 		qdel(src)
 		return
 	var/mob/caster = creator?.resolve()

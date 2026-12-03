@@ -35,11 +35,22 @@
 	TEST_ASSERT(isturf(flux_core.loc), "Flux core was not dropped on anomalite death")
 	qdel(healer)
 
+	// Transfuzja uzupełnia krew, ale nie obcina nadwyżki (szlamoczłowiek zbiera ją do podziału)
+	var/obj/item/assembly/signaler/anomaly/transfusion/blood_core = allocate(/obj/item/assembly/signaler/anomaly/transfusion, run_loc_floor_bottom_left)
+	var/mob/living/basic/anomalite/bleeder = blood_core.create_anomalite(run_loc_floor_bottom_left)
+	victim.blood_volume = BLOOD_VOLUME_NORMAL * 2
+	TEST_ASSERT(!bleeder.anomalite_power(victim), "Transfusion worked on someone with more blood than normal")
+	TEST_ASSERT_EQUAL(victim.blood_volume, BLOOD_VOLUME_NORMAL * 2, "Transfusion cut down a surplus of blood")
+	victim.blood_volume = BLOOD_VOLUME_NORMAL - 100
+	TEST_ASSERT(bleeder.anomalite_power(victim), "Transfusion did not work on someone low on blood")
+	TEST_ASSERT_EQUAL(victim.blood_volume, BLOOD_VOLUME_NORMAL - 60, "Transfusion did not add 40 blood")
+	qdel(bleeder)
+
 /// AQUILA - NAUKA C (BIO8): skan trzech gatunków odblokowuje neuromod fotoregeneracji, który leczy w świetle
 /datum/unit_test/aquila_psychotronics
 
 /datum/unit_test/aquila_psychotronics/Run()
-	var/datum/techweb/web = new
+	var/datum/techweb/web = allocate(/datum/techweb)
 	var/list/species = list(/mob/living/basic/pet/dog/corgi, /mob/living/basic/mouse, /mob/living/basic/pet/cat)
 	for(var/creature_type in species)
 		var/mob/living/creature = allocate(creature_type, run_loc_floor_bottom_left)
@@ -48,8 +59,6 @@
 	TEST_ASSERT(web.isDesignResearchedID("neuromod_photoregen"), "Three scanned species did not unlock the photoregeneration neuromod")
 	var/mob/living/basic/pet/cat/again = allocate(/mob/living/basic/pet/cat, run_loc_floor_bottom_left)
 	TEST_ASSERT(!web.record_psychotronic_scan(again), "The same species was recorded twice")
-	SSresearch.techwebs -= web
-	qdel(web)
 
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
 	var/obj/item/neuromod/photoregen/mod = allocate(/obj/item/neuromod/photoregen, run_loc_floor_bottom_left)

@@ -1,5 +1,6 @@
 // NAUKA C (PSI2, D41): prekognicja przewiduje każdy losowy event. Pierwsza wizja losuje następny event tymi samymi wagami co
-// SSevents.spawnEvent() i zapamiętuje go; hook w spawnEvent() (AQ EDIT) odpala go jako następny, więc wizja się sprawdza.
+// SSevents.spawnEvent() i zapamiętuje go; hook w spawnEvent() (AQ EDIT) odpala go jako następny, więc wizja się sprawdza,
+// chyba że w międzyczasie event przestał spełniać warunki (limit, mapa hex): wtedy losowanie idzie zwykłym trybem.
 
 /datum/controller/subsystem/events
 	/// Event przewidziany prekognicją, odpali się jako następny losowy
@@ -35,6 +36,6 @@
 		return FALSE
 	var/datum/round_event_control/event_control = foreseen_event
 	foreseen_event = null
-	if(!event_control.canSpawnEvent(get_active_player_count(alive_check = 1, afk_check = 1, human_check = 1), SSticker.mode?.config_tag))
+	if(!event_control.canSpawnEvent(get_active_player_count(alive_check = 1, afk_check = 1, human_check = 1), SSticker.mode?.config_tag) || !hex_random_event_allowed(event_control))
 		return FALSE
 	return !!TriggerEvent(event_control)

@@ -66,11 +66,16 @@
 			adjust_glimmer(-rand(300, 400), event_name)
 	return event_name
 
-/// Odpala istniejący event (z tymi samymi warunkami co losowy)
+/// Odpala istniejący event z tymi samymi warunkami co losowy (limit wystąpień, liczba graczy, zakaz ról duchów).
+/// Wyjątek: eventy czarodzieja (tasowanie umysłów) noosfera odpala poza trybem czarodzieja. TRUE, gdy event ruszył.
 /datum/controller/subsystem/psionics/proc/run_existing_event(event_type)
 	var/datum/round_event_control/event_control = locate(event_type) in SSevents.control
-	if(event_control)
-		event_control.runEvent()
+	if(!event_control)
+		return FALSE
+	if(!event_control.wizardevent && !event_control.canSpawnEvent(get_active_player_count(alive_check = 1, afk_check = 1, human_check = 1), SSticker.mode?.config_tag))
+		return FALSE
+	event_control.runEvent()
+	return TRUE
 
 /// Krwotoki z nosa: przebudzeni psionicy i nosiciele genu krwawią z nosa
 /datum/controller/subsystem/psionics/proc/noosphere_nosebleeds()
@@ -119,6 +124,8 @@
 //-- Skryba noosfery: ogłasza migotanie na kanale nauki --//
 
 /datum/controller/subsystem/psionics/proc/scribe_check()
+	if(!length(GLOB.noosphere_scribes)) // bez skryby raport nie przepada (nie zużywa cooldownu)
+		return
 	var/tier = glimmer_tier_name()
 	if(tier == last_announced_tier && !COOLDOWN_FINISHED(src, next_scribe_report))
 		return

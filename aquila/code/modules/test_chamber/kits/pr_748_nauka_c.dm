@@ -39,8 +39,8 @@
 		var/mob/living/carbon/human/psion = humans[1]
 		psion.give_psionic_potential()
 		psion.psionic_awaken("komora testowa")
-		psion.psi_rank = 3
 		psion.psionic_awaken("komora testowa")
+		psion.psi_rank = 3 // po ostatnim przebudzeniu, bo każde kolejne podnosi rangę
 		var/mob/living/carbon/human/sleeper = humans[2]
 		sleeper.give_psionic_potential()
 

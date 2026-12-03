@@ -27,6 +27,12 @@
 	next_activate = world.time + activate_cooldown
 	return ..()
 
+/// Restart z timera, który wypadł w trakcie cooldownu, czeka do końca cooldownu (bazowe on_process by go wyzerowało)
+/datum/nanite_program/armblade/on_process()
+	if(!activated && timer_restart_next && world.time > timer_restart_next && world.time < next_activate)
+		timer_restart_next = next_activate
+	return ..()
+
 /datum/nanite_program/armblade/enable_passive_effect()
 	. = ..()
 	if(blade)
@@ -152,6 +158,14 @@
 	. = ..()
 	QDEL_NULL(listener)
 
+/// Synchronizacja z chmurą może zmienić częstotliwość w trakcie pracy: przepinamy nasłuch
+/datum/nanite_program/sensor/receiver/on_process()
+	. = ..()
+	var/datum/nanite_extra_setting/frequency = extra_settings[NES_SIGNAL_FREQUENCY]
+	if(listener && listener.frequency != frequency.get_value())
+		QDEL_NULL(listener)
+		listener = new(src, frequency.get_value())
+
 /datum/nanite_program/sensor/receiver/Destroy()
 	QDEL_NULL(listener)
 	return ..()
@@ -274,7 +288,7 @@
 
 /datum/nanite_program/sensor/emote/proc/on_emote(datum/source, datum/emote/emote, act, m_type, message, intentional)
 	SIGNAL_HANDLER
-	if(!intentional || !emote)
+	if(!intentional || !emote || !passive_enabled) // passive_enabled: reguły programu są spełnione
 		return
 	var/datum/nanite_extra_setting/wanted = extra_settings[NES_EMOTE]
 	if(lowertext(emote.key) == lowertext(wanted.get_value()))
@@ -444,7 +458,7 @@
 	name = "Przewodzenie pola grawitacyjno-kinetycznego"
 	desc = "Nanity przewodzą przez nosiciela sztuczne pole grawitacyjne."
 	use_rate = 3
-	unique = FALSE
+	// unique zostaje TRUE: dwie kopie z tym samym trybem dzieliłyby jeden element forced_gravity, a wyłączenie jednej zdejmowało go obu
 	rogue_types = list(/datum/nanite_program/glitch)
 	var/gravitymod = 0
 	var/current_mode
@@ -561,7 +575,7 @@
 
 /datum/nanite_program/conversation_filter/proc/on_hear(datum/source, list/hearing_args)
 	SIGNAL_HANDLER
-	if(!activated)
+	if(!passive_enabled) // nie działa, gdy reguły albo brak nanitów wyłączyły efekt
 		return
 	var/datum/nanite_extra_setting/phrase = extra_settings[NES_INVALID_PHRASE]
 	var/datum/nanite_extra_setting/replacement_mode = extra_settings[NES_REPLACEMENT_MODE]
@@ -684,6 +698,13 @@
 			to_chat(target, span_danger("[src] zostaje z ciebie wyrwana, a wijące się macki szarpią twoje wnętrzności! To CZYSTA [span_hypnophrase("AGONIA")]!"))
 			target.visible_message(span_warning("[target] wije się w drgawkach, gdy masa metalowych macek zostaje brutalnie wyrwana z [target.p_their()] klatki piersiowej!"), ignored_mobs = list(user, target))
 			return FALSE
+	return transfer_nanites(target, user, nanos, has_nanites)
+
+/// Koniec wstrzyknięcia: pobiera 200 nanitów i przekazuje 150. FALSE, gdy w trakcie oczekiwania zapas spadł poniżej kosztu.
+/obj/item/nanite_injection_tentacle/proc/transfer_nanites(mob/living/carbon/target, mob/living/user, datum/component/nanites/nanos, has_nanites)
+	if(QDELETED(nanos) || nanos.nanite_volume < (200 + nanos.safety_threshold))
+		target.balloon_alert(user, "za mało nanitów")
+		return FALSE
 	nanos.consume_nanites(200)
 	if(!has_nanites)
 		target.visible_message(span_warning("[target] osuwa się do przodu, drżąc, gdy część [src] wpływa do otwartej klatki piersiowej. Dziura w ciele zaczyna powoli zasklepiać się od środka."), ignored_mobs = list(user, target))

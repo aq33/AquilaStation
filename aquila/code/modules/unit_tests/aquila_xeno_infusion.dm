@@ -19,8 +19,18 @@
 			var/obj/item/organ/organ = new organ_type()
 			organ.replace_into(organ_rat)
 			TEST_ASSERT_EQUAL(organ.owner, organ_rat, "[organ_type] could not be inserted into a human")
-			for(var/datum/action/organ_action as anything in organ.xeno_actions)
-				TEST_ASSERT_EQUAL(organ_action.owner, organ_rat, "[organ_type] did not grant its action [organ_action.type]")
+			for(var/action_type in organ.xeno_action_types)
+				var/datum/action/organ_action = locate(action_type) in organ.xeno_actions
+				TEST_ASSERT(organ_action, "[organ_type] did not create its action [action_type]")
+				TEST_ASSERT_EQUAL(organ_action.owner, organ_rat, "[organ_type] did not grant its action [action_type]")
+
+	// zestaw „Fauna lawy”: trzy sloty (wyrostek, serce, nerki) wystarczają do premii
+	var/mob/living/carbon/human/lava_rat = allocate(/mob/living/carbon/human)
+	for(var/organ_type in list(/obj/item/organ/appendix/xeno_tendril, /obj/item/organ/heart/xeno_hyperactive, /obj/item/organ/kidneys/xeno_sinew))
+		var/obj/item/organ/lava_organ = new organ_type()
+		lava_organ.replace_into(lava_rat)
+	var/datum/status_effect/organ_set_bonus/lava_fauna/lava_bonus = lava_rat.has_status_effect(/datum/status_effect/organ_set_bonus/lava_fauna)
+	TEST_ASSERT(lava_bonus?.bonus_active, "Three lava fauna organs did not activate the lava fauna set bonus")
 
 	// megakarp ma własny wpis
 	var/mob/living/basic/carp/mega/megacarp = allocate(/mob/living/basic/carp/mega)
