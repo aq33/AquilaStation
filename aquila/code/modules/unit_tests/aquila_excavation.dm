@@ -69,6 +69,14 @@
 				TEST_ASSERT(isnull(found), "Spawner [find_type] nie zniknął")
 			else
 				TEST_ASSERT(istype(found, find_type), "Nie udało się utworzyć [find_type]")
+	for(var/category in GLOB.excavation_recover_loot)
+		var/list/table = GLOB.excavation_recover_loot[category]
+		TEST_ASSERT(length(table), "Pusta pula odzyskiwacza [category]")
+		for(var/find_type in table)
+			TEST_ASSERT(ispath(find_type, /obj/item) || ispath(find_type, /obj/effect/spawner), "Zły typ w puli odzyskiwacza: [find_type]")
+			var/atom/movable/found = excavation_spawn_find(find_type, T)
+			if(!ispath(find_type, /obj/effect/spawner))
+				TEST_ASSERT(istype(found, find_type), "Nie udało się utworzyć [find_type]")
 	// Bez efektów: na tym kafelku leży znacznik obszaru testów
 	for(var/atom/movable/leftover in T)
 		if(!ismob(leftover) && !iseffect(leftover))

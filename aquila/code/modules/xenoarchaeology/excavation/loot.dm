@@ -11,26 +11,42 @@ GLOBAL_LIST_INIT(excavation_loot, list(
 		/obj/item/excavation_fossil/shell = 12,
 		/obj/item/excavation_fossil/plant = 16,
 		/obj/effect/spawner/excavation_prehistoric_seeds = 10,
+		/obj/item/excavation_glowing_crystal = 6,
+		/obj/effect/spawner/excavation_anomalous_item = 6,
+		/obj/item/excavation_talking_crystal = 3,
 	),
 	"[EXCAVATION_TIER_UNCOMMON]" = list(
 		/obj/item/excavation_fossil/skull = 8,
 		/obj/item/excavation_fossil/skull/horned = 6,
 		/obj/item/xenoartifact = 10,
+		/obj/effect/spawner/excavation_anomalous_item = 6,
+		/obj/item/reagent_containers/glass/beaker/excavation_bottomless = 4,
+		/obj/item/reagent_containers/food/drinks/drinkingglass/excavation_bottomless = 3,
+		/obj/item/clothing/mask/gas/excavation_breather = 3,
+		/obj/item/clothing/mask/gas/excavation_poltergeist = 3,
+		/obj/effect/spawner/excavation_tele_dice = 3,
+		/obj/item/stock_parts/cell/excavation_crystal = 3,
+		/obj/item/stack/ore/bluespace_crystal = 3,
+		/obj/item/excavation_vampiric_statuette = 2,
+		/obj/item/soulstone/anybody = 1,
 	),
 	"[EXCAVATION_TIER_RARE]" = list(
 		/obj/item/xenoartifact = 10,
 		/obj/item/excavation_broken/tech = 8,
-		/obj/item/excavation_broken/weapon = 4,
+		/obj/item/excavation_broken/weapon = 6,
 	),
 ))
 
-/// Co wychodzi z odzyskiwacza: rodzaj uszkodzonego znaleziska -> typ -> waga
+/// Co wychodzi z odzyskiwacza: rodzaj uszkodzonego znaleziska -> typ -> waga.
+/// Broń jest tylko tutaj: ze skały wychodzi uszkodzona i trzeba ją naprawić (D16).
 GLOBAL_LIST_INIT(excavation_recover_loot, list(
 	"weapon" = list(
-		/obj/item/gun/energy/laser/retro = 10,
+		/obj/item/gun/energy/laser/excavation_relic = 10,
+		/obj/item/gun/ballistic/revolver/excavation_alien = 8,
+		/obj/item/spear/excavation_tele = 5,
 	),
 	"tech" = list(
-		/obj/item/stock_parts/cell/high = 10,
+		/obj/item/stock_parts/cell/excavation_crystal = 6,
 	),
 ))
 
