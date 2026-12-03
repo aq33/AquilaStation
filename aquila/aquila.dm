@@ -3615,6 +3615,12 @@
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_no_mindswap.dm"
 #endif
+// NAUKA C: nowe programy nanitów (Bee, Monke, Citadel, Hippie)
+#include "code\modules\research\nanites\nanite_programs\nauka_c_programs.dm"
+#include "code\modules\research\designs\nanite_designs_nauka_c.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_nanites_nauka_c.dm"
+#endif
 // NAUKA C: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
