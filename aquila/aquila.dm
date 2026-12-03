@@ -3639,6 +3639,15 @@
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_xeno_infusion.dm"
 #endif
+// NAUKA C: psionika (gen potencjału, budzenie urazem, moce w dziedzinach, migotanie)
+#include "code\modules\psionics\psionics_core.dm"
+#include "code\modules\psionics\awakening.dm"
+#include "code\modules\psionics\precognition_events.dm"
+#include "code\modules\psionics\powers_telepathy.dm"
+#include "code\modules\psionics\powers_mindread.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_psionics.dm"
+#endif
 // NAUKA C: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
