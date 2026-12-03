@@ -37796,5 +37796,7 @@
 "<span class='warning'>Status w kartotece zmienił się w międzyczasie.</span>": "<span class='warning'>The records status changed in the meantime.</span>",
 "Wpłacono [amount] kr. kaucji.": "Paid [amount] cr. of bail.",
 "Zwrócono [amount] kr. kaucji.": "Refunded [amount] cr. of bail.",
-"<b>Wyroki z poprzednich rund:</b>": "<b>Wyroki z poprzednich rund:</b>"
+"<b>Wyroki z poprzednich rund:</b>": "<b>Wyroki z poprzednich rund:</b>",
+"Ten umysł jest nieosiągalny, coś trzyma go w miejscu!": "This mind is out of reach, something holds it in place!",
+"Twój umysł jest przykuty do tego ciała!": "Your mind is chained to this body!"
 }

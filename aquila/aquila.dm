@@ -3610,6 +3610,13 @@
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
 
+// NAUKA C: biologia, nanity i psionika (raport/nauka_09_decyzje.md, PR C)
+#include "code\modules\spells\mind_transfer_protection.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_no_mindswap.dm"
+#endif
+// NAUKA C: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
