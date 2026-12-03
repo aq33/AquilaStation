@@ -10,6 +10,9 @@
 		return FALSE
 	if(psionic_shielded() || isipc(src))
 		return FALSE
+	// antagoniści, dla których ciało jest zasobem, nie budzą się z urazów (B.6)
+	if(mind?.has_antag_datum(/datum/antagonist/changeling) || mind?.has_antag_datum(/datum/antagonist/darkspawn))
+		return FALSE
 	if(lastattackerckey && lastattackerckey == ckey)
 		return FALSE // samookaleczenie się nie liczy
 	if(psi_trauma_attempts >= PSI_MAX_TRAUMA_ATTEMPTS || !COOLDOWN_FINISHED(src, psi_next_attempt))
