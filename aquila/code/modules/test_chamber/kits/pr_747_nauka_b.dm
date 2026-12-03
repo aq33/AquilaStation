@@ -1,8 +1,8 @@
 // Nauka B: wykopaliska (dziwne skały, narzędzia, maszyny, głazy, skamieliny, rekonstruktor)
 
-/datum/test_chamber_kit/pr_nauka_b
+/datum/test_chamber_kit/pr_747
 	name = "Nauka B: wykopaliska"
-	pr = "aq33/AquilaStation#0"
+	pr = "aq33/AquilaStation#747"
 	description = "1) Ściany na skraju areny mają stanowiska (dziwne żyłki): rozkuj je kilofem, wypadną dziwne skały, a z jednej głaz. \
 	2) Skała: skaner głębokości podaje przedział, taśma pokazuje, ile skuto; młotek (użyj w ręce, żeby ustawić cm) skuwa, pędzel odsłania na dokładnej głębokości. Za głęboko: skała się kruszy. \
 	3) Głaz: licznik anomalii wskazuje kierunek; próbnik pobiera próbkę, spektrometr (pusta ręka) drukuje znalezisko i głębokość; przykręć generator pola zawieszenia obok głazu i włącz go przed odsłonięciem. \
@@ -33,7 +33,7 @@
 		/obj/machinery/excavation_reconstructor = 1,
 	)
 
-/datum/test_chamber_kit/pr_nauka_b/setup(list/spawned, list/turfs, turf/center, mob/user)
+/datum/test_chamber_kit/pr_747/setup(list/spawned, list/turfs, turf/center, mob/user)
 	. = ..()
 	// Ściany ze stanowiskami na skraju areny: dwie z dziwnymi skałami i jedna z głazem
 	for(var/i in 0 to 2)
