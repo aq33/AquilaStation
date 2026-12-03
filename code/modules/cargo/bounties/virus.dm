@@ -24,7 +24,7 @@
 		return FALSE
 	if(O.flags_1 & HOLOGRAM_1)
 		return FALSE
-	if(!istype(O, /obj/item/reagent_containers || !O.reagents || !O.reagents.reagent_list))
+	if(!istype(O, /obj/item/reagent_containers) || !O.reagents || !O.reagents.reagent_list) // AQ EDIT - fix nawiasów istype
 		return FALSE
 	var/datum/reagent/blood/B = locate() in O.reagents.reagent_list
 	if(!B)

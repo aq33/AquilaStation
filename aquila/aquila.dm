@@ -3465,6 +3465,20 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_721_wybuch_okretu.dm"
 
+// WIRUSOLOGIA: chmury patogenów, odporność, skup szczepionek, nowe objawy/choroby, okulary i mata skanująca
+#include "code\modules\virology\pathogen_cloud.dm"
+#include "code\modules\virology\immunity.dm"
+#include "code\modules\virology\cargo_virology.dm"
+#include "code\datums\diseases\advance\symptoms\aquila_viro_symptoms.dm"
+#include "code\datums\diseases\aquila_special_diseases.dm"
+#include "code\modules\virology\virology_devices.dm"
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_733_wirusologia.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_virology_pack.dm"
+#endif
+// WIRUSOLOGIA: koniec
+
 // AQUILA PERSISTENCE: Faza 2 (#7 brud/graffiti, #8 ogłoszenia/plakaty/karteczki, #10 obrazy, #13 skrytki)
 #include "code\modules\persistence\filth_persistence.dm"
 #include "code\modules\persistence\notices_persistence.dm"

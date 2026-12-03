@@ -50,6 +50,8 @@ Behavior that's still missing from this component that original food items had t
 	var/list/tastes
 	///The type of atom this creates when the object is microwaved.
 	var/atom/microwaved_type
+	/// AQ EDIT - TRUE gdy jedzenie upadło na brudną podłogę (choroby podłogowe, aquila/code/datums/diseases/aquila_special_diseases.dm)
+	var/floor_contaminated = FALSE
 
 /datum/component/edible/Initialize(
 	list/initial_reagents,
@@ -86,6 +88,11 @@ Behavior that's still missing from this component that original food items had t
 		RegisterSignal(parent, COMSIG_GRILL_FOOD, PROC_REF(GrillFood))
 		RegisterSignal(parent, COMSIG_ITEM_MICROWAVE_ACT, PROC_REF(on_microwaved))
 		RegisterSignal(parent, COMSIG_ITEM_USED_AS_INGREDIENT,  PROC_REF(used_to_customize))
+		// AQ EDIT START - jedzenie upuszczone albo rzucone na brudną podłogę
+		RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(aq_on_dropped))
+		RegisterSignal(parent, COMSIG_MOVABLE_THROW_LANDED, PROC_REF(aq_on_throw_landed))
+		RegisterSignal(parent, COMSIG_COMPONENT_CLEAN_ACT, PROC_REF(aq_on_clean))
+		// AQ EDIT END
 
 		var/obj/item/item = parent
 		if (!item.grind_results)
@@ -209,14 +216,17 @@ Behavior that's still missing from this component that original food items had t
 			this_food.name = "[this_food.name] po grillowaniu"
 			this_food.desc = "[this_food.desc] Jest zgrillowane."
 			foodtypes |= FRIED
+			floor_contaminated = FALSE // AQ EDIT
 		if(80 to 100)
 			this_food.name = "[this_food.name] po mocnym grillowaniu"
 			this_food.desc = "[this_food.desc] Jest mocno zgrillowane."
 			foodtypes |= FRIED
+			floor_contaminated = FALSE // AQ EDIT
 		if(100 to INFINITY) //grill marks reach max alpha
 			this_food.name = "[this_food.name] po POTĘŻNYM grillowaniu"
 			this_food.desc = "Oto [this_food.name]. Przypomina ci twoją żonę... nie, czekaj, jest ładniejsze!"
 			foodtypes |= FRIED
+			floor_contaminated = FALSE // AQ EDIT
 
 ///Called when food is created through processing (Usually this means it was sliced). We use this to pass the OG items reagents.
 /datum/component/edible/proc/on_processed(datum/source, atom/original_atom, list/chosen_processing_option)
@@ -397,6 +407,9 @@ Behavior that's still missing from this component that original food items had t
 	if(!owner.reagents.total_volume)
 		return
 	SEND_SIGNAL(parent, COMSIG_FOOD_EATEN, eater, feeder, bitecount, bite_consumption)
+	if(floor_contaminated && isliving(eater)) // AQ EDIT - jedzenie z brudnej podłogi: jeden rzut na posiłek
+		floor_contaminated = FALSE
+		aquila_check_floor_food_disease(parent, eater)
 
 	//Give a buff when the dish is hand-crafted and unbitten
 	if(bitecount == 0)
