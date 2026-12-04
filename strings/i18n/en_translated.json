@@ -33381,6 +33381,7 @@
 "ta część ciała ma już tatuaż!": "this body part already has a tattoo!",
 "tej części ciała nie da się wytatuować!": "this body part can't be tattooed!",
 "wytatuować": "tattoo",
+"wytrych do śluz": "doorjack",
 "<span class='notice'>[tattoo_artist] zaczyna tatuować coś na ciele: [tattoo_holder] ([tattoo_target.name])...</span>": "<span class='notice'>[tattoo_artist] starts tattooing something on [tattoo_holder] ([tattoo_target.name])...</span>",
 "<span class='notice'>Zaczynasz tatuować: [tattoo_holder] ([tattoo_target.name])...</span>": "<span class='notice'>You start tattooing [tattoo_holder] ([tattoo_target.name])...</span>",
 "<span class='notice'>[tattoo_artist] kończy tatuaż: [tattoo_holder] ([tattoo_target.name]).</span>": "<span class='notice'>[tattoo_artist] finishes the tattoo on [tattoo_holder] ([tattoo_target.name]).</span>",

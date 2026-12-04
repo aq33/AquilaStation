@@ -9,7 +9,7 @@
 	4) Maszyny: kopacz skuwa skały sam, badacz daje punkty badań i odkryć, odzyskiwacz naprawia uszkodzone znaleziska. \
 	5) Czaszkę użyj w ręce i dokładaj kości (szkielet, tabliczka długopisem); skamieliny włóż do rekonstruktora: 4 fragmenty genomu dają wymarłe zwierzę, roślina daje nasiona. \
 	6) Różdżki i laski to artefakty z ustalonymi cechami: etykieciarka ma je rozpoznać. \
-	7) Nowe znaleziska: kamień mowy (użyj w ręce: nowy język), tajemniczy automat (wrzuć monetę), starożytne urządzenie (przykręć kluczem, wyjmij kryształy pustą ręką, szepnij z kryształem w ręce), drukarka istoty (dotknij, zgiń, po 30 s nowe ciało), zasłona i hak z liną (kliknij daleki cel), doorjack (kliknij śluzę), rękawice szarży (tryb rzutu + klik pustą ręką), nieizolowane żółte rękawice (uderz w combat mode), uprząż grawitacyjna (na pasie, przełącz tryb), całun koszmaru (na szyi, przycisk akcji). \
+	7) Nowe znaleziska: kamień mowy (użyj w ręce: nowy język), tajemniczy automat (wrzuć monetę), starożytne urządzenie (przykręć kluczem, wyjmij kryształy pustą ręką, szepnij z kryształem w ręce), drukarka istoty (dotknij, zgiń, po 30 s nowe ciało), zasłona i hak z liną (kliknij daleki cel), wytrych do śluz (kliknij śluzę), rękawice szarży (tryb rzutu + klik pustą ręką), nieizolowane żółte rękawice (uderz w combat mode), uprząż grawitacyjna (na pasie, przełącz tryb), całun koszmaru (na szyi, przycisk akcji). \
 	8) Sprawdź oba tryby sterowania: skuwanie, maszyny i nowe znaleziska to zwykły lewy klik (w combat mode i na intencjach), porażenie rękawicami tylko w combat mode albo na intencji krzywdy."
 	items = list(
 		/obj/item/pickaxe = 1,

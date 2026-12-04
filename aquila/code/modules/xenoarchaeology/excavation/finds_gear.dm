@@ -178,7 +178,7 @@
 
 /// Doorjack: wyłamuje elektronikę śluz jak sekwencer kryptograficzny, ale ma tylko kilka ładunków
 /obj/item/excavation_doorjack
-	name = "doorjack"
+	name = "wytrych do śluz"
 	desc = "Płaska karta z obcego metalu z wystającą wiązką igieł. Przyłożona do śluzy przepala jej zamek, ale wytrzyma tylko kilka razy."
 	icon = 'icons/obj/card.dmi'
 	icon_state = "emag"

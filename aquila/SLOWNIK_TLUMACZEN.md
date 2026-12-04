@@ -5026,7 +5026,7 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | strange spectacles | dziwne okulary | lm; podgląd na odległość |
 | patched gloves / uninsulated yellow gloves | łatane rękawice / nieizolowane żółte rękawice | lm; rozpraszanie magii / porażenie dotykiem |
 | thief's gloves / charge gloves | rękawice złodzieja / rękawice szarży | lm |
-| doorjack | doorjack | m; bez tłumaczenia, jak emag |
+| doorjack | wytrych do śluz | m; obca karta wyłamująca śluzy, jak sekwencer kryptograficzny |
 | gravity harness | uprząż grawitacyjna | ż |
 | grappling hook | hak z liną | m |
 | "Hope" pin | przypinka „Nadzieja” | ż |
