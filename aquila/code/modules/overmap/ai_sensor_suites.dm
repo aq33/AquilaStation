@@ -258,8 +258,7 @@ GLOBAL_VAR_INIT(ai_sensor_cones_enabled, TRUE)
 	if(GLOB.sensor_signature_enabled && GLOB.ai_sensor_suites_enabled && istype(observer) && observer != src && observer.faction != faction && (observer in target_painted) && observer.uses_sensor_suites())
 		LAZYSET(observer.sensor_contact_suites, src, SENSOR_ESM)
 
-/// Drops deleted ships from the contact list. Called from prune_sensor_memory() in ai_sensor_use.dm,
-/// which holds the single override of that proc.
+/// Drops deleted ships from the contact list. Called from the prune_sensor_memory() override in ai_sensor_use.dm.
 /obj/structure/overmap/proc/prune_ai_suite_contacts()
 	for(var/obj/structure/overmap/target as anything in sensor_contact_suites?.Copy())
 		if(QDELETED(target) || target.z != z)

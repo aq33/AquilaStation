@@ -8,7 +8,6 @@
 #include "code\__DEFINES\bingle.dm"
 #include "code\__DEFINES\bladder.dm"
 #include "code\__DEFINES\blood_worm.dm"
-#include "code\__DEFINES\bloodcult.dm"
 #include "code\__DEFINES\bounty_market.dm"
 #include "code\__DEFINES\broadcast.dm"
 #include "code\__DEFINES\crafting.dm"
@@ -33,6 +32,7 @@
 #include "code\__DEFINES\market.dm"
 #include "code\__DEFINES\melee.dm"
 #include "code\__DEFINES\miasma.dm"
+#include "code\__DEFINES\mind_ui.dm"
 #include "code\__DEFINES\mining_mobs.dm"
 #include "code\__DEFINES\misc.dm"
 #include "code\__DEFINES\movespeed_modification.dm"
@@ -425,6 +425,9 @@
 #include "code\modules\antagonists\spy\spy_bounty_handler.dm"
 #include "code\modules\antagonists\spy\spy_uplink.dm"
 #include "code\modules\antagonists\spy\spy_bounty_photo.dm"
+#include "code\modules\antagonists\cult\cult_limit.dm"
+#include "code\modules\antagonists\cult\cult_rituals.dm"
+#include "code\modules\antagonists\cult\cult_holy.dm"
 #include "code\modules\antagonists\devil\sintouched\objectives.dm"
 #include "code\modules\antagonists\hijacked_ai\hijacked_ai.dm"
 #include "code\modules\antagonists\horror\horror.dm"
@@ -678,6 +681,7 @@
 #include "code\modules\broadcast\spesstv.dm"
 #include "code\modules\broadcast\telescreen.dm"
 #include "code\modules\cargo\packs.dm"
+#include "code\modules\cargo\supplypod.dm"
 #include "code\modules\cargo\civilian_bounty\bounty.dm"
 #include "code\modules\cargo\civilian_bounty\bounty_cube.dm"
 #include "code\modules\cargo\civilian_bounty\bounty_machinery.dm"
@@ -862,6 +866,7 @@
 #include "code\modules\knpc\knpc_cover_loot.dm"
 #include "code\modules\knpc\knpc_tactics.dm"
 #include "code\modules\knpc\knpc_archetypes.dm"
+#include "code\modules\knpc\knpc_variants.dm"
 #include "code\modules\mapping\random_engines.dm"
 #include "code\modules\mapping\engine_choice.dm"
 #include "code\modules\medical\bandage.dm"
@@ -1408,6 +1413,7 @@
 #include "code\modules\overmap\hazards\hazard_spawn.dm"
 #include "code\modules\overmap\terrain_background.dm"
 #include "code\modules\overmap\civilians.dm"
+#include "code\modules\overmap\signature_analysis.dm"
 #include "code\modules\overmap\dradis_window.dm"
 #include "code\modules\overmap\damage_control\dc_locker.dm"
 #include "code\modules\paperwork\contract.dm"
@@ -1581,14 +1587,18 @@
 #include "code\modules\test_chamber\kits\pr_731_trwalosc.dm"
 #include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"
+#include "code\modules\test_chamber\kits\pr_760_kult.dm"
 #include "code\modules\test_chamber\kits\pr_754_techweb.dm"
 #include "code\modules\test_chamber\kits\pr_752_mutacje_goon.dm"
+#include "code\modules\test_chamber\kits\pr_759_knpc_frakcje.dm"
 #include "code\modules\test_chamber\kits\pr_744_fauna_planet.dm"
 #include "code\modules\test_chamber\kits\pr_724_drobiazgi_2711.dm"
 #include "code\modules\test_chamber\kits\pr_716_mapy_padalec.dm"
 #include "code\modules\test_chamber\kits\pr_720_eventy_mapy.dm"
 #include "code\modules\test_chamber\kits\pr_726_detektyw.dm"
 #include "code\modules\test_chamber\kits\pr_722_zandarmeria_kartoteka.dm"
+// Żandarmeria cz. 2: saper
+#include "code\modules\test_chamber\kits\pr_740_saper.dm"
 #include "code\modules\test_chamber\kits\pr_736_wybrane_pozaziemscy.dm"
 #include "code\modules\test_chamber\kits\pr_695_dowodztwo.dm"
 #include "code\modules\test_chamber\kits\pr_717_reagenty.dm"
@@ -1766,7 +1776,6 @@
 // #include "code\modules\test_chamber\kits\pr_489_shipbreaking.dm"
 // #include "code\modules\test_chamber\kits\pr_510_wiremod_tg.dm"
 // #include "code\modules\test_chamber\kits\pr_507_sec_med.dm"
-// #include "code\modules\test_chamber\kits\pr_509_kult_krwi.dm"
 // #include "code\modules\test_chamber\kits\pr_512_sprint.dm"
 // #include "code\modules\test_chamber\kits\pr_513_emotki_rewolucja_misje.dm"
 // #include "code\modules\test_chamber\kits\pr_515_ui_porzadki.dm"
@@ -2824,6 +2833,7 @@
 #include "code\modules\unit_tests\aquila_przyspieszenia.dm"
 #include "code\modules\unit_tests\aquila_knpc_tactics.dm"
 #include "code\modules\unit_tests\aquila_knpc_archetypes.dm"
+#include "code\modules\unit_tests\aquila_knpc_variants.dm"
 #include "code\modules\unit_tests\aquila_knpc_sim.dm"
 #include "code\modules\unit_tests\aquila_zbiorczy_0711.dm"
 #include "code\modules\unit_tests\aquila_random_rooms.dm"
@@ -2831,6 +2841,7 @@
 #include "code\modules\unit_tests\aquila_food_cooking_reagents.dm"
 #include "code\modules\unit_tests\aquila_review_kable_swiatlo.dm"
 #include "code\modules\unit_tests\aquila_review_antagi.dm"
+#include "code\modules\unit_tests\aquila_kult_rytualy.dm"
 #include "code\modules\unit_tests\aquila_review_antag_refs.dm"
 #include "code\modules\unit_tests\aquila_review_klikanie_chirurgia.dm"
 #include "code\modules\unit_tests\aquila_attack_animations.dm"
@@ -2853,7 +2864,6 @@
 #include "code\modules\unit_tests\aquila_audyt_regresje.dm"
 #include "code\modules\unit_tests\aquila_audyt_ekonomia.dm"
 #include "code\modules\unit_tests\aquila_audyt_warstwy.dm"
-#include "code\modules\unit_tests\aquila_bloodcult.dm"
 #include "code\modules\unit_tests\aquila_circuit_library.dm"
 #include "code\modules\unit_tests\aquila_defecate_here.dm"
 #include "code\modules\unit_tests\aquila_bristol_scale.dm"
@@ -2970,6 +2980,9 @@
 #include "code\modules\unit_tests\aquila_citationinator.dm"
 #include "code\modules\unit_tests\aquila_detective_tools.dm"
 #include "code\modules\unit_tests\aquila_criminal_status.dm"
+// Żandarmeria cz. 2: saper
+#include "code\modules\unit_tests\aquila_zandarmeria_saper.dm"
+#include "code\modules\unit_tests\aquila_supplypod_take_contents.dm"
 #include "code\modules\unit_tests\aquila_soft_lighting.dm"
 #include "code\modules\unit_tests\aquila_spesstv.dm"
 #include "code\modules\unit_tests\aquila_munitions_forge.dm"
@@ -3061,6 +3074,7 @@
 #include "code\modules\unit_tests\aquila_wreck_scavenging.dm"
 #include "code\modules\unit_tests\aquila_boarding_pod.dm"
 #include "code\modules\unit_tests\aquila_civilians.dm"
+#include "code\modules\unit_tests\aquila_signature_analysis.dm"
 #include "code\modules\unit_tests\aquila_decoys.dm"
 #include "code\modules\unit_tests\aquila_harpoon.dm"
 #include "code\modules\unit_tests\aquila_antag_shuttles.dm"
@@ -3247,7 +3261,9 @@
 
 // Heretyk z tg (osobny plik z includami)
 #include "heretic.dm"
-#include "bloodcult.dm"
+// Panele HUD na umyśle (mind_ui z vgstation): panel rewolucji, menu RPG Loot
+#include "code\datums\mind_ui\_base_mind.dm"
+#include "code\datums\mind_ui\compat.dm"
 
 // Wersja angielska (aquila/code/modules/i18n/): same nadpisania procedur, dołączane na samym końcu,
 // żeby szły po oryginałach. Odpięcie: usunąć ten blok, testy aquila_game_language, aquila_foreigner, aquila_foreigner_pda i aquila_squad_order_translation w bloku UNIT_TESTS
@@ -3487,6 +3503,87 @@
 // HFR: koniec
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_721_wybuch_okretu.dm"
+
+// Żandarmeria cz. 2: zbrojownia
+#include "code\modules\security\armory_auth.dm"
+#include "code\modules\detectivework\gun_registry.dm"
+#include "code\modules\paperwork\armory_manifest.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_zandarmeria_zbrojownia.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_740_zbrojownia.dm"
+// Żandarmeria cz. 2: zbrojownia - koniec
+
+// Żandarmeria cz. 2: kajdanki
+#include "code\datums\elements\cuffsnapping.dm"
+#include "code\datums\elements\cuffable_item.dm"
+#include "code\datums\status_effects\cuffed_item.dm"
+#include "code\modules\security\restraints.dm"
+#include "code\modules\security\mutual_cuffs.dm"
+#ifdef UNIT_TESTS
+// Żandarmeria cz. 2: kajdanki
+#include "code\modules\unit_tests\aquila_zandarmeria_kajdanki.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_740_kajdanki.dm"
+// Żandarmeria cz. 2: kajdanki - koniec
+
+// Żandarmeria cz. 2: sprzet
+#include "code\modules\projectiles\taser_tether.dm"
+#include "code\game\objects\items\devices\magnetic_lock.dm"
+#include "code\game\objects\items\melee\breaching_hammer.dm"
+#include "code\game\objects\items\grenades\breaching_charge.dm"
+#include "code\modules\projectiles\guns\energy\quick_cell.dm"
+#include "code\game\objects\items\devices\motion_detector.dm"
+#include "code\game\objects\items\melee\baton_skins.dm"
+#ifdef UNIT_TESTS
+// Żandarmeria cz. 2: sprzet
+#include "code\modules\unit_tests\aquila_zandarmeria_sprzet.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_740_sprzet.dm"
+// Żandarmeria cz. 2: sprzet: koniec
+
+// Żandarmeria cz. 2: wiezyczki (D18 wieżyczka ST-580 i program sterowania, C16 ochroniarz z kriokapsuły)
+#include "code\game\machinery\porta_turret\turret_log.dm"
+#include "code\game\machinery\porta_turret\st580.dm"
+#include "code\modules\modular_computers\file_system\programs\turret_control.dm"
+#include "code\modules\overmap\hired_crew.dm"
+#ifdef UNIT_TESTS
+// Żandarmeria cz. 2: wiezyczki
+#include "code\modules\unit_tests\aquila_zandarmeria_wiezyczki.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_740_wiezyczki.dm"
+// Żandarmeria cz. 2: wiezyczki: koniec
+
+// Żandarmeria cz. 2: obroze (maszyna przyjęcia zatrzymanego A01, obroże więzienne A25 i C05)
+#include "code\game\machinery\intake_processor.dm"
+#include "code\modules\clothing\neck\prisoner_collar.dm"
+#ifdef UNIT_TESTS
+// Żandarmeria cz. 2: obroze
+#include "code\modules\unit_tests\aquila_zandarmeria_obroze.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_740_obroze.dm"
+// Żandarmeria cz. 2: obroze – koniec
+
+// Żandarmeria cz. 2: saper
+#include "code\game\machinery\computer\minesweeper.dm"
+#include "code\modules\overmap\contract_prisoners.dm"
+
+// Żandarmeria cz. 2: wytrychy (minigra z Mojave Sun, kajdanki, kraty celi na klucz)
+#include "code\__DEFINES\lockpicking.dm"
+#include "code\modules\locks\lockpicking.dm"
+#include "code\modules\locks\lockpicks.dm"
+#include "code\modules\locks\cell_bars.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_zandarmeria_wytrychy.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_740_wytrychy.dm"
+// Żandarmeria cz. 2: wytrychy - koniec
 
 // WIRUSOLOGIA: chmury patogenów, odporność, skup szczepionek, nowe objawy/choroby, okulary i mata skanująca
 #include "code\modules\virology\pathogen_cloud.dm"
@@ -3735,6 +3832,8 @@
 #endif
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_751_skrzynie.dm"
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_761_sygnatury.dm"
 // SKRZYNIE Z PRZEGLĄDU: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
