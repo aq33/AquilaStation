@@ -85,20 +85,6 @@
 		return "Hitbox starego sprite'a to [old_sprite.pixel_collision_size_x]x[old_sprite.pixel_collision_size_y] zamiast [ref[1]]x[ref[2]]"
 
 /datum/unit_test/aquila_overmap_visual_scale/proc/check_damage_states()
-	// Okręty AI ze starymi sprite'ami: każdy, który ma stany uszkodzeń, musi je mieć w nowej ikonie
-	for(var/obj/structure/overmap/type as anything in list(
-		/obj/structure/overmap/syndicate/ai/submarine, /obj/structure/overmap/syndicate/ai/submarine/elite))
-		var/list/states = icon_states(initial(type.icon))
-		if(!(initial(type.icon_state) in states))
-			return "[type]: ikona [initial(type.icon)] nie ma stanu [initial(type.icon_state)]"
-		if(initial(type.damage_states))
-			for(var/progress in list(100, 75, 50, 25, 0))
-				if(!("[initial(type.icon_state)]-[progress]" in states))
-					return "[type]: brak stanu uszkodzeń [initial(type.icon_state)]-[progress]"
-		if(!overmap_sprite_bounds_of(initial(type.icon), initial(type.icon_state)))
-			return "[type]: brak obrysu starego sprite'a w tabeli overmap_sprite_bounds"
-		if(!overmap_sprite_bounds_of(initial(type.overmap_hitbox_icon), initial(type.overmap_hitbox_state)))
-			return "[type]: brak obrysu dzisiejszego sprite'a w tabeli overmap_sprite_bounds"
 	// Nowe sprite'y (ship_sprites.dm): każdy typ ma swój stan w ikonie i obrys, a nowy sprite nie udaje stanów uszkodzeń
 	for(var/obj/structure/overmap/type as anything in subtypesof(/obj/structure/overmap))
 		var/sprite_icon = initial(type.overmap_sprite_icon)

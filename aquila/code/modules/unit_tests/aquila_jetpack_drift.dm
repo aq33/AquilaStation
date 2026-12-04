@@ -205,6 +205,30 @@
 	TEST_ASSERT(!module.active, "The jetpack module did not deactivate")
 	TEST_ASSERT(isnull(thrusters.user), "The jetpack module kept listening after deactivation")
 
+/// Pętla dryfu wyparta przez pętlę o wyższym priorytecie (rozbryzg flaków w nieważkości, gibs/streak()): kolejne pchnięcie
+/// obraca istniejący dryf. Wcześniej tworzyło drugi komponent, któremu SSmove_manager nie dawał pętli
+/// (identyczna już była), i leciał runtime „Incompatible /datum/component/drift”
+/datum/unit_test/aquila_drift_preempted_loop
+
+/datum/unit_test/aquila_drift_preempted_loop/Run()
+	var/turf/center = aquila_drift_test_center(src)
+	var/obj/item/crowbar/bar = allocate(/obj/item/crowbar, center)
+	TEST_ASSERT(bar.newtonian_move(EAST), "A push in zero gravity did not start a drift")
+	var/datum/component/drift/drift = bar.GetComponent(/datum/component/drift)
+	var/datum/move_loop/move/drift_loop = drift?.drifting_loop
+	TEST_ASSERT(drift_loop, "No drift loop after a push")
+	var/datum/move_loop/streak = SSmove_manager.move_to(bar, get_step(bar, EAST), delay = 2, timeout = 10, priority = MOVEMENT_ABOVE_SPACE_PRIORITY)
+	TEST_ASSERT(streak, "Could not start a movement loop above the drift")
+	TEST_ASSERT(!(drift_loop.status & MOVELOOP_STATUS_RUNNING), "The higher priority loop did not preempt the drift")
+	// krok rozbryzgu w nieważkości to kolejne pchnięcie w tym samym kierunku
+	TEST_ASSERT(bar.newtonian_move(EAST), "A push during a preempted drift was refused")
+	TEST_ASSERT_EQUAL(bar.GetComponent(/datum/component/drift), drift, "A push during a preempted drift replaced the drift component")
+	TEST_ASSERT_EQUAL(drift.drifting_loop, drift_loop, "The preempted drift lost its loop")
+	TEST_ASSERT(bar.newtonian_move(NORTH), "A push in another direction was refused")
+	TEST_ASSERT_EQUAL(drift_loop.direction, NORTH, "A push did not turn the preempted drift")
+	qdel(streak)
+	TEST_ASSERT(drift_loop.status & MOVELOOP_STATUS_RUNNING, "The drift did not resume after the higher priority loop ended")
+
 #undef AQUILA_JETPACK_FUEL_EPSILON
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL
