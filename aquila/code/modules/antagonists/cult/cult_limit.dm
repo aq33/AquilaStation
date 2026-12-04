@@ -13,10 +13,12 @@
 	var/aquila_cultist_cap = 0
 	/// Umysły więźniów kultu (skutych na runie Ofiary przy pełnym kulcie)
 	var/list/datum/mind/aquila_prisoners = list()
+	/// Umysły, które już raz nabiły rytuał „Nowa dusza” (nawrócenie albo uwięzienie liczy się raz na osobę)
+	var/list/datum/mind/aquila_counted_souls = list()
 
 /// Przelicza limit: gracze / 5, od 5 do 9, bez zmniejszania
 /datum/team/cult/proc/aquila_update_cap()
-	var/players = length(GLOB.player_list)
+	var/players = length(GLOB.joined_player_list) // gracze w rundzie, bez obserwatorów i lobby
 	aquila_cultist_cap = max(aquila_cultist_cap, clamp(round(players / AQUILA_CULT_CAP_PLAYERS), AQUILA_CULT_CAP_MIN, AQUILA_CULT_CAP_MAX))
 	return aquila_cultist_cap
 
@@ -45,8 +47,7 @@
 	if(!. || !cult_team)
 		return
 	cult_team.aquila_prisoners -= convertee.mind
-	for(var/mob/living/invoker in invokers)
-		cult_team.aquila_ritual_key("convert", 1, null, invoker)
+	cult_team.aquila_count_soul(convertee, invokers)
 	if(!cult_team.aquila_has_free_slot())
 		cult_team.aquila_ritual_key("cap")
 
@@ -64,7 +65,7 @@
 		var/mob/living/carbon/prisoner_body = convertee
 		if(!istype(prisoner_body.handcuffed, /obj/item/restraints/handcuffs/cult))
 			if(prisoner_body.handcuffed)
-				QDEL_NULL(prisoner_body.handcuffed)
+				prisoner_body.dropItemToGround(prisoner_body.handcuffed, TRUE)
 			prisoner_body.handcuffed = new /obj/item/restraints/handcuffs/cult(prisoner_body)
 			prisoner_body.update_handcuffed()
 	if(convertee.mind)
@@ -75,9 +76,16 @@
 	for(var/invoker in invokers)
 		to_chat(invoker, "<span class='cult italic'>Kult jest pełny ([cult_team.aquila_cultist_count()]/[cult_team.aquila_cultist_cap]). [convertee] zostaje więźniem. Nawrócicie go na runie Ofiary, gdy zwolni się miejsce.</span>")
 	log_game("[key_name(convertee)] was made a cult prisoner, the cult is full ([cult_team.aquila_cultist_cap]).")
-	for(var/mob/living/invoker in invokers)
-		cult_team.aquila_ritual_key("convert", 1, null, invoker)
+	cult_team.aquila_count_soul(convertee, invokers)
 	return TRUE
+
+/// Rytuał „Nowa dusza” dla przywołujących, raz na osobę (ponowne skucie albo nawrócenie po wodzie święconej nie nabija go)
+/datum/team/cult/proc/aquila_count_soul(mob/living/soul, list/invokers)
+	if(!soul.mind || (soul.mind in aquila_counted_souls))
+		return
+	aquila_counted_souls += soul.mind
+	for(var/mob/living/invoker in invokers)
+		aquila_ritual_key("convert", 1, null, invoker)
 
 /// Upiorne więzy: kajdany więźnia kultu
 /obj/item/restraints/handcuffs/cult

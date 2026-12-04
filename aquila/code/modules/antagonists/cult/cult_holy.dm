@@ -7,10 +7,16 @@
 		return FALSE
 	return ..()
 
-/// Odcięty kultysta nie przywoła runy ani nie pomoże jej przywołać
+/// Odcięty kultysta nie przywoła runy (bez dopisku o brakujących kultystach z attack_hand)
+/obj/effect/rune/attack_hand(mob/living/user)
+	if(iscultist(user) && user.occult_muted())
+		to_chat(user, "<span class='warning'>Coś odcina cię od mocy Nar'Sie. Runa nie odpowiada.</span>")
+		return TRUE
+	return ..()
+
+/// Odcięty kultysta nie pomoże przywołać runy
 /obj/effect/rune/can_invoke(mob/living/user = null)
 	if(user?.occult_muted())
-		to_chat(user, "<span class='warning'>Coś odcina cię od mocy Nar'Sie. Runa nie odpowiada.</span>")
 		return list()
 	. = ..()
 	for(var/mob/living/invoker in .)

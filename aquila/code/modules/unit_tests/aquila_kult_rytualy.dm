@@ -99,9 +99,31 @@
 	for(var/obj/item/soulstone/stone in rune_turf)
 		qdel(stone)
 
+	// „Nowa dusza” raz na osobę: więzień skuty wyżej już się liczył, ponowne skucie nic nie daje
+	QDEL_LIST(first.aquila_rituals)
+	first.aquila_rituals += new /datum/aquila_cult_ritual/convert_one
+	cult_team.aquila_count_soul(victim, list(cultist_body))
+	TEST_ASSERT_EQUAL(cult_team.aquila_power, 32, "Ponowne skucie tego samego więźnia nabiło rytuał „Nowa dusza”")
+	var/mob/living/carbon/human/new_soul = allocate(/mob/living/carbon/human, rune_turf)
+	new_soul.mind_initialize()
+	cult_team.aquila_count_soul(new_soul, list(cultist_body))
+	TEST_ASSERT_EQUAL(cult_team.aquila_power, 37, "Nowa osoba nie posunęła rytuału „Nowa dusza”")
+
+	// Impuls EMP: kamera nie zmienia status, tylko traci sieć (camera.dm), a rytuał ma to policzyć
+	QDEL_LIST(first.aquila_rituals)
+	first.aquila_rituals += new /datum/aquila_cult_ritual/blind_cameras
+	for(var/i in 1 to 3)
+		allocate(/obj/machinery/camera, get_step(cultist_body, NORTH))
+	var/datum/action/innate/cult/blood_spell/emp/emp_spell = new
+	emp_spell.charges = 2
+	emp_spell.Grant(cultist_body, null)
+	emp_spell.Activate()
+	TEST_ASSERT_EQUAL(cult_team.aquila_power, 40, "Impuls EMP na 3 kamery nie ukończył rytuału „Oślep kamery”")
+	qdel(emp_spell)
+
 	// Runa Nar'Sie: 3 kultystów i pełna moc
 	var/datum/objective/aquila_cult_power/power_objective = locate() in cult_team.objectives
-	TEST_ASSERT(!power_objective.check_completion(), "Cel mocy jest wykonany przy 32%")
+	TEST_ASSERT(!power_objective.check_completion(), "Cel mocy jest wykonany przy 40%")
 	var/obj/effect/rune/narsie/narsie_rune = allocate(/obj/effect/rune/narsie, get_step(left, NORTH))
 	TEST_ASSERT_EQUAL(narsie_rune.req_cultists, 3, "Runa Nar'Sie nie wymaga 3 kultystów")
 	narsie_rune.invoke(list(cultists[1], cultists[2], cultists[3]))

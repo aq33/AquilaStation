@@ -172,6 +172,7 @@ GLOBAL_LIST_INIT(aquila_cult_shared_rituals, list(
 /datum/team/cult/Destroy()
 	QDEL_LIST(aquila_rituals)
 	aquila_prisoners = null
+	aquila_counted_souls = null
 	return ..()
 
 /datum/antagonist/cult
@@ -411,8 +412,9 @@ GLOBAL_LIST_INIT(aquila_cult_shared_rituals, list(
 
 /// Ofiary: zwierzęta, załoga i dowództwo
 /obj/effect/rune/convert/do_sacrifice(mob/living/sacrificial, list/invokers)
-	var/is_human = ishuman(sacrificial) || iscyborg(sacrificial)
-	var/is_animal = !is_human && !isconstruct(sacrificial) && !isshade(sacrificial) && (isanimal(sacrificial) || ismonkey(sacrificial) || isbasicmob(sacrificial))
+	// Członek załogi ma umysł: ciała z kostnicy i z genetyki się nie liczą
+	var/is_human = (ishuman(sacrificial) || iscyborg(sacrificial)) && sacrificial.mind
+	var/is_animal = !ishuman(sacrificial) && !iscyborg(sacrificial) && !isconstruct(sacrificial) && !isshade(sacrificial) && (isanimal(sacrificial) || ismonkey(sacrificial) || isbasicmob(sacrificial))
 	var/is_head = sacrificial.mind && (sacrificial.mind.assigned_role in GLOB.command_positions)
 	. = ..()
 	if(!.)
@@ -430,14 +432,15 @@ GLOBAL_LIST_INIT(aquila_cult_shared_rituals, list(
 
 /// Impuls elektromagnetyczny: liczy działające kamery w zasięgu
 /datum/action/innate/cult/blood_spell/emp/Activate()
+	// camera/emp_act() nie zmienia status, tylko odcina kamerę od sieci i podbija licznik emped
 	var/list/working_cameras = list()
 	for(var/obj/machinery/camera/camera in range(5, owner))
-		if(camera.status)
-			working_cameras += camera
+		if(camera.status && length(camera.network))
+			working_cameras[camera] = camera.emped
 	. = ..()
 	var/blinded = 0
 	for(var/obj/machinery/camera/camera as anything in working_cameras)
-		if(!QDELETED(camera) && !camera.status)
+		if(!QDELETED(camera) && camera.emped > working_cameras[camera])
 			blinded++
 	if(!blinded)
 		return
