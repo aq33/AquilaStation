@@ -126,14 +126,27 @@ GLOBAL_LIST_INIT(discovery_data_sources, init_discovery_data_sources())
 	/// AQUILA - czym zadano rany według raportu z autopsji (dla skanera odkryć)
 	var/list/aq_autopsy_sources
 
-/// Czym zadano rany według dziennika ran kończyn (nazwa narzędzia, kaliber, walka wręcz). Czyta to raport z autopsji
+/**
+ * Rodzaje ran według dziennika ran kończyn. Czyta to raport z autopsji.
+ * Klucz to rodzaj rany, przy postrzale z kalibrem (bez sygnatury broni), przy pocisku energii z nazwą pocisku.
+ * Nazwy przedmiotów odpadają: każdy przedmiot (i każda nazwa nadana długopisem) dawałby nowe dane bez końca.
+ */
 /mob/living/carbon/proc/aq_autopsy_wound_sources()
 	. = list()
-	var/static/regex/wound_source = regex(@"\(([^()]+)\), \d+ obr\.")
+	var/static/regex/wound_source = regex(@" - (.+) \(([^()]+)\), \d+ obr\.$")
 	for(var/obj/item/bodypart/BP as anything in bodyparts)
 		for(var/entry in BP.aq_wound_log)
-			if(wound_source.Find(entry))
-				. |= wound_source.group[1]
+			if(!wound_source.Find(entry))
+				continue
+			var/kind = wound_source.group[1]
+			var/source = wound_source.group[2]
+			if(findtext(source, "kaliber ") == 1)
+				var/signature_at = findtext(source, ",")
+				. |= "[kind]: [signature_at ? copytext(source, 1, signature_at) : source]"
+			else if(source == "walka wręcz" || kind == "rana od pocisku" || kind == "oparzenie od pocisku")
+				. |= "[kind]: [source]"
+			else
+				. |= kind
 
 /obj/item/discovery_scanner
 	/// Skaner właśnie zbiera dane (PKT2)

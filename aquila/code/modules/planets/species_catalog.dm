@@ -15,20 +15,49 @@
 /// Katalog gatunków: typ => list(nazwa, planeta, czas)
 GLOBAL_LIST_EMPTY(planet_species_catalog)
 
-/// Czy cel to stworzenie albo roślina z planety, którą można zapisać w katalogu
+/// Planeta, na której powierzchni (razem z jaskiniami i ruinami) leży pole
+/proc/species_catalog_planet(turf/T)
+	if(!is_planet_surface_turf(T))
+		return
+	var/datum/turf_reservation/R = SSmapping.used_turfs[T]
+	var/obj/structure/overmap/planet/planet = R.overmap_fallback
+	if(istype(planet) && planet.surface?.reservation == R)
+		return planet
+
+/mob/living/basic
+	/// AQUILA - stworzenie pojawiło się na powierzchni planety (generator, gniazdo, ruina), a nie przyjechało z okrętu
+	var/aq_planet_native = FALSE
+
+/mob/living/simple_animal
+	/// AQUILA - stworzenie pojawiło się na powierzchni planety (generator, gniazdo, ruina), a nie przyjechało z okrętu
+	var/aq_planet_native = FALSE
+
+/mob/living/basic/Initialize(mapload)
+	. = ..()
+	aq_planet_native = is_planet_surface_turf(loc)
+
+/mob/living/simple_animal/Initialize(mapload)
+	. = ..()
+	aq_planet_native = is_planet_surface_turf(loc)
+
+/// Czy cel to stworzenie albo roślina z planety, którą można zapisać w katalogu. Zwierzę musi pochodzić z planety:
+/// przywiezione z okrętu (cargo, złoty ekstrakt szlama) nie jest nowym gatunkiem planety
 /proc/species_catalog_candidate(atom/target)
-	if(!get_planet_of(get_turf(target)))
+	if(!species_catalog_planet(get_turf(target)))
 		return FALSE
-	if(isliving(target))
-		var/mob/living/L = target
-		return !ishuman(L) && !L.mind && (isbasicmob(L) || isanimal(L))
+	if(isbasicmob(target))
+		var/mob/living/basic/B = target
+		return !B.mind && B.aq_planet_native
+	if(isanimal(target))
+		var/mob/living/simple_animal/A = target
+		return !A.mind && A.aq_planet_native
 	return istype(target, /obj/structure/flora)
 
 /// Zapisuje gatunek w katalogu. Zwraca punkty za nowy gatunek albo 0, gdy już był
 /proc/species_catalog_add(atom/target)
 	if(!species_catalog_candidate(target) || GLOB.planet_species_catalog[target.type])
 		return 0
-	var/obj/structure/overmap/planet/planet = get_planet_of(get_turf(target))
+	var/obj/structure/overmap/planet/planet = species_catalog_planet(get_turf(target))
 	GLOB.planet_species_catalog[target.type] = list(initial(target.name), planet ? planet.name : "?", station_time_timestamp("hh:mm"))
 	return isliving(target) ? SPECIES_CATALOG_FAUNA_POINTS : SPECIES_CATALOG_FLORA_POINTS
 
