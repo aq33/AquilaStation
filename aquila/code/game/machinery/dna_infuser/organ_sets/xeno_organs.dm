@@ -587,20 +587,31 @@
 
 /datum/action/cooldown/mob_cooldown/xeno_organ/fish_form/Activate(atom/target)
 	var/mob/living/carbon/human/human_owner = owner
-	if(!istype(human_owner))
+	if(!istype(human_owner) || human_owner.has_status_effect(/datum/status_effect/xeno_fish_form))
 		return FALSE
-	human_owner.physiology.brute_mod *= 0.7
-	ADD_TRAIT(human_owner, TRAIT_SPACEWALK, REF(src))
-	human_owner.visible_message(span_warning("Skóra [human_owner] pokrywa się łuskami!"), span_notice("Twoja skóra pokrywa się łuskami."))
-	addtimer(CALLBACK(src, PROC_REF(end_form), human_owner), 30 SECONDS)
+	human_owner.apply_status_effect(/datum/status_effect/xeno_fish_form)
 	StartCooldown()
 	return TRUE
 
-/datum/action/cooldown/mob_cooldown/xeno_organ/fish_form/proc/end_form(mob/living/carbon/human/human_owner)
-	if(QDELETED(human_owner))
-		return
+/// Forma ryby jako efekt statusu: kończy się po 30 s także wtedy, gdy narząd i jego akcja zniknęły wcześniej, i się nie nakłada
+/datum/status_effect/xeno_fish_form
+	id = "xeno_fish_form"
+	duration = 30 SECONDS
+	alert_type = null
+
+/datum/status_effect/xeno_fish_form/on_apply()
+	var/mob/living/carbon/human/human_owner = owner
+	if(!istype(human_owner))
+		return FALSE
+	human_owner.physiology.brute_mod *= 0.7
+	ADD_TRAIT(human_owner, TRAIT_SPACEWALK, id)
+	human_owner.visible_message(span_warning("Skóra [human_owner] pokrywa się łuskami!"), span_notice("Twoja skóra pokrywa się łuskami."))
+	return TRUE
+
+/datum/status_effect/xeno_fish_form/on_remove()
+	var/mob/living/carbon/human/human_owner = owner
 	human_owner.physiology.brute_mod /= 0.7
-	REMOVE_TRAIT(human_owner, TRAIT_SPACEWALK, REF(src))
+	REMOVE_TRAIT(human_owner, TRAIT_SPACEWALK, id)
 	to_chat(human_owner, span_notice("Łuski opadają z twojej skóry."))
 
 /datum/action/cooldown/mob_cooldown/xeno_organ/sting
@@ -750,9 +761,8 @@
 
 /datum/action/cooldown/mob_cooldown/xeno_organ/bud/Activate(atom/target)
 	var/mob/living/basic/mining/legion_brood/head = new(owner.drop_location())
-	head.faction = owner.faction.Copy()
+	head.assign_creator(owner) // jak trofeum legionisty: frakcja właściciela i bez leczenia go rdzeniem (głowa sama ginie po 10 s)
 	head.name = "głowa [owner]"
-	QDEL_IN(head, 1 MINUTES)
 	owner.visible_message(span_warning("Z [owner] odrywa się latająca głowa!"))
 	StartCooldown()
 	return TRUE

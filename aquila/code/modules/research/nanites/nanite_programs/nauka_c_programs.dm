@@ -702,6 +702,8 @@
 
 /// Koniec wstrzyknięcia: pobiera 200 nanitów i przekazuje 150. FALSE, gdy w trakcie oczekiwania zapas spadł poniżej kosztu.
 /obj/item/nanite_injection_tentacle/proc/transfer_nanites(mob/living/carbon/target, mob/living/user, datum/component/nanites/nanos, has_nanites)
+	if(QDELETED(src)) // program wyłączył się w trakcie wbijania i macka się rozpadła
+		return FALSE
 	if(QDELETED(nanos) || nanos.nanite_volume < (200 + nanos.safety_threshold))
 		target.balloon_alert(user, "za mało nanitów")
 		return FALSE

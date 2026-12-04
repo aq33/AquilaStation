@@ -64,6 +64,9 @@ GLOBAL_LIST_INIT(anomalite_powers, list(
 	anomalite_polling = FALSE
 	if(QDELETED(src))
 		return
+	// w trakcie ankiety rdzeń mógł trafić do urządzenia albo pojemnika: nie wyrywamy go stamtąd
+	if(!isturf(loc) && !ismob(loc))
+		chosen = null
 	if(!chosen)
 		to_chat(user, span_warning("[src] gaśnie. Nic się nie obudziło."))
 		return
