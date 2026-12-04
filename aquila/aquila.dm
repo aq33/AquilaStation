@@ -3624,6 +3624,8 @@
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_curator.dm"
 #endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_753_kurator.dm"
 // KURATOR: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
