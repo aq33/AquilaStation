@@ -405,4 +405,42 @@
 	surplus = 0
 	cant_discount = TRUE
 
+/// Daje antagoniście racę ewakuacyjną do plecaka, kieszeni albo ręki. Zwraca racę albo null.
+/proc/aquila_give_exfiltration_flare(mob/living/carbon/human/owner, flare_type = /obj/item/aquila_exfiltration_flare)
+	if(!istype(owner))
+		return null
+	var/obj/item/aquila_exfiltration_flare/flare = new flare_type(owner)
+	var/static/list/slots = list(
+		"plecak" = ITEM_SLOT_BACKPACK,
+		"lewa kieszeń" = ITEM_SLOT_LPOCKET,
+		"prawa kieszeń" = ITEM_SLOT_RPOCKET,
+	)
+	if(!owner.equip_in_one_of_slots(flare, slots, qdel_on_fail = FALSE) && !owner.put_in_hands(flare))
+		flare.forceMove(owner.drop_location())
+	to_chat(owner, "<span class='notice'>Masz przy sobie [flare.name]. Obejrzyj ją, by sprawdzić, gdzie zadziała.</span>")
+	return flare
+
+/// Szpieg dostaje racę na start: po wykonaniu zleceń może zniknąć z okrętu
+/datum/antagonist/spy
+	/// Czy szpieg dostał już racę ewakuacyjną
+	var/aquila_exfiltration_given = FALSE
+
+/datum/antagonist/spy/on_gain()
+	. = ..()
+	if(!aquila_exfiltration_given && owner?.current)
+		aquila_exfiltration_given = TRUE
+		aquila_give_exfiltration_flare(owner.current)
+
+/// Boja ewakuacyjna ninji: ten sam portal, ale Klanu Pająka, nie Syndykatu
+/obj/item/aquila_exfiltration_flare/ninja
+	name = "boja ewakuacyjna Klanu Pająka"
+	desc = "Jednorazowa boja, która wzywa portal Klanu Pająka. Ninja, który wykonał zadanie, znika bez śladu."
+
+/obj/item/aquila_exfiltration_flare/ninja/show_activation_message(mob/living/user)
+	user.visible_message("<span class='notice'>[user] wbija w podłogę małą, migającą boję.</span>", 		"<span class='notice'>Uruchamiasz boję ewakuacyjną. Portal Klanu otworzy się za półtorej minuty.</span>")
+
+/datum/antagonist/ninja/equip_space_ninja(mob/living/carbon/human/H = owner.current)
+	. = ..()
+	aquila_give_exfiltration_flare(H, /obj/item/aquila_exfiltration_flare/ninja)
+
 #undef AQUILA_EXFIL_MIN_ROUND_TIME

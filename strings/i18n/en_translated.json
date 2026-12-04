@@ -38496,5 +38496,10 @@
 "Ciemny, tłusty płat mięsa foki.": "A dark, fatty slab of seal meat.",
 "Kanał α": "Channel α",
 "Kanał β": "Channel β",
-"OSTRZEŻENIE: rozstrojone kanały napędu. Translacja niestabilna.": "WARNING: drive channels out of tune. Translation unstable."
+"OSTRZEŻENIE: rozstrojone kanały napędu. Translacja niestabilna.": "WARNING: drive channels out of tune. Translation unstable.",
+"<span class='notice'>Masz przy sobie [flare.name]. Obejrzyj ją, by sprawdzić, gdzie zadziała.</span>": "<span class='notice'>You carry [flare.name]. Examine it to see where it works.</span>",
+"boja ewakuacyjna Klanu Pająka": "Spider Clan extraction beacon",
+"Jednorazowa boja, która wzywa portal Klanu Pająka. Ninja, który wykonał zadanie, znika bez śladu.": "A single-use beacon that calls a Spider Clan portal. A ninja who has finished the job vanishes without a trace.",
+"<span class='notice'>[user] wbija w podłogę małą, migającą boję.</span>": "<span class='notice'>[user] drives a small blinking beacon into the floor.</span>",
+"<span class='notice'>Uruchamiasz boję ewakuacyjną. Portal Klanu otworzy się za półtorej minuty.</span>": "<span class='notice'>You activate the extraction beacon. The Clan portal will open in a minute and a half.</span>"
 }
