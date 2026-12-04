@@ -2099,6 +2099,14 @@ Hasła zgłoszone przez tłumaczy paczek i sprawdzone w kodzie. Projekt (`/datum
 | lanyard (NSV13) | smycz | ż; „smycz dowódcy drużyny” |
 | MOD module (projekt) | Moduł MODsuitu: X | przedmiot: „moduł X MOD” (ten sam X w dopełniaczu, np. „moduł wiązki mikrofalowej MOD” / „Moduł MODsuitu: wiązka mikrofalowa”) |
 | MOD external plating | zewnętrzne poszycie MOD | n |
+| hardsuit module (Aquila, dawne MOD) | Moduł hardsuitu: X | projekt; przedmiot zostaje „moduł X MOD” |
+| kinesis (module) | kineza | ż; nowe: „moduł kinezy MOD”, „Moduł hardsuitu: kineza” |
+| patient transport / criminal capture (module) | transport pacjenta / zatrzymywanie przestępców | m / n; nowe |
+| joint torsion ratchet (module) | prądnica stawowa | ż; nowe; odrzucone: „zapadka skrętna stawów” |
+| waddle (module) | kaczy chód | m; nowe |
+| hardlight body bag / hardlight prisoner bag | holoworek na zwłoki / holoworek na więźnia | m; nowe; hardlight = twarde światło |
+| cinch (prisoner bag) | zaciągnąć pasy / poluzować pasy | nowe |
+| air tank (mech equipment) / air pump | montowany zbiornik powietrza / pompa powietrza | m / ż; nowe |
 | Kinetic Accelerator X Mod | Moduł kinetycznego akceleratora: X | m; odrzucone: „Mod kinetycznego…” |
 | night vision X HUD/goggles | noktowizyjny X | „noktowizyjny HUD medyczny”, „noktowizyjne gogle mezonowe” |
 | mech control module (płytka) | moduł sterowania uzbrojeniem i celowaniem X | m |
@@ -3073,6 +3081,7 @@ Odmianę stref daje helper `strefa_pl(zone, biernik)` z `aquila/code/__HELPERS/p
 | glands | gruczoły | mn; istniejące |
 | alien X (organ obcego) | X obcego (np. wątroba obcego) | wg organu; nowe |
 | cybernetic heart / liver / lungs / stomach | cybernetyczne serce / cybernetyczna wątroba / cybernetyczne płuca / cybernetyczny żołądek | wg organu; istniejące („cybernetyczne serce”) |
+| cybernetic ears / whisper-sensitive / x-ray ears | podstawowe cybernetyczne uszy / cybernetyczne uszy czułe na szept / cybernetyczne uszy rentgenowskie | mn; nowe (tg) |
 | upgraded cybernetic X | ulepszone cybernetyczne X | wg organu; nowe |
 | robotic eyes | robotyczne oczy | mn; nowe |
 | robotic voicebox | robotyczny syntezator mowy | m; nowe |
