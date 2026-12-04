@@ -65,6 +65,9 @@
 	if(!forced && ((A.teleport_restriction && A.teleport_restriction != teleport_mode) || (B.teleport_restriction && B.teleport_restriction != teleport_mode)))
 		return FALSE
 
+	if(!forced && bluespace_anchor_blocks_teleport(teleatom, curturf, destturf, channel)) // AQ EDIT - kotwica bluespace (aquila/code/modules/bluespace_anchor/)
+		return FALSE
+
 	if(SEND_SIGNAL(destturf, COMSIG_ATOM_INTERCEPT_TELEPORT, channel, curturf, destturf))
 		return FALSE
 
