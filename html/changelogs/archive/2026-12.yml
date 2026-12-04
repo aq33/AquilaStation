@@ -184,6 +184,36 @@
   - rscdel: Usunięto mapę Shrike (była poza rotacją).
   - code_imp: Testy fauny planet nie rozbierają już ścian pokoju testowego wybuchami
       zarodnika plazmowego i żaby samobójcy.
+  - rscadd: 'Genetyka: nowe moce z Goonstation: Masowe wymioty (i kwasowe), Duchowa
+      wędrówka, Fotokineza, Erebokineza, Rozpłynięcie, Dotyk Midasa oraz Przenikanie
+      z CEV-Eris.'
+  - rscadd: 'Genetyka: nowe mutacje pasywne i wady: Odwrócony słuch, Leniwe i Pośpieszne
+      ucho, Pseudonekroza, Pole elektromagnetyczne, Nadwrażliwość elektromagnetyczna,
+      Pole mutagenne (i silne), Mgła umysłu, Noir, Metabolizm plazmy.'
+  - rscadd: 'Genetyka: przepisy Świecenie + Telekineza = Fotokineza, Antyświecenie
+      + Telekineza = Erebokineza, Masowe wymioty + Kwasowe dłonie = Kwasowe masowe
+      wymioty, Rozpłynięcie + Magnes pustki = Przenikanie, Pożeracz kamieni + Porażający
+      dotyk = Metabolizm plazmy.'
+  - imageadd: Ikony nowych mocy genetycznych z Goonstation.
+  - rscadd: 'Do drukowania doszły: worek na chemikalia, przenośny mikser chemiczny,
+      łóżko medyczne, uchwyt defibrylatora PENLITE, kubek grzejący, automat z numerkami
+      i odkurzacz do wózka woźnego.'
+  - rscadd: Inżynieria może wydrukować gogle obrazowania atmosfery, generator osłony
+      atmosferycznej, klucz ryglujący, rękawice majsterkowicza, świecę tlenową, zwykły
+      zbiornik gazu, RTD, dyski emitera i pręty lawowe.
+  - rscadd: Nowe dyski RCD (meble, ochrona przed przerwaniem, chłodzenie) i dysk RPD
+      do odkręcania rur.
+  - balance: Bez dysku chłodzenia druga budowa RCD naraz trwa 3 razy dłużej, a bez
+      dysku ochrony przed przerwaniem hologram budowy da się zbić.
+  - rscadd: Ochrona i nauka mogą wydrukować tarczę balistyczną, iglicę odkrywcy, fotel
+      hipnotyczny, kotwicę bluespace i wyrzutnię botów z pilotem. Autolat drukuje
+      biszkopt papierowy.
+  - rscadd: 'Robotyka może wydrukować uszy cybernetyczne (zwykłe, rentgenowskie, czułe
+      na szept), zbiornik powietrza mecha i nowe moduły hardsuitów: kinezę, transport
+      pacjenta, pojmanie przestępcy, skręt stawów, recykler, klakson, promień mikrofalowy
+      i kaczy chód.'
+  - bugfix: Kamera mecha nadąża za mechem w sieci kamer.
+  - imageadd: Sprite'y nowych przedmiotów z tg, Bee i Monkestation.
   Kmc2000, OnlineGirlfriend, mc-oofert:
   - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
       medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
