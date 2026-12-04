@@ -332,7 +332,11 @@ GLOBAL_LIST_INIT(psionic_mutation_powers, list(
 	if(psi_casting)
 		return FALSE
 	psi_casting = TRUE
-	. = ..()
+	try
+		. = ..()
+	catch(var/exception/error)
+		psi_casting = FALSE // runtime w mocy nie może jej zablokować na zawsze
+		throw error
 	psi_casting = FALSE
 
 /datum/action/cooldown/spell/psionic/is_valid_target(atom/cast_on)

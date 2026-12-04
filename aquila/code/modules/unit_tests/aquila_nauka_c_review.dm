@@ -21,6 +21,11 @@
 	blink.cast(psion)
 	TEST_ASSERT_EQUAL(get_turf(psion), start, "Psionic shift passed through a closed window")
 	qdel(glass)
+	var/obj/structure/window/reinforced/thin = allocate(/obj/structure/window/reinforced, start)
+	thin.setDir(EAST)
+	blink.cast(psion)
+	TEST_ASSERT_EQUAL(get_turf(psion), start, "Psionic shift passed through a directional window on the edge of its own tile")
+	qdel(thin)
 	blink.cast(psion)
 	TEST_ASSERT(get_turf(psion) != start, "Test setup: psionic shift does not move the psion without an obstacle")
 	qdel(blink)
@@ -47,9 +52,10 @@
 	// drugie rzucenie w trakcie pierwszego (okno wyboru, do_after) nic nie robi
 	var/datum/action/cooldown/spell/psionic/psionic_regeneration/regen = new(psion)
 	regen.Grant(psion)
-	regen.psi_casting = TRUE
+	INVOKE_ASYNC(regen, TYPE_PROC_REF(/datum/action/cooldown/spell, PreActivate), psion) // pierwsze rzucenie śpi w do_after skupienia
+	TEST_ASSERT(regen.psi_casting, "Test setup: the first psionic regeneration is not waiting in its do_after")
 	TEST_ASSERT(!regen.PreActivate(psion), "A psionic power can be cast again while its first cast is still running")
-	regen.psi_casting = FALSE
+	psion.forceMove(get_step(start, EAST)) // ruch przerywa pierwsze skupienie przy następnym ticku (psion zostaje na nowym kaflu)
 	qdel(regen)
 
 	// pancerz psioniczny gaśnie przy tłumieniu mocy

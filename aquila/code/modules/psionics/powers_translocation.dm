@@ -83,7 +83,8 @@
 	var/turf/destination = get_turf(psion)
 	for(var/i in 1 to 3)
 		var/turf/next = get_step(destination, psion.dir)
-		if(!next || is_blocked_turf(next, TRUE)) // zamknięte śluzy, okna i kraty też zatrzymują (przez ściany tylko moc antagów)
+		// zamknięte śluzy, okna i kraty też zatrzymują, także cienkie okno albo wiatrołap na krawędzi kafla (przez ściany tylko moc antagów)
+		if(!next || is_blocked_turf(next, TRUE) || destination.LinkBlockedWithAccess(next, psion))
 			break
 		destination = next
 	do_teleport(psion, destination, channel = TELEPORT_CHANNEL_BLUESPACE)
