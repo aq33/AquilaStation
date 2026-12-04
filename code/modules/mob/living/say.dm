@@ -286,6 +286,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	if(message_mods[WHISPER_MODE]) //If we're whispering
 		eavesdrop_range = EAVESDROP_EXTRA_RANGE
 	var/list/listening = get_hearers_in_view(message_range+eavesdrop_range, source, SEE_INVISIBLE_MAXIMUM)
+	aq_add_sensitive_hearers(listening, source, message_range, eavesdrop_range) // AQ EDIT - cybernetyczne uszy: rentgenowskie i czułe na szept (aquila/code/modules/surgery/organs/cybernetic_ears.dm)
 	var/list/the_dead = list()
 	for(var/mob/M as() in GLOB.player_list)
 		if(!M)				//yogs
@@ -315,7 +316,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	var/list/show_overhead_message_to_eavesdrop = list()
 	var/rendered = compose_message(src, message_language, message, , spans, message_mods)
 	for(var/atom/movable/AM as() in listening)
-		if(eavesdrop_range && get_dist(source, AM) > message_range && !(the_dead[AM]))
+		if(eavesdrop_range && get_dist(source, AM) > message_range && !(the_dead[AM]) && !aq_hears_whispers(AM)) // AQ EDIT - czułe uszy słyszą cały szept
 			if(ismob(AM))
 				var/mob/M = AM
 				if(M.should_show_chat_message(src, message_language, FALSE, is_heard = TRUE))
