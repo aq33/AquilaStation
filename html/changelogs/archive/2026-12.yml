@@ -182,3 +182,5 @@
   - rscadd: Przy flatpackerze stoi wózek na paczki, w gabinecie CMO domek dla kota,
       a w zbrojowni worki z piaskiem i składane barykady.
   - rscdel: Usunięto mapę Shrike (była poza rotacją).
+  - code_imp: Testy fauny planet nie rozbierają już ścian pokoju testowego wybuchami
+      zarodnika plazmowego i żaby samobójcy.
