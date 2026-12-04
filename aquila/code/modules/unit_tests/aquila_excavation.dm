@@ -115,6 +115,13 @@
 	TEST_ASSERT(airlock.operating, "Śluza nie zaczęła się otwierać po doorjacku")
 	TEST_ASSERT_EQUAL(doorjack.charges, charges - 1, "Doorjack nie zużył ładunku")
 	TEST_ASSERT(!doorjack.jack(airlock, null), "Doorjack zużył ładunek na otwierającej się śluzie")
+	// Śluza bez panelu serwisowego: emag nic nie robi, więc ładunek nie może przepaść
+	var/obj/machinery/door/airlock/public/protected = allocate(/obj/machinery/door/airlock/public)
+	protected.set_machine_stat(protected.machine_stat & ~NOPOWER)
+	protected.protected_door = TRUE
+	charges = doorjack.charges
+	TEST_ASSERT(!doorjack.jack(protected, null), "Doorjack wyłamał śluzę bez panelu serwisowego")
+	TEST_ASSERT_EQUAL(doorjack.charges, charges, "Doorjack zużył ładunek na śluzie bez panelu serwisowego")
 
 	// Drukarka istoty drukuje ciało związanej istoty z jej DNA, i tylko raz
 	var/obj/structure/excavation_essence_printer/printer = allocate(/obj/structure/excavation_essence_printer)
@@ -126,6 +133,14 @@
 	TEST_ASSERT(printer.used, "Drukarka istoty nie zużyła się po wydruku")
 	TEST_ASSERT(isnull(printer.print_body()), "Drukarka istoty wydrukowała drugie ciało")
 	qdel(copy)
+	// Gracz, który odszedł albo nie chce wracać (brak klienta i ducha), nie jest wciągany do nowego ciała
+	var/obj/structure/excavation_essence_printer/printer_gone = allocate(/obj/structure/excavation_essence_printer)
+	var/mob/living/carbon/human/gone = allocate(/mob/living/carbon/human)
+	gone.mind_initialize()
+	printer_gone.bind(gone)
+	gone.death()
+	TEST_ASSERT(isnull(printer_gone.print_body()), "Drukarka istoty wydrukowała ciało graczowi bez klienta i ducha")
+	TEST_ASSERT(!printer_gone.used, "Drukarka istoty zużyła się, choć nikogo nie wydrukowała")
 
 	// Kamienie łączności przenoszą szept do posiadacza innego kamienia, gdy urządzenie działa
 	var/obj/machinery/excavation_comm_device/device = allocate(/obj/machinery/excavation_comm_device)
@@ -139,12 +154,38 @@
 	device.anchored = TRUE
 	device.set_machine_stat(device.machine_stat & ~NOPOWER)
 	TEST_ASSERT_EQUAL(device.relay(first, user, "test"), 1, "Działające urządzenie nie przeniosło szeptu do drugiego kamienia")
+	// Mówiący z dwoma kamieniami: szept idzie dalej tylko raz
+	var/obj/item/excavation_commstone/third = device.stones[3]
+	user.put_in_hands(third)
+	var/relayed = device.relay(first, user, "test") + device.relay(third, user, "test")
+	TEST_ASSERT_EQUAL(relayed, 1, "Szept mówiącego z dwoma kamieniami doszedł do słuchacza [relayed] razy")
 
 	// Pancerz z żywego metalu sam się naprawia
 	var/obj/item/clothing/suit/armor/vest/excavation_living_metal/armor = allocate(/obj/item/clothing/suit/armor/vest/excavation_living_metal)
+	TEST_ASSERT(!(armor in SSobj.processing), "Cały pancerz z żywego metalu niepotrzebnie pracuje w SSobj")
+	armor.take_damage(10, BRUTE, null, FALSE)
+	TEST_ASSERT(armor in SSobj.processing, "Uszkodzony pancerz z żywego metalu się nie naprawia")
 	armor.obj_integrity = 1
 	armor.regenerate(armor.max_integrity)
 	TEST_ASSERT_EQUAL(armor.obj_integrity, armor.max_integrity, "Pancerz z żywego metalu się nie naprawił")
+	TEST_ASSERT(!(armor in SSobj.processing), "Naprawiony pancerz z żywego metalu dalej pracuje w SSobj")
+
+	// Nieizolowane żółte rękawice porażają bez paraliżu (przy odnowieniu 5 s byłby to ciągły stun)
+	var/obj/item/clothing/gloves/color/yellow/excavation_shocking/shock_gloves = allocate(/obj/item/clothing/gloves/color/yellow/excavation_shocking)
+	var/mob/living/carbon/human/shocked = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(shock_gloves.shock(shocked, user), "Rękawice nie poraziły celu")
+	TEST_ASSERT(shocked.getFireLoss() > 0, "Porażenie rękawicami nie zadało obrażeń")
+	TEST_ASSERT(!shocked.IsParalyzed(), "Porażenie rękawicami sparaliżowało cel")
+
+	// Obcy replikator nie niszczy przedmiotów z żywą istotą w środku
+	var/obj/structure/excavation_artifact/replicator/replicator = allocate(/obj/structure/excavation_artifact/replicator)
+	var/obj/item/storage/box/box = allocate(/obj/item/storage/box)
+	var/mob/living/basic/mouse/mouse = new(box)
+	user.put_in_hands(box)
+	replicator.attackby(box, user)
+	TEST_ASSERT(!QDELETED(box) && box.loc != replicator, "Replikator przyjął pudełko z myszą w środku")
+	TEST_ASSERT(!QDELETED(mouse), "Replikator zabił mysz w pudełku")
+	qdel(mouse)
 
 	// Rękawice złodzieja włączają ciche zdejmowanie
 	var/obj/item/clothing/gloves/color/black/excavation_thief/gloves = allocate(/obj/item/clothing/gloves/color/black/excavation_thief)
@@ -285,6 +326,8 @@
 	TEST_ASSERT(skeleton.item_price > parts_value, "Kompletny szkielet nie jest wart więcej niż części")
 	var/datum/export/excavation/export = new
 	TEST_ASSERT(export.applies_to(skeleton, ALL), "Szkieletu nie da się sprzedać")
+	// Wycena bez elastyczności (piraci) liczy z init_cost
+	TEST_ASSERT_EQUAL(export.get_cost(skeleton, ALL, FALSE), skeleton.item_price, "Wycena szkieletu bez elastyczności jest zła")
 	qdel(skeleton)
 
 /// Rekonstruktor: dwie czaszki jednego gatunku dają wymarłe zwierzę, skamieniała roślina daje nasiona
