@@ -87,6 +87,15 @@
 	TEST_ASSERT(isnull(block.current_target), "Blok nie może rzeźbić sam siebie")
 	block.set_target(model, sculptor)
 	TEST_ASSERT(block.current_target, "Pluszak na podłodze nadaje się na wzór")
+	var/obj/item/chisel/other_chisel = allocate(/obj/item/chisel, run_loc_floor_bottom_left)
+	other_chisel.prepared_block = block
+	block.active_chisel = allocate(/obj/item/chisel, run_loc_floor_bottom_left)
+	var/mutable_appearance/chosen_target = block.current_target
+	block.set_target(sculptor, sculptor)
+	TEST_ASSERT_EQUAL(block.current_target, chosen_target, "Gdy ktoś rzeźbi, inne dłuto nie zmienia wzoru")
+	other_chisel.stop_sculpting(silent = TRUE)
+	TEST_ASSERT_EQUAL(block.current_target, chosen_target, "Przerwanie cudzego dłuta nie czyści wzoru")
+	block.active_chisel = null
 	block.set_completion(0.5)
 	TEST_ASSERT(block.target_appearance_with_filters, "W połowie pracy z bloku wyłania się wzór")
 	TEST_ASSERT(block.get_filter("partial_uncover"), "Połowa bloku jest odsłonięta maską")
@@ -127,8 +136,9 @@
 	mount.attackby(knife, user, "icon-x=20;icon-y=8")
 	TEST_ASSERT_EQUAL(mount.held_item, knife, "Nóż wisi na tabliczce")
 	TEST_ASSERT_EQUAL(knife.loc, mount, "Nóż jest w tabliczce")
-	TEST_ASSERT_EQUAL(knife.pixel_x, 4, "Eksponat wisi w poziomie tam, gdzie kliknięto")
-	TEST_ASSERT_EQUAL(knife.pixel_y, -8, "Eksponat wisi w pionie tam, gdzie kliknięto")
+	TEST_ASSERT_EQUAL(mount.trophy_offset_x, 4, "Eksponat wisi w poziomie tam, gdzie kliknięto")
+	TEST_ASSERT_EQUAL(mount.trophy_offset_y, -8, "Eksponat wisi w pionie tam, gdzie kliknięto")
+	TEST_ASSERT(!knife.pixel_x && !knife.pixel_y, "Sam przedmiot nie jest przesunięty, przesuwa się tylko nakładka")
 	TEST_ASSERT(findtext(mount.name, knife.name), "Nazwa tabliczki mówi, co na niej wisi")
 
 	mount.attack_hand(user)
@@ -155,6 +165,10 @@
 		bounty.bounty_job = JOB_NAME_CAPTAIN
 		bounty.assign_bounty_job()
 		TEST_ASSERT_EQUAL(bounty.reward, 8800, "Manuskrypt kapitana kosztuje 4000 × (1 + 1 za dowództwo + 0,2)")
+		bounty.mark_high_priority()
+		bounty.assign_bounty_job()
+		TEST_ASSERT_EQUAL(bounty.reward, 17600, "Wysoki priorytet podwaja nagrodę także po ponownym przeliczeniu")
+		bounty.high_priority = FALSE
 
 	var/obj/item/book/manuscript/book = allocate(/obj/item/book/manuscript, run_loc_floor_bottom_left)
 	TEST_ASSERT(!bounty.applies_to(book), "Pusty manuskrypt nie spełnia zlecenia")

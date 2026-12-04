@@ -54,6 +54,10 @@
 /obj/item/chisel/proc/start_sculpting(mob/living/user)
 	if(!prepared_block)
 		return
+	if(prepared_block.active_chisel && prepared_block.active_chisel != src)
+		user.balloon_alert(user, "ktoś już tu rzeźbi!")
+		return
+	prepared_block.active_chisel = src
 	user.balloon_alert(user, "rzeźbisz...")
 	playsound(src, pick(usesound), 75, TRUE)
 	sculpting = TRUE
@@ -94,8 +98,10 @@
 
 /obj/item/chisel/proc/stop_sculpting(silent = FALSE)
 	sculpting = FALSE
-	if(prepared_block && !prepared_block.completion)
-		prepared_block.reset_target()
+	if(prepared_block && (!prepared_block.active_chisel || prepared_block.active_chisel == src))
+		if(!prepared_block.completion)
+			prepared_block.reset_target()
+		prepared_block.active_chisel = null // postęp zostaje, ktoś inny może dokończyć
 	prepared_block = null
 	if(!tracked_user)
 		return
@@ -123,8 +129,11 @@
 	var/completion = 0
 	/// Szary wygląd celu z maską odsłaniania
 	var/mutable_appearance/target_appearance_with_filters
+	/// Dłuto, które właśnie rzeźbi: inne nie zmienią modelu ani go nie wyczyszczą
+	var/obj/item/chisel/active_chisel
 
 /obj/structure/statue/carving_block/Destroy()
+	active_chisel = null
 	current_target = null
 	target_appearance_with_filters = null
 	return ..()
@@ -135,6 +144,9 @@
 		. += "<span class='notice'>Wyłania się z niego: [current_target.name].</span>"
 
 /obj/structure/statue/carving_block/proc/set_target(atom/movable/target, mob/living/user)
+	if(active_chisel || completion)
+		user.balloon_alert(user, "rzeźba już zaczęta!")
+		return
 	if(!is_viable_target(user, target))
 		return
 	if(istype(target, /obj/structure/statue/custom))

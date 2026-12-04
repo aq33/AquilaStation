@@ -21,9 +21,11 @@
 	return specialties
 
 /obj/item/choice_beacon/curator_specialty/generate_options(mob/living/user)
+	if(!check_id_card(user))
+		return
 	var/list/display_names = generate_display_names()
 	var/choice = tgui_input_list(user, "Czym zajmiesz się w tej zmianie?", "Specjalizacja bibliotekarza", display_names)
-	if(!choice || QDELETED(src) || !user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
+	if(!choice || QDELETED(src) || !user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK) || !check_id_card(user))
 		return
 	spawn_option(display_names[choice], user)
 	qdel(src)
@@ -33,6 +35,13 @@
 	user.put_in_hands(kit)
 	apply_specialty_title(user, kit.specialty_title)
 	to_chat(user, "<span class='notice'>Od dziś jesteś: <b>[kit.specialty_title]</b>. [kit.specialty_hint]</span>")
+
+/// Tytuł trafia na kartę ID, więc bez niej karta specjalizacji zostaje na później
+/obj/item/choice_beacon/curator_specialty/proc/check_id_card(mob/living/user)
+	if(user.get_idcard(FALSE))
+		return TRUE
+	to_chat(user, "<span class='warning'>Załóż albo weź do ręki kartę identyfikacyjną, żeby wpisać na nią specjalizację.</span>")
+	return FALSE
 
 /// Zmienia tytuł na karcie identyfikacyjnej (rola i dostępy zostają)
 /obj/item/choice_beacon/curator_specialty/proc/apply_specialty_title(mob/living/user, title)

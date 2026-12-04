@@ -147,6 +147,8 @@
 		mult += 1
 	if(bounty_job == JOB_NAME_CAPTAIN)
 		mult += 0.2
+	if(high_priority)
+		mult *= 2 // jak mark_high_priority(): premia zostaje przy kolejnym zawodzie
 	reward = round(initial(reward) * mult, 50)
 	name = "Manuskrypt: [bounty_job]"
 	description = "Dowództwo chce poznać wiedzę fachową zawodu [bounty_job] w postaci manuskryptu spisanego przez kogoś z doświadczeniem. Znajdź autora i wyślij manuskrypt Dowództwu."

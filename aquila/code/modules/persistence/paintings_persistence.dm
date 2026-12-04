@@ -203,7 +203,12 @@ GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
 				current_canvas.patron_ckey = entry["patron_ckey"]
 				current_canvas.patron_name = entry["patron_name"]
 				current_canvas.valuation = entry_valuation
-			entry["frame_style"] = current_canvas.aquila_frame_style || "default"
+				current_canvas.last_patron = null // patronat przejął mecenas innej kopii
+			// Styl ramy zapisuje tylko kopia, na której mecenas go wybrał; inne kopie nie cofają wyboru
+			if(current_canvas.aquila_frame_chosen || !istext(entry["frame_style"]))
+				entry["frame_style"] = current_canvas.aquila_frame_style || "default"
+			else
+				current_canvas.aquila_frame_style = entry["frame_style"]
 			if(!entry["author_name"] && current_canvas.author_name)
 				entry["author_name"] = current_canvas.author_name
 			if(!entry["round_id"] && current_canvas.aquila_round_id)

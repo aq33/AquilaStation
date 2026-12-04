@@ -87,6 +87,8 @@ GLOBAL_LIST_INIT(painting_frame_names, list(
 /obj/item/canvas
 	/// Umysł ostatniego mecenasa: tylko on zmienia ramę do końca zmiany
 	var/datum/weakref/last_patron
+	/// Mecenas wybrał ramę na tej kopii obrazu: tylko taka kopia zapisuje styl ramy w archiwum
+	var/aquila_frame_chosen = FALSE
 
 /obj/item/canvas/Destroy()
 	last_patron = null
@@ -113,7 +115,8 @@ GLOBAL_LIST_INIT(painting_frame_names, list(
 /obj/structure/sign/painting/proc/can_select_frame(mob/user)
 	if(!current_canvas || !user?.mind || !user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 		return FALSE
-	return current_canvas.last_patron?.resolve() == user.mind
+	// Kopia obrazu w innej ramie mogła przejąć patronat (save_persistent), więc liczy się też zapisany mecenas
+	return current_canvas.last_patron?.resolve() == user.mind && current_canvas.patron_ckey == user.ckey
 
 /obj/structure/sign/painting/proc/select_new_frame(mob/user)
 	if(!can_select_frame(user))
@@ -127,7 +130,12 @@ GLOBAL_LIST_INIT(painting_frame_names, list(
 	var/result = show_radial_menu(user, src, radial_options, radius = 60, custom_check = CALLBACK(src, PROC_REF(can_select_frame), user), tooltips = TRUE)
 	if(!result || !can_select_frame(user))
 		return
-	current_canvas.aquila_frame_style = frame_by_label[result]
+	var/frame_name = frame_by_label[result]
+	// W ramie mogło już wisieć inne płótno z niższą wyceną
+	if(!(frame_name in get_available_painting_frames(current_canvas.valuation)))
+		return
+	current_canvas.aquila_frame_style = frame_name
+	current_canvas.aquila_frame_chosen = TRUE
 	balloon_alert(user, "rama: [result]")
 	update_painting_stuff()
 
@@ -140,7 +148,7 @@ GLOBAL_LIST_INIT(painting_frame_names, list(
 /obj/structure/sign/painting/examine(mob/user)
 	. = ..()
 	if(current_canvas && persistence_id && !current_canvas.no_save)
-		. += "<span class='notice'>Bibliotekarz dostaje część każdej wpłaty. Za większe wpłaty mecenas wybiera ozdobniejszą ramę (Alt+klik).</span>"
+		. += "<span class='notice'>Bibliotekarz dostaje część każdej wpłaty poza własną. Za większe wpłaty mecenas wybiera ozdobniejszą ramę (Alt+klik).</span>"
 
 /obj/structure/sign/painting/update_painting_stuff()
 	. = ..()

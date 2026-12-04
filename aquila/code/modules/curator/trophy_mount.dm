@@ -27,6 +27,9 @@
 	layer = SIGN_LAYER
 	/// Wiszący eksponat
 	var/obj/item/held_item
+	/// Przesunięcie eksponatu na tabliczce (miejsce kliknięcia); sam przedmiot zostaje bez zmian
+	var/trophy_offset_x = 0
+	var/trophy_offset_y = 0
 
 /obj/structure/trophy_mount/Destroy()
 	if(held_item)
@@ -87,11 +90,11 @@
 /obj/structure/trophy_mount/proc/mount_item(obj/item/item, list/click_params)
 	held_item = item
 	var/half = world.icon_size / 2
-	held_item.pixel_x = 0
-	held_item.pixel_y = 0
+	trophy_offset_x = 0
+	trophy_offset_y = 0
 	if(length(click_params) && click_params["icon-x"])
-		held_item.pixel_x = clamp(text2num(click_params["icon-x"]) - half, -half, half)
-		held_item.pixel_y = clamp(text2num(click_params["icon-y"]) - half, -half, half)
+		trophy_offset_x = clamp(text2num(click_params["icon-x"]) - half, -half, half)
+		trophy_offset_y = clamp(text2num(click_params["icon-y"]) - half, -half, half)
 	update_trophy()
 
 /obj/structure/trophy_mount/proc/update_trophy()
@@ -105,6 +108,8 @@
 	var/mutable_appearance/trophy = new(held_item.appearance)
 	trophy.transform = matrix()
 	trophy.dir = SOUTH
+	trophy.pixel_x = trophy_offset_x
+	trophy.pixel_y = trophy_offset_y
 	trophy.plane = FLOAT_PLANE
 	trophy.layer = FLOAT_LAYER
 	. += trophy
