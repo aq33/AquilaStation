@@ -184,3 +184,13 @@
   - rscdel: Usunięto mapę Shrike (była poza rotacją).
   - code_imp: Testy fauny planet nie rozbierają już ścian pokoju testowego wybuchami
       zarodnika plazmowego i żaby samobójcy.
+  Kmc2000, OnlineGirlfriend, mc-oofert:
+  - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
+      medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
+  - rscadd: Racje żywnościowe Nanotrasen (menu 1–4) w skrzyni „Racje żywnościowe”.
+  - rscadd: Skrzynia ślubna z suknią ślubną, smokingiem, pasem smokingowym, welonem,
+      bukietami i szampanem. Stroje ślubne są też w AutoDrobe, a bukiety da się zrobić
+      z kwiatów.
+  - rscadd: 'Przenośna jednostka grawitacji (skrzynia w inżynierii): daje grawitację
+      w promieniu kilku kratek, zasilana z ogniwa albo z kabla.'
+  - imageadd: Sprite'y racji, strojów ślubnych, bukietów i przenośnej jednostki grawitacji.
