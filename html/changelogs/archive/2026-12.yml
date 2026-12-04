@@ -267,6 +267,28 @@
       przyzwanie Nar'Sie, do którego wystarczy 3 kultystów.
   - balance: Czerwone oczy i aureole kultystów pojawiają się przy 40% i 75% mocy kultu,
       nie od odsetka kultystów.
+  - rscadd: 'Maszyna przyjęcia zatrzymanego przy GenPopie: przebiera, wydaje kartę
+      i ustawia status w kartotece.'
+  - rscadd: 'Obroże więzienne: antymagiczna (blokuje też moce kultu i wampira), wstrząsowa
+      i wybuchowa, sterowane z konsoli więźniów i pilota.'
+  - rscadd: Automat z saperem w permie.
+  - rscadd: 'Zlecenie dowództwa: prom z więźniami do osadzenia.'
+  - rscadd: Kraty celi na klucz i wytrychy z minigrą (szafki, skrzynie, kajdanki,
+      kraty).
+  - rscadd: Przecinanie kajdanek prawym przyciskiem, przykuwanie przedmiotu do ręki,
+      skuwanie dwóch osób i więzy z taśmy.
+  - rscadd: Paralizator X24 strzela elektrodą na przewodzie.
+  - rscadd: Zamek magnetyczny na drzwi, młot taranujący, ładunki wyłomowe, szybkie
+      ogniwa, wykrywacz ruchu i skórki pałki.
+  - rscadd: Zbrojownia otwierana na dwie karty, spis zbrojowni i rejestr broni w rekordach
+      Żandarmerii.
+  - rscadd: Przenośna wieżyczka ST-580 w zbrojowni i w cargo oraz program sterowania
+      wieżyczkami.
+  - rscadd: Skrzynka na skargi na każdej mapie rotacji.
+  - rscadd: Ochroniarz do wynajęcia z kriokapsuły u WhiteRapids.
+  - imageadd: Sprite'y obroży, wytrychów, krat, zamka, młota, wykrywacza i skórek
+      pałki; wieżyczka ST-580 z TerraGov Marine Corps.
+  - soundadd: Dźwięki wytrychów i wykrywacza ruchu.
   Kmc2000, OnlineGirlfriend, mc-oofert:
   - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
       medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
