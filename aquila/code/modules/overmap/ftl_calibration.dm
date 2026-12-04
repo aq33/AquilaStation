@@ -187,7 +187,20 @@
 	if(active && ftl_state == FTL_STATE_SPOOLING)
 		for(var/datum/ftl_calibration_channel/channel as anything in cal_channels)
 			channel.drift(delta_time)
+	update_calibration_rate()
+	return ..()
+
+/// Szybkość ładowania zależna od kalibracji. Liczona też po zmianie kanałów, bo ładowanie nadwyżki
+/// (hex_drive.dm, bonus zasięgu) omija to nadpisanie process().
+/obj/machinery/computer/ship/ftl_computer/proc/update_calibration_rate()
 	progress_rate = initial(progress_rate) * ftl_calibration_charge_mult(calibration_quality())
+
+/// Wyłączenie napędu w rozruchu skoku odwołuje też zaplanowany skok okrętu. Inaczej skok z wypadkiem
+/// (misjump) ruszyłby mimo wyłączenia, bo jump_start() przy misjump nie sprawdza stanu napędu.
+/obj/machinery/computer/ship/ftl_computer/depower()
+	if(ftl_state == FTL_STATE_JUMPING && linked && !linked.hex_cancel_jump() && linked.hex_startup_timer)
+		deltimer(linked.hex_startup_timer)
+		linked.hex_startup_timer = null
 	return ..()
 
 /obj/machinery/computer/ship/ftl_computer/jump(datum/star_system/target_system, force = FALSE, misjump = FALSE)
@@ -197,6 +210,7 @@
 	. = ..(target_system, force, misjump)
 	for(var/datum/ftl_calibration_channel/channel as anything in cal_channels)
 		channel.randomize()
+	update_calibration_rate()
 
 /// Dane kalibracji dla okna FTLComputer.tsx (ten sam format co w rdzeniu FTL, okno FtlCalibration.tsx)
 /obj/machinery/computer/ship/ftl_computer/proc/calibration_ui_data()
@@ -237,6 +251,7 @@
 	var/phase = text2num(params["phase"])
 	if(isnum_safe(phase))
 		channel.phase = SIMPLIFY_DEGREES(round(phase))
+	update_calibration_rate()
 	return TRUE
 
 #undef FTL_CAL_FREQ_MIN

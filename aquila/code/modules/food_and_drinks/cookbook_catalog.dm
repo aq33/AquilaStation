@@ -27,7 +27,8 @@ GLOBAL_LIST_INIT(cookbook_categories, list(
 GLOBAL_LIST_EMPTY(food_transformations)
 
 /proc/record_food_transformation(atom/target, method, result, tool, amount)
-	if(!target || !result)
+	// Wynik musi być typem: kawałek pizzy rejestruje spłaszczanie wałkiem z wynikiem 1 (pizza.dm), co dawało pusty wpis
+	if(!target || !ispath(result))
 		return
 	if(!GLOB.food_transformations[target.type])
 		GLOB.food_transformations[target.type] = list()
@@ -250,7 +251,7 @@ GLOBAL_LIST_EMPTY(food_transformations)
 	name = "cookbook"
 
 /datum/asset/spritesheet/cookbook/register()
-	var/list/paths = typesof(/obj/item/food)
+	var/list/paths = typesof(/obj/item/food) + typesof(/obj/item/garnish)
 	for(var/recipe_type in subtypesof(/datum/crafting_recipe/food))
 		var/datum/crafting_recipe/food/recipe = new recipe_type
 		if(ispath(recipe.result, /obj/item))

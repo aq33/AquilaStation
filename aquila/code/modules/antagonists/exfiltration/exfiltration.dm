@@ -417,6 +417,8 @@
 	)
 	if(!owner.equip_in_one_of_slots(flare, slots, qdel_on_fail = FALSE) && !owner.put_in_hands(flare))
 		flare.forceMove(owner.drop_location())
+		to_chat(owner, "<span class='notice'>[capitalize(flare.name)] leży pod twoimi stopami, bo nie masz na nią miejsca. Obejrzyj ją, by sprawdzić, gdzie zadziała.</span>")
+		return flare
 	to_chat(owner, "<span class='notice'>Masz przy sobie [flare.name]. Obejrzyj ją, by sprawdzić, gdzie zadziała.</span>")
 	return flare
 

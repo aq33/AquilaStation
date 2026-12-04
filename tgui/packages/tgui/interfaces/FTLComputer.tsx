@@ -178,7 +178,7 @@ export const FTLComputer = () => {
           </Box>
         </ConsolePanel>
         <LegacyDrive ftl={ftl} />
-        <FtlCalibration />
+        <FtlCalibration channels />
       </ConsoleBody>
     </ConsoleWindow>
   );
