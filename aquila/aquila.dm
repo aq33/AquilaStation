@@ -8,7 +8,6 @@
 #include "code\__DEFINES\bingle.dm"
 #include "code\__DEFINES\bladder.dm"
 #include "code\__DEFINES\blood_worm.dm"
-#include "code\__DEFINES\bloodcult.dm"
 #include "code\__DEFINES\bounty_market.dm"
 #include "code\__DEFINES\broadcast.dm"
 #include "code\__DEFINES\crafting.dm"
@@ -33,6 +32,7 @@
 #include "code\__DEFINES\market.dm"
 #include "code\__DEFINES\melee.dm"
 #include "code\__DEFINES\miasma.dm"
+#include "code\__DEFINES\mind_ui.dm"
 #include "code\__DEFINES\mining_mobs.dm"
 #include "code\__DEFINES\misc.dm"
 #include "code\__DEFINES\movespeed_modification.dm"
@@ -425,6 +425,9 @@
 #include "code\modules\antagonists\spy\spy_bounty_handler.dm"
 #include "code\modules\antagonists\spy\spy_uplink.dm"
 #include "code\modules\antagonists\spy\spy_bounty_photo.dm"
+#include "code\modules\antagonists\cult\cult_limit.dm"
+#include "code\modules\antagonists\cult\cult_rituals.dm"
+#include "code\modules\antagonists\cult\cult_holy.dm"
 #include "code\modules\antagonists\devil\sintouched\objectives.dm"
 #include "code\modules\antagonists\hijacked_ai\hijacked_ai.dm"
 #include "code\modules\antagonists\horror\horror.dm"
@@ -862,6 +865,7 @@
 #include "code\modules\knpc\knpc_cover_loot.dm"
 #include "code\modules\knpc\knpc_tactics.dm"
 #include "code\modules\knpc\knpc_archetypes.dm"
+#include "code\modules\knpc\knpc_variants.dm"
 #include "code\modules\mapping\random_engines.dm"
 #include "code\modules\mapping\engine_choice.dm"
 #include "code\modules\medical\bandage.dm"
@@ -1408,6 +1412,7 @@
 #include "code\modules\overmap\hazards\hazard_spawn.dm"
 #include "code\modules\overmap\terrain_background.dm"
 #include "code\modules\overmap\civilians.dm"
+#include "code\modules\overmap\signature_analysis.dm"
 #include "code\modules\overmap\dradis_window.dm"
 #include "code\modules\overmap\damage_control\dc_locker.dm"
 #include "code\modules\paperwork\contract.dm"
@@ -1582,8 +1587,10 @@
 #include "code\modules\test_chamber\kits\pr_731_trwalosc.dm"
 #include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"
+#include "code\modules\test_chamber\kits\pr_760_kult.dm"
 #include "code\modules\test_chamber\kits\pr_754_techweb.dm"
 #include "code\modules\test_chamber\kits\pr_752_mutacje_goon.dm"
+#include "code\modules\test_chamber\kits\pr_759_knpc_frakcje.dm"
 #include "code\modules\test_chamber\kits\pr_744_fauna_planet.dm"
 #include "code\modules\test_chamber\kits\pr_724_drobiazgi_2711.dm"
 #include "code\modules\test_chamber\kits\pr_716_mapy_padalec.dm"
@@ -1767,7 +1774,6 @@
 // #include "code\modules\test_chamber\kits\pr_489_shipbreaking.dm"
 // #include "code\modules\test_chamber\kits\pr_510_wiremod_tg.dm"
 // #include "code\modules\test_chamber\kits\pr_507_sec_med.dm"
-// #include "code\modules\test_chamber\kits\pr_509_kult_krwi.dm"
 // #include "code\modules\test_chamber\kits\pr_512_sprint.dm"
 // #include "code\modules\test_chamber\kits\pr_513_emotki_rewolucja_misje.dm"
 // #include "code\modules\test_chamber\kits\pr_515_ui_porzadki.dm"
@@ -2810,6 +2816,7 @@
 #include "code\modules\unit_tests\aquila_przyspieszenia.dm"
 #include "code\modules\unit_tests\aquila_knpc_tactics.dm"
 #include "code\modules\unit_tests\aquila_knpc_archetypes.dm"
+#include "code\modules\unit_tests\aquila_knpc_variants.dm"
 #include "code\modules\unit_tests\aquila_knpc_sim.dm"
 #include "code\modules\unit_tests\aquila_zbiorczy_0711.dm"
 #include "code\modules\unit_tests\aquila_random_rooms.dm"
@@ -2817,6 +2824,7 @@
 #include "code\modules\unit_tests\aquila_food_cooking_reagents.dm"
 #include "code\modules\unit_tests\aquila_review_kable_swiatlo.dm"
 #include "code\modules\unit_tests\aquila_review_antagi.dm"
+#include "code\modules\unit_tests\aquila_kult_rytualy.dm"
 #include "code\modules\unit_tests\aquila_review_antag_refs.dm"
 #include "code\modules\unit_tests\aquila_review_klikanie_chirurgia.dm"
 #include "code\modules\unit_tests\aquila_attack_animations.dm"
@@ -2839,7 +2847,6 @@
 #include "code\modules\unit_tests\aquila_audyt_regresje.dm"
 #include "code\modules\unit_tests\aquila_audyt_ekonomia.dm"
 #include "code\modules\unit_tests\aquila_audyt_warstwy.dm"
-#include "code\modules\unit_tests\aquila_bloodcult.dm"
 #include "code\modules\unit_tests\aquila_circuit_library.dm"
 #include "code\modules\unit_tests\aquila_defecate_here.dm"
 #include "code\modules\unit_tests\aquila_bristol_scale.dm"
@@ -3047,6 +3054,7 @@
 #include "code\modules\unit_tests\aquila_wreck_scavenging.dm"
 #include "code\modules\unit_tests\aquila_boarding_pod.dm"
 #include "code\modules\unit_tests\aquila_civilians.dm"
+#include "code\modules\unit_tests\aquila_signature_analysis.dm"
 #include "code\modules\unit_tests\aquila_decoys.dm"
 #include "code\modules\unit_tests\aquila_harpoon.dm"
 #include "code\modules\unit_tests\aquila_antag_shuttles.dm"
@@ -3233,7 +3241,9 @@
 
 // Heretyk z tg (osobny plik z includami)
 #include "heretic.dm"
-#include "bloodcult.dm"
+// Panele HUD na umyśle (mind_ui z vgstation): panel rewolucji, menu RPG Loot
+#include "code\datums\mind_ui\_base_mind.dm"
+#include "code\datums\mind_ui\compat.dm"
 
 // Wersja angielska (aquila/code/modules/i18n/): same nadpisania procedur, dołączane na samym końcu,
 // żeby szły po oryginałach. Odpięcie: usunąć ten blok, testy aquila_game_language, aquila_foreigner, aquila_foreigner_pda i aquila_squad_order_translation w bloku UNIT_TESTS
@@ -3710,6 +3720,8 @@
 #endif
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_751_skrzynie.dm"
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_761_sygnatury.dm"
 // SKRZYNIE Z PRZEGLĄDU: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
