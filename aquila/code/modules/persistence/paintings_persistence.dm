@@ -204,6 +204,7 @@ GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
 				current_canvas.patron_name = entry["patron_name"]
 				current_canvas.valuation = entry_valuation
 				current_canvas.last_patron = null // patronat przejął mecenas innej kopii
+				current_canvas.aquila_frame_chosen = FALSE // rama poprzedniego mecenasa nie nadpisuje wyboru nowego
 			// Styl ramy zapisuje tylko kopia, na której mecenas go wybrał; inne kopie nie cofają wyboru
 			if(current_canvas.aquila_frame_chosen || !istext(entry["frame_style"]))
 				entry["frame_style"] = current_canvas.aquila_frame_style || "default"

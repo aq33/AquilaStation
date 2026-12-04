@@ -14,6 +14,10 @@
 	CONFIG_SET(flag/aquila_persistence_non_canon, old_non_canon)
 	if(fexists("data/paintings/temp_painting.png"))
 		fdel("data/paintings/temp_painting.png")
+	if(islist(SSpersistence.paintings))
+		SSpersistence.paintings -= "ut_curator_gallery"
+	if(fexists("data/paintings/ut_curator_gallery/"))
+		aquila_persistence_wipe_dir("data/paintings/ut_curator_gallery/")
 	return ..()
 
 /datum/unit_test/aquila_curator_patronage/Run()
@@ -75,6 +79,21 @@
 	TEST_ASSERT_EQUAL(curator_account.account_balance, curator_balance - cost, "Bibliotekarz nie dostaje prowizji od własnej wpłaty")
 	card.registered_account = null
 
+	// Kopia obrazu, której patronat przejęła inna kopia, nie nadpisuje w archiwum ramy nowego mecenasa
+	CONFIG_SET(flag/aquila_persistence_non_canon, FALSE)
+	if(!islist(SSpersistence.paintings))
+		SSpersistence.paintings = list()
+	var/art_md5 = md5(lowertext(art.get_data_string()))
+	SSpersistence.paintings["ut_curator_gallery"] = list(list("md5" = art_md5, "title" = art.painting_name, "valuation" = art.valuation + 1000, "patron_ckey" = "nowy_mecenas", "patron_name" = "Nowy Mecenas", "frame_style" = "gold"))
+	art.aquila_frame_style = "bronze"
+	art.aquila_frame_chosen = TRUE
+	frame.save_persistent()
+	var/list/saved_entry = SSpersistence.paintings["ut_curator_gallery"][1]
+	TEST_ASSERT_EQUAL(saved_entry["frame_style"], "gold", "Rama nowego mecenasa zostaje w archiwum")
+	TEST_ASSERT_EQUAL(art.aquila_frame_style, "gold", "Kopia przejmuje ramę nowego mecenasa")
+	TEST_ASSERT(!art.aquila_frame_chosen, "Kopia bez patronatu nie zapisuje już swojej ramy")
+	TEST_ASSERT(!frame.can_select_frame(patron), "Poprzedni mecenas nie zmienia już ramy")
+
 /// Rzeźba: cel, odsłanianie bloku i gotowy posąg z wyglądem celu w kolorze bloku
 /datum/unit_test/aquila_curator_sculpting
 
@@ -85,6 +104,13 @@
 
 	block.set_target(block, sculptor)
 	TEST_ASSERT(isnull(block.current_target), "Blok nie może rzeźbić sam siebie")
+	// Rozebrany blok nie zostaje w dłucie, które go tylko wybrało
+	var/obj/structure/statue/carving_block/scrap_block = allocate(/obj/structure/statue/carving_block, run_loc_floor_bottom_left)
+	var/obj/item/chisel/picking_chisel = allocate(/obj/item/chisel, run_loc_floor_bottom_left)
+	picking_chisel.set_block(scrap_block, sculptor, silent = TRUE)
+	qdel(scrap_block)
+	TEST_ASSERT(isnull(picking_chisel.prepared_block), "Dłuto puszcza usunięty blok")
+	TEST_ASSERT(isnull(picking_chisel.tracked_user), "Dłuto przestaje śledzić rzeźbiarza po usunięciu bloku")
 	block.set_target(model, sculptor)
 	TEST_ASSERT(block.current_target, "Pluszak na podłodze nadaje się na wzór")
 	var/obj/item/chisel/other_chisel = allocate(/obj/item/chisel, run_loc_floor_bottom_left)
@@ -212,6 +238,13 @@
 	TEST_ASSERT(CAMERANET_NETWORK_CURATOR in bodycam.internal_camera.network, "Obraz idzie do telewizorów rozrywkowych")
 	bodycam.on_deactivating()
 	TEST_ASSERT(!bodycam.active && !bodycam.internal_camera, "Wyłączona kamera nie nadaje")
+	// Włączona w ręce i założona na szyję nadaje dalej
+	reporter.temporarilyRemoveItemFromInventory(bodycam)
+	TEST_ASSERT(reporter.put_in_active_hand(bodycam), "Kamera nasobna w ręce")
+	bodycam.on_activating(reporter)
+	TEST_ASSERT(reporter.equip_to_slot_if_possible(bodycam, ITEM_SLOT_NECK, disable_warning = TRUE), "Kamerę z ręki zakłada się na szyję")
+	TEST_ASSERT(bodycam.active, "Kamera przełożona z ręki na szyję nadaje dalej")
+	bodycam.on_deactivating()
 
 	reporter.put_in_active_hand(big_camera)
 	TEST_ASSERT(big_camera.in_broadcast_slot(reporter), "Kamera reporterska nadaje z ręki")

@@ -15,6 +15,16 @@
 	result_path = /obj/structure/trophy_mount
 	pixel_shift = -30
 
+/// Tabliczki nie ma w GLOB.WALLITEMS_INTERIOR, więc check_wall_item() jej nie widzi: sprawdzamy same tabliczki
+/obj/item/wallframe/trophy_mount/try_build(turf/on_wall, mob/user)
+	. = ..()
+	if(!.)
+		return
+	for(var/obj/structure/trophy_mount/mount in get_turf(user))
+		if(get_turf_pixel(mount) == on_wall)
+			to_chat(user, "<span class='warning'>Na tej ścianie już coś jest!</span>")
+			return FALSE
+
 /obj/structure/trophy_mount
 	name = "tabliczka na trofea"
 	desc = "Drewniana tabliczka na ścianie. Kliknij ją przedmiotem, żeby go na niej powiesić."

@@ -86,7 +86,10 @@
 /obj/item/chisel/proc/set_block(obj/structure/statue/carving_block/new_block, mob/living/user, silent = FALSE)
 	if(tracked_user)
 		UnregisterSignal(tracked_user, COMSIG_MOVABLE_MOVED)
+	if(prepared_block && prepared_block != new_block)
+		UnregisterSignal(prepared_block, COMSIG_PARENT_QDELETING)
 	prepared_block = new_block
+	RegisterSignal(prepared_block, COMSIG_PARENT_QDELETING, PROC_REF(on_block_deleted), override = TRUE)
 	tracked_user = user
 	RegisterSignal(tracked_user, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
 	if(!silent)
@@ -102,6 +105,8 @@
 		if(!prepared_block.completion)
 			prepared_block.reset_target()
 		prepared_block.active_chisel = null // postęp zostaje, ktoś inny może dokończyć
+	if(prepared_block)
+		UnregisterSignal(prepared_block, COMSIG_PARENT_QDELETING)
 	prepared_block = null
 	if(!tracked_user)
 		return
@@ -113,6 +118,11 @@
 /obj/item/chisel/proc/on_moved()
 	SIGNAL_HANDLER
 	stop_sculpting()
+
+/// Blok rozebrany albo zamieniony w posąg: dłuto go puszcza, żeby nie trzymać usuniętego obiektu
+/obj/item/chisel/proc/on_block_deleted()
+	SIGNAL_HANDLER
+	stop_sculpting(silent = TRUE)
 
 /// Blok do rzeźbienia. Kolor i arkusze po rozebraniu zależą od podtypu.
 /obj/structure/statue/carving_block
