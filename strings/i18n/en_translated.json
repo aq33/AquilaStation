@@ -38560,5 +38560,6 @@
 "suknia ślubna": "wedding dress",
 "welon ślubny": "wedding veil",
 "za mało prądu!": "not enough power!",
-"Święty Graal racji żywnościowych: legendarna pizza z racji i próbka kawy rozpuszczalnej typu 2. Kto z pracowników Nanotrasen na nią trafi, ma prawdziwe szczęście.": "The holy grail of MREs: the fabled MRE pizza and a sample of type 2 instant coffee. Any NT employee lucky enough to get one is truly blessed."
+"Święty Graal racji żywnościowych: legendarna pizza z racji i próbka kawy rozpuszczalnej typu 2. Kto z pracowników Nanotrasen na nią trafi, ma prawdziwe szczęście.": "The holy grail of MREs: the fabled MRE pizza and a sample of type 2 instant coffee. Any NT employee lucky enough to get one is truly blessed.",
+"${on ? draw : 'WYŁ.'} / Zasięg: ${range}/${maxrange}": "${on ? draw : 'OFF'} / Range: ${range}/${maxrange}"
 }

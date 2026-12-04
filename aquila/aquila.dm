@@ -3621,6 +3621,8 @@
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_skrzynie_wybrane.dm"
 #endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_751_skrzynie.dm"
 // SKRZYNIE Z PRZEGLĄDU: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,

@@ -593,6 +593,7 @@
 "${name} – zmiany:": "${name} changed:",
 "${name}: kliknij, aby wyjąć": "${name}: click to take out",
 "${name}\\xa0${amount}\\xa0j.": "${name}\\xa0${amount}u",
+"${on ? draw : 'WYŁ.'} / Zasięg: ${range}/${maxrange}": "${on ? draw : 'OFF'} / Range: ${range}/${maxrange}",
 "${overclock ? 'Wyłącz' : 'Włącz'} podkręcanie": "${overclock ? 'Disable' : 'Enable'} overclocking",
 "${parseFloat(biomass.toFixed(2))} j.": "${parseFloat(biomass.toFixed(2))} units",
 "${parseFloat(biomass.toFixed(2))} jednostek": "${parseFloat(biomass.toFixed(2))} units",
