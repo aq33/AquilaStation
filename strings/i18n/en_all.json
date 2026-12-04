@@ -21634,6 +21634,7 @@
 "<span class='warning'>[src] syczy i znika!</span>": "<span class='warning'>[src] fizzles and disappears!</span>",
 "<span class='warning'>[src] syczy: mokry proch pali się słabo.</span>": "<span class='warning'>[src] hisses: the wet powder burns weakly.</span>",
 "<span class='warning'>[src] sypie iskrami i ogniwo pada!</span>": "<span class='warning'>[src] sparks and the cell dies!</span>",
+"<span class='warning'>[src] sypie iskrami!</span>": "<span class='warning'>[src] sparks!</span>",
 "<span class='warning'>[src] sypie iskrami, a powietrze aż trzeszczy od ładunków!</span>": "<span class='warning'>[src] sparks wildly, and the air crackles with static!</span>",
 "<span class='warning'>[src] taranuje [L] i go wciąga!</span>": "<span class='warning'>[src] rams into [L] and sucks him up!</span>",
 "<span class='warning'>[src] taranuje [M] i się rozbija!</span>": "<span class='warning'>[src] rams into [M] and crashes!</span>",

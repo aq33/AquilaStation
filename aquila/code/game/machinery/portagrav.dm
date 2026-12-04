@@ -138,7 +138,7 @@
 	if(obj_flags & EMAGGED)
 		return FALSE
 	obj_flags |= EMAGGED
-	visible_message("<span class='warning'>Z [src] sypią się iskry!</span>")
+	visible_message("<span class='warning'>[src] sypie iskrami!</span>")
 	do_sparks(3, FALSE, src)
 	if(user)
 		balloon_alert(user, "odblokowano niebezpieczną grawitację")
@@ -195,18 +195,19 @@
 	else if(!cell?.use(get_draw() * GLOB.CELLRATE))
 		turn_off()
 
-/// Zakłada aurę grawitacji z obecnym zasięgiem i siłą albo ją zdejmuje, gdy jednostka jest wyłączona
+/// Zakłada aurę grawitacji albo poprawia zasięg i siłę już działającej, a zdejmuje ją, gdy jednostka jest wyłączona
 /obj/machinery/power/portagrav/proc/update_field()
 	var/datum/component/gravity_aura/aura = GetComponent(/datum/component/gravity_aura)
-	if(aura)
-		if(on && aura.range == range && aura.gravity_strength == grav_strength)
-			return
-		qdel(aura)
-	if(on)
+	if(!on)
+		if(aura)
+			qdel(aura)
+		return
+	if(!aura)
 		AddComponent(/datum/component/gravity_aura, range = range, requires_visibility = FALSE, gravity_strength = grav_strength)
-
-/obj/machinery/power/portagrav/ui_state(mob/user)
-	return GLOB.physical_state
+		return
+	// Zmiana ustawień działającej jednostki bez zdejmowania aury: moby w zasięgu nie tracą grawitacji między tickami
+	aura.range = range
+	aura.aq_set_strength(grav_strength)
 
 /obj/machinery/power/portagrav/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)

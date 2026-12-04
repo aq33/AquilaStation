@@ -44,6 +44,10 @@
 	desc = "Bukiet słoneczników, lilii i pelargonii. Jaki uroczy."
 	icon = 'aquila/icons/obj/bouquet.dmi'
 	icon_state = "mixedbouquet"
+	// tg ma sprite w ręku tylko dla bukietu róż, więc wszystkie trzy go używają
+	item_state = "bouquet"
+	lefthand_file = 'aquila/icons/mob/inhands/bouquet_lefthand.dmi'
+	righthand_file = 'aquila/icons/mob/inhands/bouquet_righthand.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/bouquet/sunflower
@@ -75,6 +79,8 @@
 	name = "bukiet maków"
 	result = /obj/item/bouquet/poppy
 	reqs = list(/obj/item/food/grown/poppy = 6)
+	// Lilie i pelargonie to podtypy maku, a idą do bukietu mieszanego
+	blacklist = list(/obj/item/food/grown/poppy/lily, /obj/item/food/grown/poppy/geranium)
 	category = CAT_MISC
 
 // Stroje ślubne w automacie z kostiumami, jak w oryginale

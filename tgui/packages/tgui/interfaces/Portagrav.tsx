@@ -11,7 +11,7 @@ type Data = {
   maxrange: number;
   gravity: number;
   wiremode: BooleanLike;
-  draw: number;
+  draw: string;
 };
 
 export const Portagrav = (props) => {

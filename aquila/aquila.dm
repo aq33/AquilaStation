@@ -3616,6 +3616,7 @@
 // SKRZYNIE Z PRZEGLĄDU KODÓW (raport/skrzynie_01_przeglad_kodow.md)
 #include "code\modules\food_and_drinks\mre.dm"
 #include "code\modules\clothing\wedding.dm"
+#include "code\datums\components\gravity_aura.dm"
 #include "code\game\machinery\portagrav.dm"
 #include "code\modules\cargo\packs_wybrane.dm"
 #ifdef UNIT_TESTS
