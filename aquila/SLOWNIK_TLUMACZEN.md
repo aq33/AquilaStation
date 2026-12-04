@@ -5058,6 +5058,44 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | patronage / patron (painting) | patronat / mecenas | m; istniejące (archiwum galerii); „mecenat” w opisach mechaniki |
 | Journalist / Archivist / Game Master / Artist (curator specialty) | Dziennikarz / Archiwista / Mistrz Gry / Artysta | specjalizacje bibliotekarza, tytuł na karcie ID |
 
+## Wykopaliska (ksenoarcheologia terenowa, nauka PR B)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| strange rock | dziwna skała | ż; skała ze znaleziskiem z żył na planetach i asteroidach |
+| boulder | głaz | m; kruchy, kryje duży artefakt albo zwykły artefakt |
+| large artifact | duży artefakt | m; autokloner, obcy replikator, giga wiertło, poduszkowiec obcych, głodny posąg, wielki kryształ bluespace, wielki kryształ energii |
+| excavation hammer / brush | młotek / pędzel wykopaliskowy | m; skuwanie i odsłanianie |
+| measuring tape | taśma miernicza | ż |
+| depth scanner | skaner głębokości | m |
+| anomaly locator | licznik anomalii | m; wskazuje głazy |
+| core sampler | próbnik rdzeniowy | m; próbka do spektrometru |
+| suspension field (generator) | pole zawieszenia (generator pola zawieszenia) | n; chroni kruche znaleziska |
+| automatic digger | kopacz automatyczny | m |
+| find researcher | badacz znalezisk | m; punkty badań i odkryć |
+| find recoverer | odzyskiwacz znalezisk | m; naprawia uszkodzone znaleziska |
+| reconstructor | rekonstruktor | m; wymarłe zwierzęta ze skamielin |
+| fossil | skamielina | ż; kość, czaszka, czaszka z rogami, muszla, roślina |
+| genome fragment | fragment genomu | m |
+| samak, diyaab, shantak, yithian, tindalos | samak, diyaab, shantak, yithian, tindalos | m; nazwy własne wymarłych gatunków (Bay) bez zmian |
+| dig site | stanowisko wykopalisk | n; misja „Wykopaliska” |
+| communication stones / ancient device | kamienie łączności / starożytne urządzenie | m/n; szept z kryształem słyszą posiadacze pozostałych (vg) |
+| essence printer | drukarka istoty | ż; raz drukuje nowe ciało związanej istoty (vg) |
+| speech stone | kamień mowy | m; uczy losowego języka (vg „losetta”) |
+| mysterious vendor | tajemniczy automat | m; za monetę losowy towar (vg) |
+| veil / nightmare shroud | zasłona / całun koszmaru | ż/m; przeskok; strach i ukrycie w cieniu |
+| living metal armor | pancerz z żywego metalu | m; sam się naprawia |
+| whispering blade | szepczące ostrze | n; duch gracza leczy albo wysysa nosiciela |
+| strange spectacles | dziwne okulary | lm; podgląd na odległość |
+| patched gloves / uninsulated yellow gloves | łatane rękawice / nieizolowane żółte rękawice | lm; rozpraszanie magii / porażenie dotykiem |
+| thief's gloves / charge gloves | rękawice złodzieja / rękawice szarży | lm |
+| doorjack | wytrych do śluz | m; obca karta wyłamująca śluzy, jak sekwencer kryptograficzny |
+| gravity harness | uprząż grawitacyjna | ż |
+| grappling hook | hak z liną | m |
+| "Hope" pin | przypinka „Nadzieja” | ż |
+| Dragonslayer | „Pogromca smoków” | m |
+| rush gland / explosive dust sac / watcher egg | gruczoł pędu / worek wybuchowego pyłu / jajo obserwatora | m/m/n; narządy zwierząt (Nova) |
+
 ## Techweb: inżynieria, zaopatrzenie i górnictwo
 
 | EN | PL | rodzaj/uwagi |

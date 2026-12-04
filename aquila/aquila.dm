@@ -3741,6 +3741,35 @@
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
 
+// NAUKA B: WYKOPALISKA (dziwne skały, narzędzia, maszyny, głazy, skamieliny, rekonstruktor, misja)
+#include "code\__DEFINES\excavation.dm"
+#include "code\modules\xenoarchaeology\excavation\boulder.dm"
+#include "code\modules\xenoarchaeology\excavation\excavatable.dm"
+#include "code\modules\xenoarchaeology\excavation\field_tools.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_archangel.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_bay.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_gear.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_goon.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_rare.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_vg.dm"
+#include "code\modules\xenoarchaeology\excavation\fossils.dm"
+#include "code\modules\xenoarchaeology\excavation\loot.dm"
+#include "code\modules\xenoarchaeology\excavation\machines.dm"
+#include "code\modules\xenoarchaeology\excavation\mission.dm"
+#include "code\modules\xenoarchaeology\excavation\reconstructor.dm"
+#include "code\modules\xenoarchaeology\excavation\research.dm"
+#include "code\modules\xenoarchaeology\excavation\skeletons.dm"
+#include "code\modules\xenoarchaeology\excavation\storage.dm"
+#include "code\modules\xenoarchaeology\excavation\strange_rock.dm"
+#include "code\modules\xenoarchaeology\excavation\suspension.dm"
+#include "code\modules\xenoarchaeology\excavation\tools.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_excavation.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_747_nauka_b.dm"
+// NAUKA B: koniec
+
 // NAUKA C: biologia, nanity i psionika (raport/nauka_09_decyzje.md, PR C)
 #include "code\modules\spells\mind_transfer_protection.dm"
 #ifdef UNIT_TESTS
