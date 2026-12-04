@@ -148,7 +148,7 @@ export const FTLComputer = () => {
   const { data } = useBackend<Data>();
   const { ftl, position, safety_override } = data;
   return (
-    <ConsoleWindow width={420} height={720}>
+    <ConsoleWindow width={420} height={640}>
       <ConsoleBar>
         <span style={{ color: COLOR.muted }}>Napęd FTL:</span>
         <span style={{ fontFamily: MONO, color: stateColour(ftl.state) }}>

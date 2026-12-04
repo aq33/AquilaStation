@@ -120,6 +120,9 @@
 /obj/machinery/computer/ship/ftl_core/ui_act(action, params, datum/tgui/ui)
 	if(action != "calibrate")
 		return ..()
+	// Jak reszta konsoli (ui_act w ftl_legacy.dm): bez prądu i bez okrętu nic nie zmienia
+	if(!is_operational || !has_overmap())
+		return TRUE
 	if(!allowed(usr))
 		to_chat(usr, "<span class='warning'>Brak dostępu.</span>")
 		return TRUE
@@ -204,10 +207,13 @@
 	return ..()
 
 /obj/machinery/computer/ship/ftl_computer/jump(datum/star_system/target_system, force = FALSE, misjump = FALSE)
-	if(!force && !misjump && prob(ftl_calibration_mishap_chance(calibration_quality())))
+	if(target_system && !force && !misjump && prob(ftl_calibration_mishap_chance(calibration_quality())))
 		misjump = TRUE
 		radio.talk_into(src, "OSTRZEŻENIE: rozstrojone kanały napędu. Translacja niestabilna.", radio_channel)
 	. = ..(target_system, force, misjump)
+	// Fale losują się od nowa tylko po rozpoczętym skoku (bez celu jump() wychodzi od razu)
+	if(ftl_state != FTL_STATE_JUMPING)
+		return
 	for(var/datum/ftl_calibration_channel/channel as anything in cal_channels)
 		channel.randomize()
 	update_calibration_rate()

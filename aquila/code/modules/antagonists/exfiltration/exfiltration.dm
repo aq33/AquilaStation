@@ -441,8 +441,15 @@
 /obj/item/aquila_exfiltration_flare/ninja/show_activation_message(mob/living/user)
 	user.visible_message("<span class='notice'>[user] wbija w podłogę małą, migającą boję.</span>", 		"<span class='notice'>Uruchamiasz boję ewakuacyjną. Portal Klanu otworzy się za półtorej minuty.</span>")
 
+/datum/antagonist/ninja
+	/// Czy ninja dostał już boję ewakuacyjną (admin może go przebrać ponownie)
+	var/aquila_exfiltration_given = FALSE
+
 /datum/antagonist/ninja/equip_space_ninja(mob/living/carbon/human/H = owner.current)
 	. = ..()
+	if(aquila_exfiltration_given || !istype(H))
+		return
+	aquila_exfiltration_given = TRUE
 	aquila_give_exfiltration_flare(H, /obj/item/aquila_exfiltration_flare/ninja)
 
 #undef AQUILA_EXFIL_MIN_ROUND_TIME
