@@ -14,7 +14,7 @@
 /// Akcje okna, które zmieniają pracę sensorów
 GLOBAL_LIST_INIT(tactical_screen_sensor_actions, list(
 	"designate", "set_radar_delay", "set_sensor_mode", "set_telescope", "set_radar_beam", "set_radar_aim",
-	"array_toggle", "scan_planet",
+	"array_toggle", "scan_planet", "classify",
 ))
 
 /// Akcje okna, które zmieniają uzbrojenie i cele (oprócz akcji zaczynających się od "fc_")
