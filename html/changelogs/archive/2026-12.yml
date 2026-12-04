@@ -247,6 +247,8 @@
       skafandry, więcej granatów i amunicji) albo Interdyne Pharmaceutics (czarne
       skafandry medyczne, więcej medipenów). Czasem to dalej klasyczny Syndykat.'
   - rscadd: Abordażyści z jednej kapsuły desantowej Syndykatu są z tej samej korporacji.
+  - bugfix: Flaki i inne przedmioty przesuwane w nieważkości nie wywołują już błędu
+      dryfu i lecą dalej po zakończeniu rozbryzgu.
   Kmc2000, OnlineGirlfriend, mc-oofert:
   - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
       medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
