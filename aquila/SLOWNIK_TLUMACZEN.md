@@ -5016,3 +5016,19 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | genome fragment | fragment genomu | m |
 | samak, diyaab, shantak, yithian, tindalos | samak, diyaab, shantak, yithian, tindalos | m; nazwy własne wymarłych gatunków (Bay) bez zmian |
 | dig site | stanowisko wykopalisk | n; misja „Wykopaliska” |
+| communication stones / ancient device | kamienie łączności / starożytne urządzenie | m/n; szept z kryształem słyszą posiadacze pozostałych (vg) |
+| essence printer | drukarka istoty | ż; raz drukuje nowe ciało związanej istoty (vg) |
+| speech stone | kamień mowy | m; uczy losowego języka (vg „losetta”) |
+| mysterious vendor | tajemniczy automat | m; za monetę losowy towar (vg) |
+| veil / nightmare shroud | zasłona / całun koszmaru | ż/m; przeskok; strach i ukrycie w cieniu |
+| living metal armor | pancerz z żywego metalu | m; sam się naprawia |
+| whispering blade | szepczące ostrze | n; duch gracza leczy albo wysysa nosiciela |
+| strange spectacles | dziwne okulary | lm; podgląd na odległość |
+| patched gloves / uninsulated yellow gloves | łatane rękawice / nieizolowane żółte rękawice | lm; rozpraszanie magii / porażenie dotykiem |
+| thief's gloves / charge gloves | rękawice złodzieja / rękawice szarży | lm |
+| doorjack | doorjack | m; bez tłumaczenia, jak emag |
+| gravity harness | uprząż grawitacyjna | ż |
+| grappling hook | hak z liną | m |
+| "Hope" pin | przypinka „Nadzieja” | ż |
+| Dragonslayer | „Pogromca smoków” | m |
+| rush gland / explosive dust sac / watcher egg | gruczoł pędu / worek wybuchowego pyłu / jajo obserwatora | m/m/n; narządy zwierząt (Nova) |

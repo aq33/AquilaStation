@@ -14,6 +14,11 @@ GLOBAL_LIST_INIT(excavation_loot, list(
 		/obj/item/excavation_glowing_crystal = 6,
 		/obj/effect/spawner/excavation_anomalous_item = 6,
 		/obj/item/excavation_talking_crystal = 3,
+		/obj/item/excavation_watcher_egg = 3,
+		/obj/item/food/excavation_speed_gland = 3,
+		/obj/item/excavation_dust_sac = 2,
+		/obj/item/clothing/accessory/excavation_hope = 2,
+		/obj/item/clothing/head/hunter = 2,
 	),
 	"[EXCAVATION_TIER_UNCOMMON]" = list(
 		/obj/item/excavation_fossil/skull = 8,
@@ -34,6 +39,17 @@ GLOBAL_LIST_INIT(excavation_loot, list(
 		/obj/item/instrument/piano_synth/excavation = 2,
 		/obj/item/excavation_vampiric_statuette = 2,
 		/obj/item/soulstone/anybody = 1,
+		/obj/item/excavation_speech_stone = 2,
+		/obj/structure/excavation_vendor = 1,
+		/obj/machinery/excavation_comm_device = 1,
+		/obj/item/excavation_veil = 2,
+		/obj/item/clothing/neck/cloak/excavation_nightmare = 2,
+		/obj/item/clothing/glasses/regular/circle/excavation_farsight = 2,
+		/obj/item/clothing/gloves/color/grey/excavation_dispel = 2,
+		/obj/item/clothing/gloves/color/yellow/excavation_shocking = 2,
+		/obj/item/clothing/gloves/fingerless/excavation_charge = 2,
+		/obj/item/excavation_gravity_harness = 2,
+		/obj/item/excavation_grapple = 2,
 	),
 	"[EXCAVATION_TIER_RARE]" = list(
 		/obj/item/xenoartifact = 10,
@@ -50,6 +66,13 @@ GLOBAL_LIST_INIT(excavation_loot, list(
 		/obj/item/storage/backpack/holding/excavation = 2,
 		/obj/effect/spawner/excavation_alien_tool = 3,
 		/obj/item/bedsheet/excavation_invisibility = 1,
+		/obj/item/clothing/suit/armor/vest/excavation_living_metal = 2,
+		/obj/item/gun/magic/staff/healing/excavation = 1,
+		/obj/item/abductor/alien_omnitool = 2,
+		// Najmocniejsze znaleziska (decyzja: najrzadsza pula)
+		/obj/structure/excavation_essence_printer = 1,
+		/obj/item/excavation_doorjack = 1,
+		/obj/item/clothing/gloves/color/black/excavation_thief = 1,
 	),
 ))
 
@@ -67,6 +90,9 @@ GLOBAL_LIST_INIT(excavation_recover_loot, list(
 		/obj/item/melee/sabre/excavation_rapier = 4,
 		/obj/item/excavation_phase_claws = 3,
 		/obj/item/melee/sabre/excavation_burning = 2,
+		/obj/item/claymore/excavation_dragonslayer = 3,
+		/obj/item/gun/magic/staff/animate/excavation = 2,
+		/obj/item/excavation_possessed_blade = 2,
 	),
 	"tech" = list(
 		/obj/item/stock_parts/cell/excavation_alien = 8,
