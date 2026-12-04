@@ -92,6 +92,11 @@ GLOBAL_LIST_INIT(telesci_bad_receive_major, list("mutatearea", "areascatter", "m
 /obj/machinery/telesci_pad/proc/is_ready()
 	return !(machine_stat & (NOPOWER|BROKEN)) && !panel_open && !recharging
 
+/// Koniec ładowania po strzale. Timer jest na padzie, więc działa też wtedy, gdy konsolę rozebrano w trakcie ładowania
+/obj/machinery/telesci_pad/proc/finish_recharge()
+	recharging = FALSE
+	console?.ui_update()
+
 /// Ruchome rzeczy z pola, które teleport może zabrać (bez efektów, duchów, przykręconych rzeczy i tych z exclude)
 /proc/telesci_movables_on(turf/T, list/exclude)
 	. = list()
@@ -186,7 +191,7 @@ GLOBAL_LIST_INIT(telesci_bad_receive_major, list("mutatearea", "areascatter", "m
 		GLOB.telesci_calibration.x_off = rand(0, 100)
 		GLOB.telesci_calibration.y_off = rand(0, 100)
 		log_game("Telescience console popped at [AREACOORD(src)], offsets randomized")
-		bad_effect(pick(receiving ? list("flash", "buzz", "minorsummon", "tinyfire", "chill") : list("flash", "buzz", "scatter", "ignite", "chill")))
+		bad_effect(pick(receiving ? GLOB.telesci_bad_receive_minor : GLOB.telesci_bad_send_minor))
 
 /// Złe współrzędne przy wysyłaniu: 90% drobny efekt, potem 80% średni, reszta poważny (Goon: badsend)
 /obj/machinery/telesci_pad/proc/bad_send(mob/user, datum/telesci_sector/sector)
@@ -227,18 +232,20 @@ GLOBAL_LIST_INIT(telesci_bad_receive_major, list("mutatearea", "areascatter", "m
 	for(var/atom/movable/AM as anything in things)
 		do_teleport(AM, center, radius, no_effects = TRUE, channel = TELEPORT_CHANNEL_BLUESPACE)
 
-/// Typy stworzeń do przywołania. Na planecie fauna, która na niej żyje; poza nią nasza fauna okrętowa
-/obj/machinery/telesci_pad/proc/summon_types(tier, datum/telesci_sector/sector)
+/// Fauna żyjąca na powierzchni planety z sektora (bez megafauny). Pusta lista poza planetą
+/obj/machinery/telesci_pad/proc/planet_fauna_types(datum/telesci_sector/sector)
+	. = list()
 	var/obj/structure/overmap/planet/planet = sector?.get_planet()
-	if(planet?.surface)
-		var/list/fauna = list()
-		for(var/mob/living/M as anything in GLOB.mob_living_list)
-			if(M.mind || M.stat == DEAD || ishuman(M) || !(isbasicmob(M) || isanimal(M)))
-				continue
-			if(planet.surface.contains(get_turf(M)))
-				fauna |= M.type
-		if(length(fauna))
-			return fauna
+	if(!planet?.surface)
+		return
+	for(var/mob/living/M as anything in GLOB.mob_living_list)
+		if(M.mind || M.stat == DEAD || ishuman(M) || ismegafauna(M) || !(isbasicmob(M) || isanimal(M)))
+			continue
+		if(planet.surface.contains(get_turf(M)))
+			. |= M.type
+
+/// Fauna okrętowa do przywołania poza planetą, według powagi efektu
+/obj/machinery/telesci_pad/proc/summon_types(tier)
 	switch(tier)
 		if(1)
 			return list(/mob/living/basic/mouse, /mob/living/basic/cockroach, /mob/living/basic/mothroach)
@@ -247,8 +254,10 @@ GLOBAL_LIST_INIT(telesci_bad_receive_major, list("mutatearea", "areascatter", "m
 	return list(/mob/living/basic/bear, /mob/living/basic/zombie, /mob/living/basic/carp)
 
 /obj/machinery/telesci_pad/proc/summon(tier, datum/telesci_sector/sector)
-	var/list/types = summon_types(tier, sector)
-	var/count = tier == 1 ? rand(3, 6) : 1
+	var/list/fauna = planet_fauna_types(sector)
+	var/list/types = length(fauna) ? fauna : summon_types(tier)
+	// Fauna planety to zwykle groźne stworzenia: zawsze jedno, a roje drobnych tylko z fauny okrętowej
+	var/count = (tier == 1 && !length(fauna)) ? rand(3, 6) : 1
 	var/turf/T = get_turf(src)
 	var/mob_type = pick(types)
 	for(var/i in 1 to count)

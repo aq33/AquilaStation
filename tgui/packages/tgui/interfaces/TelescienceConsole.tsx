@@ -141,14 +141,13 @@ function CoordsTab(props) {
         <LabeledList.Item label="Sektor">
           <Dropdown
             width="100%"
-            options={sectors.map((entry) => entry.name)}
-            selected={selected?.name}
-            onSelected={(value) => {
-              const found = sectors.find((entry) => entry.name === value);
-              if (found) {
-                act('set_sector', { key: found.key });
-              }
-            }}
+            options={sectors.map((entry) => ({
+              displayText: entry.name,
+              value: entry.key,
+            }))}
+            selected={sector || undefined}
+            displayText={selected?.name}
+            onSelected={(value) => act('set_sector', { key: value })}
           />
         </LabeledList.Item>
         <LabeledList.Item label="X">

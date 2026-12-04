@@ -143,10 +143,20 @@ GLOBAL_DATUM_INIT(telesci_calibration, /datum/telesci_calibration, new)
 				seen[interior.get_key()] = TRUE
 				. += interior
 	if(here && !telesci_sector_of_turf(here, .))
-		var/obj/structure/overmap/planet/local_planet = get_planet_of(here)
-		var/datum/telesci_sector/local = local_planet ? telesci_planet_sector(local_planet) : telesci_level_sector("Bieżący poziom", here.z)
+		var/datum/telesci_sector/local = telesci_local_sector(here)
 		if(local)
 			. += local
+
+/// Sektor miejsca konsoli spoza listy. Na zarezerwowanym poziomie tylko własna rezerwacja: cały poziom obejmowałby cudze
+/// rezerwacje (inne planety, wnętrza okrętów)
+/proc/telesci_local_sector(turf/here)
+	var/obj/structure/overmap/planet/local_planet = get_planet_of(here)
+	if(local_planet)
+		return telesci_planet_sector(local_planet)
+	var/datum/turf_reservation/R = SSmapping.used_turfs[here]
+	if(R && length(R.bottom_left_coords) == 3)
+		return new /datum/telesci_sector("Bieżący poziom", R.bottom_left_coords[3], R.bottom_left_coords[1], R.bottom_left_coords[2], R.top_right_coords[1], R.top_right_coords[2])
+	return telesci_level_sector("Bieżący poziom", here.z)
 
 /// Sektor z listy, w którym leży pole (najmniejszy prostokąt wygrywa: planeta w rezerwacji przed całym poziomem)
 /proc/telesci_sector_of_turf(turf/T, list/sectors)

@@ -114,7 +114,7 @@
 
 /obj/machinery/computer/telescience/proc/get_beacon()
 	var/obj/item/beacon/B = beacon_ref?.resolve()
-	if(QDELETED(B) || !(B in GLOB.teleportbeacons) || !get_turf(B))
+	if(QDELETED(B) || !(B in telesci_beacons()))
 		return
 	return B
 
@@ -175,14 +175,9 @@
 		firing_pad.recharging = FALSE
 	else
 		addtimer(CALLBACK(src, PROC_REF(finish_fire), firing_pad, link_serial, mode, user, target, bad_axes, sector, exclude, label), TELESCI_WARMUP)
-		addtimer(CALLBACK(src, PROC_REF(recharged), firing_pad), TELESCI_WARMUP + TELESCI_RECHARGE)
+		// Timer na padzie: rozebranie konsoli w trakcie ładowania nie zostawia padu w ładowaniu na zawsze
+		addtimer(CALLBACK(firing_pad, TYPE_PROC_REF(/obj/machinery/telesci_pad, finish_recharge)), TELESCI_WARMUP + TELESCI_RECHARGE)
 	return TRUE
-
-/// Koniec ładowania telepadu, który strzelał (nie tego, który jest teraz połączony)
-/obj/machinery/computer/telescience/proc/recharged(obj/machinery/telesci_pad/firing_pad)
-	if(!QDELETED(firing_pad))
-		firing_pad.recharging = FALSE
-	ui_update()
 
 /obj/machinery/computer/telescience/proc/finish_fire(obj/machinery/telesci_pad/firing_pad, serial, mode, mob/user, turf/target, list/bad_axes, datum/telesci_sector/sector, atom/exclude, label)
 	if(QDELETED(firing_pad))
@@ -305,7 +300,7 @@
 				entered_y = round(clamp(value, -10000, 10000), 0.01)
 			return TRUE
 		if("select_beacon")
-			var/obj/item/beacon/B = locate(params["ref"]) in GLOB.teleportbeacons
+			var/obj/item/beacon/B = locate(params["ref"]) in telesci_beacons()
 			beacon_ref = B ? WEAKREF(B) : null
 			return TRUE
 		if("scan")
@@ -378,3 +373,6 @@
 #undef TELESCI_WARMUP
 #undef TELESCI_RECHARGE
 #undef TELESCI_LOG_SIZE
+#undef TELESCI_SEND
+#undef TELESCI_RECEIVE
+#undef TELESCI_PORTAL
