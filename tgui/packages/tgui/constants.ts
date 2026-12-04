@@ -123,7 +123,7 @@ export const RADIO_CHANNELS = [
   {
     name: 'Inżynieria',
     freq: 1357,
-    color: '#e8484d',
+    color: '#f37746',
   },
   {
     name: 'Żandarmeria',
@@ -326,6 +326,21 @@ const GASES = [
     name: 'Miazma',
     label: 'Miazma',
     color: 'olivedrab',
+  },
+  // AQUILA: frezon z SS14 (plan maszynowni)
+  {
+    id: 'frezon',
+    path: '/datum/gas/frezon',
+    name: 'Frezon',
+    label: 'Frezon',
+    color: 'cadetblue',
+  },
+  {
+    id: 'methane',
+    path: '/datum/gas/methane',
+    name: 'Metan',
+    label: 'CH₄',
+    color: 'darkkhaki',
   },
 ] as const;
 

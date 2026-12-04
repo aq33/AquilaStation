@@ -33,8 +33,9 @@
 	..()
 
 /datum/brain_trauma/severe/aphasia/on_lose()
-	owner.remove_blocked_language(subtypesof(/datum/language/), LANGUAGE_APHASIA)
-	owner.remove_language(/datum/language/aphasia, TRUE, TRUE, LANGUAGE_APHASIA)
+	if(!QDELING(owner)) // AQ EDIT - usuwane ciało tworzyłoby od nowa language_holder (runtime w language_holder/New)
+		owner.remove_blocked_language(subtypesof(/datum/language/), LANGUAGE_APHASIA)
+		owner.remove_language(/datum/language/aphasia, TRUE, TRUE, LANGUAGE_APHASIA)
 	..()
 
 /datum/brain_trauma/severe/blindness
@@ -168,7 +169,7 @@
 	if(HAS_TRAIT(owner, TRAIT_BLIND))
 		return TRUE
 	for(var/mob/living/M in oview(7, owner))
-		if(istype(M, /mob/living/simple_animal/pet) || istype(M, /mob/living/basic/pet) || M.ckey) // AQ EDIT - basic moby
+		if(istype(M, /mob/living/basic/pet) || M.ckey) // AQ EDIT - basic moby
 			return FALSE
 	return TRUE
 

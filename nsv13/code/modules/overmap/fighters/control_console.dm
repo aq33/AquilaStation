@@ -25,7 +25,7 @@
 	for(var/obj/structure/overmap/small_craft/OM in GLOB.overmap_objects) //Needs to go through global list due to having to access fighters on a ship map.
 		if(!locate(OM.z) in SSmapping.levels_by_trait(desired_trait))
 			continue
-		if(LAZYFIND(current_filters, "Only Occupied Ship") && !OM.operators.len)
+		if(LAZYFIND(current_filters, "Only Occupied Ship") && !length(OM.operators)) // AQ EDIT - operators bywa null
 			continue
 		var/fighter_class = initial(OM.name)
 		if(istype(OM) && OM.faction == faction && LAZYFIND(current_filters, fighter_class)) //Yeah.
@@ -55,6 +55,8 @@
 /obj/machinery/computer/ship/fighter_controller/ui_act(action, params, datum/tgui/ui)
 	if(..())
 		return
+	if(aviation_ui_act(action, params, ui.user)) // AQ EDIT - okno „Lotnictwo” obsługuje akcje obu zakładek (aquila/code/modules/overmap/consoles/aviation_console.dm)
+		return TRUE
 	if(action)
 		var/target_name = params["target"]
 		if(action == "filter")
@@ -108,6 +110,6 @@
 /obj/machinery/computer/ship/fighter_controller/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "FighterController")
+		ui = new(user, src, "AviationConsole") // AQ EDIT - wspólne okno z konsolą katapult
 		ui.open()
 		ui.set_autoupdate(TRUE)

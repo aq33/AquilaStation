@@ -13,10 +13,10 @@
 
 	// AQUILA - u nas te zwierzęta i boty to simple_animal
 	possible_shapes = list(
-		/mob/living/simple_animal/hostile/carp,
+		/mob/living/basic/carp,
 		/mob/living/basic/mouse,
 		/mob/living/basic/pet/cat,
 		/mob/living/basic/pet/dog/corgi,
 		/mob/living/basic/pet/fox,
-		/mob/living/simple_animal/bot/secbot,
+		/mob/living/basic/bot/secbot,
 	)

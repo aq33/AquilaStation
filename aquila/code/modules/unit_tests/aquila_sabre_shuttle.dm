@@ -35,6 +35,11 @@
 	TEST_ASSERT_EQUAL(sabre.invisibility, INVISIBILITY_ABSTRACT, "The docked Sabre is visible in the hangar")
 	TEST_ASSERT_EQUAL(length(sabre.shuttle_exit_turfs()), 2, "The hatch should open onto two tiles")
 	TEST_ASSERT(length(sabre.interior_entry_points), "The Sabre has no entry points inside")
+	// Kamera pokładowa: stoi we wnętrzu i nadaje w stałej sieci Sabre (sabre_camera.dm)
+	var/obj/machinery/camera/sabre_onboard/onboard = shuttle_port.onboard_camera
+	TEST_ASSERT(istype(onboard), "The Sabre has no onboard camera")
+	TEST_ASSERT(istype(get_area(onboard), /area/shuttle/sabre), "The onboard camera isn't inside the Sabre")
+	TEST_ASSERT(CAMERANET_NETWORK_SABRE in onboard.network, "The onboard camera isn't on the Sabre network")
 	for(var/turf/T as anything in sabre.shuttle_exit_turfs())
 		TEST_ASSERT(!istype(T.loc, /area/shuttle/sabre), "An exit tile [COORD(T)] is inside the Sabre")
 	var/obj/machinery/computer/ship/helm/console/dropship/sabre/helm
@@ -44,6 +49,17 @@
 			break
 	TEST_ASSERT(helm, "The Sabre interior has no helm")
 	TEST_ASSERT_EQUAL(helm.has_overmap(), sabre, "The docked helm doesn't control its own Sabre")
+	// DRADIS i konsola taktyczna w doku też należą do Sabre: wcześniej otwierały ekran taktyczny gospodarza i podmieniały jego konsole
+	var/obj/machinery/computer/ship/dradis/sabre_dradis
+	var/obj/machinery/computer/ship/tactical/sabre_tactical
+	for(var/turf/T as anything in shuttle_port.return_turfs())
+		sabre_dradis = sabre_dradis || (locate(/obj/machinery/computer/ship/dradis) in T)
+		sabre_tactical = sabre_tactical || (locate(/obj/machinery/computer/ship/tactical) in T)
+	TEST_ASSERT(sabre_dradis && sabre_tactical, "The Sabre interior has no DRADIS or tactical console")
+	TEST_ASSERT_EQUAL(sabre_dradis.has_overmap(), sabre, "The docked Sabre's DRADIS belongs to [sabre_dradis.linked] instead of the Sabre")
+	TEST_ASSERT_EQUAL(sabre_tactical.has_overmap(), sabre, "The docked Sabre's tactical console belongs to [sabre_tactical.linked] instead of the Sabre")
+	TEST_ASSERT(host.dradis != sabre_dradis && host.tactical != sabre_tactical, "The docked Sabre's consoles replaced the host ship's DRADIS or tactical console")
+	TEST_ASSERT(!sabre_dradis.tactical_screen_ship(), "The Sabre's DRADIS opens a tactical screen instead of its own radar window")
 
 	sabre.set_fuel(500)
 	TEST_ASSERT(sabre.shuttle_launch(), "The Sabre didn't launch")
@@ -55,6 +71,28 @@
 	TEST_ASSERT_EQUAL(hull.get_overmap(), sabre, "The interior in flight doesn't belong to the Sabre")
 	TEST_ASSERT_EQUAL(length(sabre.exit_offsets), 2, "The landing search doesn't know where the hatch opens")
 	TEST_ASSERT(length(sabre.hull_offsets) > 60, "The landing search doesn't know the hull shape")
+
+	// Przechwycenie kapsuły ratunkowej (sabre_pod_rescue.dm): pusta zostaje, z rozbitkiem znika, a rozbitek jest w promie
+	var/obj/structure/overmap/small_craft/escapepod/empty_pod = new(get_turf(sabre))
+	TEST_ASSERT(!empty_pod.docking_act(sabre), "The Sabre took in an empty escape pod")
+	qdel(empty_pod)
+	var/obj/structure/overmap/small_craft/escapepod/pod = new(get_turf(sabre))
+	var/mob/living/carbon/human/survivor = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	survivor.doMove(pod) // jak create_escape_pod(): forceMove() z NSV nie wpuszcza moba do jednostki na overmapie
+	pod.mobs_in_ship |= survivor
+	var/obj/item/toy/crayon/keepsake = new(pod)
+	// Wroga kapsuła nie wchodzi na prom
+	pod.faction = "syndicate"
+	TEST_ASSERT(!pod.docking_act(sabre), "The Sabre took in a hostile escape pod")
+	pod.faction = sabre.faction
+	TEST_ASSERT(pod.docking_act(sabre), "The Sabre didn't take in an escape pod with a survivor")
+	TEST_ASSERT(QDELETED(pod), "The rescued escape pod was left on the overmap")
+	TEST_ASSERT(istype(get_area(survivor), /area/shuttle/sabre), "The survivor ended up in [get_area(survivor)] instead of inside the Sabre")
+	TEST_ASSERT(survivor in sabre.mobs_in_ship, "The survivor isn't counted aboard the Sabre")
+	TEST_ASSERT(!QDELETED(keepsake) && istype(get_area(keepsake), /area/shuttle/sabre), "An item from the escape pod was lost with it")
+	qdel(keepsake)
+	sabre.mobs_in_ship -= survivor
+	qdel(survivor)
 
 	TEST_ASSERT_EQUAL(sabre.shuttle_find_landing(host), port, "The Sabre doesn't pick its free home port")
 	TEST_ASSERT(sabre.shuttle_land(host, port), "The Sabre didn't land at its home port")
@@ -161,9 +199,13 @@
 	// Start i powrót do tego samego portu nie obracają kadłuba drugi raz
 	sabre.set_fuel(500)
 	TEST_ASSERT(sabre.shuttle_launch(), "The rotated Sabre didn't launch")
+	var/turf/parked_helm = get_turf(helm)
+	var/parking_where = sabre.shuttle_parking ? "[sabre.shuttle_parking.x],[sabre.shuttle_parking.y],[sabre.shuttle_parking.z]" : "none"
 	TEST_ASSERT(sabre.shuttle_land(host, port), "The rotated Sabre didn't land back at its port")
-	TEST_ASSERT_EQUAL(helm.x, port.x + 6, "The cockpit moved after flying out and back")
-	TEST_ASSERT_EQUAL(helm.y, port.y - 3, "The cockpit moved after flying out and back")
+	// Ster bywał po locie usunięty: usunięcie drugiego Sabre wyżej wysadzało losowe wnętrze Sabre (test overmap_explode_own_area)
+	var/where = "helm at [helm.x],[helm.y],[helm.z] (loc [helm.loc], deleted [QDELETED(helm)]), in flight at [parked_helm ? "[parked_helm.x],[parked_helm.y],[parked_helm.z]" : "nowhere"], parking [parking_where], port [port.x],[port.y],[port.z] docked [port.docked], interior at [shuttle_port.x],[shuttle_port.y],[shuttle_port.z]"
+	TEST_ASSERT_EQUAL(helm.x, port.x + 6, "The cockpit moved after flying out and back: [where]")
+	TEST_ASSERT_EQUAL(helm.y, port.y - 3, "The cockpit moved after flying out and back: [where]")
 	hull = get_step(helm, EAST)
 	turned = hull.transform
 	TEST_ASSERT(abs(turned.a) < 0.01 && abs(turned.b - 1) < 0.01, "The hull art turned again after flying out and back")
@@ -330,6 +372,8 @@
 	var/turf/closed/indestructible/dropship/entry/sabre/doors = get_step(wing, EAST)
 	TEST_ASSERT(istype(doors), "No cockpit doors next to the wing")
 	var/mob/living/carbon/human/pilot = allocate(/mob/living/carbon/human)
+	// Skrzydło jest w próżni: pod obciążeniem CI pilot tracił przytomność w czasie 2 s wchodzenia (do_after przerwane)
+	pilot.status_flags |= GODMODE
 	pilot.forceMove(wing)
 	TEST_ASSERT_EQUAL(pilot.loc, wing, "Nobody can stand on the Sabre wing")
 
@@ -447,5 +491,3 @@
 
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL
-
-

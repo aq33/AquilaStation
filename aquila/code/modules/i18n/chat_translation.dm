@@ -1,5 +1,6 @@
 // OOC, adminhelpy i PW z adminami zawsze w języku odbiorcy (haki z aquila/code/__HELPERS/chat_translation.dm).
-// OOC: odbiorca z innym językiem niż autor widzi samo tłumaczenie.
+// OOC: odbiorca z innym językiem niż autor od razu widzi oryginał z „…”, a gdy przyjdzie tłumaczenie, linijka zmienia się w nie
+// (live_translation.dm). Tłumaczenie z pamięci idzie od razu, a przy błędzie zostaje oryginał.
 // Adminhelp i PW: odbiorca widzi oryginał z dopiskiem tłumaczenia, żeby admin mógł sprawdzić, co gracz naprawdę napisał.
 // Admini czytają po polsku, więc adminhelp obcokrajowca idzie do nich z polskim tłumaczeniem.
 
@@ -60,15 +61,25 @@ GLOBAL_LIST_EMPTY(aq_chat_translation_failures)
 			LAZYADD(readers[to_language], C)
 	if(!length(readers))
 		return null
+	var/source = html_decode(raw_msg)
 	. = list()
 	// jedno tłumaczenie na język odbiorców
 	for(var/to_language in readers)
-		var/translated = aq_translate_wait(html_decode(raw_msg), GLOB.game_language_deepl[from_language], GLOB.game_language_deepl[to_language])
-		if(!translated)
+		var/list/language_readers = readers[to_language]
+		var/source_lang = GLOB.game_language_deepl[from_language]
+		var/target_lang = GLOB.game_language_deepl[to_language]
+		var/text
+		var/cached = SStranslation.cache_get(source_lang, target_lang, source)
+		if(!isnull(cached))
+			text = sanitize(cached)
+		else if(SStranslation.will_request(list(source), source_lang, target_lang))
+			var/id = aq_live_translation_id()
+			text = aq_live_translation_wrap(raw_msg, id)
+			SStranslation.translate(list(source), source_lang, target_lang, CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(aq_ooc_live_translated), language_readers, id))
+		else
 			continue
-		translated = sanitize(translated)
-		for(var/client/C as anything in readers[to_language])
-			.[C] = translated
+		for(var/client/C as anything in language_readers)
+			.[C] = text
 	if(!length(.))
 		return null
 

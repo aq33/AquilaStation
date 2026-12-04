@@ -12,6 +12,9 @@
 /mob/living/simple_animal/bot
 	alt_click_loot = FALSE
 
+/mob/living/basic/bot
+	alt_click_loot = FALSE
+
 /mob/living/simple_animal/hostile/heretic_summon/star_gazer
 	alt_click_loot = FALSE
 
@@ -72,6 +75,9 @@
 /obj/item/clothing/head/helmet/riot
 	alt_click_loot = FALSE
 
+/obj/item/clothing/head/helmet/space/hardsuit
+	alt_click_loot = FALSE
+
 /obj/item/clothing/head/helmet/space/plasmaman
 	alt_click_loot = FALSE
 
@@ -88,6 +94,9 @@
 	alt_click_loot = FALSE
 
 /obj/item/clothing/suit/hooded/wintercoat
+	alt_click_loot = FALSE
+
+/obj/item/clothing/suit/space/hardsuit
 	alt_click_loot = FALSE
 
 /obj/item/clothing/suit/toggle
@@ -126,7 +135,7 @@
 /obj/item/grenade/barrier
 	alt_click_loot = FALSE
 
-/obj/item/gun/ballistic
+/obj/item/gun
 	alt_click_loot = FALSE
 
 /obj/item/healthanalyzer
@@ -144,9 +153,6 @@
 /obj/item/modular_computer
 	alt_click_loot = FALSE
 
-/obj/item/munition_cast
-	alt_click_loot = FALSE
-
 /obj/item/nanite_remote
 	alt_click_loot = FALSE
 
@@ -162,6 +168,9 @@
 /obj/item/pickaxe/drill/implant
 	alt_click_loot = FALSE
 
+/obj/item/pinpointer/mineral
+	alt_click_loot = FALSE
+
 /obj/item/plant_seeds/debug
 	alt_click_loot = FALSE
 
@@ -172,6 +181,9 @@
 	alt_click_loot = FALSE
 
 /obj/item/reagent_containers/borghypo
+	alt_click_loot = FALSE
+
+/obj/item/reagent_containers/cooking
 	alt_click_loot = FALSE
 
 /obj/item/reagent_containers/food/drinks/coffee/empty
@@ -261,6 +273,9 @@
 /obj/machinery/atmospherics
 	alt_click_loot = FALSE
 
+/obj/machinery/autoclave
+	alt_click_loot = FALSE
+
 /obj/machinery/aug_manipulator
 	alt_click_loot = FALSE
 
@@ -324,6 +339,9 @@
 /obj/machinery/conveyor_switch
 	alt_click_loot = FALSE
 
+/obj/machinery/deepfryer
+	alt_click_loot = FALSE
+
 /obj/machinery/defibrillator_mount
 	alt_click_loot = FALSE
 
@@ -333,10 +351,22 @@
 /obj/machinery/dna_infuser
 	alt_click_loot = FALSE
 
+/obj/machinery/drill
+	alt_click_loot = FALSE
+
 /obj/machinery/fat_sucker
 	alt_click_loot = FALSE
 
+/obj/machinery/griddle
+	alt_click_loot = FALSE
+
+/obj/machinery/grill
+	alt_click_loot = FALSE
+
 /obj/machinery/harvester
+	alt_click_loot = FALSE
+
+/obj/machinery/ice_cream_mixer
 	alt_click_loot = FALSE
 
 /obj/machinery/mineral/ore_redemption
@@ -364,6 +394,9 @@
 	alt_click_loot = FALSE
 
 /obj/machinery/netpod
+	alt_click_loot = FALSE
+
+/obj/machinery/oven
 	alt_click_loot = FALSE
 
 /obj/machinery/pdapainter
@@ -420,6 +453,9 @@
 /obj/structure/extinguisher_cabinet
 	alt_click_loot = FALSE
 
+/obj/structure/fermenting_barrel
+	alt_click_loot = FALSE
+
 /obj/structure/frame/computer
 	alt_click_loot = FALSE
 
@@ -460,4 +496,8 @@
 	alt_click_loot = FALSE
 
 /turf/closed/indestructible/hoteldoor
+	alt_click_loot = FALSE
+
+// Sklejona para rozkleja się Alt+klikiem, pojedynczy magazynek otwiera okno kafelka (opens_loot_panel w taped_magazines.dm)
+/obj/item/ammo_box/magazine
 	alt_click_loot = FALSE

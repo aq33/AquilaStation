@@ -252,6 +252,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_MASQUERADE "trait_masquerade" // AQ EDIT - wampir z Bee: skaner zdrowia pokazuje pełną krew
 #define TRAIT_WHISPER_ONLY "whisper_only" // AQ EDIT - wampir z Bee: mob może tylko szeptać
 #define TRAIT_AQ_TRANSLATED_SPEECH "aq_translated_speech" // AQ EDIT - powtórka mowy po tłumaczeniu obcokrajowca, bez filtrów czatu (aquila/code/modules/i18n/foreigner.dm)
+#define TRAIT_UNDENSE "undense" // AQ EDIT - promień zmniejszający porywaczy (tg shrink): mob nie blokuje przejścia, update_mobility() nie przywraca gęstości
 #define TRAIT_BLEED_HELD		"bleed_held" // For when a mob is holding their wounds, preventing them from bleeding further
 #define TRAIT_NO_BLOOD			"no_blood" // Bleeding heals itself and bleeding is impossible
 #define TRAIT_NO_BLEEDING		"no_bleed" // The user can acquire the bleeding status effect, but will no lose blood
@@ -277,6 +278,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// If this item's been made by a chef instead of spawned by the map or admins
 #define TRAIT_FOOD_CHEF_MADE "food_made_by_chef"
 #define TRAIT_NO_TELEPORT		"no-teleport" //you just can't
+#define TRAIT_AQ_WIRE_INTERFACE "aq_wire_interface" // AQ EDIT - implant interfejsu kabli: widać funkcje kabli (aquila/code/modules/cybernetics/robotyka/)
 #define TRAIT_STARGAZED			"stargazed"	//Affected by a stargazer
 #define TRAIT_DOOR_PRYER		"door-pryer"	//Item can be used on airlocks to pry them open (even when powered)
 #define TRAIT_FISH_SAFE_STORAGE "fish_case" //Fish in this won't die
@@ -496,3 +498,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// Trait applied by MODsuits.
 #define MOD_TRAIT "mod"
 #define SLIME_POTION_TRAIT "slime_potion"
+// AQ EDIT START - cechy nowej wirusologii (gogle patologiczne oraz halucynacje paranoi)
+#define TRAIT_PATHOGEN_VISION "pathogen_vision"
+#define TRAIT_VIRO_PARANOIA "viro_paranoia"
+// AQ EDIT END

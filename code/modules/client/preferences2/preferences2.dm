@@ -70,6 +70,7 @@
 	READPREF_INT(soft_lighting, PREFERENCE_TAG_SOFT_LIGHTING) // AQ EDIT - miękkie światło
 	READPREF_INT(glow_level, PREFERENCE_TAG_GLOW_LEVEL) // AQ EDIT - poświata emisyjnych
 	READPREF_INT(light_glare, PREFERENCE_TAG_LIGHT_GLARE) // AQ EDIT - promienie świateł
+	READPREF_INT(zmimic_blur, PREFERENCE_TAG_ZMIMIC_BLUR) // AQ EDIT - rozmycie niższych pięter
 	READPREF_INT(gun_cursor, PREFERENCE_TAG_GUN_CURSOR) // AQ EDIT - kursor rozrzutu
 	READPREF_INT(face_cursor_combat, PREFERENCE_TAG_FACE_CURSOR) // AQ EDIT - obracanie do kursora
 	READPREF_INT(recoil_camera_strength, PREFERENCE_TAG_RECOIL_CAMERA) // AQ EDIT - kopnięcie kamery
@@ -99,6 +100,7 @@
 	READPREF_JSONDEC(completed_tutorials, PREFERENCE_TAG_COMPLETED_TUTORIALS) // AQ EDIT - samouczek
 	READPREF_JSONDEC(quick_emotes, PREFERENCE_TAG_QUICK_EMOTES) // AQ EDIT - koło emotek
 	READPREF_JSONDEC(keybind_migrations, PREFERENCE_TAG_KEYBIND_MIGRATIONS) // AQ EDIT - jednorazowe migracje keybindów
+	READPREF_JSONDEC(sound_volumes, PREFERENCE_TAG_SOUND_VOLUMES) // AQ EDIT - mikser dźwięku
 
 	//Sanitize
 	asaycolor		= sanitize_ooccolor(sanitize_hexcolor(asaycolor, 6, TRUE, initial(asaycolor)))
@@ -122,11 +124,13 @@
 	soft_lighting	= sanitize_integer(soft_lighting, FALSE, TRUE, initial(soft_lighting)) // AQ EDIT - miękkie światło
 	glow_level	= sanitize_integer(glow_level, 0, 3, initial(glow_level)) // AQ EDIT - poświata emisyjnych, 0-3 = AQ_GLOW_OFF..AQ_GLOW_HIGH
 	light_glare	= sanitize_integer(light_glare, FALSE, TRUE, initial(light_glare)) // AQ EDIT - promienie świateł
+	zmimic_blur	= sanitize_integer(zmimic_blur, FALSE, TRUE, initial(zmimic_blur)) // AQ EDIT - rozmycie niższych pięter
 	gun_cursor	= sanitize_integer(gun_cursor, FALSE, TRUE, initial(gun_cursor)) // AQ EDIT - kursor rozrzutu
 	face_cursor_combat	= sanitize_integer(face_cursor_combat, FALSE, TRUE, initial(face_cursor_combat)) // AQ EDIT - obracanie do kursora
 	recoil_camera_strength	= sanitize_integer(recoil_camera_strength, 0, 100, initial(recoil_camera_strength)) // AQ EDIT - kopnięcie kamery
 	hide_bodily_functions	= sanitize_integer(hide_bodily_functions, FALSE, TRUE, initial(hide_bodily_functions)) // AQ EDIT - cenzura wypróżniania
 	squad_tts	= sanitize_integer(squad_tts, FALSE, TRUE, initial(squad_tts)) // AQ EDIT - głos rozkazów drużyny
+	sanitize_sound_volumes() // AQ EDIT - mikser dźwięku
 	mod_select		= sanitize_inlist(mod_select, list(MIDDLE_CLICK, ALT_CLICK), initial(mod_select))
 
 	pixel_size		= sanitize_float(pixel_size, PIXEL_SCALING_AUTO, PIXEL_SCALING_3X, 0.5, initial(pixel_size))
@@ -190,6 +194,7 @@
 	PREP_WRITEPREF_RAW(soft_lighting, PREFERENCE_TAG_SOFT_LIGHTING) // AQ EDIT - miękkie światło
 	PREP_WRITEPREF_RAW(glow_level, PREFERENCE_TAG_GLOW_LEVEL) // AQ EDIT - poświata emisyjnych
 	PREP_WRITEPREF_RAW(light_glare, PREFERENCE_TAG_LIGHT_GLARE) // AQ EDIT - promienie świateł
+	PREP_WRITEPREF_RAW(zmimic_blur, PREFERENCE_TAG_ZMIMIC_BLUR) // AQ EDIT - rozmycie niższych pięter
 	PREP_WRITEPREF_RAW(gun_cursor, PREFERENCE_TAG_GUN_CURSOR) // AQ EDIT - kursor rozrzutu
 	PREP_WRITEPREF_RAW(face_cursor_combat, PREFERENCE_TAG_FACE_CURSOR) // AQ EDIT - obracanie do kursora
 	PREP_WRITEPREF_RAW(recoil_camera_strength, PREFERENCE_TAG_RECOIL_CAMERA) // AQ EDIT - kopnięcie kamery
@@ -219,6 +224,7 @@
 	PREP_WRITEPREF_JSONENC(get_completed_tutorials(), PREFERENCE_TAG_COMPLETED_TUTORIALS) // AQ EDIT - samouczek
 	PREP_WRITEPREF_JSONENC(get_quick_emotes(), PREFERENCE_TAG_QUICK_EMOTES) // AQ EDIT - koło emotek
 	PREP_WRITEPREF_JSONENC(keybind_migrations, PREFERENCE_TAG_KEYBIND_MIGRATIONS) // AQ EDIT - jednorazowe migracje keybindów
+	PREP_WRITEPREF_JSONENC(get_sound_volumes(), PREFERENCE_TAG_SOUND_VOLUMES) // AQ EDIT - mikser dźwięku
 
 	// QuerySelect can execute many queries at once. That name is dumb but w/e
 	SSdbcore.QuerySelect(write_queries, TRUE, TRUE)

@@ -31,12 +31,22 @@ export const preferred_pilot_role: FeatureChoiced = {
 };
 
 export const preferred_squad: FeatureChoiced = {
-  name: 'Preferowana drużyna (GQ)',
+  name: 'Preferowana funkcja na okręcie',
+  description:
+    'Co chcesz robić w drużynie. Trafisz do drużyny z tą funkcją, o ile nie jest pełna. Automatycznie: funkcja według zawodu, a bez niej najmniej liczna drużyna.',
   component: FeatureButtonedDropdownInput,
 };
 
 export const lizard_hiss_style: FeatureChoiced = {
   name: 'Syk jaszczura',
+  component: FeatureButtonedDropdownInput,
+};
+
+/** Głos z Goonstation tej postaci; zmiana od razu gra próbkę */
+export const speech_voice: FeatureChoiced = {
+  name: 'Głos mowy',
+  description:
+    'Głos z Goona, którym mówi postać dla graczy, którzy w ustawieniach gry wybrali głosy z Goona. Automatyczny dobiera stały głos z imienia. Głosy 1–4 mają osobne nagrania pytania i okrzyku.',
   component: FeatureButtonedDropdownInput,
 };
 
@@ -151,6 +161,14 @@ export const medical_record: Feature<string> = {
   component: TextPreferenceInput,
 };
 
+export const aq_weaknesses: Feature<string> = {
+  name: 'Słabości i sekrety',
+  description:
+    'Dobrowolne. Zobaczy je tylko antagonista, którego celem zostanie twoja postać (w swoich notatkach). Nikt inny ich nie widzi.',
+  predictable: false,
+  component: TextPreferenceInput,
+};
+
 // Ustawienia gry
 
 export const sound_lobby: FeatureToggle = {
@@ -197,9 +215,10 @@ export const sound_ship_ambience: FeatureToggle = {
 };
 
 export const tesla_volume: FeatureNumeric = {
-  name: 'Głośność tesli',
+  name: 'Tesla',
   category: 'SOUND',
-  subcategory: 'IC',
+  subcategory: 'Mixer',
+  description: 'Wyładowania tesli i cewek.',
   component: FeatureSliderInput,
 };
 
@@ -216,6 +235,14 @@ export const widescreen: FeatureToggle = {
   subcategory: 'Scaling',
   component: CheckboxInput,
   important: true,
+};
+
+export const ship_hud_classic: FeatureToggle = {
+  name: 'Klasyczny panel sterowania',
+  category: 'GAMEPLAY',
+  description:
+    'Za sterami statku duży panel konsoli i samootwierające się okno DRADIS zamiast radaru w rogu i niskiego paska.',
+  component: CheckboxInput,
 };
 
 export const walk_animation: FeatureToggle = {

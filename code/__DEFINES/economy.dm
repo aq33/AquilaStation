@@ -36,6 +36,24 @@
 #define ACCOUNT_MUN_NAME "Munitions Budget" //NSV13 Munitions Department
 #define ACCOUNT_SYN "SYN" //Nsv13 - Syndicate ship gets their own cargo budget!
 #define ACCOUNT_SYN_NAME "Syndicate Defense Budget" //Nsv13 - Syndicate ship gets their own cargo budget!
+// AQ EDIT START - zetony Syndykatu, NFZ, premie zadaniowe i modyfikatory wyplat
+#define CURRENCY_NT "NT_CREDITS"
+#define CURRENCY_SYNDICATE "SYNDICATE_TOKENS"
+#define CURRENCY_EXCHANGE_FEE 0.05
+#define CURRENCY_SYNDICATE_BASE_RATE 10
+
+#define NFZ_INSURANCE_NONE "brak"
+#define NFZ_INSURANCE_STANDARD "standard"
+#define NFZ_INSURANCE_PREMIUM "premium"
+#define NFZ_INSURANCE_STANDARD_COST 15
+#define NFZ_INSURANCE_PREMIUM_COST 45
+#define NFZ_PREMIUM_CRIT_COOLDOWN (90 SECONDS)
+
+#define MAX_JOB_TASK_BONUS 300
+#define JOB_TASK_COOLDOWN (20 SECONDS)
+#define UNION_PAYDAY_BONUS_RATE 0.20
+#define BRIG_PRISONER_SECURITY_BONUS 50
+// AQ EDIT END
 
 #define NO_FREEBIES "commies go home"
 

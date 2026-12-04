@@ -84,7 +84,10 @@
 		var/animal_damage = user.melee_damage
 		if(user.obj_damage)
 			animal_damage = user.obj_damage
-		animal_damage = min(animal_damage, 20*user.environment_smash)
+		var/smash_level = user.environment_smash
+		if(isbasicmob(user)) // AQ EDIT - basic moby mają domyślnie ENVIRONMENT_SMASH_NONE, a dawne simple animale biły mecha za 20
+			smash_level = max(smash_level, ENVIRONMENT_SMASH_STRUCTURES) // AQ EDIT
+		animal_damage = min(animal_damage, 20*smash_level)
 		log_combat(user, src, "attacked")
 		attack_generic(user, animal_damage, user.melee_damage_type, "melee", play_soundeffect)
 		return 1
@@ -112,7 +115,7 @@
 
 
 /obj/mecha/bullet_act(obj/item/projectile/Proj) //wrapper
-	if (!enclosed && occupant && !silicon_pilot && !Proj.force_hit && (Proj.def_zone == BODY_ZONE_HEAD || Proj.def_zone == BODY_ZONE_CHEST)) //allows bullets to hit the pilot of open-canopy mechs
+	if (!enclosed && occupant && !silicon_pilot && occupant != aq_remote_pilot && !Proj.force_hit && (Proj.def_zone == BODY_ZONE_HEAD || Proj.def_zone == BODY_ZONE_CHEST)) //allows bullets to hit the pilot of open-canopy mechs // AQ EDIT - bez pilota zdalnego, siedzi w kokpicie (aquila/code/modules/mecha_rework/remote.dm)
 		occupant.bullet_act(Proj) //If the sides are open, the occupant can be hit
 		return BULLET_ACT_HIT
 	log_message("Hit by projectile. Type: [Proj.name]([Proj.flag]).", LOG_MECHA, color="red")
@@ -145,7 +148,7 @@
 				SSexplosions.med_mov_atom += MT
 			if(EXPLODE_LIGHT)
 				SSexplosions.low_mov_atom += MT
-	if(occupant)
+	if(occupant && occupant != aq_remote_pilot) // AQ EDIT - pilot zdalny siedzi w kokpicie, nie w kabinie (aquila/code/modules/mecha_rework/remote.dm)
 		occupant.ex_act(severity,target)
 
 /obj/mecha/handle_atom_del(atom/A)

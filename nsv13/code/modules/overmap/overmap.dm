@@ -889,11 +889,13 @@ Proc to spool up a new Z-level for a player ship and assign it a treadmill.
 
 /obj/structure/overmap/proc/relay(S, var/message=null, loop = FALSE, channel = null) //Sends a sound and / or text message to the crew of a ship
 	for(var/mob/M as() in mobs_in_ship)
+		if(isliving(M) && M.stat == DEAD) // AQ EDIT - martwe ciała nie słyszą walki okrętu (gracz słyszał ją do zghostowania), duchy tak
+			continue
 		if(S && M.can_hear())
 			if(channel) //Doing this forbids overlapping of sounds
-				SEND_SOUND(M, sound(S, repeat = loop, wait = 0, volume = 100, channel = channel))
+				M.play_mixed_sound(sound(S, repeat = loop, wait = 0, volume = 100, channel = channel), aq_relay_volume_pref(channel)) // AQ EDIT - mikser dźwięku
 			else
-				SEND_SOUND(M, sound(S, repeat = loop, wait = 0, volume = 100))
+				M.play_mixed_sound(sound(S, repeat = loop, wait = 0, volume = 100), aq_relay_volume_pref(channel)) // AQ EDIT - mikser dźwięku
 		if(message)
 			to_chat(M, message)
 	for(var/obj/structure/overmap/O as() in overmaps_in_ship) //Of course they get relayed the same message if they're in the same ship too
@@ -1002,7 +1004,7 @@ Proc to spool up a new Z-level for a player ship and assign it a treadmill.
 		return
 	if(!direction)
 		return
-	for(var/mob/living/M as() in mobs_in_ship)
+	for(var/mob/living/M in mobs_in_ship) // AQ EDIT - bez as(): duchy z mobs_in_ship nie są rzucane ani przewracane
 		if(M.buckled) //Good for you, you strapped in!
 			continue
 		if(M.mob_negates_gravity()) //Wear magboots and you're good.

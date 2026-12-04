@@ -55,8 +55,20 @@
 		shipment_fee = shipping[method]
 	var/price = item.price + shipment_fee
 
+	// Żetony Syndykatu włożone do uplinku mają pierwszeństwo przed kontem bankowym, chyba że gracz to wyłączy
+	var/token_cost = CEILING(price / aquila_get_currency_rate(CURRENCY_SYNDICATE), 1)
+	if(uplink.pay_with_tokens && uplink.syndicate_tokens >= token_cost)
+		uplink.syndicate_tokens -= token_cost
+		if(item.buy(uplink, user, method))
+			if(ismob(user))
+				var/mob/tokens_user = user
+				tokens_user.playsound_local(get_turf(tokens_user), 'sound/machines/twobeep_high.ogg', 50, TRUE)
+			return TRUE
+		uplink.syndicate_tokens += token_cost
+		return FALSE
+
 	if(!uplink.current_user)///There is no ID card on the user, or the ID card has no account
-		to_chat(user, "<span class='warning'>Uplink iskrzy: nie widzi przy tobie karty ID z kontem bankowym.</span>")
+		to_chat(user, "<span class='warning'>Uplink iskrzy: nie widzi przy tobie karty ID z kontem bankowym ani dość Żetonów Syndykatu ([token_cost] żet.).</span>")
 		return FALSE
 	var/balance = uplink?.current_user.account_balance
 

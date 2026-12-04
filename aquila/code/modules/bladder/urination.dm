@@ -71,8 +71,9 @@
 				"<span class='notice'><i>Ale ulga...</i></span>")
 		bodily_disgust(DISGUST_LEVEL_GROSS, FALSE)
 
-	var/datum/reagents/urine = new(units + 1, NO_REACT)
+	var/datum/reagents/urine = new(units * 1.3 + 1, NO_REACT) // zapas na krew z chorych nerek
 	urine.add_reagent(reagent_type, units, reagtemp = URINE_TEMPERATURE, no_react = TRUE)
+	aq_urine_extras(urine, units) // krew w moczu przy chorych nerkach (surgery/organs/med5/kidneys.dm)
 	T.spill_reagents(urine)
 	qdel(urine)
 
@@ -80,7 +81,7 @@
 		var/mob/living/carbon/human/H = src
 		H.set_hygiene(min(H.hygiene, HYGIENE_LEVEL_DIRTY))
 	if(report)
-		report_public_bodily_function("Publiczne oddawanie moczu", "oddawała mocz")
+		report_public_bodily_function(PUBLIC_BODILY_FUNCTION_CRIME, "oddawała mocz")
 
 /**
  * Kamera w zasięgu: wpis do kartoteki i status do aresztowania (Monke: Automated Criminal Detection Service, u nas też kał).
@@ -106,7 +107,7 @@
 	var/datum/data/crime/crime = GLOB.data_core.createCrimeEntry(crime_name, "Kamera nagrała tę osobę, gdy [action] w: [A?.name].", "Automatyczny system wykrywania wykroczeń", station_time_timestamp())
 	GLOB.data_core.addCrime(record.fields["id"], crime)
 	if(!(record.fields["criminal"] in list("Incarcerated", "Paroled")))
-		record.fields["criminal"] = "Arrest"
+		GLOB.data_core.set_criminal_status(record, "Arrest", "Automatyczny system wykrywania wykroczeń", crime_name)
 	log_game("[key_name(src)] was reported by camera [seen_by.c_tag] for [crime_name] at [AREACOORD(T)]")
 	if(ishuman(src)) // status widać na HUD-zie tej postaci
 		var/mob/living/carbon/human/H = src

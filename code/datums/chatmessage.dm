@@ -126,15 +126,15 @@
 	generate_image( text, target, hearers, language_icon, extra_classes, lifespan)
 
 /datum/chatmessage/Destroy()
+	// AQ EDIT START - zdejmuje obrazek każdej grupy u jej słuchaczy (po podziale grup w bump_chat_messages mapa słuchaczy nie wskazywała grupy, którą widzą, i dymek usunięty od razu wisiał na ekranie)
 	for (var/datum/chatmessage_group/group as() in groups)
+		for(var/client/C in group.clients)
+			C.images -= group.message
 		group.clients = null
 	if (hearers_to_groups)
 		for(var/client/C in hearers_to_groups)
-			if(!C)
-				continue
-			var/datum/chatmessage_group/group_heard = hearers_to_groups[C]
-			C.images.Remove(group_heard.message)
 			UnregisterSignal(C, COMSIG_PARENT_QDELETING)
+	// AQ EDIT END
 	if(!QDELETED(message_loc))
 		LAZYREMOVE(message_loc.chat_messages, src)
 	message_loc = null
@@ -350,7 +350,7 @@
 					if (client in hearers_to_groups)
 						// Belongs to the new group
 						new_group.clients += client
-						hearers_to_groups[client] = new_group
+						m.hearers_to_groups[client] = new_group // AQ EDIT - mapa starego dymku (było: nowego), inaczej Destroy zdejmował cudzy obrazek
 						// No longer see the old group's message but can instead
 						// see the new one
 						client.images -= group.message
@@ -472,7 +472,7 @@
 		for(var/mob/M as() in hearers)
 			if(M?.should_show_chat_message(speaker, message_language, TRUE))
 				clients += M.client
-		new /datum/chatmessage(handled_message, speaker, clients, message_language, list("emote"))
+		. = new /datum/chatmessage(handled_message, speaker, clients, message_language, list("emote")) // AQ EDIT - zwraca dymek (tłumaczenie na żywo podmienia go, aquila/code/modules/i18n/live_translation.dm)
 	else
 		//4 Possible chat message states:
 		//Show Icon, Understand (Most other languages)
@@ -502,16 +502,16 @@
 
 		//Show the correct message to people who should not see the icon but understand the language (SHORTEST)
 		if(LAZYLEN(hide_icon_understand))
-			new /datum/chatmessage(handled_message, speaker, hide_icon_understand, message_language, spans)
+			. = new /datum/chatmessage(handled_message, speaker, hide_icon_understand, message_language, spans) // AQ EDIT - zwraca dymek
 		//Show the correct message to people who don't understand the language but no icon should be displayed (SHORTEST)
 		if(LAZYLEN(hide_icon_scrambled))
-			new /datum/chatmessage(scrambled_message, speaker, hide_icon_scrambled, message_language, spans)
+			. = new /datum/chatmessage(scrambled_message, speaker, hide_icon_scrambled, message_language, spans) // AQ EDIT - zwraca dymek
 		//Show the correct message to people who should see the icon and understand the language (LONGEST)
 		if(LAZYLEN(show_icon_understand))
-			new /datum/chatmessage(handled_message, speaker, show_icon_understand, message_language, spans)
+			. = new /datum/chatmessage(handled_message, speaker, show_icon_understand, message_language, spans) // AQ EDIT - zwraca dymek
 		//Show the correct message to people who don't understand the language and should see the icon (LONGEST)
 		if(LAZYLEN(show_icon_scrambled))
-			new /datum/chatmessage(scrambled_message, speaker, show_icon_scrambled, message_language, spans)
+			. = new /datum/chatmessage(scrambled_message, speaker, show_icon_scrambled, message_language, spans) // AQ EDIT - zwraca dymek
 
 /**
   * Creates a message overlay at a defined location for a given speaker

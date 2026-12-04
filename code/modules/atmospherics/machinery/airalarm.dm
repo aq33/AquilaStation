@@ -232,7 +232,7 @@
 /obj/machinery/airalarm/Initialize(mapload)
 	. = ..()
 	set_frequency(frequency)
-	GLOB.zclear_atoms += src
+	GLOB.zclear_atoms |= src // AQ EDIT - pierwsze Initialize(mapload, ndir, nbuild) już dopisało alarm, a Destroy() usuwa jeden wpis (drugi zostawał: twarde usunięcie)
 
 /obj/machinery/airalarm/examine(mob/user)
 	. = ..()
@@ -542,7 +542,7 @@
 			for(var/device_id in A.air_scrub_names)
 				send_signal(device_id, list(
 					"power" = 1,
-					"set_filters" = list(GAS_CO2, GAS_BZ, GAS_MIASMA), // AQ EDIT - Miasma
+					"set_filters" = list(GAS_CO2, GAS_BZ, GAS_MIASMA, GAS_H2, GAS_FREZON, GAS_METHANE), // AQ EDIT - Miasma, gazy planu maszynowni
 					"scrubbing" = 1,
 					"widenet" = 0
 				), signal_source)
@@ -569,6 +569,9 @@
 						GAS_CONSTRICTED_PLASMA, //NSV13
 						GAS_NUCLEIUM, //NSV13
 						GAS_MIASMA, // AQ EDIT - Miasma
+						GAS_FREZON, // AQ EDIT - plan maszynowni
+						GAS_METHANE, // AQ EDIT - plan maszynowni
+						GAS_H2, // AQ EDIT - plan maszynowni
 						GAS_PLUOXIUM
 					),
 					"scrubbing" = 1,
@@ -597,7 +600,7 @@
 			for(var/device_id in A.air_scrub_names)
 				send_signal(device_id, list(
 					"power" = 1,
-					"set_filters" = list(GAS_CO2, GAS_BZ, GAS_MIASMA), // AQ EDIT - Miasma
+					"set_filters" = list(GAS_CO2, GAS_BZ, GAS_MIASMA, GAS_H2, GAS_FREZON, GAS_METHANE), // AQ EDIT - Miasma, gazy planu maszynowni
 					"scrubbing" = 1,
 					"widenet" = 0
 				), signal_source)

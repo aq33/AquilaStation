@@ -59,6 +59,7 @@
 /datum/venue/bar
 	name = "bar"
 	display_name = "Bar"
+	seat_type = /obj/structure/holosign/robot_seat/bar
 	req_access = ACCESS_BAR
 	venue_type = VENUE_BAR
 	min_time_between_visitor = 40 SECONDS
@@ -83,7 +84,7 @@
 	var/datum/reagent/reagent_to_order = order
 	var/glass_state = initial(reagent_to_order.glass_icon_state)
 	if(glass_state)
-		food_image.add_overlay(mutable_appearance('icons/obj/drinks.dmi', glass_state))
+		food_image.add_overlay(mutable_appearance(initial(reagent_to_order.glass_icon) || 'icons/obj/drinks.dmi', glass_state))
 	else
 		food_image.add_overlay(mutable_appearance('icons/obj/drinks.dmi', "glass_empty"))
 		var/mutable_appearance/drink_color = mutable_appearance('icons/obj/drinks.dmi', "glassoverlay")

@@ -513,11 +513,18 @@
 			if(overmap_check && istype(overmap_check, /obj/structure/overmap/small_craft))	//NO.
 				to_chat(user, "<span class='boldwarning'>Żadnej Sabrecepcji.</span>")
 				return
+			// AQ EDIT START - kadłub myśliwca (4×4, 6×6) musi się zmieścić obok ramy, inaczej powstawał w ścianach
+			var/obj/structure/overmap/small_craft/fighter_type = output_path
+			var/turf/build_turf = fighter_fit_turf(get_turf(src), initial(fighter_type.bound_width), initial(fighter_type.bound_height), list(src))
+			if(!build_turf)
+				to_chat(user, "<span class='warning'>Kadłub nie zmieści się w tym miejscu. Przesuń ramę na wolną przestrzeń hangaru.</span>")
+				return
+			// AQ EDIT END
 			var/list/components = list()
 			for(var/obj/item/fighter_component/FC in contents)
 				components += FC.type
 				qdel(FC)
-			new output_path(get_turf(src), components)
+			new output_path(build_turf, components) // AQ EDIT - build_turf
 			qdel(src)
 
 /**

@@ -98,7 +98,7 @@ const DM_CATEGORY_TITLES: Record<string, string> = {
   Weapons: 'Broń',
 };
 
-const categoryTitle = (title: string) =>
+export const categoryTitle = (title: string) =>
   CATEGORY_TITLES[title] ??
   (isTranslating() ? undefined : DM_CATEGORY_TITLES[title]) ??
   title;
@@ -107,7 +107,7 @@ const categoryTitle = (title: string) =>
  * Categories present in this object are not rendered to the final fabricator
  * UI.
  */
-const BLACKLISTED_CATEGORIES: Record<string, boolean> = {
+export const BLACKLISTED_CATEGORIES: Record<string, boolean> = {
   initial: true,
   core: true,
   hacked: true,
@@ -314,9 +314,10 @@ export const DesignBrowser = <T extends Design = Design>(
                     {allDesigns
                       .filter((design) => {
                         const query = searchText.toLowerCase();
-                        // AQUILA: z EN gracz widzi i wpisuje angielską nazwę
+                        // AQUILA: angielska nazwa pasuje w obu wersjach językowych
                         return (
                           design.name.toLowerCase().includes(query) ||
+                          !!design.nameEn?.toLowerCase().includes(query) ||
                           (isTranslating() &&
                             translateUiText(design.name)
                               .toLowerCase()
