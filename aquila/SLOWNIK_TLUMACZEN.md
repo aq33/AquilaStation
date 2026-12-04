@@ -1105,6 +1105,7 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | shield | tarcza | ż; istniejące (33×) |
 | riot shield | tarcza prewencyjna | ż; nowe |
 | energy shield | tarcza energetyczna | ż; istniejące |
+| ballistic shield | tarcza balistyczna | ż; nowe |
 | handcuffs | kajdanki | mn; istniejące (14×) |
 | zipties / cable restraints | opaski zaciskowe | mn; istniejące (4×) |
 | flash | flash | m; istniejące (20×, „flasha”) |
@@ -2109,6 +2110,12 @@ Hasła zgłoszone przez tłumaczy paczek i sprawdzone w kodzie. Projekt (`/datum
 | torpedo warhead (bunker buster / decoy) | głowica torpedy przeciwbunkrowej / torpedy-wabika | ż |
 | aircraft elevator | winda lotnicza | ż |
 | boarding firing pin | iglica abordażowa | ż |
+| outback / explorer firing pin | iglica „tylko poza okrętem” | ż; nowe (w tg „poza stacją”, u nas stacją jest okręt) |
+| enhanced interrogation chamber | komora wzmocnionych przesłuchań | ż; nowe |
+| hypnotic trigger (trauma) / trigger phrase | wyzwalacz hipnotyczny / fraza-wyzwalacz | m / ż; nowe |
+| bluespace anchor | kotwica bluespace | ż; nowe |
+| bot pad / bot pad controller | wyrzutnia botów / pilot wyrzutni botów | ż / m; nowe (jak „wyrzutnia bluespace”) |
+| biscuit card (paper biscuit) / confidential biscuit card | zapieczętowana koperta / poufna zapieczętowana koperta | ż; nowe; niezapieczętowana z autolatu: „koperta do zapieczętowania”; otwarcie to „rozerwać” |
 | acceleration chair | fotel przeciążeniowy | m |
 | flight control console / IFF console | konsola sterowania lotem / konsola IFF | ż |
 | airtight hatch | hermetyczny właz | m |

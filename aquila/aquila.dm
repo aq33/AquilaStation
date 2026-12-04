@@ -3613,6 +3613,19 @@
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
 
+// TECHWEB Z INNYCH KODÓW: ochrona, nauka, zaopatrzenie (raport/techweb_01_dane/polecane.py)
+#include "code\game\objects\items\shield_ballistic.dm"
+#include "code\modules\projectiles\pin_explorer.dm"
+#include "code\datums\brain_damage\hypnotic_trigger.dm"
+#include "code\game\machinery\hypnochair.dm"
+#include "code\modules\bluespace_anchor\bluespace_anchor.dm"
+#include "code\game\machinery\botpad.dm"
+#include "code\modules\paperwork\paper_biscuit.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_techweb_tw_c.dm"
+#endif
+// TECHWEB Z INNYCH KODÓW (ochrona, nauka, zaopatrzenie): koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
