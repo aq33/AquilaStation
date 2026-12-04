@@ -109,3 +109,6 @@ Lądowanie na planetach (voidcrew/Voidcrew#588, autor Jackriip, 35462e2), licenc
 Reaktor fuzyjny HFR (tgstation/tgstation 5ee81d69, plan maszynowni E17), licencja CC-BY-SA 3.0:
   machines/hypertorus/hypertorus_nominal.ogg, HFR_critical_explosion.ogg   tgstation sound/machines/hypertorus (loops/hypertorus_nominal.ogg, HFR_critical_explosion.ogg)
   ../icons/obj/atmospherics/hypertorus.dmi   tgstation icons/obj/machines/atmospherics/hypertorus.dmi
+
+Wykrywacz ruchu (Żandarmeria cz. 2, H23; cmss13-devs/cmss13), licencja CC-BY-SA 3.0:
+  items/motion_detector/detector.ogg, detector_ping_1-4.ogg, detector_turn_on.ogg, detector_turn_off.ogg   cmss13 sound/items/detector*.ogg
