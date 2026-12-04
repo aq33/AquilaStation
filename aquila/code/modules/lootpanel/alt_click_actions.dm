@@ -498,6 +498,9 @@
 /obj/structure/ship_weapon/artillery_frame
 	alt_click_loot = FALSE
 
+/obj/structure/sign/painting
+	alt_click_loot = FALSE
+
 /obj/structure/vampire
 	alt_click_loot = FALSE
 
