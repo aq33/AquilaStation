@@ -3704,6 +3704,19 @@
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
 
+// SKRZYNIE Z PRZEGLĄDU KODÓW (raport/skrzynie_01_przeglad_kodow.md)
+#include "code\modules\food_and_drinks\mre.dm"
+#include "code\modules\clothing\wedding.dm"
+#include "code\datums\components\gravity_aura.dm"
+#include "code\game\machinery\portagrav.dm"
+#include "code\modules\cargo\packs_wybrane.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_skrzynie_wybrane.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_751_skrzynie.dm"
+// SKRZYNIE Z PRZEGLĄDU: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
