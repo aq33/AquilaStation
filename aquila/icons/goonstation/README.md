@@ -13,3 +13,11 @@ i są udostępniane na licencji Creative Commons Attribution-NonCommercial-Share
 - `swarmer_relay_ui.dmi`: przycisk budowy przekaźnika w HUD rojowca (pierwsza klatka tego samego sprite'a, 32 piksele).
 
 Kod złomiarzy i przekaźnika rojowców Aquili jest napisany od nowa i nie zawiera kodu Goonstation.
+- `telescience.dmi`: telepad (`icons/obj/stationobjs.dmi`, stany `pad0`, `pad1`, `pad-noconnect`) i konsola telenauki
+  (`icons/obj/computer.dmi`, stany `s_teleport`, `s_teleport0`, `s_teleportb`). Konsola jest rozbita na podstawę
+  (`s_teleport0`), sam ekran (`s_teleport_screen`, piksele różniące `s_teleport` od `s_teleport0`) i stan zepsuty
+  (`s_teleport0_broken`), żeby pasowała do nakładek ekranu naszych komputerów.
+- `long_range_teleporter.dmi`: teleporter dalekiego zasięgu (`icons/misc/32x64.dmi`, stany `lrport`, `lrport-act`).
+
+Kod telenauki (`aquila/code/modules/research/telescience/`) jest portem kodu Goonstation na tej samej licencji;
+atrybucja jest w nagłówku każdego pliku.

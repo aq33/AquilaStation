@@ -189,17 +189,10 @@ GLOBAL_LIST_EMPTY(aq_prisoner_collars)
 	var/obj/item/clothing/neck/aq_prisoner_collar/antimagic/collar = get_item_by_slot(ITEM_SLOT_NECK)
 	return istype(collar) ? collar : null
 
-// Kult krwi: runy, talizmany, tatuaże, rytuały i zaklęcia kultu sprawdzają occult_muted() (jak przy wodzie święconej)
+// Kult krwi: runy, magia krwi i rytuały kultu sprawdzają occult_muted() (jak przy wodzie święconej)
 /mob/occult_muted()
 	if(aq_antimagic_collar())
 		return TRUE
-	return ..()
-
-// Talizman dotykowy (np. ogłuszenie) nie sprawdza occult_muted()
-/obj/item/talisman/attack(mob/living/target, mob/living/user)
-	if(spell_type && IS_CULTIST(user) && user.aq_antimagic_collar())
-		to_chat(user, "<span class='warning'>Obroża tłumi moc talizmanu!</span>")
-		return
 	return ..()
 
 // Wampir: wszystkie moce idą przez can_use()
