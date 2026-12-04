@@ -371,25 +371,6 @@ _maps/map_files/Serendipity/Serendipity2.dmm|136,144,1|pipe/simple/scrubbers/hid
 _maps/map_files/Serendipity/Serendipity2.dmm|149,148,1|pipe/simple/supply/hidden/layer2|L2E|brak połączenia
 _maps/map_files/Serendipity/Serendipity2.dmm|149,148,1|pipe/simple/supply/hidden/layer2|L2S|brak połączenia
 _maps/map_files/Serendipity/Serendipity2.dmm|151,135,1|pipe/layer_manifold|L*E|brak połączenia
-_maps/map_files/Shrike/Shrike1.dmm|107,121,1|pipe/layer_manifold|L*S|brak połączenia
-_maps/map_files/Shrike/Shrike1.dmm|110,140,1|power/terminal|-|kilka kolorów kabla pod terminalem: orange, pink
-_maps/map_files/Shrike/Shrike1.dmm|113,131,1|pipe/layer_manifold/visible|L*W|brak połączenia
-_maps/map_files/Shrike/Shrike1.dmm|116,164,1|pipe/layer_manifold|L*N|brak połączenia
-_maps/map_files/Shrike/Shrike1.dmm|118,91,1|pipe/layer_manifold|L*W|brak połączenia
-_maps/map_files/Shrike/Shrike1.dmm|135,101,1|pipe/layer_manifold|L*N|brak połączenia
-_maps/map_files/Shrike/Shrike1.dmm|136,164,1|pipe/layer_manifold|L*E|brak połączenia
-_maps/map_files/Shrike/Shrike1.dmm|143,162,1|pipe/layer_manifold|L*N|brak połączenia
-_maps/map_files/Shrike/Shrike2.dmm|110,143,1|pipe/layer_manifold/visible|L*W|brak połączenia
-_maps/map_files/Shrike/Shrike2.dmm|116,133,1|pipe/layer_manifold/visible|L*N|brak połączenia
-_maps/map_files/Shrike/Shrike2.dmm|127,146,1|pipe/simple/scrubbers/hidden/layer4|L4E|brak połączenia
-_maps/map_files/Shrike/Shrike2.dmm|127,146,1|pipe/simple/supply/hidden/layer2|L2E|brak połączenia
-_maps/map_files/Shrike/Shrike2.dmm|128,145,1|pipe/manifold/scrubbers/hidden/layer4|L4W|brak połączenia
-_maps/map_files/Shrike/Shrike2.dmm|128,145,1|pipe/manifold/supply/hidden/layer2|L2W|brak połączenia
-_maps/map_files/Shrike/Shrike2.dmm|139,87,1|pipe/layer_manifold|L*S|brak połączenia
-_maps/map_files/Shrike/Shrike2.dmm|140,128,1|pipe/layer_manifold|L*E|brak połączenia
-_maps/map_files/Shrike/Shrike2.dmm|142,87,1|pipe/layer_manifold|L*S|brak połączenia
-_maps/map_files/Shrike/Shrike2.dmm|161,161,1|pipe/layer_manifold|L*S|brak połączenia
-_maps/map_files/Shrike/Shrike2.dmm|161,95,1|pipe/layer_manifold|L*N|brak połączenia
 _maps/map_files/Snake/snake_lower.dmm|103,120,1|pipe/layer_manifold/visible|L*E|brak połączenia
 _maps/map_files/Snake/snake_lower.dmm|105,132,1|power/terminal|-|kilka kolorów kabla pod terminalem: cable, yellow
 _maps/map_files/Snake/snake_lower.dmm|112,117,1|pipe/layer_manifold|L*S|brak połączenia
