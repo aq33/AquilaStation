@@ -3627,6 +3627,19 @@
 #endif
 // TECHWEB Z INNYCH KODÓW: medycyna i serwis - koniec
 
+// TECHWEB: INŻYNIERIA, ZAOPATRZENIE I GÓRNICTWO (raport/techweb_01_przeglad_kodow.md)
+#include "code\game\objects\items\rcd_upgrades.dm"
+#include "code\game\objects\items\rpd_upgrade.dm"
+#include "code\game\objects\items\rtd.dm"
+#include "code\game\objects\items\engineering_techweb.dm"
+#include "code\game\machinery\atmos_shield_gen.dm"
+#include "code\modules\clothing\glasses\atmos_imaging.dm"
+#include "code\modules\power\emitter_disks.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_techweb_inzynieria.dm"
+#endif
+// TECHWEB: INŻYNIERIA: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
