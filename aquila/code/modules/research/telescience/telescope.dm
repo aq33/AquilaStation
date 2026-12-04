@@ -293,7 +293,31 @@ GLOBAL_LIST_EMPTY(telescope_signals)
 			return get_turf(OM.docking_points[1])
 		if(length(OM.occupying_levels))
 			var/datum/space_level/SL = OM.occupying_levels[1]
-			return locate(round(world.maxx / 2), round(world.maxy / 2), SL.z_value)
+			var/turf/center = locate(round(world.maxx / 2), round(world.maxy / 2), SL.z_value)
+			// Środek poziomu bywa ścianą albo próżnią: najbliższe wolne pole z podłogą
+			for(var/turf/open/floor/F in RANGE_TURFS(7, center))
+				if(!is_blocked_turf(F, TRUE))
+					return F
+			return center
+
+/// Czy pole nadal należy do miejsca (planeta: jej obecna powierzchnia, okręt albo wrak: jego poziomy). Zapamiętana kratka
+/// sprzed zniknięcia powierzchni może leżeć w cudzej rezerwacji na tym samym poziomie
+/obj/machinery/long_range_teleporter/proc/place_contains(place, turf/T)
+	var/datum/weakref/ref = destinations[place]
+	var/datum/target = ref?.resolve()
+	if(!T || !target)
+		return FALSE
+	if(istype(target, /obj/structure/overmap/planet))
+		var/obj/structure/overmap/planet/P = target
+		return P.surface?.state == PLANET_SURFACE_READY && P.surface.contains(T)
+	if(istype(target, /obj/structure/overmap))
+		var/obj/structure/overmap/OM = target
+		for(var/datum/space_level/SL as anything in OM.occupying_levels)
+			if(SL.z_value == T.z)
+				return TRUE
+		var/datum/turf_reservation/R = OM.roomReservation
+		return R && SSmapping.used_turfs[T] == R
+	return FALSE
 
 /obj/machinery/long_range_teleporter/proc/teleport(place, receiving, mob/user, instant = FALSE)
 	if(busy || (machine_stat & (NOPOWER|BROKEN)) || panel_open)
@@ -304,7 +328,7 @@ GLOBAL_LIST_EMPTY(telescope_signals)
 		return FALSE
 	var/turf/sent = sent_turfs[place]
 	if(receiving)
-		if(sent && sent.z == target.z)
+		if(place_contains(place, sent))
 			target = sent
 	else
 		sent_turfs[place] = target
@@ -320,6 +344,7 @@ GLOBAL_LIST_EMPTY(telescope_signals)
 
 /obj/machinery/long_range_teleporter/proc/finish_teleport(turf/target, receiving, mob/user)
 	busy = FALSE
+	ui_update()
 	if(receiving)
 		telesci_move_stuff(target, get_turf(src), user, list(src), "received", src)
 	else
