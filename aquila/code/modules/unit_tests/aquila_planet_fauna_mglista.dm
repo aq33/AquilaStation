@@ -68,6 +68,10 @@
 
 	var/mob/living/basic/plasma_spore/spore = new(run_loc_floor_top_right)
 	TEST_ASSERT(icon_exists(spore.icon, spore.icon_living), "The plasma spore has no sprite")
+	// Wybuch idzie z timera już po teście i losowo rozbiera ściany wspólnego pokoju testowego (padał przez to jukebox_pa_system),
+	// więc zarodnik wybucha z zerowym zasięgiem: ta sama ścieżka śmierci, bez szkód w pokoju
+	spore.RemoveElement(/datum/element/death_explosion, -1, -1, 2, 0, TRUE)
+	spore.AddElement(/datum/element/death_explosion, -1, -1, 0, 0, TRUE)
 	spore.death()
 	TEST_ASSERT(QDELETED(spore), "The plasma spore did not burst when it died")
 
