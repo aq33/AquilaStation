@@ -31,6 +31,14 @@
 		/datum/action/cooldown/spell/adrenaline,
 		/datum/action/cooldown/spell/touch/lay_on_hands,
 		/datum/action/cooldown/spell/toggle/monke_xray,
+		/datum/action/cooldown/spell/pointed/aq_mass_emesis,
+		/datum/action/cooldown/spell/aq_spectral_ascent,
+		/datum/action/cooldown/spell/pointed/aq_photokinesis,
+		/datum/action/cooldown/spell/pointed/aq_erebokinesis,
+		/datum/action/cooldown/spell/jaunt/ethereal_jaunt/aq_melt,
+		/datum/action/cooldown/spell/pointed/aq_midas,
+		/datum/action/cooldown/spell/aq_phaze,
+		/datum/action/innate/aq_spectral_return,
 	)
 	for(var/action_type in new_spells)
 		var/datum/action/action = new action_type(null)
