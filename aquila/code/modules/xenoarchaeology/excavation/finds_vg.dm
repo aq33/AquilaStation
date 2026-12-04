@@ -72,16 +72,22 @@
 /obj/machinery/excavation_comm_device/proc/relay(obj/item/excavation_commstone/source, mob/speaker, message)
 	if(!is_active() || !message)
 		return 0
-	var/heard = 0
+	// Kilka kamieni u jednego posiadacza: szept przekazuje tylko pierwszy z nich, a słuchacz dostaje go raz
+	for(var/obj/item/excavation_commstone/stone as anything in stones)
+		if(stone.loc != src && get(stone, /mob/living) == speaker)
+			if(stone != source)
+				return 0
+			break
+	var/list/mob/living/listeners = list()
 	for(var/obj/item/excavation_commstone/stone as anything in stones)
 		if(stone == source || stone.loc == src)
 			continue
 		var/mob/living/listener = get(stone, /mob/living)
-		if(!listener || listener == speaker)
+		if(!listener || listener == speaker || (listener in listeners))
 			continue
+		listeners += listener
 		to_chat(listener, span_notice("<i>Kryształ w twoim ręku szepcze głosem [speaker.name]: „[message]”</i>"))
-		heard++
-	return heard
+	return length(listeners)
 
 /// Kamień łączności: szept posiadacza słyszą posiadacze pozostałych kamieni tego samego urządzenia
 /obj/item/excavation_commstone
@@ -171,8 +177,15 @@
 	stored_dna = new
 	user.dna.copy_dna(stored_dna)
 	bound_mind = user.mind ? WEAKREF(user.mind) : null
-	bound_body = WEAKREF(user)
-	RegisterSignal(user, COMSIG_MOB_DEATH, PROC_REF(on_bound_death))
+	watch_body(user)
+
+/// Obserwuje śmierć tego ciała (także nowego ciała tego samego umysłu)
+/obj/structure/excavation_essence_printer/proc/watch_body(mob/living/body)
+	var/mob/living/old_body = bound_body?.resolve()
+	if(old_body && old_body != body)
+		UnregisterSignal(old_body, COMSIG_MOB_DEATH)
+	bound_body = WEAKREF(body)
+	RegisterSignal(body, COMSIG_MOB_DEATH, PROC_REF(on_bound_death), override = TRUE)
 
 /obj/structure/excavation_essence_printer/proc/unbind()
 	var/mob/living/body = bound_body?.resolve()
@@ -197,14 +210,18 @@
 	if(used || !stored_dna)
 		return null
 	var/datum/mind/mind = bound_mind?.resolve()
-	var/mob/living/old_body = mind?.current
-	if(old_body && !QDELETED(old_body))
-		if(old_body.stat != DEAD)
+	if(mind)
+		var/mob/living/old_body = mind.current
+		if(QDELETED(old_body))
+			old_body = null
+		if(old_body && old_body.stat != DEAD)
 			// Ożył w międzyczasie: kamień czeka na następną śmierć
-			RegisterSignal(old_body, COMSIG_MOB_DEATH, PROC_REF(on_bound_death), override = TRUE)
+			watch_body(old_body)
 			return null
-		if(!old_body.client && !old_body.get_ghost(FALSE, TRUE))
-			// Gracz odszedł albo nie chce wracać
+		// Gracz odszedł albo nie chce wracać (DNR): nie wciągamy go siłą, także gdy ciało zgibowano
+		if(!old_body?.client && !mind.get_ghost(FALSE, TRUE))
+			if(old_body)
+				watch_body(old_body)
 			return null
 	var/mob/living/carbon/human/body = new(get_turf(src))
 	stored_dna.transfer_identity(body)
