@@ -3614,6 +3614,7 @@
 // BRONIE Z PRZEGLĄDU: koniec
 
 // KURATOR Z PRZEGLĄDU KODÓW (raport/kurator_01_przeglad_kodow.md): mecenat, rzeźba, trofea, kamera nasobna, manuskrypty, odmiany
+#include "code\modules\broadcast\bodycam.dm"
 #include "code\modules\curator\curator_recipes.dm"
 #include "code\modules\curator\patronage.dm"
 #include "code\modules\curator\sculpting.dm"
