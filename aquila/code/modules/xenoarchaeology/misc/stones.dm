@@ -90,6 +90,10 @@
 		return holder.get_item_by_slot(ITEM_SLOT_BELT) == loc ? holder : null
 	return null
 
+//Kamień w założonym pasie też się liczy, nie tylko w slocie
+/obj/item/xenoa_stone/xenoa_worn_by(mob/living/wearer)
+	return wearer && get_wearer() == wearer
+
 /// Sprawdza, czy noszący się zmienił, i przenosi premię
 /obj/item/xenoa_stone/proc/update_wearer()
 	if(charges <= 0)

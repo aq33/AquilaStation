@@ -43,6 +43,8 @@
 		if(corpse.stat != DEAD || corpse.mind || corpse.key || HAS_TRAIT(corpse, TRAIT_ARTIFACT_IGNORE))
 			continue
 		new /obj/effect/decal/cleanable/blood/gibs(get_turf(corpse))
+		//Ekwipunek zostaje na podłodze, nie znika razem z ciałem
+		corpse.unequip_everything()
 		qdel(corpse)
 		bodies++
 	if(bodies < 2)
@@ -331,7 +333,7 @@
 
 /datum/status_effect/xenoa_worn/tick()
 	var/obj/item/source_item = source_ref?.resolve()
-	if(!source_item || source_item.loc != owner)
+	if(!source_item || !source_item.xenoa_worn_by(owner))
 		qdel(src)
 		return
 	if(radiation_cost && world.time >= next_radiation)
@@ -353,6 +355,10 @@
 				qdel(irradiated)
 		if("bullet", "energy", "speed")
 			owner.adjustToxLoss(0.2)
+
+/// Czy przedmiot dający premię xenoa_worn dalej jest noszony przez tego moba (kamień sprawdza też pas)
+/obj/item/proc/xenoa_worn_by(mob/living/wearer)
+	return loc == wearer
 
 /// Nazwy premii dla gracza
 GLOBAL_LIST_INIT(xenoa_worn_bonus_names, list(

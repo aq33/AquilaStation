@@ -10,6 +10,9 @@
 	name = "Ochrona przed anomaliami"
 
 /datum/action/item_action/hev_artifact_protection/Trigger()
+	//Bez ..() (item_action przełączyłby hełm), więc dostępność sprawdzamy sami: nie działa w ogłuszeniu ani w kajdankach
+	if(!IsAvailable())
+		return FALSE
 	var/obj/item/clothing/suit/space/hardsuit/aquila/hazard_suit/suit = target
 	if(!istype(suit))
 		return FALSE

@@ -74,7 +74,7 @@
 /// Zapętlony: sam się doładowuje i wzmacnia kolejne aktywacje
 /datum/xenoartifact_trait/minor/looped
 	label_name = "Looped"
-	label_desc = "Looped: energia krąży w artefakcie w pętli. Czasem doładowuje się od razu, a każda aktywacja jest trochę silniejsza."
+	label_desc = "Looped: energia krąży w artefakcie w pętli. Czasem po aktywacji od razu jest gotowy do następnej."
 	flags = XENOA_TRAITS_ALL
 	cooldown = XENOA_TRAIT_COOLDOWN_EXTRA_SAFE
 	weight = 15
@@ -331,6 +331,9 @@
 	var/count = 0
 	for(var/mob/living/carbon/victim in GLOB.alive_mob_list)
 		if(victim.z != center.z || HAS_TRAIT(victim, TRAIT_ARTIFACT_IGNORE))
+			continue
+		//force omija anti_check, więc ochronę (HEV) sprawdzamy sami
+		if(component_parent.anti_check(victim, XENOA_ACTIVATION_CONTACT))
 			continue
 		component_parent.register_target(victim, TRUE)
 		if(++count >= max_targets)

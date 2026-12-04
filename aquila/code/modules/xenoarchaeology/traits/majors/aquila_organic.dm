@@ -324,13 +324,38 @@
 		return
 	for(var/mob/living/carbon/human/victim in xenoa_focus_living())
 		var/datum/species/old_species = victim.dna?.species?.type
-		if(!(old_species in species_options))
+		//Już przemieniony czeka na powrót: druga przemiana zapisałaby rasę tymczasową jako „starą”
+		if(!(old_species in species_options) || victim.has_status_effect(/datum/status_effect/xenoa_polymorph))
 			continue
+		var/new_species = pick(species_options - old_species)
+		victim.apply_status_effect(/datum/status_effect/xenoa_polymorph, old_species, new_species)
 		//set_species może spać (sloty dłoni), więc poza sygnałem
-		INVOKE_ASYNC(victim, TYPE_PROC_REF(/mob, set_species), pick(species_options - old_species))
+		INVOKE_ASYNC(victim, TYPE_PROC_REF(/mob, set_species), new_species)
 		to_chat(victim, "<span class='warning'>Twoje ciało zmienia kształt!</span>")
-		addtimer(CALLBACK(victim, TYPE_PROC_REF(/mob, set_species), old_species), 1 MINUTES)
 	xenoa_finish()
+
+/// Czasowa przemiana rasy (Polymorphic): na koniec przywraca rasę, ale tylko jeśli nikt jej w międzyczasie nie zmienił
+/datum/status_effect/xenoa_polymorph
+	id = "xenoa_polymorph"
+	duration = 1 MINUTES
+	tick_interval = -1
+	status_type = STATUS_EFFECT_UNIQUE
+	alert_type = null
+	var/old_species
+	var/new_species
+
+/datum/status_effect/xenoa_polymorph/on_creation(mob/living/new_owner, set_old_species, set_new_species)
+	old_species = set_old_species
+	new_species = set_new_species
+	return ..()
+
+/datum/status_effect/xenoa_polymorph/on_remove()
+	if(QDELETED(owner) || !ishuman(owner))
+		return
+	var/mob/living/carbon/human/human_owner = owner
+	if(human_owner.dna?.species?.type != new_species)
+		return
+	INVOKE_ASYNC(human_owner, TYPE_PROC_REF(/mob, set_species), old_species)
 
 /// A14 Menażeria: zwierzęta w zasięgu zamieniają się w inne
 /datum/xenoartifact_trait/major/menagerie
@@ -349,6 +374,9 @@
 		return
 	for(var/mob/living/animal as anything in xenoa_living_in_range(3))
 		if(!isanimal_or_basicmob(animal) || animal.maxHealth > 150)
+			continue
+		//Tylko żywe zwierzęta: bez botów, dronów, konstruktów, duchów i holoparasitów
+		if(!(MOB_ORGANIC in animal.mob_biotypes) || (MOB_ROBOTIC in animal.mob_biotypes) || (MOB_SPIRIT in animal.mob_biotypes) || (MOB_EPIC in animal.mob_biotypes))
 			continue
 		var/new_type = pick(animals - animal.type)
 		var/mob/living/new_animal = new new_type(get_turf(animal))

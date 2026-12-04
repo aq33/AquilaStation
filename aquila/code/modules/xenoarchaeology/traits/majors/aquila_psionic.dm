@@ -227,6 +227,7 @@
 	weight = 9
 	conductivity = 30
 	var/list/messages = list("Czujesz zimny oddech na karku.", "Ktoś szepcze twoje imię.", "Kątem oka widzisz ruch.", "Robi się bardzo zimno.")
+	COOLDOWN_DECLARE(ghost_notify_cooldown)
 
 /datum/xenoartifact_trait/major/haunting/trigger(datum/source, _priority, atom/override)
 	. = ..()
@@ -244,7 +245,10 @@
 			continue
 		step(thing, pick(GLOB.alldirs))
 		moved++
-	notify_ghosts("[component_parent.parent] przyzywa duchy.", source = component_parent.parent, action = NOTIFY_ORBIT, header = "Nawiedzenie")
+	//Z zegarem artefakt odpala co kilka sekund, więc duchy dostają powiadomienie najwyżej raz na 2 minuty
+	if(COOLDOWN_FINISHED(src, ghost_notify_cooldown))
+		COOLDOWN_START(src, ghost_notify_cooldown, 2 MINUTES)
+		notify_ghosts("[component_parent.parent] przyzywa duchy.", source = component_parent.parent, action = NOTIFY_ORBIT, header = "Nawiedzenie")
 
 /// A36 Gadające przedmioty: artefakt zapamiętuje rozmowy, a przedmioty wokół je powtarzają
 /datum/xenoartifact_trait/major/parroting

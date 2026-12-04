@@ -187,7 +187,8 @@
 
 /datum/xenoartifact_trait/malfunction/maltargeting/malfunction_act(list/victims)
 	var/mob/living/holder = xenoa_holder()
-	if(!holder)
+	//force omija anti_check, więc ochronę (HEV) sprawdzamy sami
+	if(!holder || component_parent.anti_check(holder, XENOA_ACTIVATION_CONTACT))
 		return
 	component_parent.register_target(holder, TRUE)
 	SEND_SIGNAL(component_parent, COMSIG_XENOA_TRIGGER, TRAIT_PRIORITY_MAJOR)
@@ -231,13 +232,16 @@
 
 /datum/xenoartifact_trait/malfunction/equine/malfunction_act(list/victims)
 	for(var/mob/living/carbon/human/victim in victims)
-		if(istype(victim.wear_mask, /obj/item/clothing/mask/horsehead))
+		//Nie zrywa maski komuś na internalu: przeklęty pysk nie przepuszcza butli, a w próżni to śmierć
+		if(istype(victim.wear_mask, /obj/item/clothing/mask/horsehead) || victim.internal)
 			continue
 		var/obj/item/clothing/horse = new /obj/item/clothing/mask/horsehead/cursed(victim.drop_location())
 		if(victim.wear_mask && !victim.dropItemToGround(victim.wear_mask))
 			qdel(horse)
 			continue
 		victim.equip_to_slot_if_possible(horse, ITEM_SLOT_MASK, TRUE, TRUE)
+		//Pysk ma TRAIT_NODROP na zawsze, więc usterka zdejmuje go sama po 2 minutach
+		QDEL_IN(horse, 2 MINUTES)
 		to_chat(victim, "<span class='userdanger'>IIIIHAAAA!</span>")
 
 /// B12 Fałszywa śmierć
