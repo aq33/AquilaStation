@@ -1588,6 +1588,7 @@
 #include "code\modules\test_chamber\kits\pr_731_trwalosc.dm"
 #include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"
+#include "code\modules\test_chamber\kits\pr_758_szlify.dm"
 #include "code\modules\test_chamber\kits\pr_760_kult.dm"
 #include "code\modules\test_chamber\kits\pr_754_techweb.dm"
 #include "code\modules\test_chamber\kits\pr_752_mutacje_goon.dm"

@@ -13,12 +13,7 @@ MAP_REMOVE_JOB(brig_physician) // AQ EDIT - typ profesji to brig_physician, brig
 //There is an ATC console in the bridge but the position is relegated to the executive officer
 MAP_REMOVE_JOB(air_traffic_controller)
 
-//Not enough room for more pilots
-/datum/job/pilot/New()
-	..()
-	MAP_JOB_CHECK
-	total_positions = 1
-	spawn_positions = 1
+MAP_REMOVE_JOB(pilot) // AQ EDIT - Trawnik bez pilota (wcześniej 1 slot)
 
 /datum/uplink_item/explosives/syndicate_bomb/New()
     . = ..()
