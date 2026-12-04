@@ -2697,6 +2697,12 @@
 /obj/structure/extinguisher_cabinet/west,
 /turf/open/floor/durasteel/alt,
 /area/hallway/nsv/deck2/primary)
+"fu" = (
+/obj/item/stack/sheet/mineral/sandbags{
+	amount = 20
+	},
+/turf/open/floor/monotile/steel,
+/area/ai_monitored/security/armory)
 "fv" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/door/airlock/ship/external/glass{
@@ -6386,6 +6392,18 @@
 /obj/machinery/rnd/experimentor,
 /turf/open/floor/engine,
 /area/science/explab)
+"oN" = (
+/obj/effect/turf_decal/tile/ship/half/police{
+	dir = 1
+	},
+/obj/machinery/firealarm/directional/south,
+/obj/structure/peacekeeper_barricade/metal/plasteel/folding_metal{
+	closed = 1;
+	density = 0;
+	icon_state = "folding_metal_closed_0"
+	},
+/turf/open/floor/monotile/dark,
+/area/ai_monitored/security/armory)
 "oO" = (
 /obj/structure/sign/ship/armoury{
 	name = "Munitions Department"
@@ -7169,6 +7187,23 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/engine/shield_generator)
+"qO" = (
+/obj/effect/turf_decal/tile/ship/police{
+	dir = 4
+	},
+/obj/machinery/button/door{
+	id = "riot_storage";
+	name = "Armory General Access Control";
+	pixel_y = -26;
+	req_one_access_txt = "3"
+	},
+/obj/structure/peacekeeper_barricade/metal/plasteel/folding_metal{
+	closed = 1;
+	density = 0;
+	icon_state = "folding_metal_closed_0"
+	},
+/turf/open/floor/monotile/dark,
+/area/ai_monitored/security/armory)
 "qQ" = (
 /obj/machinery/deck_turret/autoelevator,
 /obj/effect/turf_decal/stripes/line{
@@ -7235,6 +7270,16 @@
 /obj/machinery/airalarm/directional/west,
 /turf/open/floor/plasteel/grid/steel,
 /area/security/checkpoint/escape)
+"qZ" = (
+/obj/machinery/power/apc/auto_name/west,
+/obj/machinery/camera/autoname{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/effect/turf_decal/box,
+/obj/machinery/portable_atmospherics/canister/hydrogen,
+/turf/open/floor/durasteel/techfloor_grid,
+/area/engine/atmospherics_engine)
 "ra" = (
 /obj/structure/table/wood/poker,
 /obj/effect/spawner/lootdrop/gambling,
@@ -8228,6 +8273,11 @@
 	},
 /turf/open/floor/monotile/steel,
 /area/security/brig)
+"tN" = (
+/obj/effect/turf_decal/box,
+/obj/machinery/portable_atmospherics/canister/helium,
+/turf/open/floor/durasteel/techfloor_grid,
+/area/engine/atmospherics_engine)
 "tP" = (
 /turf/closed/wall/r_wall,
 /area/quartermaster/storage)
@@ -9023,6 +9073,16 @@
 /obj/machinery/munitions_forge/arc_forge,
 /turf/open/floor/monotile/dark,
 /area/nsv/weapons)
+"ws" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/machinery/airalarm/directional/west,
+/obj/structure/cable,
+/obj/effect/turf_decal/box,
+/obj/machinery/portable_atmospherics/canister/frezon,
+/turf/open/floor/durasteel/techfloor_grid,
+/area/engine/atmospherics_engine)
 "wt" = (
 /turf/open/floor/plasteel/techmaint,
 /area/quartermaster/miningoffice)
@@ -10028,6 +10088,20 @@
 	},
 /turf/open/floor/plasteel/grid/steel,
 /area/hallway/secondary/exit/departure_lounge)
+"zu" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/machinery/light_switch/south,
+/obj/machinery/light{
+	brightness = 3;
+	bulb_vacuum_brightness = 2;
+	nightshift_brightness = 1
+	},
+/obj/effect/turf_decal/box,
+/obj/machinery/portable_atmospherics/canister/methane,
+/turf/open/floor/durasteel/techfloor_grid,
+/area/engine/atmos)
 "zw" = (
 /obj/structure/rack,
 /obj/item/powder_bag{
@@ -10152,6 +10226,16 @@
 /obj/effect/spawner/room/threexthree,
 /turf/template_noop,
 /area/maintenance/nsv/deck2/starboard)
+"zT" = (
+/obj/effect/turf_decal/tile/green/tile_side{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 10
+	},
+/obj/structure/drain/big,
+/turf/open/floor/durasteel,
+/area/hydroponics)
 "zU" = (
 /obj/structure/table/reinforced,
 /obj/item/lighter,
@@ -15466,6 +15550,21 @@
 /obj/effect/turf_decal/tile/yellow/orlen,
 /turf/open/floor/monotile/steel,
 /area/engine/armour_pump)
+"PB" = (
+/obj/effect/turf_decal/tile/bar/tile_marquee,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/duct,
+/obj/structure/drain,
+/turf/open/floor/durasteel,
+/area/crew_quarters/kitchen)
 "PD" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -16377,6 +16476,10 @@
 /area/crew_quarters/abandoned_gambling_den{
 	name = "Abandoned Bar"
 	})
+"Sl" = (
+/obj/structure/flatpack_cart,
+/turf/open/floor/monotile/steel,
+/area/engine/engine_room)
 "Sm" = (
 /turf/closed/wall/steel,
 /area/maintenance/nsv/deck2/starboard)
@@ -42600,8 +42703,8 @@ cf
 Mm
 UX
 mU
-Oi
-ke
+ws
+qZ
 lX
 Lz
 Lz
@@ -42858,7 +42961,7 @@ Hd
 DA
 TA
 OA
-OA
+tN
 lX
 Lz
 Lz
@@ -43629,7 +43732,7 @@ Ji
 NS
 eZ
 zI
-UN
+zu
 GO
 Lz
 Lz
@@ -46463,7 +46566,7 @@ yI
 TN
 TN
 qM
-Qf
+Sl
 AZ
 En
 bR
@@ -50832,7 +50935,7 @@ un
 Ef
 QO
 HL
-zN
+PB
 BR
 BG
 QO
@@ -52633,7 +52736,7 @@ BC
 yZ
 oW
 mV
-Ur
+zT
 nT
 AB
 bw
@@ -55958,7 +56061,7 @@ xB
 Wn
 Xo
 gP
-jO
+qO
 VI
 eY
 Oj
@@ -56212,10 +56315,10 @@ sh
 iV
 VI
 kb
-za
+fu
 Fv
 Tz
-OQ
+oN
 VI
 eY
 YN
