@@ -120,6 +120,7 @@ The other ~60 same-type redefinitions in `aquila/` call `..()`, so they are alre
 
 | Hook | Location | Feature |
 |---|---|---|
+| `production_coefficient` without `var` in `/obj/machinery/limbgrower/RefreshParts()` (AQ EDIT line) | `nsv13/code/game/machinery/organgrower.dm` | A local var shadowed the machine var, so better manipulators did not lower reagent use. Test: `aquila_limbgrower_manipulator` |
 | Warunek rekonstrukcji `health < 100 \|\| stat == DEAD` (`AQ EDIT` line) | `code/game/machinery/computer/aifixer.dm`, `code/modules/modular_computers/file_system/programs/airestorer.dm` | SI martwe bez obrażeń (utrata zasilania rdzeni) ma pełną integralność, a przycisk odbudowy nic nie robił. Test: `aquila_ai_fixer_dead_full_health` |
 | `else if(antag.cult_team.aquila_bloodsense_power(src)) return` przed gałęzią „przyzwijcie Nar'Sie” w `/atom/movable/screen/alert/bloodsense/process()` (`AQ EDIT` line) | `code/_onclick/hud/alert.dm` | Alert Zmysł krwi pokazuje moc kultu, dopóki nie jest pełna (`aquila/code/modules/antagonists/cult/cult_rituals.dm`) |
 | `new aq_frame_type(...)` zamiast `new/obj/item/wallframe/intercom(...)` przy zdejmowaniu kluczem w `/obj/item/radio/intercom/attackby()` (`AQ EDIT` line) | `code/game/objects/items/devices/radio/intercom.dm` | Interkom konfesjonału zostawia ramę konfesjonału, a nie zwykłego interkomu (`aquila/code/modules/religion/konfesjonal.dm`). Test: `aquila_kaplan_swietosc` |
