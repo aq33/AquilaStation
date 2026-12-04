@@ -110,6 +110,7 @@
 	autopsy_report.name = "raport z autopsji: [scanned] ([station_time_timestamp()])"
 	autopsy_report.add_raw_text(autopsy_information.Join("\n"))
 	autopsy_report.color = "#99ccff"
+	autopsy_report.aq_autopsy_sources = scanned.aq_autopsy_wound_sources() // dane dla skanera odkryć (aquila/code/modules/research/discovery_data.dm)
 	autopsy_report.update_icon()
 	user.put_in_hands(autopsy_report)
 	user.balloon_alert(user, "raport wydrukowany")

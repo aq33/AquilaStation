@@ -92,6 +92,25 @@
 	for(var/obj/item/aquila_exfiltration_flare/changeling/mass in ling.held_items)
 		qdel(mass)
 
+/// AQUILA - szpieg dostaje racę ewakuacyjną na start, ninja boję Klanu Pająka razem ze strojem
+/datum/unit_test/aquila_exfiltration_spy_ninja
+
+/datum/unit_test/aquila_exfiltration_spy_ninja/Run()
+	var/mob/living/carbon/human/spy = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	spy.equipOutfit(/datum/outfit/job/assistant)
+	spy.mind_initialize()
+	var/datum/antagonist/spy/spy_antag = new
+	spy_antag.spawn_with_objectives = FALSE
+	spy.mind.add_antag_datum(spy_antag)
+	TEST_ASSERT(locate(/obj/item/aquila_exfiltration_flare) in spy.GetAllContents(), "The spy did not get an exfiltration flare")
+
+	var/mob/living/carbon/human/ninja = allocate(/mob/living/carbon/human, run_loc_floor_top_right)
+	ninja.mind_initialize()
+	var/datum/antagonist/ninja/ninja_antag = new
+	ninja_antag.give_objectives = FALSE
+	ninja.mind.add_antag_datum(ninja_antag)
+	TEST_ASSERT(locate(/obj/item/aquila_exfiltration_flare/ninja) in ninja.GetAllContents(), "The ninja did not get a Spider Clan exfiltration beacon")
+
 /datum/unit_test/aquila_exfiltration/proc/make_mob(new_name, turf/where)
 	var/mob/living/carbon/human/crew = allocate(/mob/living/carbon/human, where)
 	crew.fully_replace_character_name(null, new_name)
