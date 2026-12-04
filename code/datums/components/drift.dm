@@ -3,7 +3,7 @@
 ///Alongside dealing with the post movement input blocking required to make things look nice
 // AQ EDIT - drift z BeeStation/BeeStation-Hornet#14864 (tg#54416, #65005, #65769, #66567, #66628, #76133): opóźniony start,
 // pauza pętli przy własnym ruchu, puszczony ciągnięty przedmiot leci dalej, continuous_move. Różnice względem Bee:
-// NEWTONIAN_MOVE rejestrowany od razu w Initialize() i zdejmowany przy zatrzymaniu pętli, ślizg 0 nie wstrzymuje pętli.
+// NEWTONIAN_MOVE rejestrowany od razu w Initialize() i zdejmowany dopiero ze śmiercią pętli, ślizg 0 nie wstrzymuje pętli.
 /datum/component/drift
 	var/atom/inertia_last_loc
 	var/old_dir
@@ -111,7 +111,9 @@
 	var/atom/movable/movable_parent = parent
 	movable_parent.inertia_moving = FALSE
 	ignore_next_glide = FALSE // AQ EDIT - drift (port BeeStation/BeeStation-Hornet#14864)
-	UnregisterSignal(movable_parent, list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_NEWTONIAN_MOVE, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, COMSIG_ATOM_NO_LONGER_PULLING)) // AQ EDIT - drift (port BeeStation/BeeStation-Hornet#14864)
+	// AQ EDIT - pętlę wypartą przez pętlę o wyższym priorytecie (rozbryzg flaków) komponent dalej trzyma: NEWTONIAN_MOVE zostaje do loop_death(),
+	// inaczej kolejne pchnięcie tworzyło drugi dryf, a SSmove_manager nie dawał mu pętli (identyczna już jest) i komponent był niezgodny
+	UnregisterSignal(movable_parent, list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, COMSIG_ATOM_NO_LONGER_PULLING)) // AQ EDIT - drift (port BeeStation/BeeStation-Hornet#14864)
 
 /datum/component/drift/proc/before_move(datum/source)
 	SIGNAL_HANDLER
