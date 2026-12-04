@@ -4999,3 +4999,4 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | trophy mount | tabliczka na trofea | ż; nowe; drewniana, na ścianie, wisi na niej dowolny przedmiot |
 | manuscript (job) | manuskrypt | m; nowe; „manuskrypt: [zawód]”, zlecenie Dowództwa w ładowni |
 | patronage / patron (painting) | patronat / mecenas | m; istniejące (archiwum galerii); „mecenat” w opisach mechaniki |
+| Journalist / Archivist / Game Master / Artist (curator specialty) | Dziennikarz / Archiwista / Mistrz Gry / Artysta | specjalizacje bibliotekarza, tytuł na karcie ID |
