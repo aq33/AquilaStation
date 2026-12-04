@@ -2,6 +2,8 @@
 // jedną z nich, a cała jego załoga KNPC dostaje jej pancerz i dodatki. Broń zostaje z roli (szturmowiec, saper itd.),
 // bo AI umie tylko broń palną z magazynkiem albo pompką. Abordaż na nasz okręt losuje wariant raz na kapsułę desantową.
 // Wagi są jedne dla całej galaktyki; mapa FTL może je kiedyś ustawiać według regionu.
+// Wariant losują tylko okręty z frakcją "syndicate": KNPC Syndykatu na wnętrzach piratów i na mapach planet zostają klasyczni.
+// Stroje wariantów nie dają łupu z uplinku (hardsuitu nukeopsów, implantów): załoga i tak przeszukuje zabitych.
 
 GLOBAL_LIST_INIT(aq_knpc_variants, aq_init_knpc_variants())
 
@@ -33,8 +35,6 @@ GLOBAL_LIST_INIT(aq_knpc_variants, aq_init_knpc_variants())
 	var/head
 	/// Dodatki do plecaka: typ => liczba
 	var/list/extra_gear
-	/// Implanty wszczepiane przy nadaniu wariantu
-	var/list/implants
 	/// Zapasowe magazynki do głównej broni
 	var/extra_magazines = 0
 
@@ -43,28 +43,38 @@ GLOBAL_LIST_INIT(aq_knpc_variants, aq_init_knpc_variants())
 	name = "Syndykat"
 	weight = 55
 
-/// Korporacja technologiczna: hardsuit Cybersun (dobra ochrona przed kulami i wybuchami) i implant adrenaliny
+/// Korporacja technologiczna: hardsuit Cybersun, przed kulami jak skafandry Syndykatu, a dużo lepszy na wybuchy i promieniowanie
 /datum/knpc_variant/cybersun
 	name = "Cybersun Industries"
 	weight = 15
-	suit = /obj/item/clothing/suit/space/hardsuit/cybersun
-	implants = list(/obj/item/implant/adrenalin)
+	suit = /obj/item/clothing/suit/space/hardsuit/cybersun/knpc
 
-/// Najemnicy: krwistoczerwony hardsuit, więcej granatów i amunicji
+/// Najemnicy: czarno-czerwone skafandry w barwach Gorlex, więcej granatów i amunicji
 /datum/knpc_variant/gorlex
 	name = "Maruderzy Gorlex"
 	weight = 15
-	suit = /obj/item/clothing/suit/space/hardsuit/syndi
+	suit = /obj/item/clothing/suit/space/syndicate/black/red
+	head = /obj/item/clothing/head/helmet/space/syndicate/black/red
 	extra_gear = list(/obj/item/grenade/frag = 1)
 	extra_magazines = 1
 
-/// Koncern farmaceutyczny: zielone skafandry i dwa medipeny więcej, których AI używa przy ranach
+/// Koncern farmaceutyczny: czarne skafandry medyczne (inne niż zielony medyk polowy) i dwa medipeny więcej, których AI używa przy ranach
 /datum/knpc_variant/interdyne
 	name = "Interdyne Pharmaceutics"
 	weight = 15
-	suit = /obj/item/clothing/suit/space/syndicate/green
-	head = /obj/item/clothing/head/helmet/space/syndicate/green
+	suit = /obj/item/clothing/suit/space/syndicate/black/med
+	head = /obj/item/clothing/head/helmet/space/syndicate/black/med
 	extra_gear = list(/obj/item/reagent_containers/hypospray/medipen/survival = 2)
+
+/// Hardsuit Cybersun dla KNPC: pancerz skafandrów Syndykatu przed kulami i laserami (zwykły Cybersun ma 35 i 15),
+/// zostaje lepsza ochrona przed wybuchami i promieniowaniem. Bez plecaka odrzutowego, żeby z abordażu nie był darmowym łupem.
+/obj/item/clothing/suit/space/hardsuit/cybersun/knpc
+	armor = list("melee" = 40, "bullet" = 50, "laser" = 30, "energy" = 40, "bomb" = 60, "bio" = 100, "rad" = 55, "fire" = 30, "acid" = 60, "stamina" = 50, "bleed" = 70)
+	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/cybersun/knpc
+	jetpack = null
+
+/obj/item/clothing/head/helmet/space/hardsuit/cybersun/knpc
+	armor = list("melee" = 40, "bullet" = 50, "laser" = 30, "energy" = 40, "bomb" = 60, "bio" = 100, "rad" = 55, "fire" = 30, "acid" = 60, "stamina" = 50, "bleed" = 70)
 
 // ---------------------------------------------------------------- KNPC
 
@@ -95,10 +105,6 @@ GLOBAL_LIST_INIT(aq_knpc_variants, aq_init_knpc_variants())
 		if(gun?.mag_type)
 			for(var/i in 1 to variant.extra_magazines)
 				aq_knpc_stash(gun.mag_type)
-	for(var/implant_type in variant.implants)
-		var/obj/item/implant/implant = new implant_type
-		if(!implant.implant(src, null, TRUE))
-			qdel(implant)
 	return TRUE
 
 /// Podmienia skafander i hełm, zostawiając butlę w schowku skafandra i włączone oddychanie z niej

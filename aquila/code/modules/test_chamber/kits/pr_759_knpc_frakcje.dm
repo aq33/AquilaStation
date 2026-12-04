@@ -3,7 +3,7 @@
 /datum/test_chamber_kit/pr_759
 	name = "PR 759: korporacje Syndykatu (warianty KNPC)"
 	pr = "aq33/AquilaStation#759"
-	description = "Czterech szturmowców Syndykatu, po jednym z każdego wariantu (imię mówi który). 1) Obejrzyj ich → oczekiwane: klasyczny w skafandrze ODST; Cybersun w hardsuicie Cybersun z hełmem; Gorlex w krwistoczerwonym hardsuicie z hełmem; Interdyne w zielonym skafandrze i hełmie. Każdy ma butlę w schowku skafandra. 2) Przeszukaj plecaki → oczekiwane: Gorlex ma dodatkowy granat odłamkowy i magazynek, Interdyne dwa dodatkowe medipeny; Cybersun ma implant adrenaliny (skaner implantów albo autopsja). 3) Zrań Interdyne → oczekiwane: leczy się medipenami dłużej niż pozostali. 4) Na prawdziwym abordażu (admin: wczytaj wnętrze okrętu Syndykatu) → oczekiwane: cała załoga jednego okrętu w tym samym wariancie."
+	description = "Czterech szturmowców Syndykatu, po jednym z każdego wariantu (imię mówi który). 1) Obejrzyj ich → oczekiwane: klasyczny w skafandrze ODST; Cybersun w hardsuicie Cybersun z hełmem (bez plecaka odrzutowego); Gorlex w czarno-czerwonym skafandrze i hełmie; Interdyne w czarnym skafandrze medycznym i hełmie. Każdy ma butlę w schowku skafandra. 2) Przeszukaj plecaki → oczekiwane: Gorlex ma dodatkowy granat odłamkowy i magazynek, Interdyne dwa dodatkowe medipeny. 3) Zrań Interdyne → oczekiwane: leczy się medipenami dłużej niż pozostali. 4) Rzuć granat odłamkowy między Cybersun a klasycznego → oczekiwane: Cybersun traci wyraźnie mniej zdrowia. 5) Na prawdziwym abordażu (admin: wczytaj wnętrze okrętu Syndykatu) → oczekiwane: cała załoga jednego okrętu w tym samym wariancie."
 	items = list(
 		/mob/living/carbon/human/ai_boarder/syndicate/assault = 4,
 	)
