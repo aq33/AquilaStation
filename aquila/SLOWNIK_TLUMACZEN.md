@@ -1142,6 +1142,12 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | energy gun | broń energetyczna | ż; istniejące (7×) |
 | disabler | disabler | m; istniejące (3×) |
 | taser | paralizator | m; istniejące (8×); odrzucone: taser |
+| magnetic door lock | zamek magnetyczny | m; Żandarmeria cz. 2 (E11) |
+| breaching hammer | młot taranujący | m; Żandarmeria cz. 2 (B10) |
+| breaching charge | ładunek wyłomowy | m; Żandarmeria cz. 2 (G09), warianty: gumowy śrut, odłamkowy |
+| quick cell | szybkie ogniwo | n; Żandarmeria cz. 2 (C17) |
+| motion detector | wykrywacz ruchu | m; Żandarmeria cz. 2 (H23) |
+| tased (status) | rażenie paralizatorem | n; Żandarmeria cz. 2 (A27) |
 | ion rifle | karabin jonowy | m; nowe |
 | pulse rifle | karabin pulsacyjny | m; istniejące (3×) |
 | military pulse rifle | wojskowy karabin pulsacyjny | m; nowe (M19C4) |

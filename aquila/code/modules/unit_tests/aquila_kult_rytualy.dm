@@ -73,6 +73,14 @@
 	TEST_ASSERT_EQUAL(cult_team.aquila_power, 25, "Ofiara z dowództwa nie dała 25% mocy")
 	TEST_ASSERT_EQUAL(length(cult_team.aquila_rituals), 1, "Ukończony rytuał wspólny nie został zastąpiony")
 	TEST_ASSERT(!istype(cult_team.aquila_rituals[1], /datum/aquila_cult_ritual/sacrifice_head), "Nowy rytuał jest tego samego rodzaju co ukończony")
+	// Losowanie zastępstwa nie może trafić w rodzaj ukończonego rytuału (wcześniej raz na kilka przebiegów)
+	for(var/i in 1 to 20)
+		var/datum/aquila_cult_ritual/old_ritual = cult_team.aquila_rituals[1]
+		var/old_type = old_ritual.type
+		cult_team.aquila_rituals -= old_ritual
+		qdel(old_ritual)
+		var/datum/aquila_cult_ritual/fresh_ritual = cult_team.aquila_add_ritual(old_type)
+		TEST_ASSERT(fresh_ritual && !istype(fresh_ritual, old_type), "Zastępstwo za rytuał [old_type] jest tego samego rodzaju")
 
 	// Rytuał osobisty z różnymi celami: ta sama osoba liczy się raz
 	QDEL_LIST(first.aquila_rituals)

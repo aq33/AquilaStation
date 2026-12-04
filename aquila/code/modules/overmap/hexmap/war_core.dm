@@ -389,6 +389,8 @@ GLOBAL_LIST_INIT(hex_war_factions, list("nanotrasen", "solgov", "syndicate", "pi
 			return "Piraci"
 		if("unaligned")
 			return "niezależni"
+		if("clockcult")
+			return "Kult Zębatki"
 	return faction
 
 /datum/fleet/aquila_convoy

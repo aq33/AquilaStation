@@ -1,0 +1,826 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/template_noop,
+/area/template_noop)
+"ab" = (
+/obj/structure/lattice/catwalk/clockwork,
+/turf/open/space/basic,
+/area/shuttle/sabre/arrival/zebatka)
+"ac" = (
+/turf/closed/wall/clockwork,
+/area/shuttle/sabre/arrival/zebatka)
+"ad" = (
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"ae" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"af" = (
+/obj/structure/window/reinforced/clockwork/fulltile,
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"ag" = (
+/obj/structure/table/brass,
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"ah" = (
+/obj/structure/bed,
+/obj/effect/landmark/antag_arrival_crew,
+/obj/effect/landmark/servant_of_ratvar,
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"ai" = (
+/obj/machinery/computer/zebatka_jednostka/skarabeusz{
+	dir = 4
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"aj" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"ak" = (
+/obj/machinery/computer/zebatka_jednostka/skarabeusz{
+	dir = 1
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"al" = (
+/obj/structure/chair/fancy/brass,
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"am" = (
+/obj/machinery/computer/zebatka_jednostka/skarabeusz{
+	dir = 2
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"an" = (
+/obj/machinery/door/airlock/clockwork/glass,
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"ao" = (
+/obj/structure/destructible/clockwork/zebatka_kompas,
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"ap" = (
+/turf/open/space/basic,
+/area/shuttle/sabre/arrival/zebatka)
+"aq" = (
+/obj/machinery/computer/camera_advanced/ratvar{
+	dir = 1
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"ar" = (
+/obj/docking_port/mobile/sabre/arrival/zebatka{
+	dir = 1;
+	dwidth = 11;
+	dheight = 5;
+	width = 24;
+	height = 24
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"as" = (
+/obj/structure/zebatka_krysztal{
+	pixel_x = 16;
+	pixel_y = 16
+	},
+/turf/open/space/basic,
+/area/shuttle/sabre/arrival/zebatka)
+"at" = (
+/obj/machinery/computer/ship/helm/console/dropship/sabre/arrival/zebatka{
+	dir = 2
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"au" = (
+/obj/machinery/computer/ship/dradis/console{
+	dir = 2
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"av" = (
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/ship/blue/nfz,
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"aw" = (
+/obj/machinery/iv_drip,
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"ax" = (
+/obj/structure/table/brass,
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 4
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"ay" = (
+/obj/machinery/computer/operating,
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"az" = (
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 4
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"aA" = (
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/ship/blue/nfz,
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"aB" = (
+/obj/machinery/stasis,
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"aC" = (
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/ship/blue/nfz{
+	dir = 4
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"aD" = (
+/obj/machinery/computer/zebatka_jednostka/maruder{
+	dir = 1
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"aE" = (
+/obj/machinery/computer/zebatka_jednostka/maruder{
+	dir = 2
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"aF" = (
+/obj/machinery/computer/zebatka_jednostka/maruder{
+	dir = 8
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+"aG" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/clockwork/reebe,
+/area/shuttle/sabre/arrival/zebatka)
+
+(1,1,1) = {"
+aa
+aa
+ab
+aa
+ab
+ab
+ab
+aa
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aa
+ab
+ab
+ab
+aa
+ab
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+ab
+ac
+ab
+ac
+ac
+ac
+ab
+ac
+ab
+aa
+ab
+ab
+aa
+ab
+ac
+ab
+ac
+ac
+ac
+ab
+ac
+ab
+aa
+"}
+(3,1,1) = {"
+ab
+ac
+ab
+ac
+ah
+ae
+ag
+ac
+ab
+ac
+ab
+af
+af
+ab
+ac
+ab
+ac
+ad
+ae
+ad
+ac
+ab
+ac
+ab
+"}
+(4,1,1) = {"
+aa
+ab
+ac
+ac
+ad
+ad
+ag
+ac
+ac
+ab
+af
+ai
+ai
+af
+ab
+ac
+ad
+ad
+ad
+ad
+ad
+ac
+ab
+aa
+"}
+(5,1,1) = {"
+ab
+ac
+ah
+ad
+ac
+an
+ac
+ad
+ad
+ac
+am
+al
+al
+ak
+ac
+aj
+ad
+ad
+ad
+ad
+ad
+ad
+ac
+ab
+"}
+(6,1,1) = {"
+ab
+ac
+aj
+ad
+an
+ad
+ad
+ad
+ad
+an
+ad
+ad
+ad
+ad
+an
+ad
+ad
+ad
+ao
+ad
+ad
+ad
+ac
+ab
+"}
+(7,1,1) = {"
+ab
+ac
+ag
+ag
+ac
+ad
+ad
+al
+ag
+ac
+aj
+ad
+ad
+ad
+ac
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ac
+ab
+"}
+(8,1,1) = {"
+aa
+ab
+ac
+ac
+ad
+ad
+al
+ag
+ac
+ab
+ac
+ad
+ad
+ac
+ab
+ac
+ad
+ad
+ad
+ad
+ad
+ac
+ab
+aa
+"}
+(9,1,1) = {"
+aa
+ac
+ab
+ac
+ad
+ad
+ag
+ac
+ab
+ac
+ab
+af
+af
+ab
+ac
+ab
+ac
+ad
+ad
+ad
+ac
+ab
+ac
+ab
+"}
+(10,1,1) = {"
+aa
+ab
+ac
+ab
+ac
+an
+ac
+ab
+ac
+ab
+ap
+ap
+ap
+ap
+ab
+ac
+ab
+ac
+an
+ac
+ab
+ac
+ab
+aa
+"}
+(11,1,1) = {"
+aa
+aa
+ab
+af
+ag
+ad
+ae
+ac
+ab
+ap
+ap
+ap
+ap
+ap
+ap
+ab
+ac
+ae
+ad
+ag
+af
+ab
+aa
+aa
+"}
+(12,1,1) = {"
+aa
+ab
+af
+at
+al
+ad
+ad
+ad
+af
+ap
+ap
+ap
+as
+ap
+ap
+af
+ad
+ad
+ar
+al
+aq
+af
+ab
+aa
+"}
+(13,1,1) = {"
+aa
+ab
+af
+au
+al
+ad
+ad
+ad
+af
+ap
+ap
+ap
+ap
+ap
+ap
+af
+ad
+ad
+ad
+al
+aq
+af
+ab
+aa
+"}
+(14,1,1) = {"
+aa
+aa
+ab
+af
+ag
+ad
+ad
+ac
+ab
+ap
+ap
+ap
+ap
+ap
+ap
+ab
+ac
+ad
+ad
+ag
+af
+ab
+aa
+aa
+"}
+(15,1,1) = {"
+aa
+ab
+ac
+ab
+ac
+an
+ac
+ab
+ac
+ab
+ap
+ap
+ap
+ap
+ab
+ac
+ab
+ac
+an
+ac
+ab
+ac
+ab
+aa
+"}
+(16,1,1) = {"
+ab
+ac
+ab
+ac
+ad
+ad
+ag
+ac
+ab
+ac
+ab
+af
+af
+ab
+ac
+ab
+ac
+ad
+ad
+ad
+ac
+ab
+ac
+ab
+"}
+(17,1,1) = {"
+aa
+ab
+ac
+ac
+ad
+ad
+al
+ag
+ac
+ab
+ac
+ad
+ad
+ac
+ab
+ac
+ad
+ad
+ad
+av
+ac
+ac
+ab
+aa
+"}
+(18,1,1) = {"
+ab
+ac
+ag
+ag
+ac
+ad
+ad
+al
+ag
+ac
+aj
+ad
+ad
+ad
+ac
+ad
+ad
+ad
+av
+af
+ax
+aw
+ac
+ab
+"}
+(19,1,1) = {"
+ab
+ac
+aj
+ad
+an
+ad
+ad
+ad
+ad
+an
+ad
+ad
+ad
+ad
+an
+ad
+ad
+aA
+an
+az
+ad
+ay
+ac
+ab
+"}
+(20,1,1) = {"
+ab
+ac
+ah
+ad
+ac
+an
+ac
+ad
+ad
+ac
+aE
+al
+al
+aD
+ac
+ad
+aA
+af
+aC
+ad
+ad
+aB
+ac
+ab
+"}
+(21,1,1) = {"
+aa
+ab
+ac
+ac
+ad
+ad
+ag
+ac
+ac
+ab
+af
+aF
+aF
+af
+ab
+ac
+ac
+ax
+ad
+ad
+aB
+ac
+ab
+aa
+"}
+(22,1,1) = {"
+ab
+ac
+ab
+ac
+ah
+aG
+ag
+ac
+ab
+ac
+ab
+af
+af
+ab
+ac
+ab
+ac
+aw
+aG
+aB
+ac
+ab
+ac
+ab
+"}
+(23,1,1) = {"
+aa
+ab
+ac
+ab
+ac
+ac
+ac
+ab
+ac
+ab
+aa
+ab
+ab
+aa
+ab
+ac
+ab
+ac
+ac
+ac
+ab
+ac
+ab
+aa
+"}
+(24,1,1) = {"
+aa
+aa
+ab
+aa
+ab
+ab
+ab
+aa
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aa
+ab
+ab
+ab
+aa
+ab
+aa
+aa
+"}
