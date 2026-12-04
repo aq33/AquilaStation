@@ -20,38 +20,37 @@ const StructureAltar = (_props) => {
           float: 'left',
         }}
       />
-      The{' '}
       <Box inline textColor="red">
-        altar
+        Ołtarz
       </Box>{' '}
-      is a bloodstained altar dedicated to{' '}
+      to zakrwawiony ołtarz poświęcony{' '}
       <Box inline textColor="#aa1c1c">
         <b>Nar&apos;Sie</b>
       </Box>
-      , capable of producing 4 different items:
+      . Może wytworzyć 4 różne przedmioty:
       <br />
       <Box inline textColor="red">
-        <b>Eldritch Whetstone</b>
+        <b>Pradawna osełka</b>
       </Box>
-      : A bloody whetstone, used for sharpening your blades.
+      : zakrwawiona osełka do ostrzenia ostrzy.
       <br />
       <Box inline textColor="red">
-        <b>Construct Shell</b>
+        <b>Powłoka konstruktu</b>
       </Box>
-      : An empty shell, which can turn into a construct whenever a soul stone is
-      placed within.
+      : pusta powłoka, która staje się konstruktem, gdy umieści się w niej
+      kamień duszy.
       <br />
       <Box inline textColor="red">
-        <b>Flask of Unholy Water</b>
+        <b>Flaszka nieświętej wody</b>
       </Box>
-      : A dark flask containing unholy water, which will heal believers, and
-      burn the veins of heretics.
+      : mroczna flaszka z nieświętą wodą, która leczy wiernych i pali żyły
+      heretyków.
       <br />
       <Box inline textColor="red">
-        <b>Runic Golem Shell</b>
+        <b>Powłoka runicznego golema</b>
       </Box>
-      : A consecrated shell capable of binding a soul stone into a runic golem
-      construct.
+      : poświęcona powłoka, która wiąże kamień duszy w konstrukt runicznego
+      golema.
     </Box>
   );
 };
@@ -67,34 +66,33 @@ const StructureArchives = (_props) => {
           float: 'left',
         }}
       />
-      The{' '}
       <Box inline textColor="red">
-        archives
+        Archiwum
       </Box>{' '}
-      are a desk covered in the ancient manuscripts of the great{' '}
+      to biurko zawalone pradawnymi rękopisami wielkiej{' '}
       <Box inline textColor="#aa1c1c">
         <b>Nar&apos;Sie</b>
       </Box>
-      , capable of producing 3 different items:
+      . Może wytworzyć 3 różne przedmioty:
       <br />
       <Box inline textColor="red">
-        <b>Zealot&apos;s Blindfold</b>
+        <b>Opaska fanatyka</b>
       </Box>
-      : A blindfold which will, when worn by a believer, paradoxically allow
-      them to see in the dark.
+      : opaska na oczy, która wbrew pozorom pozwala wiernemu widzieć w
+      ciemności.
       <br />
       <Box inline textColor="red">
-        <b>Shuttle Curse</b>
+        <b>Klątwa promu</b>
       </Box>
-      : A mysterious orb, that will delay the emergency shuttle whenever it is
-      smashed. <i>This can only be used once.</i>
+      : tajemnicza kula, która po roztrzaskaniu opóźnia prom ewakuacyjny.{' '}
+      <i>Można jej użyć tylko raz.</i>
       <br />
       <Box inline textColor="red">
-        <b>Veil Walker Set</b>
+        <b>Zestaw wędrowca zasłony</b>
       </Box>
-      : A set of two items - the <b>veil shifter</b>, which will allow you to
-      teleport quite a distance ahead up to 4 times, and the <b>void torch</b>,
-      which can instantly transport items to fellow believers.
+      : dwa przedmioty. <b>Przesuwacz zasłony</b> do 4 razy teleportuje cię
+      spory kawałek do przodu, a <b>pochodnia pustki</b> natychmiast przesyła
+      przedmioty współwyznawcom.
     </Box>
   );
 };
@@ -110,33 +108,33 @@ const StructureForge = (_props) => {
           float: 'left',
         }}
       />
-      The{' '}
+      W{' '}
       <Box inline textColor="red">
-        forge
+        kuźni
       </Box>{' '}
-      is used to craft the unholy weapons for the armies of the great{' '}
+      wykuwa się nieświętą broń dla armii wielkiej{' '}
       <Box inline textColor="#aa1c1c">
         <b>Nar&apos;Sie</b>
       </Box>
-      , capable of producing 3 different items:
+      . Może wytworzyć 3 różne przedmioty:
       <br />
       <Box inline textColor="red">
-        <b>Shielded Robe</b>
+        <b>Wzmocniona zbroja</b>
       </Box>
-      : Empowered robes, which will fully block a limited number of incoming
-      attacks for the user.
+      : wzmocnione szaty, które całkowicie blokują ograniczoną liczbę ataków na
+      noszącego.
       <br />
       <Box inline textColor="red">
-        <b>Flagellant&apos;s Robe</b>
+        <b>Szaty biczownika</b>
       </Box>
-      : Robes blessed with bloody speed, which increase your vulnerability to
-      damage in exchange for allowing to you move at inhuman speeds.
+      : szaty pobłogosławione krwawą szybkością. Pozwalają poruszać się z
+      nieludzką prędkością, ale noszący otrzymuje większe obrażenia.
       <br />
       <Box inline textColor="red">
-        <b>Mirror Shield</b>
+        <b>Lustrzana tarcza</b>
       </Box>
-      : An unholy shield capable of summoning illusions to defend you, and it
-      can be thrown to knock people down.
+      : nieświęta tarcza, która przywołuje iluzje do twojej obrony. Można nią
+      rzucić, by kogoś przewrócić.
     </Box>
   );
 };
@@ -152,19 +150,18 @@ const StructurePylon = (_props) => {
           float: 'left',
         }}
       />
-      The{' '}
       <Box inline textColor="red">
-        pylon
+        Pylon
       </Box>{' '}
-      is a floating crystal blessed by{' '}
+      to unoszący się kryształ pobłogosławiony przez{' '}
       <Box inline textColor="#aa1c1c">
         <b>Nar&apos;Sie</b>
       </Box>
-      , which will slowly convert nearly floors into runed floor tiles, and
-      heals nearby cultists.
+      . Powoli zamienia pobliskie podłogi w runiczne płyty i leczy pobliskich
+      kultystów.
       <br />
-      Runed flooring is resistant to, albeit not immune to, atmospheric changes,
-      and allows runes to be drawn faster on top of it.
+      Runiczna podłoga jest odporna (choć nie całkowicie) na zmiany atmosfery, a
+      runy kreśli się na niej szybciej.
     </Box>
   );
 };
@@ -172,16 +169,16 @@ const StructurePylon = (_props) => {
 const StructureSection = (_props) => {
   const [tab, setTab] = useLocalState('structureTab', 1);
   return (
-    <Section title="Structures">
+    <Section title="Budowle">
       <Tabs>
         <Tabs.Tab selected={tab === 1} onClick={() => setTab(1)}>
-          Altar
+          Ołtarz
         </Tabs.Tab>
         <Tabs.Tab selected={tab === 2} onClick={() => setTab(2)}>
-          Archives
+          Archiwum
         </Tabs.Tab>
         <Tabs.Tab selected={tab === 3} onClick={() => setTab(3)}>
-          Forge
+          Kuźnia
         </Tabs.Tab>
         <Tabs.Tab selected={tab === 4} onClick={() => setTab(4)}>
           Pylon
@@ -193,8 +190,8 @@ const StructureSection = (_props) => {
       {tab === 4 && <StructurePylon />}
       <br />
       <i>
-        All cult structures can be unanchored and reanchored by hitting them
-        with your ritual dagger.
+        Każdą budowlę kultu można odczepić od podłogi i z powrotem
+        przytwierdzić, uderzając ją sztyletem rytualnym.
       </i>
     </Section>
   );
@@ -207,37 +204,37 @@ const BloodMagicSection = (_props) => {
       <Stack.Item>
         <Tabs vertical>
           <Tabs.Tab selected={tab === 1} onClick={() => setTab(1)}>
-            Prepare Blood Magic
+            Przygotuj magię krwi
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 2} onClick={() => setTab(2)}>
-            Stun
+            Ogłuszenie
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 3} onClick={() => setTab(3)}>
-            Teleport
+            Teleportacja
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 4} onClick={() => setTab(4)}>
-            Electromagnetic Pulse
+            Impuls elektromagnetyczny
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 5} onClick={() => setTab(5)}>
-            Shadow Shackles
+            Cieniste kajdany
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 6} onClick={() => setTab(6)}>
-            Twisted Construction
+            Spaczona konstrukcja
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 7} onClick={() => setTab(7)}>
-            Summon Combat Equipment
+            Przywołaj ekwipunek bojowy
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 8} onClick={() => setTab(8)}>
-            Summon Ritual Dagger
+            Przywołaj sztylet rytualny
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 9} onClick={() => setTab(9)}>
-            Hallucinations
+            Halucynacje
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 10} onClick={() => setTab(10)}>
-            Conceal Presence
+            Ukryj obecność
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 11} onClick={() => setTab(11)}>
-            Blood Rites
+            Rytuały krwi
           </Tabs.Tab>
         </Tabs>
       </Stack.Item>
@@ -254,19 +251,18 @@ const BloodMagicSection = (_props) => {
               }}
             />
             <Box inline textColor="red">
-              Prepare Blood Magic
+              Przygotuj magię krwi
             </Box>{' '}
-            allows you to carve runes into yourself in order to cast blood
-            magic. These are undetectable until they are used, and can help in
-            various situations.
+            pozwala wyciąć runy na własnym ciele, by potem rzucać magię krwi.
+            Nie da się ich wykryć, dopóki nie zostaną użyte, i przydają się w
+            wielu sytuacjach.
             <br />
-            This only allows a maximum of 1 piece of magic to be carved into
-            you, however, with an <b>Empower</b> rune, you can carve up to 4
-            pieces of blood magic into you!
+            Zwykle możesz mieć wycięte tylko 1 zaklęcie naraz, ale na runie{' '}
+            <b>Wzmocnienia</b> wytniesz ich aż 4!
             <br />
-            <b>Note</b>: Most blood magic is completely ineffective on holy
-            people (the chaplain) or someone with antimagic (i.e someone holding
-            an holymelon).
+            <b>Uwaga</b>: większość magii krwi nie działa na osoby święte
+            (kapelana) ani na kogoś z ochroną przed magią (np. trzymającego
+            świętego arbuza).
           </Box>
         )}
         {tab === 2 && (
@@ -276,27 +272,27 @@ const BloodMagicSection = (_props) => {
                 <i>Fuu ma&apos;jin!</i>
               </Box>
             </h2>
-            <b>Name</b>: Stun
+            <b>Nazwa</b>: Ogłuszenie
             <br />
-            <b>Charges</b>: 1
+            <b>Ładunki</b>: 1
             <br />
             <p>
-              A potent spell that will stun and mute victims upon contact.
-              Simple, clean, and quite effective for a plethora of situations.
+              Potężne zaklęcie, które przy dotyku ogłusza i ucisza ofiarę.
+              Proste, czyste i skuteczne w wielu sytuacjach.
             </p>
             <p>
-              Paralyzes for for 16 seconds, mutes for 12 seconds and cult-slurs
-              speech for 30 seconds (from the stun moment). If used on a cyborg
-              it stuns it as if hit by a heavy EMP.
+              Paraliżuje na 16 sekund, ucisza na 12 sekund, a przez 30 sekund
+              (od chwili ogłuszenia) ofiara bełkocze w mowie kultu. Na cyborga
+              działa jak silny impuls elektromagnetyczny.
             </p>
             <p>
-              <b>Does not work on mindshielded personnel!</b>
+              <b>Nie działa na załogę z implantem ochrony umysłu!</b>
             </p>
             <p>
-              While slurring cult-speak, victims will speak in a disturbing,
-              incomprehensible way. This is usually a dead giveaway that a Cult
-              is onboard when shouted over the radio (unless the Bartender has
-              been handing out way too many Nar&apos;Sours).
+              Bełkocząca w mowie kultu ofiara mówi w niepokojący, niezrozumiały
+              sposób. Gdy krzyczy tak przez radio, zwykle zdradza, że na
+              pokładzie jest kult (chyba że barman rozdał o wiele za dużo
+              Nar&apos;Sourów).
             </p>
           </Box>
         )}
@@ -307,11 +303,11 @@ const BloodMagicSection = (_props) => {
                 <i>Sas&apos;so c&apos;arta forbici!</i>
               </Box>
             </h2>
-            <b>Name</b>: Teleport
-            <b>Charges</b>: 1
+            <b>Nazwa</b>: Teleportacja
+            <b>Ładunki</b>: 1
             <p>
-              Instantly teleports yourself, someone, or something to a scribed
-              teleport rune.
+              Natychmiast teleportuje ciebie, kogoś albo coś na nakreśloną runę
+              teleportacji.
             </p>
           </Box>
         )}
@@ -322,13 +318,13 @@ const BloodMagicSection = (_props) => {
                 <i>Ta&apos;gh fara&apos;qha fel d&apos;amar det!!</i>
               </Box>
             </h2>
-            <b>Name</b>: Electromagnetic Pulse
+            <b>Nazwa</b>: Impuls elektromagnetyczny
             <br />
-            <b>Charges</b>: 1
+            <b>Ładunki</b>: 1
             <p>
-              A large spell that allows a user to channel dark energy into an
-              EMP, causing all electronics in the area to malfunction or be
-              disabled.
+              Potężne zaklęcie, które przekuwa mroczną energię w impuls
+              elektromagnetyczny. Cała elektronika w okolicy psuje się albo
+              wyłącza.
             </p>
           </Box>
         )}
@@ -339,14 +335,13 @@ const BloodMagicSection = (_props) => {
                 <i>In&apos;otum Lig&apos;abis!</i>
               </Box>
             </h2>
-            <b>Name</b>: Shadow Shackles
+            <b>Nazwa</b>: Cieniste kajdany
             <br />
-            <b>Charges</b>: 4
+            <b>Ładunki</b>: 4
             <p>
-              A stealthy spell that will summon shadowy handcuffs on a person,
-              and temporarily silence your victim for 10 seconds. Used for
-              keeping crew restrained until they can be converted. The
-              restraints will diseappear if the victim is converted.
+              Dyskretne zaklęcie, które zakłada ofierze cieniste kajdanki i
+              ucisza ją na 10 sekund. Służy do pętania załogi do czasu
+              nawrócenia. Kajdany znikają, gdy ofiara zostanie nawrócona.
             </p>
           </Box>
         )}
@@ -357,24 +352,24 @@ const BloodMagicSection = (_props) => {
                 <i>Ethra p&apos;ni dedol!</i>
               </Box>
             </h2>
-            <b>Name</b>: Twisted Construction
+            <b>Nazwa</b>: Spaczona konstrukcja
             <br />
-            <b>Charges</b>: 1
+            <b>Ładunki</b>: 1
             <p>
-              Converts plasteel into runed metal, 50 iron into a construct
-              shell, living cyborgs and AIs into constructs (after a delay),
-              cyborg shells into construct shells, and airlocks into brittle
-              runed airlocks (after a delay, on harm intent)
+              Zamienia plastal w runiczny metal, 50 żelaza w powłokę konstruktu,
+              żywe cyborgi i SI w konstrukty (po chwili), szkielety cyborgów w
+              powłoki konstruktów, a śluzy w kruche runiczne śluzy (po chwili, w
+              trybie walki).
             </p>
           </Box>
         )}
         {tab === 7 && (
           <Box>
-            <b>Name</b>: Summon Combat Equipment
-            <b>Charges</b>: 1
+            <b>Nazwa</b>: Przywołaj ekwipunek bojowy
+            <b>Ładunki</b>: 1
             <p>
-              When used on a cultist (including yourself), otherworldly armor,
-              including a cult blade and bola, will appear on them.
+              Użyte na kultyście (także na sobie) przywołuje na niego nieziemską
+              zbroję razem z mieczem kultu i bolasem.
             </p>
           </Box>
         )}
@@ -385,25 +380,24 @@ const BloodMagicSection = (_props) => {
                 <i>Wur d&apos;dai leev&apos;mai k&apos;sagan!!</i>
               </Box>
             </h2>
-            <b>Name</b>: Summon Ritual Dagger
+            <b>Nazwa</b>: Przywołaj sztylet rytualny
             <br />
-            <b>Charges</b>: 1
+            <b>Ładunki</b>: 1
             <p>
-              Enables you to summon a ritual dagger used to draw runes, in case
-              you lost yours or forgot to pick it up from the floor when you got
-              converted. Activate the spell and then click yourself.
+              Przywołuje sztylet rytualny do kreślenia run, jeśli zgubiłeś swój
+              albo nie podniosłeś go z podłogi po nawróceniu. Aktywuj zaklęcie,
+              a potem kliknij siebie.
             </p>
           </Box>
         )}
         {tab === 9 && (
           <Box>
-            <b>Name</b>: Hallucinations
+            <b>Nazwa</b>: Halucynacje
             <br />
-            <b>Charges</b>: 4
+            <b>Ładunki</b>: 4
             <p>
-              Silently curses someone&apos;s mind with living nightmares,
-              causing them to hallucinate. Can be used at a range, and is
-              completely silent.
+              Po cichu przeklina czyjś umysł żywymi koszmarami, wywołując
+              halucynacje. Działa z daleka i jest zupełnie bezgłośne.
             </p>
           </Box>
         )}
@@ -414,18 +408,18 @@ const BloodMagicSection = (_props) => {
                 <i>Kla&apos;atu barada nikt&apos;o!</i>
               </Box>
             </h2>
-            <b>Name</b>: Conceal Presence
+            <b>Nazwa</b>: Ukryj obecność
             <br />
-            <b>Charges</b>: 10
+            <b>Ładunki</b>: 10
             <p>
-              A multi-function spell that alternates between hiding and
-              revealing nearby runes and cult structures within a range of{' '}
-              <b>5 tiles</b>. You can still teleport to concealed teleport runes
-              and prepare blood magic on concealed empower runes.
+              Wielofunkcyjne zaklęcie, które na przemian ukrywa i odsłania
+              pobliskie runy i budowle kultu w promieniu <b>5 pól</b>. Nadal
+              możesz teleportować się na ukryte runy teleportacji i
+              przygotowywać magię krwi na ukrytych runach wzmocnienia.
             </p>
             <p>
-              Will make runed airlocks look like basic maintenance airlocks, but
-              only cultists will have access.
+              Runiczne śluzy wyglądają wtedy jak zwykłe śluzy techniczne, ale
+              przechodzić przez nie mogą tylko kultyści.
             </p>
           </Box>
         )}
@@ -436,19 +430,17 @@ const BloodMagicSection = (_props) => {
                 <i>Fel&apos;th Dol Ab&apos;orod!</i>
               </Box>
             </h2>
-            <b>Name</b>: Blood Rites
+            <b>Nazwa</b>: Rytuały krwi
             <br />
-            <b>Charges</b>: 5
+            <b>Ładunki</b>: 5
             <p>
-              A complex type of blood magic, capable of healing cultists,
-              summoning a spear, firing powerful bolts of blood, or manifesting
-              a huge beam to convert walls and floors into those of
-              Nar&apos;sie.
+              Złożony rodzaj magii krwi. Leczy kultystów, przywołuje włócznię,
+              wystrzeliwuje potężne krwawe pociski albo tworzy ogromny promień,
+              który zamienia ściany i podłogi w budowle Nar&apos;Sie.
             </p>
             <p>
-              Blood Rites is fueled by blood - use the hand on the floor (or
-              living victims) in order to absorb blood off the floor to fuel the
-              rites.
+              Rytuały krwi zasila krew: dotknij dłonią podłogi (albo żywej
+              ofiary), by wchłonąć krew potrzebną do rytuałów.
             </p>
           </Box>
         )}
@@ -464,31 +456,31 @@ const RunesSection = (_props) => {
       <Stack.Item>
         <Tabs vertical>
           <Tabs.Tab selected={tab === 1} onClick={() => setTab(1)}>
-            Offer
+            Ofiara
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 2} onClick={() => setTab(2)}>
-            Empower
+            Wzmocnienie
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 3} onClick={() => setTab(3)}>
-            Teleport
+            Teleportacja
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 4} onClick={() => setTab(4)}>
-            Revive
+            Wskrzeszenie
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 5} onClick={() => setTab(5)}>
-            Barrier
+            Bariera
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 6} onClick={() => setTab(6)}>
-            Summon Cultist
+            Przywołanie kultysty
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 7} onClick={() => setTab(7)}>
-            Boil Blood
+            Wrząca krew
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 8} onClick={() => setTab(8)}>
-            Spirit Realm
+            Kraina duchów
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 9} onClick={() => setTab(9)}>
-            Apocalypse
+            Apokalipsa
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 10} onClick={() => setTab(10)}>
             Nar&apos;Sie
@@ -504,27 +496,28 @@ const RunesSection = (_props) => {
                 <i>Mah&apos;weyh pleggh at e&apos;ntrath!</i>
               </Box>
             </h2>
-            <b>Name</b>: Offer
+            <b>Nazwa</b>: runa Ofiary
             <br />
-            <b>Cultists Required</b>: 1 (sacrificing dead non-target), 2
-            (conversion), 3 (sacrificing target or non-dead person)
+            <b>Wymagani kultyści</b>: 1 (ofiara z martwego, który nie jest
+            celem), 2 (nawrócenie), 3 (ofiara z celu albo z żywej osoby)
             <p>
-              Instantly converts a normal crewmember on top of it to the cult,
-              healing them for 75% of their brute and burn damage, and spawning
-              a ritual dagger.
+              Natychmiast nawraca na kult zwykłego członka załogi, który na niej
+              leży, lecząc 75% jego obrażeń fizycznych i od poparzeń, i
+              przywołuje sztylet rytualny.
             </p>
             <p>
-              Mindshield-implanted crew cannot be converted, only sacrificed,
-              (but constructs are no less dangerous than humans) -{' '}
+              Załogi z implantem ochrony umysłu nie da się nawrócić, można ją
+              tylko złożyć w ofierze (a konstrukty są nie mniej groźne niż
+              ludzie).{' '}
               <b>
-                therefore it is recommended that you quickly finish off security
-                victims before their radio or suit sensors can give you away!
+                Dlatego dobijaj ofiary z ochrony szybko, zanim ich radio albo
+                czujniki kombinezonu cię zdradzą!
               </b>
             </p>
             <p>
-              Sacrifice victims will be gibbed and have their soul placed into a
-              Soul Stone, which can then be placed into a construct shell or a
-              golem shell.
+              Ofiara zostaje rozerwana na strzępy, a jej dusza trafia do
+              kamienia duszy, który można potem umieścić w powłoce konstruktu
+              albo golema.
             </p>
           </Box>
         )}
@@ -535,17 +528,16 @@ const RunesSection = (_props) => {
                 <i>H&apos;drak v&apos;loso, mir&apos;kanas verbot!</i>
               </Box>
             </h2>
-            <b>Name</b>: Empower
+            <b>Nazwa</b>: runa Wzmocnienia
             <br />
-            <b>Cultists Required</b>: 1
+            <b>Wymagani kultyści</b>: 1
             <p>
-              Allows cultists to prepare greater amounts of blood magic at far
-              less of a cost. While standing on an empowering rune, the spell
-              count is capped at 4 instead of 1.
+              Pozwala kultystom przygotować więcej magii krwi dużo mniejszym
+              kosztem. Na runie wzmocnienia limit zaklęć wynosi 4 zamiast 1.
             </p>
             <p>
-              Additionally, preparing blood magic takes far less time, and you
-              don&apos;t lose as much blood while doing it.
+              Do tego przygotowanie magii krwi trwa znacznie krócej i tracisz
+              przy tym mniej krwi.
             </p>
           </Box>
         )}
@@ -556,20 +548,20 @@ const RunesSection = (_props) => {
                 <i>Sas&apos;so c&apos;arta forbici!</i>
               </Box>
             </h2>
-            <b>Name</b>: Teleport
+            <b>Nazwa</b>: runa Teleportacji
             <br />
-            <b>Cultists Required</b>: 1
+            <b>Wymagani kultyści</b>: 1
             <p>
-              This rune warps everything above it to another teleport rune when
-              used. Creating a teleport rune will allow you to set a tag for it.
+              Po użyciu przenosi wszystko, co na niej stoi, na inną runę
+              teleportacji. Przy kreśleniu runy teleportacji nadajesz jej nazwę.
             </p>
             <p>
-              <b>Warning:</b>{' '}
+              <b>Uwaga:</b>{' '}
               <i>
-                Teleporting from Lavaland or Space will make the destination
-                rune glow brightly and open a rift in reality that may not only
-                reveal the rune, but the location of your main base as well,
-                choose your rune locations wisely!
+                Teleportacja z Lavalandu albo z kosmosu sprawi, że runa docelowa
+                jasno rozbłyśnie i otworzy szczelinę w rzeczywistości, która
+                może zdradzić nie tylko runę, ale i położenie waszej głównej
+                bazy. Wybieraj miejsca run rozważnie!
               </i>
             </p>
           </Box>
@@ -584,20 +576,19 @@ const RunesSection = (_props) => {
                 </i>
               </Box>
             </h2>
-            <b>Name</b>: Revive
+            <b>Nazwa</b>: runa Wskrzeszenia
             <br />
-            <b>Cultists Required</b>: 1
+            <b>Wymagani kultyści</b>: 1
             <p>
-              Whenever someone is sacrificed on a Convert rune, they add one
-              (global) charge to this rune. Placing a cultist corpse on the rune
-              and activating it will bring them back to life, expending a hefty
-              three charges in the process. It starts with one freebie revival,
-              so use it sparingly.
+              Każda ofiara złożona na runie Ofiary dodaje tej runie jeden
+              (wspólny) ładunek. Połóż zwłoki kultysty na runie i aktywuj ją, a
+              wróci do życia, co kosztuje aż trzy ładunki. Na start dostajecie
+              jedno darmowe wskrzeszenie, więc używajcie go oszczędnie.
             </p>
             <p>
-              Catatonic(disconnected/ghosted) cultists can be reawakened with a
-              new soul by putting them on the Revive rune and activating it.
-              This method of revival does not consume any charges.
+              Kultystę w katatonii (rozłączonego albo w trybie ducha) można
+              obudzić z nową duszą, kładąc go na runie Wskrzeszenia i aktywując
+              ją. Takie wskrzeszenie nie zużywa ładunków.
             </p>
           </Box>
         )}
@@ -608,22 +599,22 @@ const RunesSection = (_props) => {
                 <i>Khari&apos;d! Eske&apos;te tannin!</i>
               </Box>
             </h2>
-            <b>Name</b>: Barrier
+            <b>Nazwa</b>: runa Bariery
             <br />
-            <b>Cultists Required</b>: 1
+            <b>Wymagani kultyści</b>: 1
             <p>
-              When invoked, makes a 5-minute invisible wall to block passage.
-              Can be invoked again to reverse this.
+              Po aktywacji tworzy na 5 minut niewidzialną ścianę blokującą
+              przejście. Ponowna aktywacja to odwraca.
             </p>
             <p>
-              Invoking one barrier rune will chain activate other barrier runes
-              that are within 2 tiles from one another. Reversing a barrier rune
-              will not chain deactivate other barrier runes.
+              Aktywacja jednej runy bariery uruchamia łańcuchowo inne runy
+              bariery leżące do 2 pól od siebie. Odwrócenie runy bariery nie
+              wyłącza łańcuchowo pozostałych.
             </p>
             <p>
-              Costs 2 brute both to invoke and to deactivate (regardless how
-              many are chained). Active barrier runes have a subtle wriggling
-              animation, and are usually brighter.
+              Aktywacja i dezaktywacja kosztuje 2 obrażenia fizyczne
+              (niezależnie od liczby run w łańcuchu). Aktywne runy bariery lekko
+              falują i zwykle są jaśniejsze.
             </p>
           </Box>
         )}
@@ -634,20 +625,20 @@ const RunesSection = (_props) => {
                 <i>N&apos;ath reth sh&apos;yro eth d&apos;rekkathnor!</i>
               </Box>
             </h2>
-            <b>Name</b>: Summon Cultist
+            <b>Nazwa</b>: runa Przywołania kultysty
             <br />
-            <b>Cultists Required</b>: 2
+            <b>Wymagani kultyści</b>: 2
             <p>
-              This rune allows you to instantly summon any living cultist to the
-              rune, consuming it afterward.
+              Natychmiast przywołuje na runę dowolnego żywego kultystę, po czym
+              runa znika.
             </p>
             <p>
-              <b>This rune will only work on the main space station</b>, but can
-              grab cultists from almost any location!
+              <b>Działa tylko na głównej stacji</b>, ale może ściągnąć kultystów
+              niemal skądkolwiek!
             </p>
             <p>
-              Does not work on restrained cultists who are buckled or being
-              pulled.
+              Nie działa na skrępowanych kultystów, którzy są przypięci albo
+              ciągnięci.
             </p>
           </Box>
         )}
@@ -658,19 +649,19 @@ const RunesSection = (_props) => {
                 <i>Dedo ol&apos;btoh!</i>
               </Box>
             </h2>
-            <b>Name</b>: Boil Blood
+            <b>Nazwa</b>: runa Wrzącej krwi
             <br />
-            <b>Cultists Required</b>: 3
+            <b>Wymagani kultyści</b>: 3
             <p>
-              When invoked, it saps some health from the invokers to send three
-              damaging pulses to anyone who can see the rune, causing 25/50/75
-              damage split evenly between brute and burn. When the effect is
-              over the rune will briefly set fire to anything over it.
+              Po aktywacji wysysa trochę zdrowia z przywołujących i wysyła trzy
+              raniące impulsy w każdego, kto widzi runę, zadając 25/50/75
+              obrażeń, po równo fizycznych i od poparzeń. Gdy efekt się skończy,
+              runa na chwilę podpala wszystko, co na niej stoi.
             </p>
             <p>
-              Some species, such as golems, do not have blood, and thus are
-              immune to this rune. Will also deal extra stamina damage to clock
-              cultists.
+              Niektóre rasy, np. golemy, nie mają krwi, więc ta runa na nie nie
+              działa. Kultystom Ratvara zadaje dodatkowe obrażenia
+              wytrzymałości.
             </p>
           </Box>
         )}
@@ -681,32 +672,31 @@ const RunesSection = (_props) => {
                 <i>Gal&apos;h&apos;rfikk harfrandid mud&apos;gib!</i>
               </Box>
             </h2>
-            <b>Name</b>: Spirit Realm
+            <b>Nazwa</b>: runa Krainy duchów
             <br />
-            <b>Cultists Required</b>: 1
-            <p>This rune gives you two powerful options:</p>
+            <b>Wymagani kultyści</b>: 1
+            <p>Ta runa daje ci dwie potężne możliwości:</p>
             <p>
-              <b>1)</b> To manifest ghosts as semitransparent homunculi, which
-              are effectively weak, humanoid cultists with no self preservation
-              instinct. To sustain these homunculi, you must remain on the rune,
-              and each homunculi you have summoned will deal brute damage over
-              time. If you get stuck on the rune after summoning a ghost, use
-              your ritual dagger to remove the rune before you get hurt too
-              badly.
+              <b>1)</b> Materializację duchów jako półprzezroczystych
+              homunkulusów, czyli słabych, humanoidalnych kultystów bez
+              instynktu samozachowawczego. Żeby je podtrzymać, musisz zostać na
+              runie, a każdy przywołany homunkulus z czasem zadaje ci obrażenia
+              fizyczne. Jeśli po przywołaniu ducha utkniesz na runie, zetrzyj ją
+              sztyletem rytualnym, zanim za bardzo oberwiesz.
               <br />
-              This option is only available on the space station itself, as the
-              veil is not weak enough in space or Lavaland to give spirits a
-              physical form.
+              Ta możliwość działa tylko na samej stacji, bo w kosmosie i na
+              Lavalandzie zasłona nie jest dość słaba, by dać duchom fizyczną
+              postać.
             </p>
             <p>
-              <b>2)</b> To ascend as a dark spirit. This option costs no health
-              to use and will give you virtually unlimited knowledge! You can
-              use information given to you by ghosts in this form, commune with
-              the cult with your booming voice, and even mark a target that will
-              be &quot;pinpointed&quot; for the rest of the cult. You can even
-              use this function after manifesting ghosts to help guide them in
-              combat - manifested ghosts can also see regular ghosts and
-              therefore can see your dark spirit as you lead them in battle!
+              <b>2)</b> Wzniesienie się jako mroczny duch. Ta możliwość nie
+              kosztuje zdrowia i daje ci niemal nieograniczoną wiedzę! W tej
+              postaci możesz korzystać z informacji od duchów, porozumiewać się
+              z kultem swoim grzmiącym głosem, a nawet oznaczyć cel, który
+              reszta kultu będzie &quot;namierzać&quot;. Możesz to zrobić także
+              po zmaterializowaniu duchów, by prowadzić je w walce:
+              zmaterializowane duchy widzą zwykłe duchy, więc widzą też ciebie,
+              gdy prowadzisz je do boju!
             </p>
           </Box>
         )}
@@ -717,22 +707,21 @@ const RunesSection = (_props) => {
                 <i>Ta&apos;gh fara&apos;qha fel d&apos;amar det!</i>
               </Box>
             </h2>
-            <b>Name</b>: Apocalypse
+            <b>Nazwa</b>: runa Apokalipsy
             <br />
-            <b>Cultists Required</b>: 3
+            <b>Wymagani kultyści</b>: 3
             <p>
-              A harbinger of the end times. It scales depending on the
-              crew&apos;s strength relative to the cult. Effects include a
-              massive EMP, unique hallucination for non-cultists, and if the
-              cult is doing poorly, certain events. The rune can only occur in
-              the Nar-Sie ritual sites and will prevent Nar-Sie from being
-              summoned there in the future.
+              Zwiastun czasów ostatecznych. Jej siła zależy od tego, jak silna
+              jest załoga w porównaniu z kultem. Wywołuje m.in. potężny impuls
+              elektromagnetyczny, wyjątkowe halucynacje u niekultystów, a jeśli
+              kultowi idzie źle, także pewne wydarzenia. Można ją nakreślić
+              tylko w miejscach rytuału Nar&apos;Sie i odbiera to miejsce na
+              przyszłe przywołanie Nar&apos;Sie.
             </p>
             <p>
-              Similarly to the Ritual of Dimensional Rending, the Apocalypse
-              rune can only be scribed in one of the 3 ritual areas. After the
-              Apocalypse rune has been scribed, that particular ritual area can
-              no longer be used to summon Nar-Sie.
+              Tak jak Rytuał Rozdarcia Wymiarów, runę Apokalipsy można nakreślić
+              tylko w jednym z 3 miejsc rytuału. Po nakreśleniu runy Apokalipsy
+              w danym miejscu nie da się już przywołać tam Nar&apos;Sie.
             </p>
           </Box>
         )}
@@ -743,22 +732,21 @@ const RunesSection = (_props) => {
                 <i>TOK-LYR RQA-NAP G&apos;OLT-ULOFT!!</i>
               </Box>
             </h2>
-            <b>Name</b>: Nar&apos;Sie
+            <b>Nazwa</b>: runa Nar&apos;Sie
             <br />
-            <b>Cultists Required</b>: 9
+            <b>Wymagani kultyści</b>: 9
             <p>
-              This rune tears apart dimensional barriers, calling forth the
-              Geometer. It needs a free 3x3 space, and can only be summoned in 3
-              areas around the station. To start drawing it the requested target
-              must have already been sacrificed. Starting to draw this rune
-              creates a weak forcefield around the caster and alarms the entire
-              station of its location. The caster must be defended for 45
-              seconds before it&apos;s complete.
+              Ta runa rozdziera bariery między wymiarami, przywołując Geometrę.
+              Potrzebuje wolnego miejsca 3x3 i można ją nakreślić tylko w 3
+              miejscach na stacji. Wskazany cel musi zostać wcześniej złożony w
+              ofierze. Rozpoczęcie kreślenia tworzy wokół kreślącego słabe pole
+              siłowe i zdradza całej stacji jego położenie. Kreślącego trzeba
+              bronić przez 45 sekund, aż runa będzie gotowa.
             </p>
             <p>
-              After it&apos;s drawn, 9 cultists, constructs, or summoned ghosts
-              must stand on the rune, which can then be invoked to manifest
-              Nar&apos;Sie herself.
+              Gdy runa jest gotowa, musi na niej stanąć 9 kultystów, konstruktów
+              lub przywołanych duchów. Wtedy można ją aktywować i sprowadzić
+              samą Nar&apos;Sie.
             </p>
           </Box>
         )}
@@ -770,7 +758,7 @@ const RunesSection = (_props) => {
 const PowersSection = (_props) => {
   const [tab, setTab] = useLocalState('powersTab', 1);
   return (
-    <Section title="Powers">
+    <Section title="Moce">
       <Stack vertical>
         <Stack.Item>
           <Stack>
@@ -783,17 +771,17 @@ const PowersSection = (_props) => {
                   float: 'left',
                 }}
               />
-              Your{' '}
+              Twój{' '}
               <Box inline textColor="red">
-                ritual dagger
+                sztylet rytualny
               </Box>{' '}
-              is an essential tool for your worship of Nar&apos;Sie!
+              to podstawowe narzędzie kultu Nar&apos;Sie!
               <br />
-              It allows you to quickly draw{' '}
+              Pozwala szybko kreślić na podłodze{' '}
               <Box inline textColor="red">
-                blood runes
+                krwawe runy
               </Box>{' '}
-              on the floor, which have a variety of abilities!
+              o najróżniejszych mocach!
             </Stack.Item>
             <Stack.Divider />
             <Stack.Item>
@@ -805,14 +793,14 @@ const PowersSection = (_props) => {
                   float: 'left',
                 }}
               />
-              Use{' '}
+              Używaj{' '}
               <Box inline textColor="red">
-                Communion
-              </Box>{' '}
-              to communicate with your fellow cultists. Messages communicated
-              this way can be heard by all cultists.
+                Komunii
+              </Box>
+              , by porozumiewać się z innymi kultystami. Tak przekazane
+              wiadomości słyszą wszyscy kultyści.
               <br />
-              Be warned though, those standing close to you will also hear you!
+              Uważaj jednak, bo osoby stojące blisko ciebie też cię usłyszą!
             </Stack.Item>
           </Stack>
         </Stack.Item>
@@ -820,10 +808,10 @@ const PowersSection = (_props) => {
         <Stack.Item>
           <Tabs>
             <Tabs.Tab selected={tab === 1} onClick={() => setTab(1)}>
-              Blood Magic
+              Magia krwi
             </Tabs.Tab>
             <Tabs.Tab selected={tab === 2} onClick={() => setTab(2)}>
-              Runes
+              Runy
             </Tabs.Tab>
           </Tabs>
           {tab === 1 && <BloodMagicSection />}
@@ -842,7 +830,7 @@ export const AntagInfoBloodCult = (_props) => {
       <Window.Content scrollable>
         <Stack vertical fill>
           <Stack.Item>
-            <AntagInfoHeader name="Blood Cultist" asset="bloodcult.png" />
+            <AntagInfoHeader name="Kultysta krwi" asset="bloodcult.png" />
           </Stack.Item>
           <Stack.Item>
             <PowersSection />

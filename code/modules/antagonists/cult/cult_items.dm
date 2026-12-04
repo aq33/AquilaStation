@@ -1,14 +1,14 @@
 /obj/item/tome
-	name = "arcane tome"
-	desc = "An old, dusty tome with frayed edges and a sinister-looking cover."
+	name = "tajemna księga"
+	desc = "Stara, zakurzona księga o postrzępionych brzegach i złowrogiej okładce."
 	icon_state ="tome"
 	throw_speed = 2
 	throw_range = 5
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/melee/cultblade/dagger
-	name = "ritual dagger"
-	desc = "A strange dagger said to be used by sinister groups for \"preparing\" a corpse before sacrificing it to their dark gods."
+	name = "sztylet rytualny"
+	desc = "Dziwny sztylet, którego podobno używają złowrogie grupy do \"przygotowania\" zwłok przed złożeniem ich w ofierze mrocznym bogom."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "render"
 	item_state = "cultdagger"
@@ -39,8 +39,8 @@ Uderzenie niekultysty rozrywa za to jego ciało."}
 	AddComponent(/datum/component/cult_ritual_item, "<span class='cult'>[examine_text]</span>")
 
 /obj/item/melee/cultblade
-	name = "eldritch longsword"
-	desc = "A sword humming with unholy energy. It glows with a dim red light."
+	name = "nadprzyrodzony długi miecz"
+	desc = "Miecz buczący nieświętą energią. Jarzy się przytłumionym czerwonym światłem."
 	icon_state = "cultblade"
 	item_state = "cultblade"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -70,7 +70,7 @@ Uderzenie niekultysty rozrywa za to jego ciało."}
 	..()
 
 /obj/item/melee/cultblade/ghost
-	name = "eldritch sword"
+	name = "nadprzyrodzony miecz"
 	force = 19 //can't break normal airlocks
 	item_flags = NEEDS_PERMIT | DROPDEL
 	flags_1 = NONE
@@ -85,8 +85,8 @@ Uderzenie niekultysty rozrywa za to jego ciało."}
 		to_chat(user, "<span class='cultlarge'>\"Nie radziłabym tego.\"</span>")
 
 /obj/item/cult_bastard
-	name = "bloody bastard sword"
-	desc = "An enormous sword used by Nar'Sien cultists to rapidly harvest the souls of non-believers."
+	name = "krwawy miecz półtoraręczny"
+	desc = "Ogromny miecz, którym kultyści Nar'Sie szybko zbierają dusze niewiernych."
 	w_class = WEIGHT_CLASS_HUGE
 	attack_weight = 2
 	block_level = 1
@@ -171,7 +171,7 @@ Uderzenie niekultysty rozrywa za to jego ciało."}
 	else
 		..()
 
-/obj/item/cult_bastard/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
+/obj/item/cult_bastard/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "atak", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
 	if(prob(final_block_chance))
 		if(attack_type == PROJECTILE_ATTACK)
 			owner.visible_message("<span class='danger'>[owner] odbija [attack_text] za pomocą [src]!</span>")
@@ -203,8 +203,8 @@ Uderzenie niekultysty rozrywa za to jego ciało."}
 				qdel(SS)
 
 /datum/action/innate/dash/cult
-	name = "Rend the Veil"
-	desc = "Use the sword to shear open the flimsy fabric of this reality and teleport to your target."
+	name = "Rozedrzyj zasłonę"
+	desc = "Rozetnij mieczem kruchą tkankę tej rzeczywistości i teleportuj się do celu."
 	icon_icon = 'icons/mob/actions/actions_cult.dmi'
 	button_icon_state = "phaseshift"
 	dash_sound = 'sound/magic/enter_blood.ogg'
@@ -222,8 +222,8 @@ Uderzenie niekultysty rozrywa za to jego ciało."}
 
 
 /datum/action/innate/cult/spin2win
-	name = "Geometer's Fury"
-	desc = "You draw on the power of the sword's ancient runes, spinning it wildly around you as you become immune to most attacks."
+	name = "Furia Geometry"
+	desc = "Czerpiesz moc z pradawnych run miecza i wirujesz nim dziko wokół siebie, stając się odporny na większość ataków."
 	background_icon_state = "bg_demon"
 	button_icon_state = "sintouch"
 	var/cooldown = 0
@@ -259,8 +259,8 @@ Uderzenie niekultysty rozrywa za to jego ciało."}
 	holder.update_action_buttons_icon()
 
 /obj/item/restraints/legcuffs/bola/cult
-	name = "\improper Nar'Sien bola"
-	desc = "A strong bola, bound with dark magic that allows it to pass harmlessly through Nar'Sien cultists. Throw it to trip and slow your victim."
+	name = "\improper bolas Nar'Sie"
+	desc = "Mocny bolas spleciony mroczną magią, dzięki której nieszkodliwie przelatuje przez kultystów Nar'Sie. Rzuć nim, by przewrócić i spowolnić ofiarę."
 	icon_state = "bola_cult"
 	item_state = "bola_cult"
 	breakouttime = 60
@@ -645,8 +645,8 @@ Uderzenie niekultysty rozrywa za to jego ciało."}
 
 
 /obj/item/cult_spear
-	name = "blood halberd"
-	desc = "A sickening spear composed entirely of crystallized blood."
+	name = "krwawa halabarda"
+	desc = "Odrażająca włócznia zrobiona w całości z zakrzepłej krwi."
 	icon_state = "bloodspear0"
 	lefthand_file = 'icons/mob/inhands/weapons/polearms_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/polearms_righthand.dmi'
@@ -707,7 +707,7 @@ Uderzenie niekultysty rozrywa za to jego ciało."}
 			playsound(T, 'sound/effects/glassbr3.ogg', 100)
 	qdel(src)
 
-/obj/item/cult_spear/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
+/obj/item/cult_spear/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "atak", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
 	if(ISWIELDED(src))
 		final_block_chance *= 2
 	if(prob(final_block_chance))
@@ -722,8 +722,8 @@ Uderzenie niekultysty rozrywa za to jego ciało."}
 	return FALSE
 
 /datum/action/innate/cult/spear
-	name = "Bloody Bond"
-	desc = "Call the blood spear back to your hand!"
+	name = "Krwawa więź"
+	desc = "Przywołaj krwawą włócznię z powrotem do ręki!"
 	background_icon_state = "bg_demon"
 	button_icon_state = "bloodspear"
 	var/obj/item/cult_spear/spear

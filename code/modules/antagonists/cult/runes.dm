@@ -541,12 +541,12 @@ structure_check() searches for nearby cultist structures required for the invoca
 		user.visible_message("<span class='warning'>[user.name] zaczyna ścierać [src]...</span>", "<span class='notice'>Zaczynasz ścierać [src]...</span>")
 		if(do_after(user, 50, target = src))	//Prevents accidental erasures.
 			log_game("Summon Narsie rune erased by [key_name(user)] with [I.name]")
-			message_admins("[ADMIN_LOOKUPFLW(user)] erased a Narsie rune with [I.name]")
+			message_admins("[ADMIN_LOOKUPFLW(user)] ściera runę Nar'Sie za pomocą [I.name]")
 			..()
 	else
 		if(istype(I, /obj/item/nullrod))	//Begone foul magiks. You cannot hinder me.
 			log_game("Summon Narsie rune erased by [key_name(user)] using a null rod")
-			message_admins("[ADMIN_LOOKUPFLW(user)] erased a Narsie rune with a null rod")
+			message_admins("[ADMIN_LOOKUPFLW(user)] ściera runę Nar'Sie świętym kijem")
 			..()
 
 //Rite of Resurrection: Requires a dead or inactive cultist. When reviving the dead, you can only perform one revival for every sacrifice your cult has carried out.

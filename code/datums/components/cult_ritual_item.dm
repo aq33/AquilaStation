@@ -350,8 +350,8 @@
 	if(summon_objective.check_completion())
 		to_chat(cultist, "<span class='cultlarge'>\"Już tu jestem. Nie ma potrzeby mnie teraz przywoływać.\"</span>")
 		return FALSE
-	var/confirm_final = alert(cultist, "To OSTATNI krok do przywołania Nar'Sie; to długi, bolesny rytuał, a załoga dowie się o twojej obecności.", "Jesteś gotowy na ostateczną bitwę?", "Moje życie dla Nar'Sie!", "No")
-	if(confirm_final == "No" || !confirm_final)
+	var/confirm_final = alert(cultist, "To OSTATNI krok do przywołania Nar'Sie; to długi, bolesny rytuał, a załoga dowie się o twojej obecności.", "Jesteś gotowy na ostateczną bitwę?", "Moje życie dla Nar'Sie!", "Nie")
+	if(confirm_final == "Nie" || !confirm_final)
 		to_chat(cultist, "<span class='cult'>Postanawiasz lepiej się przygotować, zanim nakreślisz runę.</span>")
 		return
 	if(!check_if_in_ritual_site(cultist, cult_team))

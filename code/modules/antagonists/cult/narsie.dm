@@ -70,7 +70,7 @@
 	narsie_spawn_animation()
 
 /obj/eldritch/narsie/Destroy()
-	send_to_playing_players("<span class='narsie'>\"<b>[pick("Nooooo...", "Not die. How-", "Die. Mort-", "Sas tyen re-")]\"</b></span>")
+	send_to_playing_players("<span class='narsie'>\"<b>[pick("Nieeeee...", "Nie umrzeć. Jak-", "Umrzeć. Śmier-", "Sas tyen re-")]\"</b></span>")
 	sound_to_playing_players('sound/magic/demon_dies.ogg', 50)
 
 	var/list/all_cults = list()
