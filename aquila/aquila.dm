@@ -3674,6 +3674,18 @@
 #endif
 // NAUKA C: koniec
 
+// KAPŁAN PRZECIW NADPRZYRODZONYM (raport/kaplan_01_przeglad_kodow.md). Po kulcie krwi, wampirze i upiorze, bo je nadpisuje.
+#include "code\modules\religion\swieta_ziemia.dm"
+#include "code\modules\religion\kaplan_wampir.dm"
+#include "code\modules\religion\kaplan_kult.dm"
+#include "code\modules\religion\konfesjonal.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_kaplan_swietosc.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_750_kaplan.dm"
+// KAPŁAN: koniec
+
 // TECHWEB Z INNYCH KODÓW: medycyna i serwis (raport/techweb_01_przeglad_kodow.md)
 #include "code\game\machinery\defibrillator_mount_charging.dm"
 #include "code\game\objects\structures\medical_bed.dm"
