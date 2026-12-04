@@ -3,7 +3,7 @@
 /datum/test_chamber_kit/pr_748
 	name = "Nauka C: biologia, nanity i psionika"
 	pr = "aq33/AquilaStation#748"
-	description = "1) Nanity: w programatorze nanitów sprawdź nowe programy (ostrze z nanitów, wampiryczna synteza, piramida, rój, S.L.O.), wgraj ostrze i użyj go w obu trybach sterowania. 2) Szlamy: karmnik ze świeżym mięsem karmi szlamy obok; szlam rośnie z wiekiem (badaniem widać wiek). 3) Anomality: rdzeń pyro prawym przyciskiem (albo na intencji rozbrajania) w dłoni budzi anomalit; sprawdź jego moc. Neuromody: użyj w dłoni (fotoregeneracja, telepatia, język). 4) Infuser DNA: włóż próbkę tkanki kolosa i człowieka, uruchom; ma powstać narząd i raport badania gatunku z punktami. 5) Psionika: pierwszy człowiek jest przebudzonym psionikiem (ranga 3, moce w HUD), drugi ma uśpiony gen. Przejmij pierwszego i użyj mocy z celem (kliknięcie) w obu trybach sterowania; załóż folię i sprawdź, że moce nie działają. Drugiemu podaj olej lotofagów (ma się obudzić), a pierwszemu toksynę łamiącą umysł (moce znikają, gen zostaje). 6) Migotanie: skryba ogłasza migotanie na kanale nauki (badanie pokazuje liczbę), sonda daje punkty i podnosi migotanie, drenaż je obniża (podłącz zasilanie albo użyj zasilania areny)."
+	description = "1) Nanity: w programatorze nanitów sprawdź nowe programy (ostrze z nanitów, wampiryczna synteza, piramida, rój, S.L.O.), wgraj ostrze i użyj go w obu trybach sterowania. 2) Szlamy: karmnik z kostkami małpimi karmi szlamy obok; szlam rośnie z wiekiem (badaniem widać wiek). 3) Anomality: rdzeń pyro prawym przyciskiem (albo na intencji rozbrajania) w dłoni budzi anomalit; sprawdź jego moc. Neuromody: użyj w dłoni (fotoregeneracja, telepatia, język). 4) Infuser DNA: włóż próbkę tkanki kolosa i człowieka, uruchom; ma powstać narząd i raport badania gatunku z punktami. 5) Psionika: pierwszy człowiek jest przebudzonym psionikiem (ranga 3, moce w HUD), drugi ma uśpiony gen. Przejmij pierwszego i użyj mocy z celem (kliknięcie) w obu trybach sterowania; załóż folię i sprawdź, że moce nie działają. Drugiemu podaj olej lotofagów (ma się obudzić), a pierwszemu toksynę łamiącą umysł (moce znikają, gen zostaje). 6) Migotanie: skryba ogłasza migotanie na kanale nauki (badanie pokazuje liczbę), sonda daje punkty i podnosi migotanie, drenaż je obniża (podłącz zasilanie albo użyj zasilania areny)."
 	items = list(
 		/obj/machinery/nanite_chamber = 1,
 		/obj/machinery/computer/nanite_chamber_control = 1,
@@ -11,7 +11,7 @@
 		/obj/item/disk/nanite_program = 2,
 		/obj/machinery/slime_feeder = 1,
 		/mob/living/simple_animal/slime = 2,
-		/obj/item/food/meat/slab = 3,
+		/obj/item/food/monkeycube = 3,
 		/obj/item/assembly/signaler/anomaly/pyro = 1,
 		/obj/item/neuromod/photoregen = 1,
 		/obj/item/neuromod/telepathy = 1,
