@@ -73,6 +73,7 @@
 #include "code\__DEFINES\robotyka_implanty.dm"
 #include "code\__DEFINES\organs_med5.dm"
 #include "code\__DEFINES\organs_med6.dm"
+#include "code\__DEFINES\zebatka.dm"
 #include "code\__HELPERS\names.dm"
 #include "code\__HELPERS\game.dm"
 #include "code\__HELPERS\markov.dm"
@@ -3826,6 +3827,19 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_761_sygnatury.dm"
 // SKRZYNIE Z PRZEGLĄDU: koniec
+
+// KULT ZĘBATKI NA NSV: prom, kompas, obrona Arki, kampania
+#include "code\modules\antagonists\zebatka\zebatka_tryb.dm"
+#include "code\modules\antagonists\zebatka\zebatka_prom.dm"
+#include "code\modules\antagonists\zebatka\zebatka_kompas.dm"
+#include "code\modules\antagonists\zebatka\zebatka_obrona.dm"
+#include "code\modules\antagonists\zebatka\zebatka_kampania.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_zebatka.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_755_zebatka.dm"
+// KULT ZĘBATKI: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md

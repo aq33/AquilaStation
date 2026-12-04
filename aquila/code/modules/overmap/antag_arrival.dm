@@ -26,6 +26,8 @@
 	var/craft_name = "nieznana jednostka"
 	/// Frakcja na overmapie (kolor na DRADIS-ie, kto do kogo strzela)
 	var/craft_faction = "syndicate"
+	/// Statek ma śluzę na zewnątrz i ląduje przy kadłubie (FALSE: załoga przenosi się inaczej, np. prom Zębatki)
+	var/arrival_has_exit = TRUE
 
 /datum/map_template/shuttle/antag_arrival/New(path = null, rename = null, cache = FALSE, admin_load = null)
 	return ..(path || arrival_map, rename, cache, admin_load)
@@ -254,7 +256,11 @@
 	shuttle_refresh_occupants()
 	for(var/area/A as anything in linked_areas)
 		for(var/mob/living/M in A)
-			to_chat(M, span_notice("[src] wychodzi z nadprzestrzeni w układzie [target.current_system], niedaleko [target]. Usiądź przy stanowisku pilota i wleć w kadłub celu: komputer dokowania jest w trybie dokowania, a kamerą lądowania wybierzesz miejsce przy kadłubie, z którego śluza wyprowadzi was na pokład."))
+			to_chat(M, antag_arrival_message(target))
+
+/// Co słyszy załoga statku po wyjściu z nadprzestrzeni
+/obj/structure/overmap/small_craft/transport/sabre/shuttle/arrival/proc/antag_arrival_message(obj/structure/overmap/target)
+	return span_notice("[src] wychodzi z nadprzestrzeni w układzie [target.current_system], niedaleko [target]. Usiądź przy stanowisku pilota i wleć w kadłub celu: komputer dokowania jest w trybie dokowania, a kamerą lądowania wybierzesz miejsce przy kadłubie, z którego śluza wyprowadzi was na pokład.")
 
 #undef ANTAG_ARRIVAL_DISTANCE
 #undef ANTAG_ARRIVAL_EDGE
