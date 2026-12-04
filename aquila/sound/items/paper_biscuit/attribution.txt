@@ -1,0 +1,3 @@
+From tgstation/tgstation (5ee81d69), license CC-BY-SA 3.0:
+  biscuit_crack.ogg   tgstation sound/effects/wounds/crack1.ogg
+  biscuit_seal.ogg    tgstation sound/items/duct_tape/duct_tape_snap.ogg

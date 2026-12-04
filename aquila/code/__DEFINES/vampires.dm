@@ -221,3 +221,6 @@
 #define ICON_SIZE_Y 32
 /// Bee: poniżej tej jasności kafel liczy się jako ciemny
 #define LIGHTING_TILE_IS_DARK 0.2
+
+/// AQUILA - od tego poziomu wampir ma pełną siłę: kaplica i kapłan bez kija nie blokują już jego mocy (religion/)
+#define AQ_VAMPIRE_FULL_POWER_LEVEL 6

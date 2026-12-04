@@ -182,3 +182,73 @@
   - rscadd: Przy flatpackerze stoi wózek na paczki, w gabinecie CMO domek dla kota,
       a w zbrojowni worki z piaskiem i składane barykady.
   - rscdel: Usunięto mapę Shrike (była poza rotacją).
+  - code_imp: Testy fauny planet nie rozbierają już ścian pokoju testowego wybuchami
+      zarodnika plazmowego i żaby samobójcy.
+  - rscadd: 'Genetyka: nowe moce z Goonstation: Masowe wymioty (i kwasowe), Duchowa
+      wędrówka, Fotokineza, Erebokineza, Rozpłynięcie, Dotyk Midasa oraz Przenikanie
+      z CEV-Eris.'
+  - rscadd: 'Genetyka: nowe mutacje pasywne i wady: Odwrócony słuch, Leniwe i Pośpieszne
+      ucho, Pseudonekroza, Pole elektromagnetyczne, Nadwrażliwość elektromagnetyczna,
+      Pole mutagenne (i silne), Mgła umysłu, Noir, Metabolizm plazmy.'
+  - rscadd: 'Genetyka: przepisy Świecenie + Telekineza = Fotokineza, Antyświecenie
+      + Telekineza = Erebokineza, Masowe wymioty + Kwasowe dłonie = Kwasowe masowe
+      wymioty, Rozpłynięcie + Magnes pustki = Przenikanie, Pożeracz kamieni + Porażający
+      dotyk = Metabolizm plazmy.'
+  - imageadd: Ikony nowych mocy genetycznych z Goonstation.
+  - rscadd: 'Do drukowania doszły: worek na chemikalia, przenośny mikser chemiczny,
+      łóżko medyczne, uchwyt defibrylatora PENLITE, kubek grzejący, automat z numerkami
+      i odkurzacz do wózka woźnego.'
+  - rscadd: Inżynieria może wydrukować gogle obrazowania atmosfery, generator osłony
+      atmosferycznej, klucz ryglujący, rękawice majsterkowicza, świecę tlenową, zwykły
+      zbiornik gazu, RTD, dyski emitera i pręty lawowe.
+  - rscadd: Nowe dyski RCD (meble, ochrona przed przerwaniem, chłodzenie) i dysk RPD
+      do odkręcania rur.
+  - balance: Bez dysku chłodzenia druga budowa RCD naraz trwa 3 razy dłużej, a bez
+      dysku ochrony przed przerwaniem hologram budowy da się zbić.
+  - rscadd: Ochrona i nauka mogą wydrukować tarczę balistyczną, iglicę odkrywcy, fotel
+      hipnotyczny, kotwicę bluespace i wyrzutnię botów z pilotem. Autolat drukuje
+      biszkopt papierowy.
+  - rscadd: 'Robotyka może wydrukować uszy cybernetyczne (zwykłe, rentgenowskie, czułe
+      na szept), zbiornik powietrza mecha i nowe moduły hardsuitów: kinezę, transport
+      pacjenta, pojmanie przestępcy, skręt stawów, recykler, klakson, promień mikrofalowy
+      i kaczy chód.'
+  - bugfix: Kamera mecha nadąża za mechem w sieci kamer.
+  - imageadd: Sprite'y nowych przedmiotów z tg, Bee i Monkestation.
+  - rscadd: 'Uświęcona kaplica: w kaplicy nie działa magia kultu krwi, moce wampira
+      (dopóki nie ma pełnej siły) ani zdolności upiora.'
+  - rscadd: Kapłan opiera się mocom umysłu wampira (z kijem kapłańskim zawsze), próba
+      zniewolenia kapłana parzy wampira, a krew kapłana pali go zamiast karmić.
+  - rscadd: Woda święcona wypala wampirowi vitae, a przy pustym zapasie go podpala;
+      ochlapanie parzy. Długie działanie wody święconej albo modlitwa kapłana z Biblią
+      uwalnia sługę wampira.
+  - rscadd: 'Święty implant (skrzynia w cargo, zbrojownia): kultysta z implantem nie
+      użyje magii krwi.'
+  - rscadd: 'Test krwi okultystycznej: sól święcona we krwi żywego kultysty wywołuje
+      płomienie, po jednym na każdego żywego kultystę.'
+  - rscadd: Kapłan zaczyna z dwiema ramami interkomu konfesjonału (anonimowy głos,
+      zablokowana częstotliwość, emag zdejmuje blokadę).
+  - rscadd: 'Mecenat obrazów: dowolna wpłata ponad minimum, 12 ozdobnych ram od progów
+      wyceny (Alt+klik dla mecenasa), nastrój oglądających zależny od wyceny, a bibliotekarz
+      dostaje 22,5% każdej wpłaty.'
+  - rscadd: 'Rzeźbienie posągów: blok do rzeźbienia z 5 arkuszy minerału i dłuto,
+      posąg ma wygląd wybranej postaci, zwierzęcia albo przedmiotu.'
+  - rscadd: 'Tabliczka na trofea z 2 desek: wisi na ścianie, a przedmiot zawisa dokładnie
+      tam, gdzie się kliknęło.'
+  - rscadd: 'Kamera nasobna: nadaje na żywo do telewizorów rozrywkowych z szyi albo
+      z paska, bez zajmowania rąk.'
+  - rscadd: Manuskrypty zawodowe i zlecenie Dowództwa na manuskrypt wybranego zawodu
+      (4000 kr, za dowództwo więcej). Bibliotekarz spisuje każdy zawód.
+  - rscadd: 'Bibliotekarz wybiera na start specjalizację: Dziennikarz, Archiwista,
+      Mistrz Gry albo Artysta, z własnym zestawem i tytułem na karcie.'
+  - imageadd: Ikony bloku i posągu, tabliczki na trofea, kamery nasobnej i ozdobnych
+      ram obrazów (tg, vg, Shiptest).
+  Kmc2000, OnlineGirlfriend, mc-oofert:
+  - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
+      medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
+  - rscadd: Racje żywnościowe Nanotrasen (menu 1–4) w skrzyni „Racje żywnościowe”.
+  - rscadd: Skrzynia ślubna z suknią ślubną, smokingiem, pasem smokingowym, welonem,
+      bukietami i szampanem. Stroje ślubne są też w AutoDrobe, a bukiety da się zrobić
+      z kwiatów.
+  - rscadd: 'Przenośna jednostka grawitacji (skrzynia w inżynierii): daje grawitację
+      w promieniu kilku kratek, zasilana z ogniwa albo z kabla.'
+  - imageadd: Sprite'y racji, strojów ślubnych, bukietów i przenośnej jednostki grawitacji.
