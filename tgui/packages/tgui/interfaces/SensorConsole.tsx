@@ -41,6 +41,19 @@ export type Contact = {
   vy: number;
   sensor?: string | null;
   suites?: SuiteReport[];
+  // Analiza sygnatury (aquila/code/modules/overmap/signature_analysis.dm)
+  civilian?: boolean;
+  classified?: string | null;
+  classified_id?: string | null;
+  classified_hostile?: boolean;
+  signature?: { bands: number[]; quality: number };
+};
+
+type SignatureClass = {
+  id: string;
+  name: string;
+  civilian: boolean;
+  bands: number[];
 };
 
 type Marker = {
@@ -101,6 +114,10 @@ type Data = {
   radar_reach: number;
   objects: ScopeObject[];
   sensor_array?: SensorArray;
+  signature_analysis?: boolean;
+  signature_catalog?: SignatureClass[];
+  signature_bands?: string[];
+  signature_min_quality?: number;
 };
 
 // Matryce sensorów okrętu (aquila/code/modules/overmap/ship_sensor_array.dm)
@@ -175,6 +192,7 @@ export const COLOR = {
   hostile: '#ff5d5d',
   friend: '#4fd17a',
   unknown: '#f0b44c',
+  civil: '#66ccff',
   desig: '#ffd23f',
   desig2: '#e6cf7a',
   tel: '#4cc9f0',
@@ -211,15 +229,22 @@ const CENTER = SCOPE / 2;
 const RADIUS = 208;
 export const MONO = 'Consolas, monospace';
 
-export type Side = 'hostile' | 'friend' | 'unknown';
+export type Side = 'hostile' | 'friend' | 'civil' | 'unknown';
 
 export const distanceOf = (c: { dx: number; dy: number }) =>
   Math.round(Math.sqrt(c.dx * c.dx + c.dy * c.dy));
 export const bearingOf = (c: { dx: number; dy: number }) =>
   (Math.round((Math.atan2(c.dx, c.dy) * 180) / Math.PI) + 360) % 360;
 export const pad = (n: number) => ('00' + Math.round(n)).slice(-3);
+// Cywil: rozpoznany transportowiec albo kontakt sklasyfikowany po sygnaturze jako cywilny
 export const sideOf = (c: Contact): Side =>
-  !c.hostile ? 'friend' : c.identified ? 'hostile' : 'unknown';
+  !c.hostile
+    ? 'friend'
+    : c.civilian
+      ? 'civil'
+      : c.identified || c.classified_hostile
+        ? 'hostile'
+        : 'unknown';
 export const shortOf = (c: Contact) => 'K' + c.number;
 const angleDiff = (a: number, b: number) =>
   Math.abs(((a - b + 540) % 360) - 180);
@@ -271,6 +296,14 @@ export const Symbol = (props: { side: Side; size?: number }) => {
           cx={6}
           cy={6}
           r={4.5}
+          fill="none"
+          stroke={colour}
+          strokeWidth={1.6}
+        />
+      )}
+      {side === 'civil' && (
+        <path
+          d="M6 1 10.5 3.5 10.5 8.5 6 11 1.5 8.5 1.5 3.5Z"
           fill="none"
           stroke={colour}
           strokeWidth={1.6}
@@ -395,6 +428,14 @@ export const ContactShape = (props: {
           cx={x}
           cy={y}
           r={s * 0.85}
+          fill={small ? colour : 'none'}
+          stroke={colour}
+          strokeWidth={2}
+        />
+      )}
+      {side === 'civil' && (
+        <path
+          d={`M${x},${y - s} L${x + s * 0.87},${y - s / 2} L${x + s * 0.87},${y + s / 2} L${x},${y + s} L${x - s * 0.87},${y + s / 2} L${x - s * 0.87},${y - s / 2} Z`}
           fill={small ? colour : 'none'}
           stroke={colour}
           strokeWidth={2}
@@ -745,7 +786,7 @@ const Scope = (props: ScopeProps) => {
   const ha = ((heading - 90) * Math.PI) / 180;
   const labelled = new Set<string>();
   const placed: [number, number, number, number][] = [];
-  const contactRank = { hostile: 0, unknown: 1, friend: 2 };
+  const contactRank = { hostile: 0, unknown: 1, civil: 2, friend: 3 };
   const candidates = [
     ...[...contacts]
       .sort(
@@ -1086,6 +1127,10 @@ const Legend = () => (
       sojusznik
     </span>
     <span>
+      <Symbol side="civil" />
+      cywil
+    </span>
+    <span>
       <Symbol side="unknown" />
       nierozpoznany
     </span>
@@ -1414,7 +1459,7 @@ const ContactList = (props: {
 }) => {
   const { data } = useSensor();
   const { contacts, selected, onSelect } = props;
-  const order = { hostile: 0, unknown: 1, friend: 2 };
+  const order = { hostile: 0, unknown: 1, civil: 2, friend: 3 };
   const sorted = [...contacts].sort(
     (a, b) =>
       order[sideOf(a)] - order[sideOf(b)] || distanceOf(a) - distanceOf(b),
@@ -1524,6 +1569,161 @@ const ContactList = (props: {
   );
 };
 
+// Analiza sygnatury: odczyt pasm kontaktu na tle wzorca z katalogu. Operator porównuje je sam
+// i nadaje klasę, zanim kontakt da się rozpoznać z bliska (aquila/code/modules/overmap/signature_analysis.dm)
+const SignaturePanel = (props: { contact: Contact }) => {
+  const { act, data } = useSensor();
+  const { contact } = props;
+  const catalog = data.signature_catalog || [];
+  const bandNames = data.signature_bands || [];
+  const minQuality = data.signature_min_quality || 0;
+  const [pattern, setPattern] = useState<string | null>(
+    contact.classified_id || null,
+  );
+  const reading = contact.signature!;
+  const chosen = catalog.find((c) => c.id === pattern);
+  const quality = Math.round(reading.quality * 100);
+  const enough = reading.quality >= minQuality;
+  const W = 440;
+  const H = 96;
+  const slot = W / Math.max(1, bandNames.length);
+  const bar = slot * 0.5;
+  const top = 6;
+  const base = H - 16;
+  const scale = (v: number) => Math.min(1, Math.max(0, v)) * (base - top);
+  const qualityColour =
+    reading.quality >= 0.75 ? COLOR.good : enough ? COLOR.warn : COLOR.bad;
+  return (
+    <Box
+      style={{
+        marginTop: '8px',
+        padding: '7px 8px',
+        border: '1px solid ' + COLOR.line,
+        borderRadius: '4px',
+        background: COLOR.panel2,
+      }}
+    >
+      <div style={{ ...sectionTitle, marginBottom: '4px' }}>
+        Analiza sygnatury
+        <span
+          style={{
+            marginLeft: 'auto',
+            textTransform: 'none',
+            letterSpacing: 0,
+            fontWeight: 400,
+            color: qualityColour,
+          }}
+        >
+          jakość odczytu {quality}%
+        </span>
+      </div>
+      <svg width={W} height={H} style={{ display: 'block' }}>
+        <line
+          x1={0}
+          x2={W}
+          y1={base}
+          y2={base}
+          stroke={COLOR.line}
+          strokeWidth={1}
+        />
+        {bandNames.map((band, i) => {
+          const x = i * slot + (slot - bar) / 2;
+          const value = reading.bands[i] || 0;
+          const expected = chosen ? chosen.bands[i] || 0 : null;
+          return (
+            <g key={band}>
+              <rect
+                x={x}
+                y={base - scale(value)}
+                width={bar}
+                height={scale(value)}
+                fill={COLOR.tel}
+                opacity={0.35 + reading.quality * 0.5}
+              />
+              {expected !== null && (
+                <line
+                  x1={x - 4}
+                  x2={x + bar + 4}
+                  y1={base - scale(expected)}
+                  y2={base - scale(expected)}
+                  stroke={chosen!.civilian ? COLOR.civil : COLOR.hostile}
+                  strokeWidth={2.5}
+                />
+              )}
+              <text
+                x={i * slot + slot / 2}
+                y={H - 4}
+                fill={COLOR.muted}
+                fontSize={10}
+                textAnchor="middle"
+              >
+                {band}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <div style={{ fontSize: '11.5px', color: COLOR.muted, margin: '3px 0' }}>
+        Słupki to odczyt kontaktu, kreski to wzorzec z katalogu. Dłuższa
+        obserwacja, teleskop albo podczerwień trzymane na kontakcie i radar
+        zmniejszają szum.
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '3px',
+          margin: '4px 0',
+        }}
+      >
+        {catalog.map((c) => (
+          <Button
+            key={c.id}
+            compact
+            selected={c.id === pattern}
+            onClick={() => setPattern(c.id === pattern ? null : c.id)}
+          >
+            {c.name + (c.civilian ? ' (cywil)' : '')}
+          </Button>
+        ))}
+      </div>
+      {!data.readonly && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <Button
+            icon="fingerprint"
+            disabled={!chosen || !enough}
+            tooltip={
+              enough
+                ? 'Nadaj kontaktowi klasę wybranego wzorca.'
+                : 'Za słaby odczyt: obserwuj kontakt dłużej.'
+            }
+            onClick={() =>
+              chosen && act('classify', { id: contact.id, class: chosen.id })
+            }
+          >
+            {chosen ? 'Sklasyfikuj: ' + chosen.name : 'Wybierz wzorzec'}
+          </Button>
+          {!!contact.classified && (
+            <Button
+              icon="times"
+              onClick={() => act('classify', { id: contact.id, class: null })}
+            >
+              Zdejmij klasyfikację
+            </Button>
+          )}
+        </div>
+      )}
+    </Box>
+  );
+};
+
 const ContactCard = (props: { contact: Contact | undefined }) => {
   const { act, data } = useSensor();
   const { contact } = props;
@@ -1576,7 +1776,11 @@ const ContactCard = (props: { contact: Contact | undefined }) => {
         </span>
         <span style={label}>tożsamość</span>
         <span style={fact}>
-          {contact.identified ? 'rozpoznany' : 'nierozpoznany'}
+          {contact.identified
+            ? 'rozpoznany'
+            : contact.classified
+              ? 'z sygnatury'
+              : 'nierozpoznany'}
         </span>
         {(!!contact.painted || !!contact.locked) && (
           <>
@@ -1653,6 +1857,9 @@ const ContactCard = (props: { contact: Contact | undefined }) => {
             );
           })}
         </>
+      )}
+      {!!data.signature_analysis && !!contact.signature && (
+        <SignaturePanel key={contact.id} contact={contact} />
       )}
       <div
         style={{
