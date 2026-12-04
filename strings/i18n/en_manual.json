@@ -2,6 +2,8 @@
  "_komentarz": "Ręczne pary PL -> EN dla tekstów, których nie ma w historii (pomocnicze procedury Aquili). Klucze i wartości w zapisie literału DM. build_chat_dict.py dokłada je do słownika czatu. Szablony \"<strefa> [limb.owner]\" to wynik FORMAT_LIMB_OWNER (aquila/code/__DEFINES/surgery_tg.dm). Cele overmapy z \"- \": odprawa (nsv13/code/controllers/subsystem/overmap_mode.dm, \"<br> - [O.brief]\") dokleja myślnik w tym samym węźle co opis celu.",
  "<span class='emote'>Widzisz, jak <b>[user]</b>[space][msg]</span>": "<span class='emote'><b>[user]</b>[space][msg]</span>",
  "<span class='emote'>Widzisz, jak <b>[user]</b> [msg]</span>": "<span class='emote'><b>[user]</b> [msg]</span>",
+ "plus": "plus",
+ "tint": "tint",
  "głowa": "head",
  "głowę": "head",
  "klatka piersiowa": "chest",

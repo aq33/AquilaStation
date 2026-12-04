@@ -2957,6 +2957,11 @@
 	},
 /turf/open/floor/plating,
 /area/maintenance/nsv/deck1/port)
+"cCl" = (
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table,
+/turf/open/floor/carpet/ship,
+/area/medical/virology)
 "cCn" = (
 /obj/effect/turf_decal/tile/blue{
 	dir = 1
@@ -8758,12 +8763,6 @@
 	},
 /turf/closed/wall/r_wall,
 /area/security)
-"iwP" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
-/turf/open/floor/monotile/light,
-/area/crew_quarters/kitchen)
 "ixm" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -12267,6 +12266,11 @@
 	},
 /turf/open/floor/monotile/steel,
 /area/crew_quarters/heads/xo)
+"lME" = (
+/obj/effect/turf_decal/tile/green,
+/obj/machinery/vending/donksofttoyvendor,
+/turf/open/floor/monotile/steel,
+/area/crew_quarters/cafeteria)
 "lNg" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
 	dir = 8
@@ -16669,6 +16673,15 @@
 /obj/machinery/duct,
 /turf/open/floor/plating,
 /area/maintenance/nsv/deck1/starboard)
+"qEc" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
+/obj/machinery/computer/order_console/cook{
+	dir = 1
+	},
+/turf/open/floor/monotile/light,
+/area/crew_quarters/kitchen)
 "qEf" = (
 /turf/closed/wall/r_wall,
 /area/quartermaster/qm)
@@ -17663,6 +17676,10 @@
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ai_monitored/nuke_storage)
+"ruc" = (
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/monotile/light,
+/area/medical/virology)
 "run" = (
 /obj/structure/cable,
 /obj/machinery/door/firedoor/border_only{
@@ -18427,10 +18444,6 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/quartermaster/miningdock)
-"sil" = (
-/obj/structure/table,
-/turf/open/floor/carpet/ship,
-/area/medical/virology)
 "sio" = (
 /turf/open/floor/monotile/dark,
 /area/crew_quarters/cafeteria)
@@ -20902,6 +20915,14 @@
 /obj/machinery/duct,
 /turf/open/floor/monotile/dark,
 /area/science)
+"uAZ" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/stripes/line{
+	dir = 9
+	},
+/obj/structure/overmap/small_craft/combat/light,
+/turf/open/floor/engine/airless,
+/area/space/nearstation)
 "uBW" = (
 /obj/effect/turf_decal/tile/blue/nfz{
 	dir = 8
@@ -24650,6 +24671,20 @@
 /turf/open/floor/monotile/light,
 /area/medical/medbay/central)
 
+"fEu" = (
+/obj/machinery/personal_atm,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/neutral{
+	dir = 4
+	},
+/turf/open/floor/plasteel/grid/steel,
+/area/hallway/nsv/deck1/hallway)
+"vGK" = (
+/obj/machinery/centcom_vault,
+/turf/open/floor/plasteel/grid/steel,
+/area/hallway/nsv/deck1/hallway)
 (1,1,1) = {"
 rYi
 rYi
@@ -50986,7 +51021,7 @@ iKh
 bPt
 jKV
 jtD
-iwP
+qEc
 rQM
 ibK
 wYO
@@ -52005,7 +52040,7 @@ wet
 sux
 rlh
 iSk
-jqP
+lME
 nSJ
 gwc
 ehR
@@ -54844,7 +54879,7 @@ pIC
 efL
 kYE
 pIC
-wcA
+fEu
 mIa
 hwr
 hmO
@@ -62064,7 +62099,7 @@ hLe
 qrv
 ioi
 qVG
-fLZ
+ruc
 fLZ
 sKN
 cvE
@@ -62317,7 +62352,7 @@ vyx
 gDe
 hRA
 cvE
-sil
+cCl
 qrv
 ayy
 cvE
@@ -64351,7 +64386,7 @@ rsN
 aRb
 pIC
 oFh
-azr
+vGK
 azr
 cEc
 wxq
@@ -69263,7 +69298,7 @@ uyj
 pgd
 uyj
 uyj
-uyj
+oxG
 wUg
 cic
 tBR
@@ -69519,7 +69554,7 @@ uyj
 uyj
 uyj
 uyj
-oxG
+uyj
 uyj
 npv
 cic
@@ -70290,8 +70325,8 @@ uyj
 uyj
 uyj
 uyj
-oxG
 uyj
+oxG
 pBJ
 cic
 tBR
@@ -71061,7 +71096,7 @@ uyj
 uyj
 uyj
 uyj
-oxG
+uyj
 uyj
 sOr
 cic
@@ -71319,7 +71354,7 @@ uyj
 uyj
 uyj
 uyj
-uyj
+oxG
 lph
 cic
 aWp
@@ -71801,19 +71836,19 @@ cic
 qmO
 cic
 cic
-cic
+hiW
 cic
 qmO
 cic
 cic
 cic
-cic
+hiW
 qmO
 uRD
 fPi
 diQ
 diQ
-uRD
+uAZ
 tny
 diQ
 diQ
@@ -72057,19 +72092,19 @@ cic
 cic
 cic
 cic
-hiW
 cic
 cic
 cic
 cic
 cic
-hiW
+cic
+cic
 cic
 cic
 tBR
 crh
 cic
-hiW
+cic
 tBR
 crh
 cic

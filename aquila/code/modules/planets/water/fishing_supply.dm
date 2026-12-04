@@ -10,6 +10,7 @@
 		/obj/item/fishing_rod,
 		/obj/item/storage/box/fishing_worms,
 		/obj/item/storage/box/fishing_worms,
+		/obj/item/wallframe/fish_mount,
 	)
 	crate_name = "skrzynia wędkarska"
 

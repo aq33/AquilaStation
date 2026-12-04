@@ -280,6 +280,11 @@
 			if(outbreak.chosen_disease in infection.diseases)
 				carries_disease = TRUE
 		TEST_ASSERT(carries_disease, "[stain] does not carry the outbreak disease")
+	// The first three stains give off a pathogen cloud (virology/pathogen_cloud.dm)
+	for(var/turf/stained as anything in turfs)
+		var/obj/effect/pathogen_cloud/cloud = locate() in stained
+		TEST_ASSERT(cloud, "The stain at [stained] gave off no pathogen cloud")
+		qdel(cloud)
 	qdel(outbreak)
 
 /// A ripe tray gives histamine to a breathing human once and stops pollinating after the harvest

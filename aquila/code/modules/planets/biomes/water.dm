@@ -98,7 +98,14 @@
 	open_turf_types = list(/turf/open/water/planet/stormy = 1)
 	flora_spawn_chance = 0
 	mob_spawn_chance = 1.4
-	mob_spawn_list = list(/mob/living/basic/carp = 1)
+	mob_spawn_list = list(
+		/mob/living/basic/carp = 1,
+		/mob/living/basic/planet_shark = 3,
+		/mob/living/basic/carp/sharkminnow = 2,
+		/mob/living/basic/carp/cosmoshark = 1,
+		/mob/living/basic/aquila_void_fauna/space_whale/planet = 1,
+		/mob/living/basic/planet_fish/pike = 2,
+	)
 
 /// Mokre jaskinie z rudami (Shiptest: cave/waterplanet)
 /datum/planet_biome/cave/water
@@ -121,6 +128,12 @@
 /// Zalane korytarze: na wodzie glony i wodorosty
 /datum/planet_biome/cave/water/flooded
 	open_turf_types = list(/turf/open/water/planet/stormy/underground = 1)
+	mob_spawn_list = list(
+		/mob/living/basic/bear/cave = 5,
+		/mob/living/basic/mining/lobstrosity/beach = 1,
+		/mob/living/basic/planet_fish/pike = 2,
+		/mob/living/basic/planet_shark/eel = 1,
+	)
 	flora_spawn_list = list(
 		/obj/structure/flora/rock/beach = 1,
 		/obj/structure/flora/rock/asteroid = 6,

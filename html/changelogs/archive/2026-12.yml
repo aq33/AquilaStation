@@ -1,0 +1,175 @@
+'2026-12-01':
+  Joker66613:
+  - balance: 'Upadek z piętra rzadziej uszkadza kręgosłup: z dwóch pięter złamanie
+      zdarza się rzadko, z trzech w połowie przypadków.'
+  - balance: Trafienia w okręt gracza robią płytsze wyłomy, a seria w jedno miejsce
+      nie przebija go głębiej niż na 6 pól.
+  - bugfix: Rzucony albo zrzucony z piętra worek prochu nie zaczyna się przegrzewać.
+  - rscadd: 'Amunicja polana wodą albo pianą jest przez 3 minuty mokra: ogień jej
+      nie zapala, a wybuch obok rzadziej. Mokry proch daje w dziale połowę mocy i
+      nie da się go spakować w burtówkę.'
+  - rscadd: 'Stojak na amunicję ma płaszcz wodny: wlej do niego wodę, żeby chronić
+      zawartość przed ogniem i wybuchami.'
+  - rscadd: 'Uszkodzone uszy zniekształcają słyszaną mowę: część słów dochodzi jako
+      szum. Granat hukowy mocniej uszkadza uszy.'
+  - rscadd: Dwa takie same magazynki można skleić taśmą klejącą; po wyjęciu pustego
+      broń od razu dostaje drugi.
+  - rscadd: 'Nadane medale zostają między rundami: postać dostaje w plecaku kasetkę
+      ze swoimi medalami.'
+  - admin: Verb Revoke Saved Medal usuwa zapisany medal.
+  - rscadd: Dobrowolne pole „Słabości i sekrety” w kreatorze postaci, widoczne tylko
+      dla antagonisty, którego celem jest postać.
+  - rscadd: Szafki na akta pamiętają dokumenty między rundami.
+  - rscadd: Na planetach są punkty pomiarowe; skaner pomiarowy z protolatu nauki zbiera
+      z nich dane, które oddaje się za punkty badań albo kredyty.
+  - rscadd: 'Trauma psychiczna: ciężkie przeżycia podnoszą stres pourazowy, który
+      może skończyć się łagodnym urazem mózgu. Lekarz leczy go teczką terapeuty.'
+  - rscadd: Analizator zdrowia pokazuje poziom stresu pourazowego.
+  - rscadd: 'Nowy antagonista na kaflach pola minowego: saperzy Syndykatu, którzy
+      przylatują Skipjackiem (statek według mapy Baystation12), sami dokują do okrętu
+      i muszą utrzymać zajęty przedział przez 15 minut.'
+  - rscadd: 'Nowy antagonista na kaflach mgławicy: Tajemniczy Pozaziemscy, wrodzy
+      albo pokojowi, z własnym językiem.'
+  - rscadd: 'Inkubator zarodków w nauce: zarodek obcego wyrasta na posłusznego ksenomorfa
+      sterowanego słuchawkami.'
+  - admin: Verb Toggle Xeno Incubation wyłącza hodowlę ksenomorfów.
+  - rscadd: 'Nowa misja Wyprawa: placówki z zagadkami (przewody, pokrętła, kondensatory,
+      hasła) prowadzą do skarbca korporacji.'
+  - bugfix: Wiadomości PDA są tłumaczone dla obcokrajowca i od obcokrajowca, w czacie
+      i w historii PDA.
+  - bugfix: W angielskiej wersji programatora nanitów wraca ikona „Plus”.
+  - bugfix: Dymki czatu usunięte przed czasem (np. „…” obcokrajowca przy tłumaczu
+      na żywo) nie wiszą już na ekranie.
+  - bugfix: RPD w samym trybie Niszczenie rozbiera klikniętą rurę (rurę pod wysokim
+      ciśnieniem trzeba odkręcić kluczem), a inne tryby nie niszczą już części zsypów
+      i tub.
+  - bugfix: Guzik rolet chłodzenia SM na Padalcu stoi w hali silnika i działa.
+  - bugfix: Scena zniszczenia okrętu na koniec rundy wypełnia cały ekran, a wrak jest
+      na środku.
+  - rscadd: Konsola zamówień kuchni na Atlasie, Padalcu, Trawniku, Atlantis i von
+      Neumannie.
+  - rscadd: Patelnie, rondle, naczynia żaroodporne, koszyki, ruszty i miseczka do
+      lodów w automacie z zastawą.
+  - soundadd: Wystrzelona atomówka ogłasza na okręcie, w który leci, ostrzeżenie z
+      dźwiękiem nadlatującego pocisku.
+  - tweak: Czerwone światła alarmu bojowego i alarmu Zebra świecą przez cały alarm.
+  - rscdel: Usunięta drużyna pilotów Echo. Piloci trafiają do zwykłych drużyn.
+  - imageadd: Myśliwce na pokładzie mają ostre sprite'y w dwa razy większej rozdzielczości.
+  - tweak: Myśliwce na pokładzie zajmują tyle miejsca, ile widać (lekki 4×4, ciężki
+      6×6). Katapulta, holownik i rama stawiają je tak, żeby się mieściły.
+  - bugfix: Malowanie myśliwca nie znika po locie na overmapę.
+  - rscdel: Z hangaru Trawnika zniknął ciężki myśliwiec, bo się w nim nie mieści.
+  - rscadd: 'Bankomat osobisty i aplikacja Bank na tabletach: przelewy, kantor Żetonów
+      Syndykatu, wymiana punktów Bitrunningu, giełda akcji działów, loteria, zdrapki,
+      ubezpieczenie NFZ i Związek Zawodowy.'
+  - rscadd: Agenci Syndykatu (drużyny, załoga Syndykatu, zdrajcy, Incursion, boty
+      abordażowe) mają przy sobie Żetony Syndykatu, a czarny rynek przyjmuje je zamiast
+      kredytów.
+  - rscadd: 'Sejf CentCom: skrytka na kredyty i pamiątki przechowywana między rundami.'
+  - balance: Pensje pomijają zmarłych w aktach, Ochrona dostaje dodatek za więźniów,
+      a za pracę w swoim dziale są niewielkie premie.
+  - bugfix: Budżet Syndykatu dostaje własny przydział zamiast podwójnego przydziału
+      dla Uzbrojenia.
+  - bugfix: Enzym bólu robi się z proszku swędzącego, skondensowanej kapsaicyny i
+      formaldehydu zamiast histaminy dostępnej tylko w uplinku.
+  - bugfix: Szablon z włączonymi urządzeniami gazowymi (np. silnik HFR, ruiny) wczytany
+      w trakcie rundy nie psuje już sieci rur.
+  - rscadd: 'Dziesięć nowych broni: wojskowy karabin pulsacyjny M19C4, karabin antycząstkowy,
+      AKMS, XL8, karabin bojowy, PDW P90K, PM Atreides, karabin NT M44A i SG-XM29.'
+  - rscadd: M44A i XL8 do kupienia w cargo; karabin bojowy, P90 i XM29 w uplinku;
+      AKMS i P90 u handlarza DonkCo; AKMS w sklepie złomiarzy.
+  - rscadd: 'Nowi abordażyści: Syndykat z karabinem bojowym i piraci z AKMS. Dowódca
+      okrętu Syndykatu nosi XM29, abordażysta z PM-em czasem P90.'
+  - rscadd: 'Karabin antycząstkowy w protolathe górnictwa: urabia skałę, ale poza
+      próżnią się zacina, a nawet wybucha.'
+  - tweak: ERT ochrony nosi M19C4 i disabler zamiast taktycznej broni energetycznej,
+      a gangi dostają Atreidesa zamiast Uzi w zrzucie.
+  - imageadd: Disabler wygląda jak X-41.
+  - soundadd: Dźwięki strzałów nowych broni.
+  - rscadd: 'Dodano modułową trwałość pokładu między zmianami: wygasające ślady walki/krwi/graffiti,
+      tablice ogłoszeń, plakaty, samoprzylepne karteczki, ukryte skrytki pod podłogą,
+      wybrane szafki/smartfridge oraz szafki i słoiki na okazy badawcze. Szafki i
+      lodówki przechodzą tylko na okręcie zachowanym między rundami; nowy okręt zaczyna
+      z pustymi.'
+  - rscadd: Dodano trwałe ramki zdjęć, albumy fotograficzne, ulepszoną galerię obrazów
+      z patronatem za kredyty, gabloty trofeów oraz wagi/rozmiary ryb z ściennymi
+      deskami trofeów i rejestrem połowów.
+  - rscadd: Dodano wiadomości w butelkach wrzucanych do wody (i losowe dryfujące notatki/zdjęcia
+      z szansą 0,2%) wyławiane podczas wędkowania między kampaniami.
+  - rscadd: Dodano trwałe blizny bojowe/operacyjne z przełącznikiem w preferencjach
+      postaci (resetowane po śmierci lub zmianie ciała).
+  - rscadd: Dodano kolekcjonerskie karty Floty Aquila, paczki boosterów, osobisty
+      klaser oraz quirk Kolekcjoner Kart z zapisem talii bez utraty po śmierci postaci.
+  - rscadd: Dodano Syndimatic — preinstalowaną w PDA i komputerach trwałą sieć fotograficzną
+      działającą między kampaniami z profilami, polubieniami, komentarzami, obserwowaniem,
+      blokadami i moderacją.
+  - rscadd: Dodano kulki z losowym pluszakiem (automat Donksoft, skrzynia w cargo);
+      pluszaki można wkładać do klasera kolekcji razem z kartami.
+  - rscadd: Automat Donksoft z kartami, kulkami i klaserami stoi teraz na każdym okręcie
+      w rotacji (teatr, stołówka albo pokład przyrodniczy).
+  - config: Dodano flagi konfiguracji AQUILA_SHIP_PERSISTENCE oraz AQUILA_PERSISTENCE_NON_CANON.
+  - server: Dodano schemat migracji SQL w SQL/aquila_persistence_v1.sql (tabele SS13_character_scars,
+      SS13_character_cards, SS13_fish_progress oraz SS13_syndimatic_*; moduły używają
+      również fallbacku JSON i tworzą tabele przez CREATE TABLE IF NOT EXISTS).
+  - server: Dodano tabele SS13_syndimatic_likes i SS13_syndimatic_comment_votes (trwałe
+      polubienia i głosy na komentarze w Syndimatic).
+  - rscadd: 'Żandarmeria: każda zmiana statusu w kartotece jest ogłaszana na kanale
+      Żandarmerii (aresztowanie i osadzenie także Dowództwu), aresztowanie i przeszukanie
+      wymagają powodu.'
+  - bugfix: Osadzenie i koniec wyroku w GenPopie zmieniają status widoczny na HUD-zie
+      ochrony.
+  - rscadd: Niezapłacony w ciągu 10 minut mandat zamienia się w nakaz aresztowania.
+  - rscadd: Implant alarmu śmierci nadaje na kanały Żandarmerii i Medyczny. Nikt nie
+      ma go na start, drukuje go tokarka Żandarmerii i protolat medyczny.
+  - rscadd: 'Zegar celi: osadzony, zarzuty z kodeksu, status w kartotece, ostrzeżenie
+      przed końcem, pauza i ułaskawienie przez Kapitana albo Komendanta.'
+  - rscadd: Kaucja za osadzonych w kasie grzywien.
+  - rscadd: Planer zarzutów, projektor nakazu i skrzynka skarg.
+  - rscadd: 'Kod Żandarmerii: język, w którym meldunki brzmią dla obcych jak kody
+      zmieniające się co rundę.'
+  - rscadd: Polskie formularze w kserokopiarce i 8 nowych formularzy Żandarmerii.
+  - rscadd: Trwałe stopnie Żandarma z awansami i degradacją w konsoli rekordów, z
+      premią do pensji.
+  - rscadd: 'Kodeks: przewinienia dyscyplinarne.'
+  - rscadd: Wyroki od 15 minut pokazują się w aktach postaci w kolejnych rundach.
+  - imageadd: Sprite'y planera zarzutów, projektora nakazu i skrzynki skarg.
+'2026-12-03':
+  Joker66613:
+  - rscadd: Chorzy na choroby powietrzne wypuszczają dryfujące chmury patogenów. Widać
+      je w okularach patologicznych, a usuwa środek czyszczący.
+  - rscadd: Okulary patologiczne dla wirusologa i mata skanująca parametry życiowe
+      w wirusologii.
+  - rscadd: 'Odporność organizmu: odpoczynek w łóżku, sytość, ciepło i rosół spowalniają
+      chorobę, głód, zimno i brud ją przyspieszają.'
+  - rscadd: 'Osiem nowych objawów wirusów oraz nowe choroby: Czarna maź, Vastantes
+      Carnes, Likankaszel, Rak krabi, COVID-19 i choroby z jedzenia upuszczonego na
+      brudną podłogę.'
+  - rscadd: Cargo skupuje szczepionki (do 4 butelek na szczep) i ma dwa nowe zlecenia
+      na wirusy.
+  - balance: Choroby powietrzne nie zarażają już losowo wszystkich w zasięgu dwóch
+      kratek, tylko przez chmurę.
+  - balance: Rad albo bardzo wysoka gorączka wypalają słabe choroby kosztem zdrowia.
+  - tweak: Ogłoszenie o skażonym pomieszczeniu nie podaje już jego nazwy.
+  - bugfix: Zlecenia Cargo na wirusy poprawnie rozpoznają pojemniki.
+  - rscadd: Skaner detektywa podaje przybliżony wiek odcisków, krwi i włókien.
+  - rscadd: Mydłem albo szmatą (prawy przycisk, 12 s) można zatrzeć ślady na przedmiocie;
+      zostaje ślad czyszczenia widoczny w skanerze.
+  - rscadd: Lampa UV w szafce detektywa ujawnia zmytą krew w promieniu 3 kratek.
+  - rscadd: 'Tryb noir na fedorze detektywa: świat czarno-biały, ślady na czerwono.'
+  - rscadd: 'BloodTrak: świeża krew wskazuje właściciela.'
+  - rscadd: 'Okulary śledcze: widać, na co patrzą ludzie wokół.'
+  - rscadd: Pluskwa detektywa ma mikrofon; w uplinku pluskwa w paczce papierosów.
+  - rscadd: Alkomat dla Żandarmerii i medyków.
+  - imageadd: Sprite lampy UV.
+  - soundadd: Dźwięki tropu w trybie noir.
+  - rscadd: 'Każdy typ planety ma nową faunę: około 110 nowych zwierząt i potworów
+      (yeti, samaki, żółciowce, shantaki, roślina ludożerna, zeq, szlamy, foki i morsy,
+      rekiny i węgorze, kraby rudne, drony Syndykatu, hiveboty, kosmiczny robak i
+      wiele innych).'
+  - rscadd: Księżyc, pole bitwy, gazowy olbrzym, płycizny i powierzchnia planety mglistej
+      mają wreszcie własną faunę.
+  - rscadd: Moby wodne pływają tylko w wodzie i duszą się na lądzie; część mobów ma
+      pancerz, pożera bezwładne ofiary albo odskakuje po trafieniu.
+  - imageadd: Ikony fauny z tgstation, Baystation12, Polarisa, Goonstation, SS14,
+      Skyrata, Bubberstation i Monkestation.
+  - soundadd: Dźwięki yeti, rośliny ludożernej, fok, dronów i innych stworzeń.

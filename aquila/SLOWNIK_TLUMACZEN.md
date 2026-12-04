@@ -1141,6 +1141,13 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | taser | paralizator | m; istniejące (8×); odrzucone: taser |
 | ion rifle | karabin jonowy | m; nowe |
 | pulse rifle | karabin pulsacyjny | m; istniejące (3×) |
+| military pulse rifle | wojskowy karabin pulsacyjny | m; nowe (M19C4) |
+| battle rifle | karabin bojowy | m; nowe |
+| anti-particle rifle | karabin antycząstkowy | m; nowe; pocisk: „drobina antymaterii” |
+| PDW (personal defense weapon) | PDW | m; skrót bez tłumaczenia („PDW P90K”) |
+| caseless round | nabój bezłuskowy | m; istniejące |
+| jam (broni) | zacięcie / broń się zacina | n; nowe |
+| fizzle (strzał) | przepalony strzał, pocisk rozpada się w powietrzu | m; nowe |
 | kinetic accelerator | kinetyczny akcelerator | m; istniejące („moduły kinetycznego akceleratora”) |
 | kinetic crusher | kinetyczny miażdżyciel | m; istniejące |
 | syringe gun | wyrzutnia strzykawek | ż; nowe |
@@ -1348,6 +1355,9 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | penlight | latarka diagnostyczna | ż; nowe |
 | seclite | latarka żandarmska | ż; istniejące |
 | flare | raca | ż; nowe |
+| extraction flare (exfiltration) | raca ewakuacyjna | ż; nowe (Paradise) |
+| extraction portal | portal ewakuacyjny | m; nowe |
+| writhing mass / Extraction Mass (changeling) | wijąca się masa / Masa ewakuacyjna | ż; nowe |
 | glowstick | świetlik chemiczny | m; nowe |
 | lantern | latarenka | ż; nowe |
 | umbrella | parasol | m; nowe |
@@ -4155,6 +4165,115 @@ Oznaczenia w kolumnie uwag:
 | Himan / Treader / Phaser / Mechiver | Przerobiony człowiek / Gąsienicznik / Migotacz / Mechiwer | m; nowe |
 | Type 34-C Fleshdrive (Tyrant) | Mięsonapęd 34-C | m; nowe |
 
+### 8c. Fauna planet (aq33/AquilaStation#744)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| diyaab | diyaab | nowe |
+| shantak | shantak | nowe |
+| big shantak | przywódca shantaków | nowe |
+| yithian | yithianin | nowe |
+| tindalos | tindalos | nowe |
+| minor amaros | mały amaros | nowe |
+| man-eating plant | roślina ludożerna | nowe |
+| plant mutant | zmutowany od zarodników | nowe |
+| meteor heart | serce meteoru | nowe |
+| space bat swarm | rój kosmicznych nietoperzy | nowe |
+| space tick | kosmiczny kleszcz | nowe |
+| space pike | kosmiczny szczupak | nowe |
+| space wasp | kosmiczna osa | nowe |
+| moon bee | pszczoła księżycowa | nowe |
+| space worm segment | segment kosmicznego robaka | nowe |
+| space worm | kosmiczny robak | nowe |
+| icemoon fox | lis lodowy | nowe |
+| arctic fox | lis polarny | nowe |
+| grenade penguin | pingwin z granatem | nowe |
+| juvenile arctic lobstrosity | młode arktyczne homarzysko | nowe |
+| rabble | motłoch | nowe |
+| snow rabble | motłoch śnieżny | nowe |
+| samak | samak | nowe |
+| stoat | gronostaj | nowe |
+| stoat kit | młody gronostaj | nowe |
+| space yeti | kosmiczny yeti | nowe |
+| super space yeti | superkosmiczny yeti | nowe |
+| gelatinous cube | kostka galaretowata | nowe |
+| Sholean grapes | kiście sholeańskie | nowe |
+| floating thing | unoszący się stwór | nowe |
+| plasma spore | zarodnik plazmowy | nowe |
+| zeq | zeq | nowe |
+| zeq queen | królowa zeq | nowe |
+| zeq duchess | księżna zeq | nowe |
+| zeqling | zeqlątko | nowe |
+| molder | pleśniak | nowe |
+| aberrant flesh | zdeformowane mięso | nowe |
+| Syndicate drone | dron Syndykatu | nowe |
+| Syndicate hunter-killer drone | dron łowca-zabójca Syndykatu | nowe |
+| Syndicate artillery drone | dron artyleryjski Syndykatu | nowe |
+| Syndicate railgun drone | dron z railgunem Syndykatu | nowe |
+| Syndicate salvage drone | dron złomiarski Syndykatu | nowe |
+| \improper Syndicate ED-209(+1) Robot | \improper Robot ED-209(+1) Syndykatu | nowe |
+| looter shipbreaker | szabrownik rozbiórkowy | nowe |
+| laser looter shipbreaker | szabrownik rozbiórkowy z laserem | nowe |
+| banded snake | wąż pasiasty | nowe |
+| fennec | fenek | nowe |
+| ferret | fretka | nowe |
+| Bandito | Bandito | nowe |
+| mutant lizard | zmutowana jaszczurka | nowe |
+| ore crab | krab rudny | nowe |
+| quartz crab | krab kwarcowy | nowe |
+| iron crab | krab żelazny | nowe |
+| coal crab | krab węglowy | nowe |
+| silver crab | krab srebrny | nowe |
+| gold crab | krab złoty | nowe |
+| uranium crab | krab uranowy | nowe |
+| bananium crab | krab bananowy | nowe |
+| rock worm | robak skalny | nowe |
+| giant scorpion | wielki skorpion | nowe |
+| looter | szabrownik | nowe |
+| big looter | wielki szabrownik | nowe |
+| heavy looter | ciężki szabrownik | nowe |
+| axe looter | szabrownik z toporem | nowe |
+| looter gunner | szabrownik strzelec | nowe |
+| ranged hivebot | hivebot strzelec | nowe |
+| rapid hivebot | szybkostrzelny hivebot | nowe |
+| laser hivebot | laserowy hivebot | nowe |
+| ionic hivebot | jonowy hivebot | nowe |
+| ember hivebot | żarowy hivebot | nowe |
+| guard hivebot | hivebot strażnik | nowe |
+| armored hivebot | pancerny hivebot | nowe |
+| riot hivebot | hivebot do tłumienia zamieszek | nowe |
+| commander hivebot | hivebot dowódca | nowe |
+| malfunctioning military robot | zepsuty robot wojskowy | nowe |
+| glockroach | glokaluch | nowe |
+| gangroach | gangaluch | nowe |
+| mobroach | mafialuch | nowe |
+| bloodroach | krwawy karaluch | nowe |
+| diseased rat | chory szczur | nowe |
+| cancer mouse | rakowa mysz | nowe |
+| seal | foka | nowe |
+| seal pup | foczka | nowe |
+| seal matriarch | matriarchini fok | nowe |
+| walrus | mors | nowe |
+| sharkminnow | rekinek | nowe |
+| cosmoshark | kosmorekin | nowe |
+| whale | wieloryb | nowe |
+| small fish | mała ryba | nowe |
+| pike | szczupak | nowe |
+| shark | rekin | nowe |
+| eel | węgorz | nowe |
+| giant crab | olbrzymi krab | nowe |
+| carcinus | karcynus | nowe |
+| trash frog | śmieciowa żaba | nowe |
+| crazy frog | szalona żaba | nowe |
+| suicide frog | żaba samobójca | nowe |
+| ash whelp | młody smok popielny | nowe |
+| bileworm | żółciowiec | nowe |
+| vileworm | plugawiec | nowe |
+| chasm lobstrosity | homarzysko otchłani | nowe |
+| juvenile chasm lobstrosity | młode homarzysko otchłani | nowe |
+| magma crab | krab magmowy | nowe |
+| deep magma crab | głębinowy krab magmowy | nowe |
+
 ## 9. Obszary i pomieszczenia (nazwy `/area`)
 
 Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych klocków. Wielka litera w każdym członie (jak w istniejących nazwach).
@@ -4818,3 +4937,68 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | vibing scanners | skanery wajbu | m mn.; nowe |
 | task module (Secbuddy) | moduł zadań | m; nowe |
 | bot elevator | winda dla botów | ż; istniejące |
+
+## Wirusologia (nowy moduł SS13)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| pathogen cloud | chmura patogenów | ż; suchy aerozol niosący szczepy w powietrzu |
+| pathology glasses | okulary patologiczne | pl; HUD medyczny + widzenie chmur patogenów |
+| Vitals Scanning Pad | mata skanująca parametry życiowe | ż; skan przejściowy z maptextem w śluzie |
+| immune overload | awaryjne przeładowanie odporności | n; wypalanie słabych chorób przez rad lub wysoką gorączkę |
+| Genetic Template | Szablon genetyczny | m; objaw nadający korzystną mutację |
+| Necrotic Resurrection | Martwicze wskrzeszenie | n; objaw wskrzeszenia, raz na nosiciela |
+| Inotropical Hyperfunction | Hiperfunkcja inotropowa | ż; adrenalina ratunkowa do 20 j., ponad to uszkodzenie serca |
+| Neural Blockade | Blokada neuronalna | ż; spowolnienie na wczesnych stadiach, oksykodon w 5. |
+| Alien Hand Syndrome | Zespół obcej ręki | m; samoczynne użycie trzymanego przedmiotu / przycisków |
+| Wild Snaps | Dzikie pstryknięcia | n mn.; narastające pstrykanie do wybuchu |
+| Projectile Bee Egg Sneezing | Kichanie pszczelimi jajami | n; wystrzeliwanie pszczelich jaj przy kichaniu |
+| Black Goo | Czarna maź | ż; ukryty przed MedHUD mutagen 7x szybszy na zwłokach |
+| Vastantes Carnes | Vastantes Carnes | łac.; choroba prionowa ukryta przed MedHUD |
+| Lycancoughy | Likankaszel | m; wykasływanie pluszaków i szczeniaków corgi |
+| Crab Cancer | Rak krabi | m; chitynowe zwyrodnienie (lek: spacyklina/mutadon) |
+| Carpellosis / Gastritium / Nebula Nausea | Karpelloza / Gastrytium / Mgławicowe mdłości | ż / n / n mn.; zatrucia podłogowe |
+| survey scanner | skaner pomiarowy | m; nowe (planety, shiptest-ss13/Shiptest#2103) |
+| survey point | punkt pomiarowy | m; nowe |
+| post-traumatic stress | stres pourazowy | m; nowe (licznik traumy psychicznej, analizator zdrowia) |
+| therapy session | rozmowa terapeutyczna | ż; nowe (teczka terapeuty) |
+| therapist's folder | teczka terapeuty | ż; nowe |
+| Syndicate sapper | saper Syndykatu | m; nowe (antagonista midround) |
+| sapper leader | dowódca saperów | m; nowe |
+| sapper zone | strefa saperów | ż; nowe |
+| zone marker | znacznik strefy | m; nowe |
+| Syndicate foothold | przyczółek Syndykatu | m; nowe |
+| Enigmatic Extraterrestrials | Tajemniczy Pozaziemscy | m mn.; nowe (antagonista) |
+| Enigmatic (language) | Enigmatyczny | m; nowe (język kosmitów) |
+| alien capsule | obca kapsuła | ż; nowe |
+| alien sampler | obcy próbnik | m; nowe |
+| alien gift | obcy dar | m; nowe |
+| obedient xenomorph (leashed) | posłuszny ksenomorf | m; nowe (ksenomorf na smyczy, cmss13-devs/cmss13#11199) |
+| feral xenomorph | zdziczały ksenomorf | m; nowe |
+| embryo incubator | inkubator zarodków | m; nowe (maszyna nauki) |
+| xenomorph control headphones | słuchawki sterujące ksenomorfem | mn; nowe |
+| control headset (on the xenomorph) | słuchawka kontrolna | ż; nowe |
+| arrival ship / arrival from the map | statek przylotu / przylot z mapy | m; nowe (antagoniści przylatują własnym statkiem na overmapie) |
+| Skipjack (Vox raider ship) | Skipjack | m; nowe, nazwa własna statku |
+| fuel heater (shuttle) | podgrzewacz paliwa | m; istniejące |
+| pilot station / helm (small craft) | stanowisko pilota | n; istniejące |
+| Expedition (overmap mission) | Wyprawa | ż; nowe (misja: placówki z zagadkami po kolei, skarbiec na końcu) |
+| expedition outpost | placówka wyprawy | ż; nowe |
+| security lock (puzzle) / lock released | zabezpieczenie / zabezpieczenie zwolnione | n; nowe |
+| security bolt (puzzle blast door) | rygiel zabezpieczenia | m; nowe |
+| data core | rdzeń danych | m; nowe |
+| manual terminal | terminal instrukcji | m; nowe |
+| wire panel | panel przewodów | m; nowe |
+| dial board | tablica pokręteł | ż; nowe |
+| capacitor bank | bateria kondensatorów | ż; nowe |
+| corporate vault | skarbiec korporacji | m; nowe |
+
+## Ekonomia, waluty i sejf CentCom
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| Syndicate token | żeton Syndykatu | m; waluta Syndykatu (`żet.`): przy agentach Syndykatu, wymiana w bankomacie, płatność na czarnym rynku |
+| Medical insurance (NFZ Standard / Premium) | ubezpieczenie NFZ (Standard / Premium) | n; składka na Medbay, priorytet klonowania; w EN wraca do `Medical` |
+| scratchcard | zdrapka | ż; los w automatach ShadyCigs i bankomatach |
+| CentCom vault | Sejf CentCom | m; persystentna skrytka per `ckey` |
+| department stocks | giełda działów | ż; udziały działów wypłacające kwartalne dywidendy |

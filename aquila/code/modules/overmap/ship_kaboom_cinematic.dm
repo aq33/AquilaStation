@@ -35,8 +35,12 @@ GLOBAL_LIST_EMPTY(ship_kaboom_source)
 	layer = KABOOM_LAYER
 
 /datum/cinematic/nsv_kaboom
-	/// Plansza sceny (tło gwiazd to zwykły ekran kinematyku)
+	/// Plansza sceny (okręt, wybuchy, wrak); trzęsie się przy trafieniach
 	var/atom/movable/screen/cinematic/ship_kaboom_stage/stage
+	/// Gwiazdy (480 px, widok 15×15) jako osobny obiekt ekranu zakotwiczony lewym dolnym rogiem, bez przesunięć.
+	/// Jako dziecko planszy z pixel_x = -224 przy każdej animacji sceny klient liczył je od środka widoku bez
+	/// ujemnego przesunięcia i poszerzał pole mapy o ~6 kafli w górę i w prawo (tło w lewym dolnym rogu, obok kafle).
+	var/atom/movable/screen/cinematic/backdrop
 	/// Biały błysk na cały widok
 	var/atom/movable/screen/cinematic/flash
 	var/obj/effect/abstract/ship_kaboom/ship
@@ -68,6 +72,11 @@ GLOBAL_LIST_EMPTY(ship_kaboom_source)
 	flash.layer = KABOOM_LAYER + 5
 	flash.alpha = 0
 	stage = new
+	backdrop = new
+	backdrop.icon = 'aquila/icons/effects/ship_kaboom.dmi'
+	backdrop.icon_state = "stars"
+	backdrop.screen_loc = "CENTER-7,CENTER-7"
+	backdrop.layer = KABOOM_LAYER
 	var/list/source = GLOB.ship_kaboom_source
 	if(length(source) == 2 && source[1] && (source[2] in icon_states(source[1])))
 		ship_icon = source[1]
@@ -77,31 +86,27 @@ GLOBAL_LIST_EMPTY(ship_kaboom_source)
 
 /datum/cinematic/nsv_kaboom/Destroy()
 	for(var/client/C as anything in watching)
-		C?.screen -= list(stage, flash)
+		C?.screen -= list(stage, backdrop, flash)
 	ship?.vis_contents.Cut()
 	stage?.vis_contents.Cut()
 	wreck.Cut()
 	ship = null
 	QDEL_LIST(parts)
 	QDEL_NULL(stage)
+	QDEL_NULL(backdrop)
 	QDEL_NULL(flash)
 	return ..()
 
 /datum/cinematic/nsv_kaboom/show_to(mob/M, client/C)
 	..()
-	C?.screen |= list(stage, flash)
+	C?.screen |= list(backdrop, stage, flash)
 
-/// Elementy sceny: gwiazdy (15×15 kafli, najmniejszy widok), okręt (dziobem w prawo) i punkty trafień
+/// Elementy sceny: okręt (dziobem w prawo) i punkty trafień; gwiazdy to osobny obiekt ekranu (backdrop)
 /datum/cinematic/nsv_kaboom/proc/build_scene()
 	var/icon/ship_sprite = icon(ship_icon, ship_state, SOUTH, 1)
 	ship_width = ship_sprite.Width()
 	ship_height = ship_sprite.Height()
 	ship_scale = max(1, round(KABOOM_SHIP_SIZE / max(ship_width, ship_height)))
-	var/obj/effect/abstract/ship_kaboom/stars = new_part()
-	stars.icon = 'aquila/icons/effects/ship_kaboom.dmi'
-	stars.icon_state = "stars"
-	place_centered(stars, 480, 480)
-	stage.vis_contents += stars
 	ship = new_part()
 	ship.icon = ship_icon
 	ship.icon_state = ship_state

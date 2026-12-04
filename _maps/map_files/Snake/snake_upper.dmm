@@ -2502,6 +2502,12 @@
 /obj/effect/decal/cleanable/oil,
 /turf/open/floor/plasteel/dark,
 /area/space)
+"ir" = (
+/obj/machinery/power/apc/auto_name/east,
+/obj/structure/cable,
+/obj/machinery/vending/donksofttoyvendor,
+/turf/open/floor/wood,
+/area/crew_quarters/theatre)
 "it" = (
 /obj/structure/disposalpipe/segment{
 	dir = 9
@@ -8913,13 +8919,6 @@
 /obj/item/pen/fourcolor,
 /turf/open/floor/circuit,
 /area/ai_monitored/turret_protected/ai)
-"Nt" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/camera/autoname,
-/turf/open/floor/plasteel/white,
-/area/medical/virology)
 "Nv" = (
 /obj/structure/cable,
 /obj/machinery/power/apc/auto_name/south,
@@ -9824,6 +9823,14 @@
 /obj/structure/fans/tiny,
 /turf/open/floor/plating,
 /area/science/test_area)
+"RH" = (
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table,
+/obj/machinery/reagentgrinder,
+/obj/item/radio/intercom/directional/south,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/floor/plasteel/white,
+/area/medical/virology)
 "RI" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 8
@@ -10033,13 +10040,6 @@
 /obj/structure/cable,
 /turf/open/floor/plasteel/techmaint,
 /area/science/robotics)
-"Sw" = (
-/obj/structure/table,
-/obj/machinery/reagentgrinder,
-/obj/item/radio/intercom/directional/south,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel/white,
-/area/medical/virology)
 "Sx" = (
 /obj/structure/closet/secure_closet/freezer/kitchen,
 /obj/machinery/firealarm/directional/north,
@@ -10514,6 +10514,14 @@
 	},
 /turf/open/floor/plasteel,
 /area/science/robotics)
+"Vl" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/camera/autoname,
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/plasteel/white,
+/area/medical/virology)
 "Vm" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -11449,6 +11457,14 @@
 /turf/open/floor/plasteel,
 /area/maintenance/fore)
 
+"VF" = (
+/obj/machinery/personal_atm,
+/turf/open/floor/plating,
+/area/crew_quarters/fitness/recreation)
+"HF" = (
+/obj/machinery/centcom_vault,
+/turf/open/floor/carpet/red,
+/area/crew_quarters/theatre)
 (1,1,1) = {"
 zQ
 zQ
@@ -37528,7 +37544,7 @@ aT
 dO
 fa
 eT
-dL
+VF
 UK
 Yb
 PF
@@ -44484,7 +44500,7 @@ Ui
 gK
 LK
 mb
-Sw
+RH
 UB
 oI
 zQ
@@ -44740,7 +44756,7 @@ nN
 nN
 hu
 JA
-Nt
+Vl
 dA
 gc
 Ez
@@ -48322,7 +48338,7 @@ ak
 ak
 ak
 ak
-ak
+Pz
 ak
 ak
 Hl
@@ -48578,7 +48594,7 @@ ak
 ak
 ak
 ak
-Pz
+ak
 ak
 ak
 Kf
@@ -52194,7 +52210,7 @@ cT
 dE
 cT
 dy
-cR
+HF
 Hl
 zQ
 zQ
@@ -52958,7 +52974,7 @@ Hl
 lE
 gp
 KB
-dj
+ir
 cT
 dG
 du

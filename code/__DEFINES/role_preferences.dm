@@ -70,6 +70,7 @@
 #define ROLE_BINGLE				"Bingle" //AQ - port z Monkestation
 #define ROLE_ABANDONED_IPC		"Abandoned IPC" //AQ - port z Monkestation
 #define ROLE_WIRE_PRIEST		"Wire Priest" //AQ - port z Bubberstation
+#define ROLE_AQ_ENIGMATIC		"Enigmatic Extraterrestrial" // AQ EDIT - Tajemniczy Pozaziemscy (pomysł z vgstation-coders/vgstation13#22239)
 
 /// Roles that are antagonists, roundstart or not, and have passes to do.. antagonistry
 GLOBAL_LIST_INIT(antagonist_bannable_roles, list(
@@ -124,6 +125,7 @@ GLOBAL_LIST_INIT(antagonist_bannable_roles, list(
 	ROLE_BINGLE, //AQ
 	ROLE_ABANDONED_IPC, //AQ
 	ROLE_WIRE_PRIEST, //AQ
+	ROLE_AQ_ENIGMATIC, // AQ EDIT - Tajemniczy Pozaziemscy
 ))
 //nsv13 - pvp + bloodling modes added here
 
