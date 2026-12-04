@@ -72,11 +72,8 @@
 	current_tint = belt_colors[phase]
 	tint_queue = lit_space?.Copy()
 
-/// Przebarwia pola z kolejki, ile zmieści się w ticku; podczas Zaćmienia kultu nie barwi wcale
+/// Przebarwia pola z kolejki, ile zmieści się w ticku
 /datum/round_event/aquila_hex_comet_belt/proc/process_tint()
-	if(SShell_universe.hell_time)
-		tint_queue = null
-		return
 	while(length(tint_queue))
 		var/turf/T = tint_queue[length(tint_queue)]
 		tint_queue.len--
@@ -93,14 +90,13 @@
 				. += S
 		CHECK_TICK
 
-/// Koniec przelotu: światło gwiazd wraca do barwy początkowej (w tle, z CHECK_TICK). Podczas Zaćmienia kultu niebem
-/// rządzi Zaćmienie i samo przywróci barwę, gdy się skończy.
+/// Koniec przelotu: światło gwiazd wraca do barwy początkowej (w tle, z CHECK_TICK)
 /datum/round_event/aquila_hex_comet_belt/proc/restore_starlight()
 	stopped = TRUE
 	var/list/tinted = lit_space
 	lit_space = null
 	tint_queue = null
-	if(!length(tinted) || SShell_universe.hell_time)
+	if(!length(tinted))
 		return
 	INVOKE_ASYNC(src, PROC_REF(tint_space), tinted, null)
 

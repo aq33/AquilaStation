@@ -7,10 +7,13 @@
 
 /// Po przyzwaniu Nar'Sie kaplica przestaje chronić przed kultem (jak w Paradise)
 /proc/aq_narsie_unleashed()
-	var/datum/team/cult/cult = locate_team(/datum/team/cult)
-	return cult?.stage == BLOODCULT_STAGE_NARSIE
+	return !QDELETED(GLOB.cult_narsie)
 
-// --- Kult krwi: jedno miejsce, z którego korzystają runy, talizmany, krwawy skok, zaklęcia i rytuały ---
+// --- Kult krwi: jedno miejsce, z którego korzystają runy i magia krwi (aquila/code/modules/antagonists/cult/cult_holy.dm) ---
+
+/// Czy mob jest odcięty od magii kultu krwi (kaplica, święty implant)
+/mob/proc/occult_muted()
+	return FALSE
 
 /mob/occult_muted()
 	. = ..()

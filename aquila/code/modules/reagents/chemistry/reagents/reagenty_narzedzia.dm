@@ -621,16 +621,6 @@
 /proc/aq_holy_salt_on(turf/T)
 	return locate(/obj/effect/decal/cleanable/food/salt/holy) in T
 
-/// Upiór (revenant) zatrzymuje się na każdej soli w Process_Incorpmove (mob_movement.dm), więc też na tej.
-/// Projekcja astralna kultu w formie ducha (bloodcult/constructs/astral_shade.dm) przenika ściany, ale nie sól święconą.
-/client/Process_Incorpmove(direct)
-	if(istype(mob, /mob/living/simple_animal/astral_projection))
-		var/turf/next = get_step_multiz(get_turf(mob), direct)
-		if(next && aq_holy_salt_on(next))
-			to_chat(mob, "<span class='warning'>Sól święcona zagradza ci drogę!</span>")
-			return
-	return ..()
-
 /// Demon cieni w cieniu (shadow_demon/shadow_demon_powers.dm)
 /obj/effect/dummy/phased_mob/shadow_crawl/relaymove(mob/user, direction)
 	var/turf/new_loc = get_step(src, direction)
