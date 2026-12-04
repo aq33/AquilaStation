@@ -195,13 +195,6 @@ GLOBAL_LIST_EMPTY(aq_prisoner_collars)
 		return TRUE
 	return ..()
 
-// Talizman dotykowy (np. ogłuszenie) nie sprawdza occult_muted()
-/obj/item/talisman/attack(mob/living/target, mob/living/user)
-	if(spell_type && IS_CULTIST(user) && user.aq_antimagic_collar())
-		to_chat(user, "<span class='warning'>Obroża tłumi moc talizmanu!</span>")
-		return
-	return ..()
-
 // Wampir: wszystkie moce idą przez can_use()
 /datum/action/vampire/can_use()
 	if(owner?.aq_antimagic_collar())
