@@ -197,11 +197,13 @@ GLOBAL_LIST_INIT(aquila_cult_shared_rituals, list(
 				break
 	cult_team.aquila_apply_power_look(body)
 
-/// Losuje nowy rytuał osobisty, innego rodzaju niż te, które kultysta już ma
-/datum/antagonist/cult/proc/aquila_add_ritual()
+/// Losuje nowy rytuał osobisty, innego rodzaju niż te, które kultysta już ma (i niż właśnie ukończony)
+/datum/antagonist/cult/proc/aquila_add_ritual(exclude_type)
 	var/list/candidates = GLOB.aquila_cult_personal_rituals.Copy()
 	for(var/datum/aquila_cult_ritual/ritual as anything in aquila_rituals)
 		candidates -= ritual.type
+	if(exclude_type && length(candidates) > 1)
+		candidates -= exclude_type
 	if(!length(candidates))
 		return null
 	var/ritual_type = pick(candidates)
@@ -233,11 +235,13 @@ GLOBAL_LIST_INIT(aquila_cult_shared_rituals, list(
 		if(!aquila_add_ritual())
 			break
 
-/// Losuje nowy rytuał wspólny, innego rodzaju niż obecne
-/datum/team/cult/proc/aquila_add_ritual()
+/// Losuje nowy rytuał wspólny, innego rodzaju niż obecne (i niż właśnie ukończony)
+/datum/team/cult/proc/aquila_add_ritual(exclude_type)
 	var/list/candidates = GLOB.aquila_cult_shared_rituals.Copy()
 	for(var/datum/aquila_cult_ritual/ritual as anything in aquila_rituals)
 		candidates -= ritual.type
+	if(exclude_type && length(candidates) > 1)
+		candidates -= exclude_type
 	// Pełny kult od razu ma wykonany „Pełny krąg”, więc go nie losujemy
 	if(aquila_cultist_cap && !aquila_has_free_slot())
 		candidates -= /datum/aquila_cult_ritual/reach_cap
@@ -264,16 +268,17 @@ GLOBAL_LIST_INIT(aquila_cult_shared_rituals, list(
 /datum/team/cult/proc/aquila_complete_ritual(datum/aquila_cult_ritual/ritual, datum/antagonist/cult/cultist_datum)
 	var/ritual_name = ritual.name
 	var/reward = ritual.reward
+	var/ritual_type = ritual.type
 	if(cultist_datum)
 		cultist_datum.aquila_rituals -= ritual
 		qdel(ritual)
-		cultist_datum.aquila_add_ritual()
+		cultist_datum.aquila_add_ritual(ritual_type)
 		message_admins("BLOODCULT: [key_name_admin(cultist_datum.owner)] kończy rytuał: [ritual_name].")
 		log_game("BLOODCULT: [key_name(cultist_datum.owner)] has completed the [ritual_name] ritual.")
 	else
 		aquila_rituals -= ritual
 		qdel(ritual)
-		aquila_add_ritual()
+		aquila_add_ritual(ritual_type)
 		message_admins("BLOODCULT: ukończono wspólny rytuał: [ritual_name].")
 		log_game("BLOODCULT: The [ritual_name] ritual has been completed.")
 	var/who = cultist_datum ? "[cultist_datum.owner.name] kończy rytuał" : "Kult kończy rytuał"
