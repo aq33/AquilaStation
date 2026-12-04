@@ -914,6 +914,8 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | barrier tape | taśma odgradzająca | ż; istniejące |
 | wet floor sign | znak „mokra podłoga” | m; nowe |
 | mop bucket / janitor cart | wiadro z mopem / wózek woźnego | n / m; nowe |
+| floor buffer upgrade / vacuum upgrade | ulepszenie: polerka do podłóg / ulepszenie: odkurzacz | n; istniejące / nowe (port techweb z tg) |
+| ticket machine / ticket / ticket machine controller | automat z numerkami / numerek / sterownik automatu z numerkami | m; nowe (port techweb z tg) |
 | plant pot | doniczka | ż; istniejące |
 | shuttle | prom | m; istniejące (383×); odrzucone: wahadłowiec (7×, tylko w nazwach obszarów) |
 | escape pod | kapsuła ratunkowa | ż; istniejące |
@@ -1105,6 +1107,7 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | shield | tarcza | ż; istniejące (33×) |
 | riot shield | tarcza prewencyjna | ż; nowe |
 | energy shield | tarcza energetyczna | ż; istniejące |
+| ballistic shield | tarcza balistyczna | ż; nowe |
 | handcuffs | kajdanki | mn; istniejące (14×) |
 | zipties / cable restraints | opaski zaciskowe | mn; istniejące (4×) |
 | flash | flash | m; istniejące (20×, „flasha”) |
@@ -1381,6 +1384,7 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | drinking glass | szklanka | ż; istniejące (28×) |
 | shot glass | kieliszek | m; istniejące |
 | mug | kubek | m; istniejące (7×) |
+| mauna mug | kubek Mauna | m; nowe (port techweb z tg) |
 | cup / paper cup | kubek / kubek papierowy | m; istniejące |
 | flask | piersiówka | ż; nowe; „flaszka” (istniejące 5×) dla flasks alchemicznych i ekstraktu |
 | captain's flask | piersiówka kapitana | ż; nowe |
@@ -2107,6 +2111,14 @@ Hasła zgłoszone przez tłumaczy paczek i sprawdzone w kodzie. Projekt (`/datum
 | lanyard (NSV13) | smycz | ż; „smycz dowódcy drużyny” |
 | MOD module (projekt) | Moduł MODsuitu: X | przedmiot: „moduł X MOD” (ten sam X w dopełniaczu, np. „moduł wiązki mikrofalowej MOD” / „Moduł MODsuitu: wiązka mikrofalowa”) |
 | MOD external plating | zewnętrzne poszycie MOD | n |
+| hardsuit module (Aquila, dawne MOD) | Moduł hardsuitu: X | projekt; przedmiot zostaje „moduł X MOD” |
+| kinesis (module) | kineza | ż; nowe: „moduł kinezy MOD”, „Moduł hardsuitu: kineza” |
+| patient transport / criminal capture (module) | transport pacjenta / zatrzymywanie przestępców | m / n; nowe |
+| joint torsion ratchet (module) | prądnica stawowa | ż; nowe; odrzucone: „zapadka skrętna stawów” |
+| waddle (module) | kaczy chód | m; nowe |
+| hardlight body bag / hardlight prisoner bag | holoworek na zwłoki / holoworek na więźnia | m; nowe; hardlight = twarde światło |
+| cinch (prisoner bag) | zaciągnąć pasy / poluzować pasy | nowe |
+| air tank (mech equipment) / air pump | montowany zbiornik powietrza / pompa powietrza | m / ż; nowe |
 | Kinetic Accelerator X Mod | Moduł kinetycznego akceleratora: X | m; odrzucone: „Mod kinetycznego…” |
 | night vision X HUD/goggles | noktowizyjny X | „noktowizyjny HUD medyczny”, „noktowizyjne gogle mezonowe” |
 | mech control module (płytka) | moduł sterowania uzbrojeniem i celowaniem X | m |
@@ -2117,6 +2129,12 @@ Hasła zgłoszone przez tłumaczy paczek i sprawdzone w kodzie. Projekt (`/datum
 | torpedo warhead (bunker buster / decoy) | głowica torpedy przeciwbunkrowej / torpedy-wabika | ż |
 | aircraft elevator | winda lotnicza | ż |
 | boarding firing pin | iglica abordażowa | ż |
+| outback / explorer firing pin | iglica „tylko poza okrętem” | ż; nowe (w tg „poza stacją”, u nas stacją jest okręt) |
+| enhanced interrogation chamber | komora wzmocnionych przesłuchań | ż; nowe |
+| hypnotic trigger (trauma) / trigger phrase | wyzwalacz hipnotyczny / fraza-wyzwalacz | m / ż; nowe |
+| bluespace anchor | kotwica bluespace | ż; nowe |
+| bot pad / bot pad controller | wyrzutnia botów / pilot wyrzutni botów | ż / m; nowe (jak „wyrzutnia bluespace”) |
+| biscuit card (paper biscuit) / confidential biscuit card | zapieczętowana koperta / poufna zapieczętowana koperta | ż; nowe; niezapieczętowana z autolatu: „koperta do zapieczętowania”; otwarcie to „rozerwać” |
 | acceleration chair | fotel przeciążeniowy | m |
 | flight control console / IFF console | konsola sterowania lotem / konsola IFF | ż |
 | airtight hatch | hermetyczny właz | m |
@@ -3081,6 +3099,7 @@ Odmianę stref daje helper `strefa_pl(zone, biernik)` z `aquila/code/__HELPERS/p
 | glands | gruczoły | mn; istniejące |
 | alien X (organ obcego) | X obcego (np. wątroba obcego) | wg organu; nowe |
 | cybernetic heart / liver / lungs / stomach | cybernetyczne serce / cybernetyczna wątroba / cybernetyczne płuca / cybernetyczny żołądek | wg organu; istniejące („cybernetyczne serce”) |
+| cybernetic ears / whisper-sensitive / x-ray ears | podstawowe cybernetyczne uszy / cybernetyczne uszy czułe na szept / cybernetyczne uszy rentgenowskie | mn; nowe (tg) |
 | upgraded cybernetic X | ulepszone cybernetyczne X | wg organu; nowe |
 | robotic eyes | robotyczne oczy | mn; nowe |
 | robotic voicebox | robotyczny syntezator mowy | m; nowe |
@@ -3225,6 +3244,9 @@ Odmianę stref daje helper `strefa_pl(zone, biernik)` z `aquila/code/__HELPERS/p
 | chemical bag / blood pack | worek chemiczny / worek z krwią | m; istniejące („Worki”) |
 | IV drip / saline drip | kroplówka / kroplówka z solą fizjologiczną | ż; istniejące |
 | automated IV drip | automatyczna kroplówka | ż; nowe (AquilaMed 5) |
+| intravenous medicine bag (chem pack) | worek na lek do kroplówki | m; nowe (port techweb z tg); zgrzewa się Alt+klikiem: „zgrzany worek” |
+| portable chemical mixer | przenośny mikser chemiczny | m; nowe (port techweb z tg) |
+| medical bed / brakes | łóżko medyczne / hamulce | n / mn; nowe (port techweb z tg); osobne od łóżka na kółkach (roller) |
 | splint | szyna | ż; nowe (AquilaMed 5) |
 | crutch / wooden crutch | kula medyczna / drewniana kula | ż; nowe (AquilaMed 5) |
 | amputation shears | nożyce do amputacji | mn; nowe (AquilaMed 5) |
@@ -3261,6 +3283,7 @@ Odmianę stref daje helper `strefa_pl(zone, biernik)` z `aquila/code/__HELPERS/p
 | chem sprayer | rozpylacz chemiczny | m; istniejące („rozpylacz”) |
 | defibrillator / compact / combat | defibrylator / kompaktowy / bojowy | m; istniejące |
 | defibrillator paddles | łopatki defibrylatora | mn; istniejące |
+| (PENLITE) defibrillator mount | uchwyt defibrylatora (PENLITE) | m; istniejące / nowe (PENLITE bez tłumaczenia, to nazwa modelu) |
 | roller bed | nosze na kółkach | mn; nowe |
 | stasis unit, lifeform stasis unit | łóżko stazy | n; istniejące |
 | sleeper | sleeper | m; istniejące (sleepera, sleeperem). Odrzucony: uśpiacz. **Uwaga (C2, 29.10.2026):** sekcja 02 („sleeper → uśpiacz”) mówi co innego, a w kodzie są oba: maszyna `Sleeper.dm` ma `name = "sleeper"`, płytka, projekt w R&D, sprzęt mecha i bitrunning mają „uśpiacz”. Do rozstrzygnięcia przez koordynatora, nie ujednolicałem |
@@ -5020,6 +5043,24 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | scratchcard | zdrapka | ż; los w automatach ShadyCigs i bankomatach |
 | CentCom vault | Sejf CentCom | m; persystentna skrytka per `ckey` |
 | department stocks | giełda działów | ż; udziały działów wypłacające kwartalne dywidendy |
+
+## Techweb: inżynieria, zaopatrzenie i górnictwo
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| rapid tiling device (RTD) | szybki układacz płytek (RTD) | m; RTD ndm |
+| atmospheric shield generator | generator tarczy atmosferycznej | m; nowe |
+| atmospheric shield | tarcza atmosferyczna | ż; nowe (pole generatora) |
+| atmospheric thermal imaging goggles | gogle termowizyjne atmosferyki | lm; nowe |
+| bolter wrench | klucz do rygli | m; nowe |
+| tinker's gloves | rękawice majsterkowicza | lm; nowe |
+| oxygen candle | świeca tlenowa | ż; nowe |
+| generic gas tank | butla gazowa | ż; nowe (pusta) |
+| heatproof rods | pręty żaroodporne | lm; nowe |
+| heatproof catwalk | kładka żaroodporna | ż; nowe (nad lawą) |
+| emitter diode disk | dysk diody emitera | m; nowe (elektrozakłócanie, regeneracja, podpalanie, magnetyzm) |
+| RCD upgrade: furnishing / anti-interrupt / cooling | ulepszenie RCD: meble / praca bez przerw / wzmocnione chłodzenie | n; nowe |
+| RPD upgrade: unwrench | ulepszenie RPD: odkręcanie | n; nowe |
 
 ## Skrzynie z przeglądu kodów (zaopatrzenie)
 
