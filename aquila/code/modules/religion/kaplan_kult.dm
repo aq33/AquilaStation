@@ -8,7 +8,7 @@
 	activated = 0
 
 /obj/item/implant/aq_holy/get_data()
-	return {"<b>Specyfikacja implantu:</b><BR><b>Nazwa:</b> Święty implant<BR><b>Działanie:</b> bez przerwy odtwarza w głowie nosiciela nagranie chorałów tysiąca kapłanów.<BR><b>Ważne uwagi:</b> kultysta z tym implantem nie użyje run, talizmanów, krwawego skoku ani zaklęć kultu i nie da się go przywołać rytuałem. Rytuał konwersji kultu wypala implant."}
+	return {"<b>Specyfikacja implantu:</b><BR><b>Nazwa:</b> Święty implant<BR><b>Działanie:</b> bez przerwy odtwarza w głowie nosiciela nagranie chorałów tysiąca kapłanów.<BR><b>Ważne uwagi:</b> kultysta z tym implantem nie użyje run ani magii krwi. Runa Ofiary wypala implant."}
 
 /obj/item/implant/aq_holy/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
 	. = ..()
@@ -49,13 +49,12 @@
 	if(!. && (locate(/obj/item/implant/aq_holy) in implants))
 		return TRUE
 
-/// Rytuał konwersji wypala święty implant (/vg/)
-/datum/rune_spell/conversion/convert(mob/M, mob/converter)
-	var/mob/living/living_target = M
-	var/obj/item/implant/aq_holy/holy = istype(living_target) && (locate(/obj/item/implant/aq_holy) in living_target.implants)
+/// Runa Ofiary wypala święty implant (/vg/)
+/obj/effect/rune/convert/do_convert(mob/living/convertee, list/invokers)
+	var/obj/item/implant/aq_holy/holy = istype(convertee) && (locate(/obj/item/implant/aq_holy) in convertee.implants)
 	if(holy)
-		to_chat(M, span_danger("Chorały w twojej głowie milkną, zagłuszone przez Nar'Sie."))
-		holy.removed(M, TRUE)
+		to_chat(convertee, span_danger("Chorały w twojej głowie milkną, zagłuszone przez Nar'Sie."))
+		holy.removed(convertee, TRUE)
 		qdel(holy)
 	return ..()
 
