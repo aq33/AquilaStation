@@ -145,6 +145,8 @@
 		return
 	if(!do_after(user, 2 SECONDS, target = target))
 		return
+	if(QDELETED(src) || QDELETED(target) || QDELETED(artifact) || charges <= 0)
+		return
 	user.visible_message(span_notice("[user] przykłada [src] do [target]."), span_notice("Przykładasz [src] do [target]. Artefakt budzi się."))
 	artifact.trigger(TRUE)
 	charges--

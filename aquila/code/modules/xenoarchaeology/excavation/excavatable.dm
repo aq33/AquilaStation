@@ -72,8 +72,8 @@
 	var/delay = tool.get_work_time(src)
 	if(delay && !do_after(user, delay * tool.toolspeed, target = parent))
 		busy = FALSE
-		// Przerwane skuwanie rysuje skałę (jak w Novie)
-		if(tool.damages_on_interrupt)
+		// Przerwane skuwanie rysuje skałę (jak w Novie), o ile skała jeszcze istnieje
+		if(tool.damages_on_interrupt && !QDELETED(src) && !QDELETED(parent))
 			dug_depth += rand(1, 3)
 			to_chat(user, span_warning("Przerywasz w pół ruchu i odłamujesz kawałek skały!"))
 			check_overdug(user)

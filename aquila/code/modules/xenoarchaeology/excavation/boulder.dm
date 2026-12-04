@@ -238,6 +238,10 @@ GLOBAL_LIST_EMPTY(excavation_boulders)
 /obj/structure/excavation_artifact/replicator/attackby(obj/item/I, mob/living/user, params)
 	if(user.combat_mode || I.w_class > WEIGHT_CLASS_NORMAL || (I.item_flags & ABSTRACT))
 		return ..()
+	// Replikator niszczy wkład: bez żywych istot w środku (pAI, MMI, kamień dusz) i bez rzeczy niezniszczalnych
+	if((I.resistance_flags & INDESTRUCTIBLE) || (locate(/mob) in I.GetAllContents()))
+		balloon_alert(user, "maszyna to odrzuca")
+		return
 	if(!COOLDOWN_FINISHED(src, replicate_cooldown))
 		balloon_alert(user, "jeszcze pracuje")
 		return

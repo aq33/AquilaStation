@@ -41,6 +41,7 @@
 	. = ..()
 	. += span_notice("Pole jest [length(fields) ? "włączone" : "wyłączone"]. Ogniwo: [cell ? "[round(cell.percent())]%" : "brak"].")
 	. += span_notice("Klucz przykręca, łom wyjmuje ogniwo, pusta ręka włącza pole.")
+	. += span_notice("Przy otwartym panelu łom rozbiera maszynę.")
 
 /obj/machinery/suspension_generator/update_icon_state()
 	. = ..()
@@ -62,6 +63,13 @@
 
 /obj/machinery/suspension_generator/crowbar_act(mob/living/user, obj/item/I)
 	. = TRUE
+	// Otwarty panel: łom rozbiera maszynę (ogniwo wypada obok)
+	if(panel_open)
+		deactivate()
+		cell?.forceMove(drop_location())
+		cell = null
+		default_deconstruction_crowbar(I)
+		return
 	if(!cell)
 		balloon_alert(user, "brak ogniwa")
 		return
@@ -71,6 +79,8 @@
 	balloon_alert(user, "wyjęto ogniwo")
 
 /obj/machinery/suspension_generator/attackby(obj/item/I, mob/living/user, params)
+	if(!length(fields) && default_deconstruction_screwdriver(user, icon_state, icon_state, I))
+		return
 	if(istype(I, /obj/item/stock_parts/cell) && !user.combat_mode)
 		if(cell)
 			balloon_alert(user, "już jest ogniwo")

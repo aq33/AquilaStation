@@ -164,7 +164,6 @@
 	category = list("Research Machinery")
 	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
 
-/// Zestaw ksenoarcheologa z zaopatrzenia: narzędzia na start, zanim nauka zbada węzeł
 /datum/design/excavation_locator
 	name = "Licznik anomalii"
 	desc = "Wykrywacz, który wskazuje najbliższy głaz z dużym artefaktem."
@@ -209,6 +208,7 @@
 	category = list("Research Machinery")
 	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
 
+/// Zestaw ksenoarcheologa z zaopatrzenia: narzędzia na start, zanim nauka zbada węzeł
 /datum/supply_pack/science/excavation
 	name = "Zestaw ksenoarcheologa"
 	desc = "Dwa pasy ksenoarcheologa z młotkiem, pędzlem, taśmą, skanerem głębokości i GPS oraz dwie torby wykopaliskowe."

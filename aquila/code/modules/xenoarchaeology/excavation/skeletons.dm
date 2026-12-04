@@ -9,6 +9,9 @@
 		return
 	if(!do_after(user, 2 SECONDS, target = T))
 		return
+	// Stan po czekaniu: ta sama czaszka nie może postawić dwóch szkieletów
+	if(QDELETED(src) || !user.is_holding(src) || (locate(/obj/structure/excavation_skeleton) in T))
+		return
 	var/obj/structure/excavation_skeleton/skeleton = new(T, src)
 	user.visible_message(span_notice("[user] stawia [src] na ziemi i zaczyna składać szkielet."), span_notice("Stawiasz [src] i zaczynasz składać szkielet. Dokładaj skamieniałe kości."))
 	qdel(src)
@@ -67,6 +70,9 @@
 		var/obj/item/excavation_fossil/bone/bone = I
 		if(!do_after(user, 2 SECONDS, target = src))
 			return
+		// Stan po czekaniu: ta sama kość nie może się liczyć dwa razy
+		if(QDELETED(bone) || !user.is_holding(bone) || is_complete())
+			return
 		add_bone(bone)
 		if(is_complete())
 			user.visible_message(span_notice("[user] kończy składać szkielet."), span_notice("Szkielet jest kompletny."))
@@ -117,4 +123,6 @@
 
 /datum/export/excavation/get_cost(obj/O, allowed_categories = NONE, apply_elastic = TRUE)
 	cost = O.item_price
+	// Wycena bez elastyczności (piraci) liczy z init_cost
+	init_cost = cost
 	return ..()

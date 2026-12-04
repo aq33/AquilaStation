@@ -78,6 +78,8 @@
 	to_chat(user, span_notice("Wbijasz [src] w [target]."))
 	if(!do_after(user, 2 SECONDS, target = target))
 		return
+	if(QDELETED(target) || QDELETED(dig))
+		return
 	var/obj/item/excavation_sample/sample = new(get_turf(user))
 	sample.take_from(target, dig)
 	user.put_in_hands(sample)
