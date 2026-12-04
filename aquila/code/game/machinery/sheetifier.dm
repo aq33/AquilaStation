@@ -1,5 +1,5 @@
 // AQUILA - Arkuszomistrz 2000, port BeeStation/BeeStation-Hornet#10703 (tgstation/tgstation#48820).
-// Przerabia surowe mięso na arkusze mięsa. Tylko z badań (zaawansowana inżynieria), bez stawiania na mapach.
+// Przerabia surowe mięso na arkusze mięsa. Stoi w kuchniach okrętów, kolejne z badań (zaawansowana inżynieria).
 
 /obj/machinery/sheetifier
 	name = "Arkuszomistrz 2000"
