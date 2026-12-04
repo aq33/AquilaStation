@@ -4,7 +4,7 @@
 	name = "Kapłan przeciw nadprzyrodzonym"
 	pr = "aq33/AquilaStation#750"
 	description = "Zestaw daje kultystę, wampira i jego sługę (manekiny) oraz sprzęt kapłana. \
-		1) Woda święcona: wlej sługę strzykawką co najmniej 30 j., po ok. 2,5 min przestaje być sługą; szybciej: weź rolę kapłana (VV holy_role na umyśle), Biblia poza trybem walki na słudze z wodą we krwi, 5 s. \
+		1) Woda święcona: wstrzyknij słudze strzykawkami co najmniej 30 j., po ok. 2,5 min przestaje być sługą; szybciej: weź rolę kapłana (VV holy_role na umyśle), Biblia poza trybem walki na słudze z wodą we krwi, 5 s. \
 		2) Wampir: woda święcona w nim odbiera vitae (licznik krwi), ochlapanie zlewką parzy. \
 		3) Test krwi: pobierz strzykawką krew kultysty, wlej do zlewki i dodaj 5 j. soli święconej z drugiej zlewki: płomienie nad zlewką. Krew zwykłej osoby tylko rozpuszcza sól. \
 		4) Święty implant: wszczep kultyście, sprawdź, że nie użyje run ani talizmanów. \

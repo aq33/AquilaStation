@@ -21,13 +21,24 @@
 
 // --- Wampir ---
 
-/// Moce wampira (poza żerowaniem) nie działają w kaplicy, dopóki wampir nie osiągnie pełnej siły
+/// Moce wampira (poza żerowaniem) nie działają w kaplicy, dopóki wampir nie osiągnie pełnej siły. Moce sług (bez vampiredatum_power) działają.
+/datum/action/vampire/proc/aq_blocked_by_holy_ground()
+	if(!vampiredatum_power || istype(src, /datum/action/vampire/targeted/feed))
+		return FALSE
+	if(!aq_on_holy_ground(owner) || vampiredatum_power.vampire_level >= AQ_VAMPIRE_FULL_POWER_LEVEL)
+		return FALSE
+	to_chat(owner, span_warning("Twoje moce są bezużyteczne na tej świętej ziemi."))
+	return TRUE
+
 /datum/action/vampire/can_use()
 	. = ..()
-	if(!. || !vampiredatum_power || istype(src, /datum/action/vampire/targeted/feed))
-		return
-	if(aq_on_holy_ground(owner) && vampiredatum_power.vampire_level < AQ_VAMPIRE_FULL_POWER_LEVEL)
-		to_chat(owner, span_warning("Twoje moce są bezużyteczne na tej świętej ziemi."))
+	if(. && aq_blocked_by_holy_ground())
+		return FALSE
+
+/// Moc włączona poza kaplicą (płaszcz, maskarada, hipnoza w trakcie) gaśnie po wejściu do niej
+/datum/action/vampire/continue_active()
+	. = ..()
+	if(. && aq_blocked_by_holy_ground())
 		return FALSE
 
 // --- Upiór (revenant) ---

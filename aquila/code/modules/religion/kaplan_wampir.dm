@@ -3,8 +3,10 @@
 
 /// Ile vitae na cykl odbiera wampirowi woda święcona w organizmie
 #define AQ_HOLY_WATER_VITAE_DRAIN 15
-/// Po tylu cyklach wody święconej (ok. 150 s, ok. 30 j.) sługa wampira może odzyskać wolną wolę
-#define AQ_HOLY_WATER_VASSAL_CYCLES 75
+/// Po tylu cyklach wody święconej (0,4 j. na cykl, ok. 24 j.) sługa wampira może odzyskać wolną wolę (33% na cykl)
+#define AQ_HOLY_WATER_VASSAL_CYCLES 60
+/// Po tylu cyklach (ok. 28 j.) sługa odzyskuje wolną wolę na pewno, więc 30 j. zawsze wystarczy
+#define AQ_HOLY_WATER_VASSAL_CYCLES_SURE 70
 /// Ile vitae na cykl traci wampir pijący krew kapłana (zamiast ją zyskać)
 #define AQ_HOLY_BLOOD_VITAE_LOSS 30
 
@@ -127,15 +129,18 @@
 			to_chat(M, span_notice("Mgła na chwilę ustępuje ci sprzed oczu..."))
 			INVOKE_ASYNC(M, TYPE_PROC_REF(/mob, emote), "cough")
 		return
-	if(prob(33))
+	if(prob(33) || data["misc"] >= AQ_HOLY_WATER_VASSAL_CYCLES_SURE)
 		M.mind.remove_antag_datum(/datum/antagonist/vassal)
 
-/// Ochlapanie wodą święconą parzy wampira
-/datum/reagent/water/holywater/reaction_mob(mob/living/M, method = TOUCH, reac_volume)
+/// Ochlapanie wodą święconą parzy wampira (kombinezon chroni jak przed innymi płynami)
+/datum/reagent/water/holywater/reaction_mob(mob/living/M, method = TOUCH, reac_volume, show_message = 1, touch_protection = 0)
 	. = ..()
 	if(!(method in list(TOUCH, VAPOR)) || !IS_VAMPIRE(M))
 		return
-	M.adjustFireLoss(min(reac_volume, 30) * 0.5)
+	var/burn = min(reac_volume, 30) * 0.5 * (1 - touch_protection)
+	if(burn <= 0)
+		return
+	M.adjustFireLoss(burn)
 	to_chat(M, span_userdanger("Woda święcona parzy ci skórę!"))
 
 // --- Biblia: kapłan uwalnia sługę wampira (/vg/) ---
@@ -155,4 +160,5 @@
 
 #undef AQ_HOLY_WATER_VITAE_DRAIN
 #undef AQ_HOLY_WATER_VASSAL_CYCLES
+#undef AQ_HOLY_WATER_VASSAL_CYCLES_SURE
 #undef AQ_HOLY_BLOOD_VITAE_LOSS

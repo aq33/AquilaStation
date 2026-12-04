@@ -77,10 +77,12 @@
 	TEST_ASSERT(masquerade.can_use(), "Maskarada nie działa poza kaplicą")
 	vampire_mob.forceMove(chapel_turf)
 	TEST_ASSERT(!masquerade.can_use(), "Maskarada działa w kaplicy")
+	TEST_ASSERT(!masquerade.continue_active(), "Moc włączona przed wejściem do kaplicy działa w niej dalej")
 	var/datum/action/vampire/targeted/feed/feed = locate() in vampire.powers
 	TEST_ASSERT(feed?.can_use(), "Żerowanie nie działa w kaplicy")
 	vampire.vampire_level = AQ_VAMPIRE_FULL_POWER_LEVEL
 	TEST_ASSERT(masquerade.can_use(), "Wampir z pełną siłą nie może użyć mocy w kaplicy")
+	TEST_ASSERT(masquerade.continue_active(), "Wampirowi z pełną siłą kaplica gasi moce")
 	vampire.vampire_level = 0
 	vampire_mob.forceMove(outside)
 	masquerade.Remove(vampire_mob)
@@ -121,24 +123,26 @@
 
 	// Ochlapanie wodą święconą parzy
 	holy_water = new
+	holy_water.reaction_mob(vampire_mob, TOUCH, 10, TRUE, 1)
+	TEST_ASSERT(vampire_mob.getFireLoss() == 0, "Woda święcona parzy wampira przez szczelny kombinezon")
 	holy_water.reaction_mob(vampire_mob, TOUCH, 10)
 	TEST_ASSERT(vampire_mob.getFireLoss() > 0, "Ochlapanie wodą święconą nie poparzyło wampira")
 	qdel(holy_water)
 	vampire_mob.fully_heal(TRUE)
 
-	// Sługa po długim działaniu wody święconej odzyskuje wolną wolę
+	// Sługa odzyskuje wolną wolę, zanim zejdzie z niego 30 j. wody święconej (dwie pełne strzykawki)
 	var/mob/living/carbon/human/vassal_mob = allocate(/mob/living/carbon/human, outside)
 	vassal_mob.mind_initialize()
 	vampire.make_vassal(vassal_mob)
 	TEST_ASSERT(IS_VASSAL(vassal_mob), "make_vassal nie zrobił sługi")
-	vassal_mob.reagents.add_reagent(/datum/reagent/water/holywater, 50)
-	holy_water = locate() in vassal_mob.reagents.reagent_list
-	holy_water.data = list("misc" = 100)
-	for(var/i in 1 to 60)
-		if(!IS_VASSAL(vassal_mob))
+	vassal_mob.reagents.add_reagent(/datum/reagent/water/holywater, 30)
+	for(var/i in 1 to 100)
+		holy_water = locate() in vassal_mob.reagents.reagent_list
+		if(!holy_water || !IS_VASSAL(vassal_mob))
 			break
 		holy_water.on_mob_life(vassal_mob)
-	TEST_ASSERT(!IS_VASSAL(vassal_mob), "Długie działanie wody święconej nie uwolniło sługi")
+	TEST_ASSERT(!IS_VASSAL(vassal_mob), "30 j. wody święconej nie uwolniło sługi")
+	vassal_mob.reagents.clear_reagents()
 
 	// --- Upiór: zdolności nie działają w kaplicy, zbieranie esencji tak ---
 	var/mob/living/simple_animal/revenant/revenant = allocate(/mob/living/simple_animal/revenant, outside)
