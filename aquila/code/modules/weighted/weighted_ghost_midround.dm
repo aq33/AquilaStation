@@ -134,16 +134,19 @@
 		return
 	if(!(WEIGHTED_MIDROUND_WIZARD in used_offers) && length(GLOB.wizardstart) && !living_wizard() && enough_players_for_wizard(players))
 		. += WEIGHTED_MIDROUND_WIZARD
-	if(!(WEIGHTED_MIDROUND_NUCLEAR in used_offers) && !istype(SSticker.mode, /datum/game_mode/nuclear))
+	if(!(WEIGHTED_MIDROUND_NUCLEAR in used_offers) && !istype(SSticker.mode, /datum/game_mode/nuclear) && enough_players_for_mode(players, /datum/game_mode/nuclear))
 		. += WEIGHTED_MIDROUND_NUCLEAR
 
 /// Same player minimum as the roundstart wizard (MIN_POP WIZARD). Midround counts living, active human players,
 /// roundstart counts the ready ones, so the midround wizard is a bit harder to get with many dead or AFK players
 /datum/weighted_ghost_midround/proc/enough_players_for_wizard(players)
-	var/min_pop = CONFIG_GET(keyed_list/min_pop)["wizard"]
+	return enough_players_for_mode(players, /datum/game_mode/wizard)
+
+/// Same player minimum as the roundstart mode (its MIN_POP, else required_players)
+/datum/weighted_ghost_midround/proc/enough_players_for_mode(players, datum/game_mode/mode_type)
+	var/min_pop = CONFIG_GET(keyed_list/min_pop)[initial(mode_type.config_tag)]
 	if(isnull(min_pop))
-		var/datum/game_mode/wizard/mode = /datum/game_mode/wizard
-		min_pop = initial(mode.required_players)
+		min_pop = initial(mode_type.required_players)
 	return players >= min_pop
 
 /datum/weighted_ghost_midround/proc/living_wizard()

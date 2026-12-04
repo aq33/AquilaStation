@@ -174,6 +174,16 @@
       Skyrata, Bubberstation i Monkestation.
   - soundadd: Dźwięki yeti, rośliny ludożernej, fok, dronów i innych stworzeń.
 '2026-12-04':
+  Gandalf2k15, xPokee, StrangeWeirdKitten, Macleod962:
+  - rscadd: 'Mapa FTL: na kaflu anomalii grawitacyjnej może wykiełkować Umysł z ciała,
+      biomechaniczny rój, który rozrasta się przewodami, przejmuje maszyny i wytwarza
+      potwory. Zniszczenie jego jednostki procesorowej kończy rój.'
+  - rscadd: 'Nowa rola ducha: kapłan przewodów (z preferencją), który wybiera miejsce
+      rdzenia i kieruje rozrostem roju.'
+  - rscadd: 'Nowe moby roju: Siekacz, Dryfowiec, Pluwacz, Paraliżer, Mięsny cyborg,
+      Przerobiony człowiek, Gąsienicznik, Migotacz, Mechiwer i boss Mięsonapęd 34-C.'
+  - imageadd: Sprite'y Umysłu z ciała z Bubberstation (CEV-Eris).
+  - soundadd: Dźwięki Umysłu z ciała z Bubberstation (CEV-Eris).
   Joker66613:
   - rscadd: Na okrętach stoją odpływy w łazienkach, kostnicach, kuchniach i hydroponice.
   - rscadd: Atmos ma kanistry z wodorem, helem, metanem i frezonem.
@@ -321,6 +331,57 @@
   - tweak: Pad kwantowy zostawiony na planecie wraca na okręt, gdy powierzchnia znika.
   - imageadd: Sprite'y telepadu, konsoli telenauki i teleportera dalekiego zasięgu
       z Goonstation.
+  - balance: Nuke ops, rewolucja, kult krwi, gangi, incursion, overthrow i małpy losują
+      się od 20 graczy, kult Ratvara od 20, infiltracja od 15. Drużyna nuke ops w
+      środku rundy też wymaga 20 graczy.
+  - rscdel: Trawnik nie ma roli pilota.
+  - rscadd: Automat Zbrojownia Żandarmska ma ostrą amunicję do służbowego P99.
+  - rscadd: 'Stary komputer FTL ma kalibrację dwóch kanałów na oscyloskopie: zestrojony
+      napęd rozkręca się szybciej i rzadziej ma wypadek przy skoku.'
+  - rscadd: Książka kucharska w PDA kucharza pokazuje obrazki dań.
+  - rscadd: Szpieg dostaje racę ewakuacyjną, a ninja boję ewakuacyjną Klanu Pająka.
+  - bugfix: Ochrona przed zamianą umysłów blokuje teraz także zamianę czarodzieja
+      i tasowanie umysłów.
+  - rscadd: '17 nowych programów nanitów: ostrze z nanitów, wampiryczna synteza, zdalny
+      sygnalizator, czujniki krwi, odżywienia i emotek, przełącznik skórny, protokoły
+      piramidy, roju, synergii i S.L.O. i inne.'
+  - rscadd: Szlamy się starzeją, a karmnik szlamów karmi je kostkami małpimi.
+  - rscadd: Rdzeń anomalii może obudzić anomalita, stworka sterowanego przez ducha.
+      Skaner odkryć odblokowuje neuromody.
+  - rscadd: Infuser DNA robi narządy z tkanek obcych stworzeń i megafauny, a badanie
+      nowego gatunku daje punkty i kredyty.
+  - rscadd: 'Psionika: rzadki gen potencjału budzi genetyk albo ciężki uraz. Ok. 85
+      mocy w 10 dziedzinach, najwyżej 3 na postać; czapka z folii chroni przed mocami.'
+  - rscadd: Migotanie noosfery rośnie od mocy i anomalii i wywołuje eventy. Skryba,
+      sonda i drenaż psioniczny w nowym węźle techwebu, olej lotofagów i quirki Telepata
+      i Tłumik psioniczny.
+  - imageadd: Ikony ostrza z nanitów (BeeStation) i narządów obcych (Paradise).
+  - rscadd: 'Wykopaliska: w ścianach skalnych planet i asteroid są żyły dziwnej skały.
+      Górnicy ją rozkuwają, a naukowcy skuwają młotkiem wykopaliskowym i odsłaniają
+      pędzlem. Skucie za głęboko niszczy znalezisko.'
+  - rscadd: Kopacz automatyczny, badacz znalezisk (punkty badań i odkryć) i odzyskiwacz
+      znalezisk (naprawia uszkodzone znaleziska), torba i pas ksenoarcheologa, nowe
+      węzły techwebu i skrzynia cargo.
+  - rscadd: 'Ze skał wypadają skamieliny, nasiona prehistoryczne i ponad 40 przedmiotów
+      specjalnych: maska oddechowa bez butli, maska poltergeista, zlewka bez dna,
+      wampiryczna statuetka, różdżki i laski-artefakty, laser reliktowy i inne.'
+  - rscadd: Na planetach są głazy z dużymi artefaktami (autokloner, obcy replikator,
+      giga wiertło, poduszkowiec, głodny posąg, wielkie kryształy). Prowadzi do nich
+      licznik anomalii; próbnik, spektrometr i pole zawieszenia pomagają je wydobyć.
+  - rscadd: Misja „Wykopaliska” i zlecenie handlowe na skamieliny.
+  - rscadd: Szkielety na wystawę i rekonstruktor, który ze skamielin odtwarza wymarłe
+      zwierzęta i nasiona.
+  - rscadd: 'Kolejne znaleziska ze skał: kamienie łączności, drukarka istoty, kamień
+      mowy, tajemniczy automat, zasłona, całun koszmaru, pancerz z żywego metalu,
+      obce laski uzdrowienia i ożywienia, dziwne okulary, łatane rękawice, nieizolowane
+      żółte rękawice, rękawice złodzieja, wytrych do śluz, rękawice szarży, uprząż
+      grawitacyjna, przypinka „Nadzieja”, hak z liną i narządy zwierząt.'
+  - rscadd: Odzyskiwacz znalezisk może złożyć z uszkodzonej broni „Pogromcę smoków”,
+      obcą laskę ożywienia albo szepczące ostrze z duchem gracza.
+  - imageadd: Sprite'y starożytnego urządzenia, kryształów łączności, drukarki istoty,
+      kamienia mowy i tajemniczego automatu z vgstation.
+  - imageadd: Ikony narzędzi, maszyn, znalezisk, głazów i wymarłych zwierząt z Nova
+      Sector i Baystation12.
   Kmc2000, OnlineGirlfriend, mc-oofert:
   - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
       medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
@@ -331,3 +392,10 @@
   - rscadd: 'Przenośna jednostka grawitacji (skrzynia w inżynierii): daje grawitację
       w promieniu kilku kratek, zasilana z ogniwa albo z kabla.'
   - imageadd: Sprite'y racji, strojów ślubnych, bukietów i przenośnej jednostki grawitacji.
+  sh4dow321:
+  - bugfix: Martwe SI z pełną integralnością (np. po utracie zasilania rdzeni) da
+      się znowu odbudować w przywracaczu integralności SI.
+  - bugfix: Limit wampirów z rotacji ważonej działa w trybie wampira.
+  - bugfix: Lepsze manipulatory w hodowcy organów zmniejszają zużycie odczynników
+      i czas druku.
+  - spellcheck: Opis przycisku zmiany szczepu bloba podaje wybór z 6 szczepów.
