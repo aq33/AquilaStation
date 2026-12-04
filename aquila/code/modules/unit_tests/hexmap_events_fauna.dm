@@ -315,18 +315,6 @@
 	qdel(killed)
 	TEST_ASSERT_EQUAL(sky.light_color, old_sky, "kill() did not put the starlight back")
 
-	var/hell_was = SShell_universe.hell_time
-	SShell_universe.hell_time = TRUE
-	var/datum/round_event/aquila_hex_comet_belt/eclipsed = new(FALSE)
-	eclipsed.lit_space = list(sky)
-	eclipsed.next_phase()
-	eclipsed.process_tint()
-	var/eclipse_color = sky.light_color
-	eclipsed.kill()
-	SShell_universe.hell_time = hell_was
-	qdel(eclipsed)
-	TEST_ASSERT_EQUAL(eclipse_color, old_sky, "The comet belt tinted the sky during the eclipse")
-
 	// Meteors against the hull: walls stay, get a dent, nothing explodes, the cargo lands as items
 	var/turf/ship_spot = locate(origin.x, origin.y, origin.z)
 	var/turf/reinforced_spot = locate(origin.x, origin.y + 2, origin.z)

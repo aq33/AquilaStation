@@ -437,6 +437,10 @@
 	TEST_ASSERT(patient.aq_hypothermia_stage() == 2, "28°C is stage [patient.aq_hypothermia_stage()]")
 	patient.aq_handle_hypothermia()
 	TEST_ASSERT(LAZYACCESS(patient.movespeed_modification, "aq_hypothermia"), "Moderate hypothermia does not slow down")
+	// GODMODE (admin, złomiarz w teście shipbreaking we wraku bez powietrza): zgrabiałe palce wypuszczały spawarkę
+	patient.status_flags |= GODMODE
+	TEST_ASSERT(patient.aq_hypothermia_stage() == 0, "A body in GODMODE gets hypothermia")
+	patient.status_flags &= ~GODMODE
 	patient.bodytemperature = T0C + 22
 	var/cold_mod = patient.aq_pulse_mod()
 	patient.bodytemperature = BODYTEMP_NORMAL
