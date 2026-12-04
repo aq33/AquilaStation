@@ -160,6 +160,10 @@
 	TEST_ASSERT_EQUAL(frog.stat, DEAD, "The suicide frog did not die at the end of its time")
 	qdel(frog)
 	frog = new(run_loc_floor_bottom_left)
+	// Kolejka wybuchów rusza już po teście i losowo rozbiera ściany wspólnego pokoju testowego,
+	// więc żaba wybucha z zerowym zasięgiem: ta sama ścieżka ataku, bez szkód w pokoju
+	frog.RemoveElement(/datum/element/explode_on_attack)
+	frog.AddElement(/datum/element/explode_on_attack, -1, 0, 0)
 	frog.melee_attack(victim, ignore_cooldown = TRUE)
 	TEST_ASSERT(QDELETED(frog), "The suicide frog did not blow up on attack")
 	// Szczątki żaby lecą od wybuchu (dryf w próżni testowej mapy), sprzątamy je od razu

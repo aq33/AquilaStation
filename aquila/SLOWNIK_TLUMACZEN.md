@@ -1487,6 +1487,8 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | vitamin | witaminy | mn; istniejące |
 | protein | białko | n; istniejące |
 | ration pack | racja żywnościowa | ż; istniejące |
+| MRE (Meal Ready to Eat) | racja żywnościowa Nanotrasen (menu N) | ż; nowe (skrzynia „Racje żywnościowe”) |
+| instant coffee | kawa rozpuszczalna | ż; nowe |
 | snack | przekąska | ż; istniejące |
 | candy | cukierek | m; istniejące |
 | chocolate bar | tabliczka czekolady | ż; nowe |
@@ -3473,6 +3475,24 @@ Pojęcia z okna PANDEMIC są już po polsku i to one są wzorem.
 | fertilizer (plant nutriment) | nawóz | m; istniejące |
 | virus food | pożywka dla wirusów | ż; nowe |
 
+### B.11 Mutacje genetyczne z Goonstation, CEV-Eris i vgstation
+
+| EN | PL | Uwagi |
+|---|---|---|
+| Mass Emesis / Acidic Mass Emesis | Masowe wymioty / Kwasowe masowe wymioty | mnoga; nowe (Goonstation) |
+| Spectral Ascent | Duchowa wędrówka | ż; nowe (Goonstation) |
+| Photokinesis / Erebokinesis | Fotokineza / Erebokineza | ż; nowe (Goonstation) |
+| Self Biomass Manipulation (Dissolve) | Rozpłynięcie (zdolność: Rozpłyń się) | n; nowe (Goonstation) |
+| Midas Touch | Dotyk Midasa | m; nowe (Goonstation) |
+| Phazing | Przenikanie (zdolność: Przeniknij) | n; nowe (CEV-Eris) |
+| Antitemporal / Leisurely / Hurried Inner Ear | Odwrócony słuch / Leniwe ucho / Pośpieszne ucho | m / n / n; nowe (Goonstation) |
+| Pseudonecrosis | Pseudonekroza | ż; nowe (Goonstation) |
+| Electromagnetic Field / Electromagnetic Hypersensitivity | Pole elektromagnetyczne / Nadwrażliwość elektromagnetyczna | n / ż; nowe (Goonstation, vgstation) |
+| Mutagenic Field / High-Power Mutagenic Field | Pole mutagenne / Silne pole mutagenne | n; nowe (Goonstation) |
+| Meta-Neural Haze | Mgła umysłu | ż; nowe (Goonstation) |
+| Noir | Noir | n; nowe (Goonstation), bez tłumaczenia |
+| Plasma Metabolism | Metabolizm plazmy | m; nowe (Goonstation) |
+
 
 
 # Słownik, sekcja 04: LUDZIE I ŚWIAT
@@ -5035,3 +5055,14 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | emitter diode disk | dysk diody emitera | m; nowe (elektrozakłócanie, regeneracja, podpalanie, magnetyzm) |
 | RCD upgrade: furnishing / anti-interrupt / cooling | ulepszenie RCD: meble / praca bez przerw / wzmocnione chłodzenie | n; nowe |
 | RPD upgrade: unwrench | ulepszenie RPD: odkręcanie | n; nowe |
+
+## Skrzynie z przeglądu kodów (zaopatrzenie)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| portable gravity unit | przenośna jednostka grawitacji | ż; nowe |
+| wedding dress | suknia ślubna | ż; nowe |
+| tuxedo | smoking | m; nowe |
+| cummerbund | pas smokingowy | m; nowe |
+| wedding veil | welon ślubny | m; nowe |
+| bouquet (mixed / sunflower / poppy) | bukiet (mieszany / słoneczników / maków) | m; nowe |

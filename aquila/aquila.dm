@@ -1582,6 +1582,7 @@
 #include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"
 #include "code\modules\test_chamber\kits\pr_754_techweb.dm"
+#include "code\modules\test_chamber\kits\pr_752_mutacje_goon.dm"
 #include "code\modules\test_chamber\kits\pr_744_fauna_planet.dm"
 #include "code\modules\test_chamber\kits\pr_724_drobiazgi_2711.dm"
 #include "code\modules\test_chamber\kits\pr_716_mapy_padalec.dm"
@@ -2290,6 +2291,7 @@
 #include "code\datums\mutations\yog\_yog.dm"
 #include "code\datums\mutations\monke\_monke.dm"
 #include "code\datums\mutations\paradise\_paradise.dm"
+#include "code\datums\mutations\goon\_goon.dm"
 #include "code\datums\mutations\goon_ikony.dm"
 #include "code\game\machinery\dna_infuser\_dna_infuser.dm"
 
@@ -3103,6 +3105,7 @@
 #include "code\modules\unit_tests\aquila_kaplan.dm"
 #include "code\modules\unit_tests\aquila_tg_kosz_ekspres.dm"
 #include "code\modules\unit_tests\aquila_goon_genetics_icons.dm"
+#include "code\modules\unit_tests\aquila_goon_mutations.dm"
 #include "code\modules\unit_tests\aquila_polonium_polskie.dm"
 #include "code\modules\unit_tests\aquila_iv_drip_beam.dm"
 #include "code\modules\unit_tests\aquila_infiltrator_uplink.dm"
@@ -3667,6 +3670,19 @@
 #include "code\modules\unit_tests\aquila_hardsuit_techweb_modules.dm"
 #endif
 // TECHWEB Z INNYCH KODÓW: robotyka - koniec
+
+// SKRZYNIE Z PRZEGLĄDU KODÓW (raport/skrzynie_01_przeglad_kodow.md)
+#include "code\modules\food_and_drinks\mre.dm"
+#include "code\modules\clothing\wedding.dm"
+#include "code\datums\components\gravity_aura.dm"
+#include "code\game\machinery\portagrav.dm"
+#include "code\modules\cargo\packs_wybrane.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_skrzynie_wybrane.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_751_skrzynie.dm"
+// SKRZYNIE Z PRZEGLĄDU: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
