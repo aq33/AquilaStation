@@ -92,7 +92,7 @@
 		LAZYADD(dispensable_reagents[master.type], container.reagents)
 
 /obj/item/storage/portable_chem_mixer/ex_act(severity, target)
-	return severity > EXPLODE_LIGHT ? ..() : FALSE
+	return severity < EXPLODE_LIGHT ? ..() : FALSE // przetrwa tylko lekki wybuch
 
 /obj/item/storage/portable_chem_mixer/attackby(obj/item/I, mob/living/user, params)
 	if(!is_locked() || (I.item_flags & ABSTRACT) || !istype(I, /obj/item/reagent_containers) || !I.is_open_container())
@@ -127,10 +127,12 @@
 	if(QDELETED(beaker))
 		return 0
 	var/list/sources
+	var/chosen_type
 	for(var/reagent_type in dispensable_reagents)
 		var/datum/reagent/reagent = GLOB.chemical_reagents_list[reagent_type]
 		if(reagent && ckey(reagent.name) == reagent_id)
 			sources = dispensable_reagents[reagent_type]
+			chosen_type = reagent_type
 			break
 	if(!length(sources))
 		return 0
@@ -140,7 +142,7 @@
 	for(var/datum/reagents/source as anything in sources)
 		if(actual <= 0)
 			break
-		var/moved = source.trans_to(beaker, min(source.total_volume, actual), transfered_by = user)
+		var/moved = source.trans_id_to(beaker, chosen_type, min(source.get_reagent_amount(chosen_type), actual)) || 0 // tylko wybrany odczynnik, nie cała mieszanina
 		actual -= moved
 		. += moved
 

@@ -152,6 +152,14 @@
 		return TRUE
 	return ..()
 
+/// Dyski Aquili działają tylko w RCD: RLD i RTD nie zjadają ich bez efektu (rdzeń przyjmuje każdy dysk do każdego /obj/item/construction)
+/obj/item/construction/attackby(obj/item/W, mob/user, params)
+	var/obj/item/rcd_upgrade/rcd_up = W
+	if(istype(rcd_up) && !istype(src, /obj/item/construction/rcd) && (rcd_up.upgrade & (RCD_UPGRADE_FURNISHING|RCD_UPGRADE_ANTI_INTERRUPT|RCD_UPGRADE_NO_FREQUENT_USE_COOLDOWN)))
+		to_chat(user, "<span class='warning'>[rcd_up] pasuje tylko do RCD.</span>")
+		return TRUE
+	return ..()
+
 /obj/item/rcd_upgrade/furnishing
 	name = "zaawansowane ulepszenie RCD: meble"
 	desc = "Zawiera projekty krzeseł, stołków, stołów, szklanych stołów, stojaka i łóżka."

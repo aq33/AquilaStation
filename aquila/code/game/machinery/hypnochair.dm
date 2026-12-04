@@ -144,11 +144,14 @@
 	audible_message("<span class='notice'>[src] wydaje dźwięk!</span>")
 	playsound(src, 'sound/machines/ping.ogg', 30, TRUE)
 
-	if(QDELETED(victim) || victim != occupant)
+	if(QDELETED(victim))
 		victim = null
 		return
 	victim.cure_blind(HYPNOCHAIR_TRAIT)
 	REMOVE_TRAIT(victim, TRAIT_DEAF, HYPNOCHAIR_TRAIT)
+	if(victim != occupant) // wyszedł z fotela przed końcem sesji: bez wyzwalacza, ale też bez trwałej ślepoty
+		victim = null
+		return
 	if(!(victim.get_eye_protection() > 0))
 		victim.cure_trauma_type(/datum/brain_trauma/severe/hypnotic_trigger, TRAUMA_RESILIENCE_SURGERY)
 		if(prob(90))
@@ -213,6 +216,8 @@
 
 /obj/machinery/hypnochair/MouseDrop_T(mob/target, mob/user)
 	if(user.stat || !Adjacent(user) || !user.Adjacent(target) || !isliving(target) || !ISADVANCEDTOOLUSER(user))
+		return
+	if(!state_open || occupant || interrogating) // nie zamykamy drugiej osoby w zajętym fotelu
 		return
 	close_machine(target)
 

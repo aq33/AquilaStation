@@ -83,6 +83,25 @@
 	TEST_ASSERT(!chair.trigger_phrase, "The chair kept the trigger phrase after the interrogation")
 	TEST_ASSERT(victim.has_trauma_type(/datum/brain_trauma/severe/hypnotic_trigger) || victim.has_trauma_type(/datum/brain_trauma/severe/hypnotic_stupor), "The interrogation left no hypnotic trauma")
 
+	// Wyjście z fotela przed końcem sesji: bez wyzwalacza, ale ślepota i głuchota znikają
+	victim.cure_trauma_type(/datum/brain_trauma/severe/hypnotic_trigger, TRAUMA_RESILIENCE_ABSOLUTE)
+	victim.cure_trauma_type(/datum/brain_trauma/severe/hypnotic_stupor, TRAUMA_RESILIENCE_ABSOLUTE)
+	chair.set_phrase("żółta róża")
+	chair.interrogate()
+	deltimer(chair.timerid)
+	chair.open_machine()
+	chair.finish_interrogation()
+	TEST_ASSERT(!HAS_TRAIT(victim, TRAIT_DEAF), "The person who left the chair early stayed deaf")
+	TEST_ASSERT(!HAS_TRAIT_FROM(victim, TRAIT_BLIND, HYPNOCHAIR_TRAIT), "The person who left the chair early stayed blind")
+	TEST_ASSERT(!victim.has_trauma_type(/datum/brain_trauma/severe/hypnotic_trigger), "The person who left the chair early still got the trigger")
+
+	// Przeciągnięcie drugiej osoby nie zamyka jej w zajętym fotelu
+	chair.close_machine(victim)
+	var/mob/living/carbon/human/dragger = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/second = allocate(/mob/living/carbon/human)
+	chair.MouseDrop_T(second, dragger)
+	TEST_ASSERT(chair.occupant == victim, "Dragging a second person onto the occupied chair replaced the occupant")
+
 	chair.open_machine()
 	victim.cure_trauma_type(/datum/brain_trauma/severe/hypnotic_trigger, TRAUMA_RESILIENCE_ABSOLUTE)
 	var/datum/brain_trauma/severe/hypnotic_trigger/trigger = new("żółta róża")

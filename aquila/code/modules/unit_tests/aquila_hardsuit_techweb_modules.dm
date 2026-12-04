@@ -104,6 +104,10 @@
 	// Filtr: dwutlenek węgla z zamkniętej kabiny wychodzi na zewnątrz
 	mech.use_internal_tank = TRUE
 	mech.cabin_air.set_moles(GAS_CO2, 1)
+	mech.equipment_disabled = TRUE
+	tank.process(1)
+	TEST_ASSERT(mech.cabin_air.get_moles(GAS_CO2) == 1, "The filter worked with the mech equipment disabled")
+	mech.equipment_disabled = FALSE
 	tank.process(1)
 	TEST_ASSERT(mech.cabin_air.get_moles(GAS_CO2) == 0, "The filter left carbon dioxide in the cabin")
 	tank.detach(run_loc_floor_bottom_left)

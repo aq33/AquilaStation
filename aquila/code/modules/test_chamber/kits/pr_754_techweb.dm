@@ -55,13 +55,14 @@
 /datum/test_chamber_kit/pr_754_ochrona_nauka
 	name = "PR 754: techweb - ochrona, nauka i zaopatrzenie"
 	pr = "aq33/AquilaStation#754"
-	description = "1) Tarcza balistyczna: dobrze blokuje pociski, ciosy gorzej. 2) Iglica odkrywcy: broń strzela tylko poza głównym okrętem i okrętem górniczym. 3) Hipnotyczny fotel: posadź kogoś, wpisz słowo-wyzwalacz w oknie, po sesji ofiara słysząc słowo wpada w trans. 4) Kotwica bluespace: rozłóż, blokuje teleport w promieniu 8 pól (sprawdź teleporterem ręcznym). 5) Wyrzutnia botów i pilot: przy otwartym panelu wyrzutni zapisz ją multitoolem, potem użyj multitoola na pilocie; pilot wysyła stojącego na niej bota kapsułą. 6) Biszkopt papierowy: włóż kartkę, zapieczętuj w ręce; otworzyć go można tylko rozrywając, bez powrotu."
+	description = "1) Tarcza balistyczna: dobrze blokuje pociski, ciosy gorzej. 2) Iglica odkrywcy: broń strzela tylko poza głównym okrętem i okrętem górniczym. 3) Hipnotyczny fotel: posadź kogoś, wpisz słowo-wyzwalacz w oknie, po sesji ofiara słysząc słowo wpada w trans. 4) Kotwica bluespace: włóż ogniwo, rozłóż, blokuje teleport w promieniu 8 pól (sprawdź teleporterem ręcznym). 5) Wyrzutnia botów i pilot: przy otwartym panelu wyrzutni zapisz ją multitoolem, potem użyj multitoola na pilocie; pilot wysyła stojącego na niej bota kapsułą. 6) Biszkopt papierowy: włóż kartkę, zapieczętuj w ręce; otworzyć go można tylko rozrywając, bez powrotu."
 	items = list(
 		/obj/item/shield/ballistic = 1,
 		/obj/item/firing_pin/explorer = 1,
 		/obj/item/circuitboard/machine/hypnochair = 1,
 		/obj/machinery/hypnochair = 1,
 		/obj/item/bluespace_anchor = 1,
+		/obj/item/stock_parts/cell/high = 1,
 		/obj/item/hand_tele = 1,
 		/obj/machinery/botpad = 1,
 		/obj/item/botpad_remote = 1,

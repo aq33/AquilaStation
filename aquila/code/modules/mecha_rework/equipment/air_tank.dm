@@ -68,6 +68,8 @@
 /obj/item/mecha_parts/mecha_equipment/aq_utility/air_tank/proc/scrub_cabin(datum/gas_mixture/environment)
 	if(!chassis.use_internal_tank || !chassis.cabin_air)
 		return
+	if(chassis.equipment_disabled || !chassis.has_charge(energy_drain)) // filtr, tak jak pompa, potrzebuje prądu
+		return
 	var/co2 = chassis.cabin_air.get_moles(GAS_CO2)
 	if(co2 <= 0)
 		return

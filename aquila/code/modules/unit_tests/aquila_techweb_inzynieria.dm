@@ -77,6 +77,11 @@
 	var/obj/item/rcd_upgrade/furnishing/furnishing_disk = allocate(/obj/item/rcd_upgrade/furnishing)
 	rcd.attackby(furnishing_disk, engineer)
 	TEST_ASSERT(rcd.upgrade & RCD_UPGRADE_FURNISHING, "The furnishing disk did not install")
+	var/obj/item/construction/rtd/rtd = allocate(/obj/item/construction/rtd)
+	var/obj/item/rcd_upgrade/cooling/cooling_disk = allocate(/obj/item/rcd_upgrade/cooling)
+	rtd.attackby(cooling_disk, engineer)
+	TEST_ASSERT(!QDELETED(cooling_disk), "The RTD ate an RCD-only upgrade disk")
+	TEST_ASSERT(!(rtd.upgrade & RCD_UPGRADE_NO_FREQUENT_USE_COOLDOWN), "The RTD took an RCD-only upgrade")
 	var/old_matter = rcd.matter
 	TEST_ASSERT(rcd.rcd_create(build_turf, engineer), "The upgraded RCD did not build a chair")
 	var/obj/structure/chair/chair = locate(/obj/structure/chair) in build_turf

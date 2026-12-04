@@ -44,16 +44,16 @@ export const HypnoChair = (props) => {
                 color={
                   occupant.stat === 0
                     ? 'good'
-                    : occupant.stat === 1
-                      ? 'average'
-                      : 'bad'
+                    : occupant.stat === 3
+                      ? 'bad'
+                      : 'average'
                 }
               >
                 {occupant.stat === 0
                   ? 'Przytomny'
-                  : occupant.stat === 1
-                    ? 'Nieprzytomny'
-                    : 'Martwy'}
+                  : occupant.stat === 3
+                    ? 'Martwy'
+                    : 'Nieprzytomny'}
               </LabeledList.Item>
             )}
           </LabeledList>

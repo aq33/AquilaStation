@@ -39,6 +39,7 @@
 	var/obj/item/storage/portable_chem_mixer/mixer = allocate(/obj/item/storage/portable_chem_mixer)
 	var/obj/item/reagent_containers/glass/beaker/source = allocate(/obj/item/reagent_containers/glass/beaker)
 	source.reagents.add_reagent(/datum/reagent/water, 40)
+	source.reagents.add_reagent(/datum/reagent/consumable/sugar, 10)
 	TEST_ASSERT(SEND_SIGNAL(mixer, COMSIG_TRY_STORAGE_INSERT, source, null, TRUE), "The mixer does not take beakers")
 	user.put_in_active_hand(mixer)
 	mixer.CtrlClick(user)
@@ -50,7 +51,11 @@
 	var/datum/reagent/water = GLOB.chemical_reagents_list[/datum/reagent/water]
 	TEST_ASSERT_EQUAL(mixer.dispense_reagent(ckey(water.name), 15, user), 15, "The mixer dispensed the wrong amount")
 	TEST_ASSERT_EQUAL(output.reagents.get_reagent_amount(/datum/reagent/water), 15, "The output beaker did not get the water")
-	TEST_ASSERT_EQUAL(source.reagents.total_volume, 25, "The water did not come from the stored beaker")
+	TEST_ASSERT_EQUAL(source.reagents.get_reagent_amount(/datum/reagent/water), 25, "The water did not come from the stored beaker")
+	TEST_ASSERT_EQUAL(output.reagents.get_reagent_amount(/datum/reagent/consumable/sugar), 0, "Dispensing water also poured the other reagent from the stored beaker")
+	TEST_ASSERT_EQUAL(source.reagents.get_reagent_amount(/datum/reagent/consumable/sugar), 10, "Dispensing water took the other reagent out of the stored beaker")
+	mixer.ex_act(EXPLODE_LIGHT)
+	TEST_ASSERT(!QDELETED(mixer), "A light explosion destroyed the mixer")
 	mixer.CtrlClick(user)
 	TEST_ASSERT(!mixer.is_locked() && !mixer.beaker, "Unlocking the mixer did not give the output beaker back")
 	user.dropItemToGround(mixer)
@@ -90,6 +95,16 @@
 	machine.increment()
 	TEST_ASSERT(QDELETED(ticket), "The served ticket was not removed")
 	TEST_ASSERT(!length(machine.ticket_holders), "The served person cannot take a new ticket")
+	// A controller in a button built from a frame (plain /obj/machinery/button) links to the machine with a multitool
+	var/obj/machinery/ticket_machine/other_machine = allocate(/obj/machinery/ticket_machine, next_spot)
+	var/obj/machinery/button/button = allocate(/obj/machinery/button, next_spot)
+	var/obj/item/assembly/control/ticket_machine/button_controller = new(button)
+	button.device = button_controller
+	button_controller.ticket_machine_ref = WEAKREF(machine)
+	var/obj/item/multitool/tool = allocate(/obj/item/multitool)
+	tool.buffer = other_machine
+	button.multitool_act(user, tool)
+	TEST_ASSERT_EQUAL(button_controller.ticket_machine_ref?.resolve(), other_machine, "A multitool did not link the controller in a frame-built button")
 
 	// Janicart vacuum: one upgrade slot, picks up litter into the trash bag while driving
 	var/obj/vehicle/ridden/janicart/cart = allocate(/obj/vehicle/ridden/janicart, spot)

@@ -129,6 +129,8 @@
 
 /obj/machinery/ticket_machine/attack_hand(mob/living/carbon/user, list/modifiers)
 	. = ..()
+	if(.)
+		return
 	if(!ready)
 		to_chat(user, "<span class='warning'>Naciskasz przycisk, ale nic się nie dzieje...</span>")
 		return
@@ -174,7 +176,8 @@
 	req_access = list()
 	id = "ticket_machine_default"
 
-/obj/machinery/button/ticket_machine/multitool_act(mob/living/user, obj/item/I)
+/// Każdy przycisk ze sterownikiem automatu (także zbudowany z ramy) łączy się multitoolem z automatem z bufora
+/obj/machinery/button/multitool_act(mob/living/user, obj/item/I)
 	var/obj/item/multitool/multitool = I
 	var/obj/item/assembly/control/ticket_machine/controller = device
 	if(!istype(multitool) || !istype(controller) || !istype(multitool.buffer, /obj/machinery/ticket_machine))
