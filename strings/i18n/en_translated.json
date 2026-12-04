@@ -7444,6 +7444,7 @@
 "Martwa, dryfująca placówka. Czujniki nie wykrywają łączności, tylko słabe ślady zasilania.": "A dead, drifting outpost. Sensors pick up no communications, only faint traces of power.",
 "Martwi/obserwatorzy: ${stats.dead_active} aktywnych | ${stats.dead_disconnected} rozłączonych | ${stats.brains} mózgów": "Dead/observers: ${stats.dead_active} active | ${stats.dead_disconnected} disconnected | ${stats.brains} brains",
 "Martwicze zapalenie powięzi": "Necrotizing Fasciitis",
+"Maruderzy Gorlex": "Gorlex Marauders",
 "Maruderzy Gorlex chcą, byś dał szefom działów nauczkę, której nigdy nie zapomną.": "The Gorlex Marauders want you to teach the department heads a lesson they will never forget.",
 "Maruderzy Gorlex chcą, byś ukradł jak najwięcej butów. Rozsyp wszędzie potłuczone szkło.": "The Gorlex Marauders want you to steal as many shoes as possible. Scatter broken glass everywhere.",
 "Maruderzy Gorlex ogłosili udany napad i zniszczenie statku-więzienia Centrali nr S-[rand(1111, 9999)]. Na pokładzie był tylko jeden więzień - \\\n": "Gorlex Marauders have announced the successful heist and destruction of Central Command prison ship no. S-[rand(1111, 9999)]. There was only one prisoner aboard -\n",
