@@ -1483,6 +1483,8 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | vitamin | witaminy | mn; istniejące |
 | protein | białko | n; istniejące |
 | ration pack | racja żywnościowa | ż; istniejące |
+| MRE (Meal Ready to Eat) | racja żywnościowa Nanotrasen (menu N) | ż; nowe (skrzynia „Racje żywnościowe”) |
+| instant coffee | kawa rozpuszczalna | ż; nowe |
 | snack | przekąska | ż; istniejące |
 | candy | cukierek | m; istniejące |
 | chocolate bar | tabliczka czekolady | ż; nowe |
@@ -4994,3 +4996,14 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | scratchcard | zdrapka | ż; los w automatach ShadyCigs i bankomatach |
 | CentCom vault | Sejf CentCom | m; persystentna skrytka per `ckey` |
 | department stocks | giełda działów | ż; udziały działów wypłacające kwartalne dywidendy |
+
+## Skrzynie z przeglądu kodów (zaopatrzenie)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| portable gravity unit | przenośna jednostka grawitacji | ż; nowe |
+| wedding dress | suknia ślubna | ż; nowe |
+| tuxedo | smoking | m; nowe |
+| cummerbund | pas smokingowy | m; nowe |
+| wedding veil | welon ślubny | m; nowe |
+| bouquet (mixed / sunflower / poppy) | bukiet (mieszany / słoneczników / maków) | m; nowe |
