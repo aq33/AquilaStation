@@ -43,13 +43,11 @@
 	if(!do_teleport(user, destination, 0, asoundin = 'sound/effects/phasein.ogg', channel = TELEPORT_CHANNEL_BLUESPACE))
 		return FALSE
 	COOLDOWN_START(src, jump_cooldown, 20 SECONDS)
+	// Cały cykl w jednej animacji: ukrycie mija także wtedy, gdy zasłona zniknie w międzyczasie
 	animate(user, alpha = 40, time = 0.5 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(reveal), user), 4 SECONDS)
+	animate(time = 3.5 SECONDS)
+	animate(alpha = 255, time = 1 SECONDS)
 	return TRUE
-
-/obj/item/excavation_veil/proc/reveal(mob/living/user)
-	if(!QDELETED(user))
-		animate(user, alpha = 255, time = 1 SECONDS)
 
 // ---------------------------------------------------------------- całun koszmaru (D34)
 
@@ -144,9 +142,11 @@
 	/// Ile wytrzymałości odzyskuje na sekundę
 	var/regen_rate = 2
 
-/obj/item/clothing/suit/armor/vest/excavation_living_metal/Initialize(mapload)
+/obj/item/clothing/suit/armor/vest/excavation_living_metal/take_damage(damage_amount, damage_type, damage_flag, sound_effect, attack_dir, armour_penetration)
 	. = ..()
-	START_PROCESSING(SSobj, src)
+	// Pracuje tylko, gdy jest co naprawiać
+	if(!QDELETED(src) && obj_integrity < max_integrity)
+		START_PROCESSING(SSobj, src)
 
 /obj/item/clothing/suit/armor/vest/excavation_living_metal/Destroy()
 	STOP_PROCESSING(SSobj, src)
@@ -158,8 +158,11 @@
 /// Zasklepia uszkodzenia
 /obj/item/clothing/suit/armor/vest/excavation_living_metal/proc/regenerate(amount)
 	if(obj_integrity >= max_integrity)
+		STOP_PROCESSING(SSobj, src)
 		return
 	obj_integrity = min(max_integrity, obj_integrity + amount)
+	if(obj_integrity >= max_integrity)
+		STOP_PROCESSING(SSobj, src)
 	if(damaged_clothes && obj_integrity >= max_integrity)
 		update_clothes_damaged_state(FALSE)
 		if(ismob(loc))

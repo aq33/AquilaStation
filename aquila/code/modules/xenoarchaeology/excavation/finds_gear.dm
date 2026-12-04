@@ -135,7 +135,8 @@
 /obj/item/clothing/gloves/color/yellow/excavation_shocking/proc/shock(mob/living/victim, mob/living/user)
 	COOLDOWN_START(src, shock_cooldown, 5 SECONDS)
 	do_sparks(3, TRUE, victim)
-	if(!victim.electrocute_act(shock_damage, src, 1))
+	// Bez paraliżu z porażenia: przy odnowieniu 5 s byłby to prawie ciągły stun
+	if(!victim.electrocute_act(shock_damage, src, 1, stun = FALSE))
 		return FALSE
 	user.visible_message(span_danger("[user] poraża [victim] prądem z rękawic!"), span_danger("Porażasz [victim] prądem z rękawic!"))
 	log_combat(user, victim, "shocked", src)
@@ -161,6 +162,7 @@
 	if(isnull(item) || HAS_TRAIT(item, TRAIT_NO_STRIP) || !ismob(source))
 		return FALSE
 	to_chat(user, span_notice("Po cichu sięgasz po [item.name]..."))
+	source.log_message("[key_name(source)] is being silently stripped of [item.name] by [key_name(user)] (thief gloves)", LOG_ATTACK, color="red")
 	user.log_message("[key_name(source)] is being silently stripped of [item.name] by [key_name(user)] (thief gloves)", LOG_ATTACK, color="red", log_globally=FALSE)
 	return start_unequip_mob(item, source, user, item.strip_delay * 0.5, hidden = TRUE)
 
@@ -206,7 +208,7 @@
 	if(charges <= 0)
 		user?.balloon_alert(user, "wyczerpany!")
 		return FALSE
-	if(!airlock.density || (airlock.obj_flags & EMAGGED) || airlock.operating || !airlock.hasPower())
+	if(!airlock.density || (airlock.obj_flags & EMAGGED) || airlock.operating || !airlock.hasPower() || airlock.protected_door)
 		user?.balloon_alert(user, "nic z tego!")
 		return FALSE
 	charges--
@@ -452,6 +454,9 @@
 
 /obj/item/excavation_dust_sac/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	. = ..()
+	// Złapany worek nie pęka
+	if(!isturf(loc))
+		return
 	burst()
 
 /obj/item/excavation_dust_sac/proc/burst()
@@ -547,5 +552,6 @@
 	playsound(user, 'sound/weapons/batonextend.ogg', 50, TRUE)
 	user.Beam(target_turf, icon_state = "chain", time = 1 SECONDS, maxdistance = grapple_range + 1)
 	user.visible_message(span_notice("[user] zarzuca hak i przyciąga się do [target]."), span_notice("Hak chwyta, a lina ciągnie cię do celu."))
-	INVOKE_ASYNC(user, TYPE_PROC_REF(/atom/movable, throw_at), target_turf, get_dist(user, target_turf), 2, user, FALSE)
+	// Słaba siła: lina przyciąga, a nie rzuca o ścianę (przy mocniejszej throw_impact paraliżuje i rani)
+	INVOKE_ASYNC(user, TYPE_PROC_REF(/atom/movable, throw_at), target_turf, get_dist(user, target_turf), 2, user, FALSE, FALSE, null, MOVE_FORCE_WEAK)
 	return TRUE
