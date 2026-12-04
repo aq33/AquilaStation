@@ -50,8 +50,19 @@
 	var/list/methods = list()
 	var/list/ids = list()
 	var/kula_ciasta = FALSE
+	var/with_icon = 0
+	// Te zakładki zawsze dają jedzenie (przedmiot), więc każdy wpis powinien mieć obrazek; stół i mieszanki dają też odczynniki
+	var/static/list/food_methods = list("Mikrofalówka", "Grill", "Piekarnik", "Krojenie")
+	var/food_recipes = 0
+	var/food_with_icon = 0
 	for(var/list/recipe as anything in cookbook)
 		TEST_ASSERT(recipe["name"], "Przepis [recipe["id"]] nie ma nazwy")
+		if(recipe["icon"])
+			with_icon++
+		if(recipe["method"] in food_methods)
+			food_recipes++
+			if(recipe["icon"])
+				food_with_icon++
 		// Powtórzone id myliło wiersze w oknie (jajko na twardo w każdej zakładce)
 		TEST_ASSERT(!ids[recipe["id"]], "Dwa przepisy w książce kucharskiej mają to samo id [recipe["id"]]")
 		ids[recipe["id"]] = TRUE
@@ -59,6 +70,9 @@
 		if(recipe["method"] == "Mieszanki" && findtext(recipe["name"], "ciasta"))
 			kula_ciasta = TRUE
 	TEST_ASSERT(kula_ciasta, "W zakładce „Mieszanki” nie ma kuli ciasta")
+	// Obrazki dań (arkusz „cookbook”)
+	TEST_ASSERT(food_with_icon >= food_recipes * 0.9, "Tylko [food_with_icon] z [food_recipes] dań z mikrofalówki, grilla, piekarnika i krojenia ma obrazek")
+	TEST_ASSERT(with_icon > 200, "Tylko [with_icon] przepisów w książce kucharskiej ma obrazek")
 	for(var/method in list("Stół", "Procesor", "Mikrofalówka", "Grill", "Piekarnik", "Krojenie", "Mieszanki"))
 		TEST_ASSERT(methods[method], "W książce kucharskiej nie ma przepisów typu „[method]”")
 

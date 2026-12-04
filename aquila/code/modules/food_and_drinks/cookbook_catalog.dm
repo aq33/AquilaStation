@@ -187,6 +187,7 @@ GLOBAL_LIST_EMPTY(food_transformations)
 		desc = reagent?.description
 	return list(
 		"id" = "[method]:[result]:[name]:[length(ingredients) ? ingredients[1]["name"] : ""]",
+		"icon" = cookbook_icon_class(result),
 		"name" = capitalize(result_name || name),
 		"desc" = desc,
 		"method" = method,
@@ -219,6 +220,9 @@ GLOBAL_LIST_EMPTY(food_transformations)
 	program_icon = "utensils"
 	usage_flags = PROGRAM_ALL
 
+/datum/computer_file/program/cookbook/ui_assets(mob/user)
+	return list(get_asset_datum(/datum/asset/spritesheet/cookbook))
+
 /datum/computer_file/program/cookbook/ui_static_data(mob/user)
 	. = ..()
 	.["recipes"] = get_cookbook_catalog()
@@ -230,3 +234,40 @@ GLOBAL_LIST_EMPTY(food_transformations)
 	// Katalog tworzy każde jedzenie (~0,4 s), więc lepiej przy starcie niż przy pierwszym otwarciu programu
 	if(!GLOB.cookbook_catalog)
 		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(build_cookbook_catalog_async)), 5 SECONDS)
+
+/// Klasa CSS obrazka dania z arkusza Książki kucharskiej albo null (odczynniki i przedmioty bez ikony)
+/proc/cookbook_icon_class(path)
+	if(!ispath(path, /obj/item))
+		return null
+	var/datum/asset/spritesheet/cookbook/sheet = get_asset_datum(/datum/asset/spritesheet/cookbook)
+	return sheet.icon_class_name(cookbook_icon_key(path))
+
+/proc/cookbook_icon_key(path)
+	return "cb-[replacetext(replacetext("[path]", "/obj/item/", ""), "/", "-")]"
+
+/// Obrazki dań w Książce kucharskiej: każde jedzenie i każdy przedmiot, który powstaje z przepisu ze stołu
+/datum/asset/spritesheet/cookbook
+	name = "cookbook"
+
+/datum/asset/spritesheet/cookbook/register()
+	var/list/paths = typesof(/obj/item/food)
+	for(var/recipe_type in subtypesof(/datum/crafting_recipe/food))
+		var/datum/crafting_recipe/food/recipe = new recipe_type
+		if(ispath(recipe.result, /obj/item))
+			paths |= recipe.result
+		qdel(recipe)
+	for(var/obj/item/item_type as anything in paths)
+		var/icon_file = initial(item_type.icon)
+		var/icon_state = initial(item_type.icon_state)
+		if(initial(item_type.greyscale_colors) && initial(item_type.greyscale_config))
+			icon_file = SSgreyscale.GetColoredIconByType(initial(item_type.greyscale_config), initial(item_type.greyscale_colors))
+		if(!icon_file || !icon_state)
+			continue
+		var/icon/sprite = icon(icon_file, icon_state, SOUTH, 1)
+		if(!sprite || !length(icon_states(sprite)))
+			continue
+		var/color = initial(item_type.color)
+		if(!isnull(color) && color != "#FFFFFF")
+			sprite.Blend(color, ICON_MULTIPLY)
+		Insert(cookbook_icon_key(item_type), sprite)
+	return ..()
