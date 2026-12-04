@@ -37,6 +37,14 @@
 	TEST_ASSERT(utilizer.use_on(patient, patient), "Utylizator nie odpalił efektu")
 	TEST_ASSERT_EQUAL(round(patient.getBruteLoss()), 15, "Utylizator nie wyleczył 25 obrażeń")
 	TEST_ASSERT_EQUAL(battery.charges, battery.max_charges - 1, "Utylizator nie zużył ładunku")
+	//Regresja: bateria zniszczona w środku (kwas, wybuch) nie zostaje w zmiennej, a utylizator traci jej efekt
+	qdel(battery)
+	TEST_ASSERT(isnull(utilizer.battery), "Utylizator trzyma usuniętą baterię")
+	TEST_ASSERT(!utilizer.GetComponent(/datum/component/xenoartifact), "Utylizatorowi został efekt bez baterii")
+	var/obj/item/xenoa_battery/spare = allocate(/obj/item/xenoa_battery, harvester)
+	harvester.battery = spare
+	qdel(spare)
+	TEST_ASSERT(isnull(harvester.battery), "Zbieracz trzyma usuniętą baterię")
 
 /// AQUILA - nauka PR A (XA9): pochodzenie ma wygląd z Goona, opis na oko i częściej losuje swoją rodzinę efektów
 /datum/unit_test/aquila_xenoarch_origins
@@ -113,6 +121,20 @@
 	for(var/datum/status_effect/xenoa_worn/effect in effects)
 		effect.tick()
 	TEST_ASSERT_EQUAL(xenoa_stones_worn(wearer), 3, "Kamienie w założonym pasie straciły premię po ticku efektu")
+	//Regresja: kamień wyjęty na chwilę do ręki traci premię przy ticku, a po powrocie do pasa ma ją odzyskać
+	//Czwarty kamień (regen) przekroczył limit, więc działa trzeci (energy)
+	var/obj/item/xenoa_stone/handled_stone = stones[3]
+	TEST_ASSERT(handled_stone.has_wearer_effect(wearer), "Trzeci kamień nie daje premii")
+	wearer.put_in_hands(handled_stone)
+	effects = wearer.status_effects.Copy()
+	for(var/datum/status_effect/xenoa_worn/effect in effects)
+		effect.tick()
+	TEST_ASSERT(!handled_stone.has_wearer_effect(wearer), "Kamień w ręce dalej daje premię")
+	wearer.temporarilyRemoveItemFromInventory(handled_stone, TRUE)
+	handled_stone.forceMove(belt)
+	handled_stone.process()
+	TEST_ASSERT(handled_stone.has_wearer_effect(wearer), "Kamień odłożony do pasa nie odzyskał premii")
+	TEST_ASSERT_EQUAL(xenoa_stones_worn(wearer), 3, "Po powrocie kamienia do pasa działa inna liczba kamieni niż 3")
 	for(var/obj/item/xenoa_stone/stone as anything in stones)
 		stone.forceMove(origin)
 	TEST_ASSERT_EQUAL(xenoa_stones_worn(wearer), 0, "Kamień działa po zdjęciu z pasa")

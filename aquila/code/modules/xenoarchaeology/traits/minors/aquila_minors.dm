@@ -71,7 +71,7 @@
 /datum/xenoartifact_trait/minor/delayed/get_dictionary_hint()
 	return list(XENOA_TRAIT_HINT_SOUND("ciche buczenie po aktywacji"))
 
-/// Zapętlony: sam się doładowuje i wzmacnia kolejne aktywacje
+/// Zapętlony: czasem od razu jest gotowy do następnej aktywacji
 /datum/xenoartifact_trait/minor/looped
 	label_name = "Looped"
 	label_desc = "Looped: energia krąży w artefakcie w pętli. Czasem po aktywacji od razu jest gotowy do następnej."
@@ -84,7 +84,6 @@
 	. = ..()
 	if(!.)
 		return
-	component_parent.trait_strength = min(component_parent.trait_strength + 5, XENOA_TRAIT_STRENGTH_STRONG)
 	if(prob(25))
 		addtimer(CALLBACK(component_parent, TYPE_PROC_REF(/datum/component/xenoartifact, reset_timer)), 1)
 

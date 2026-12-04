@@ -100,9 +100,17 @@
 		set_wearer(null)
 		return
 	var/mob/living/wearer = get_wearer()
-	if(wearer == wearer_ref?.resolve())
+	//Tick efektu mógł zdjąć premię, gdy kamień był na chwilę poza pasem: ten sam noszący dostaje ją z powrotem
+	if(wearer == wearer_ref?.resolve() && (!wearer || has_wearer_effect(wearer)))
 		return
 	set_wearer(wearer)
+
+/// Czy noszący ma premię od tego kamienia
+/obj/item/xenoa_stone/proc/has_wearer_effect(mob/living/wearer)
+	for(var/datum/status_effect/xenoa_worn/effect in wearer.status_effects)
+		if(effect.source_ref?.resolve() == src)
+			return TRUE
+	return FALSE
 
 /obj/item/xenoa_stone/proc/set_wearer(mob/living/new_wearer)
 	var/mob/living/old_wearer = wearer_ref?.resolve()

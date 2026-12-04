@@ -82,15 +82,16 @@
 	experimentor.cloneMode = TRUE
 	var/artifacts_before = 0
 	for(var/obj/item/xenoartifact/nearby in range(2, experimentor))
-		artifacts_before++
+		if(nearby != gassed)
+			artifacts_before++
 	experimentor.xenoa_experiment(6, gassed_component)
 	TEST_ASSERT(QDELETED(gassed), "„Zniszcz” nie zniszczył artefaktu")
 	TEST_ASSERT(!experimentor.loaded_item, "Eksperymentator dalej trzyma zniszczony artefakt")
 	var/artifacts_after = 0
 	for(var/obj/item/xenoartifact/nearby in range(2, experimentor))
-		if(!QDELETED(nearby))
+		if(nearby != gassed && !QDELETED(nearby))
 			artifacts_after++
-	TEST_ASSERT(artifacts_after <= artifacts_before,"„Zniszcz” w trybie klonowania zrobił kopię artefaktu")
+	TEST_ASSERT(artifacts_after == artifacts_before, "„Zniszcz” w trybie klonowania zrobił kopię artefaktu ([artifacts_after] zamiast [artifacts_before])")
 	experimentor.cloneMode = FALSE
 	TEST_ASSERT(SSresearch.science_tech.research_points[TECHWEB_POINT_TYPE_DISCOVERY] > points_before, "Zniszczenie artefaktu nie dało punktów odkryć")
 
