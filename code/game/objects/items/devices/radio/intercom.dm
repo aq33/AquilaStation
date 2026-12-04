@@ -51,7 +51,7 @@
 		if(I.use_tool(src, user, 80))
 			user.visible_message("<span class='notice'>[user] unsecures [src]!</span>", "<span class='notice'>Zdejmujesz [src] ze ściany.</span>")
 			playsound(src, 'sound/items/deconstruct.ogg', 50, 1)
-			new/obj/item/wallframe/intercom(get_turf(src))
+			new aq_frame_type(get_turf(src)) // AQ EDIT - konfesjonał zostawia własną ramę (aquila/code/modules/religion/konfesjonal.dm)
 			qdel(src)
 		return
 	return ..()
