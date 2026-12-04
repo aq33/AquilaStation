@@ -244,6 +244,8 @@ GLOBAL_LIST_INIT(psionic_mutation_powers, list(
 	var/psi_range = 0
 	/// Cel musi być innym żywym mobem (FALSE = dowolny atom)
 	var/psi_target_living = TRUE
+	/// Trwa rzucanie (okno wyboru albo do_after przed StartCooldown), drugie użycie w tym czasie nic nie robi
+	var/psi_casting = FALSE
 
 /datum/action/cooldown/spell/psionic/can_cast_spell(feedback = TRUE)
 	. = ..()
@@ -324,6 +326,14 @@ GLOBAL_LIST_INIT(psionic_mutation_powers, list(
 	if(!..(clicker, params, target) && clicker.click_intercept == src && next_use_time > world.time)
 		unset_click_ability(clicker, refund_cooldown = FALSE)
 	return TRUE
+
+/// Rzucanie śpi przed odnowieniem (okna wyboru, do_after w before_cast), więc blokujemy drugie rzucenie w tym czasie
+/datum/action/cooldown/spell/psionic/PreActivate(atom/target)
+	if(psi_casting)
+		return FALSE
+	psi_casting = TRUE
+	. = ..()
+	psi_casting = FALSE
 
 /datum/action/cooldown/spell/psionic/is_valid_target(atom/cast_on)
 	if(!psi_range)

@@ -38,7 +38,7 @@
 	))
 	var/turf/target_turf = get_turf(cast_on)
 	var/dispelled = 0
-	for(var/atom/movable/thing in target_turf.contents + cast_on)
+	for(var/atom/movable/thing in target_turf.contents | cast_on) // kliknięty mob jest już w zawartości kafla, nie liczymy go dwa razy
 		if(!is_type_in_typecache(thing, dispellable))
 			continue
 		dispelled++

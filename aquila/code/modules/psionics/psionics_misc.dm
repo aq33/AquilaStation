@@ -38,6 +38,12 @@
 	lose_text = "<span class='warning'>Cisza w twojej głowie pęka.</span>"
 	medical_record_text = "Umysł pacjenta nie reaguje na bodźce psioniczne."
 
+/// Quirki są nadawane po losowaniu genu przy wejściu do gry, więc tłumik sam zabiera wylosowany gen razem z mocami
+/datum/quirk/psionic_dampener/add()
+	var/mob/living/carbon/holder = quirk_holder
+	if(istype(holder) && holder.has_psionic_potential())
+		holder.remove_psionic_potential()
+
 /datum/controller/subsystem/processing/quirks/Initialize(timeofday)
 	. = ..()
 	quirk_blacklist += list(list("Telepata", "Tłumik psioniczny"))

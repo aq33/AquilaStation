@@ -116,7 +116,7 @@
 
 /datum/action/cooldown/spell/psionic/psionic_chat/cast(atom/cast_on)
 	. = ..()
-	var/message = tgui_input_text(owner, "Co przekazać noosferze?", name, max_length = MAX_MESSAGE_LEN)
+	var/message = tgui_input_text(owner, "Co przekazać noosferze?", name, max_length = MAX_MESSAGE_LEN, encode = FALSE) // koduje send_psionic_chat
 	message = trim(message)
 	if(!message || QDELETED(owner))
 		return

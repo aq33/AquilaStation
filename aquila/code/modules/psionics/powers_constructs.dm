@@ -210,7 +210,8 @@
 
 /datum/status_effect/psionic_armor/tick()
 	owner.adjust_nutrition(-3)
-	if(owner.nutrition <= NUTRITION_LEVEL_STARVING || owner.stat != CONSCIOUS)
+	// folia, cisza noosfery i Wyssanie gaszą pancerz tak jak inne moce
+	if(owner.nutrition <= NUTRITION_LEVEL_STARVING || owner.stat != CONSCIOUS || HAS_TRAIT(owner, TRAIT_PSIONIC_SUPPRESSED) || owner.can_block_magic(MAGIC_RESISTANCE_MIND))
 		qdel(src)
 
 /datum/status_effect/psionic_armor/on_remove()

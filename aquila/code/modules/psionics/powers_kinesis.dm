@@ -13,7 +13,8 @@
 /datum/action/cooldown/spell/psionic/pull/is_valid_target(atom/cast_on)
 	var/atom/movable/thing = cast_on
 	// przedmiot w locie ma już swój rzut (np. psychokinetyczny z podbitym throwforce), którego nowy throw_at by nie zakończył
-	if(!istype(thing) || thing.anchored || thing.throwing || thing == owner)
+	// tylko z podłogi: przedmiot w pojemniku albo w czyimś ekwipunku nie wylatuje z niego mimo UI schowka
+	if(!istype(thing) || thing.anchored || thing.throwing || thing == owner || !isturf(thing.loc))
 		to_chat(owner, span_warning("Tego nie da się przyciągnąć."))
 		return FALSE
 	return TRUE
@@ -176,7 +177,7 @@
 		return
 	var/mob/caster = creator?.resolve()
 	for(var/atom/movable/thing in orange(4, src))
-		if(thing.anchored || thing == caster)
+		if(thing.anchored || thing == caster || isobserver(thing) || iscameramob(thing)) // duchy i oko SI nie mają masy
 			continue
 		var/mob/pulled_mob = thing
 		if(istype(pulled_mob) && pulled_mob.psionic_shielded())

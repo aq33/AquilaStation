@@ -116,9 +116,10 @@
 	psion.Paralyze(15 SECONDS)
 	psion.reset_perspective(eye_turf)
 	to_chat(psion, span_notice("Twój umysł wybiega daleko poza ciało."))
-	addtimer(CALLBACK(src, PROC_REF(return_sight), psion), 15 SECONDS)
+	// timer na psioniku, nie na akcji: odebranie mocy w trakcie (toksyna, olej, Zerwanie) nie może zostawić wzroku poza ciałem
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(psionic_telegnosis_return), psion), 15 SECONDS)
 
-/datum/action/cooldown/spell/psionic/telegnosis/proc/return_sight(mob/living/psion)
+/proc/psionic_telegnosis_return(mob/living/psion)
 	if(QDELETED(psion))
 		return
 	psion.reset_perspective(null)

@@ -161,6 +161,21 @@ GLOBAL_LIST_EMPTY(noosphere_scribes)
 	QDEL_NULL(radio)
 	return ..()
 
+/obj/machinery/noosphere_scribe/attackby(obj/item/I, mob/living/user, params)
+	if(psionic_machine_tool_act(I, user))
+		return TRUE
+	return ..()
+
+/// Rozbiórka i odkręcanie maszyn noosfery (skryba, sonda, drenaż). TRUE, gdy narzędzie zostało użyte.
+/obj/machinery/proc/psionic_machine_tool_act(obj/item/I, mob/living/user)
+	if(default_deconstruction_screwdriver(user, icon_state, icon_state, I))
+		return TRUE
+	if(default_unfasten_wrench(user, I))
+		return TRUE
+	if(default_deconstruction_crowbar(I))
+		return TRUE
+	return FALSE
+
 /obj/machinery/noosphere_scribe/examine(mob/user)
 	. = ..()
 	. += span_notice("Migotanie noosfery: <b>[SSpsionics.glimmer]</b> ([SSpsionics.glimmer_tier_name()]).")
@@ -200,11 +215,35 @@ GLOBAL_LIST_EMPTY(noosphere_scribes)
 	/// Punkty z ostatniego przebiegu na sekundę (do opisu)
 	var/last_points = 0
 
+GLOBAL_LIST_EMPTY(psionic_probers)
+
+/obj/machinery/psionic_prober/Initialize(mapload)
+	. = ..()
+	GLOB.psionic_probers += src
+
+/obj/machinery/psionic_prober/Destroy()
+	GLOB.psionic_probers -= src
+	return ..()
+
+/obj/machinery/psionic_prober/attackby(obj/item/I, mob/living/user, params)
+	if(psionic_machine_tool_act(I, user))
+		return TRUE
+	return ..()
+
+/// Czy sonda teraz pracuje (zasilona, cała, przykręcona)
+/obj/machinery/psionic_prober/proc/is_probing()
+	return !(machine_stat & (NOPOWER | BROKEN)) && anchored
+
 /obj/machinery/psionic_prober/process(delta_time)
-	if(machine_stat & (NOPOWER | BROKEN) || !anchored)
+	if(!is_probing())
 		last_points = 0
 		return
-	last_points = 6 + SSpsionics.glimmer / 40
+	// sondy czytają tę samą noosferę: kilka sond dzieli się punktami jednej, a migotanie podnosi każda
+	var/active = 0
+	for(var/obj/machinery/psionic_prober/prober as anything in GLOB.psionic_probers)
+		if(prober.is_probing())
+			active++
+	last_points = (6 + SSpsionics.glimmer / 40) / max(active, 1)
 	SSresearch.science_tech.add_point_type(TECHWEB_POINT_TYPE_GENERIC, last_points * delta_time)
 	glimmer_buildup += delta_time / 10
 	if(glimmer_buildup >= 1)
@@ -244,6 +283,11 @@ GLOBAL_LIST_EMPTY(noosphere_scribes)
 	use_power = ACTIVE_POWER_USE
 	circuit = /obj/item/circuitboard/machine/psionic_drain
 	var/glimmer_drained = 0
+
+/obj/machinery/psionic_drain/attackby(obj/item/I, mob/living/user, params)
+	if(psionic_machine_tool_act(I, user))
+		return TRUE
+	return ..()
 
 /obj/machinery/psionic_drain/process(delta_time)
 	if(machine_stat & (NOPOWER | BROKEN) || !anchored)

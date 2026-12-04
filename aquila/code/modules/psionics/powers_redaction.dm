@@ -200,20 +200,24 @@
 	id = "psionic_overdrive"
 	duration = 20 SECONDS
 	alert_type = null
+	/// Gatunek, któremu dodano premię do ciosów (zmiana gatunku tworzy nowy, więc odejmujemy od tego samego)
+	var/datum/weakref/boosted_species
 
 /datum/status_effect/psionic_overdrive/on_apply()
 	owner.add_traits(list(TRAIT_ANALGESIA, TRAIT_IGNOREDAMAGESLOWDOWN), id)
 	if(ishuman(owner))
 		var/mob/living/carbon/human/human_owner = owner
 		human_owner.dna.species.punchdamage += 5
+		boosted_species = WEAKREF(human_owner.dna.species)
 	to_chat(owner, span_notice("Twoje ciało przechodzi na pełne obroty!"))
 	return TRUE
 
 /datum/status_effect/psionic_overdrive/on_remove()
 	owner.remove_traits(list(TRAIT_ANALGESIA, TRAIT_IGNOREDAMAGESLOWDOWN), id)
-	if(ishuman(owner))
-		var/mob/living/carbon/human/human_owner = owner
-		human_owner.dna.species.punchdamage -= 5
+	var/datum/species/boosted = boosted_species?.resolve()
+	if(boosted)
+		boosted.punchdamage -= 5
+	boosted_species = null
 	to_chat(owner, span_warning("Przesterowanie mija, a ból wraca."))
 
 /// Wskrzeszenie (Bay, Revive): po 10 s ożywia ciało zmarłe niedawno. Tylko dla antagonistów (D74).
