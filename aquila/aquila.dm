@@ -3473,6 +3473,7 @@
 #include "code\modules\power\core_ejection.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_core_ejection.dm"
+#include "code\modules\unit_tests\aquila_ai_fixer_dead_full_health.dm"
 #endif
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_708_wyrzut_rdzenia.dm"

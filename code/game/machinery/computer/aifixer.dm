@@ -62,7 +62,7 @@
 
 	switch(action)
 		if("PRG_beginReconstruction")
-			if(occupier?.health < 100)
+			if(occupier && (occupier.health < 100 || occupier.stat == DEAD)) // AQ EDIT - martwe SI z pelna integralnoscia tez da sie odbudowac
 				to_chat(usr, "<span class='notice'>Rekonstrukcja w toku. Zajmie to kilka minut.</span>")
 				playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 25, FALSE)
 				restoring = TRUE
