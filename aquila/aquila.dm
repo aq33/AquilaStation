@@ -1581,6 +1581,7 @@
 #include "code\modules\test_chamber\kits\pr_731_trwalosc.dm"
 #include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"
+#include "code\modules\test_chamber\kits\pr_752_mutacje_goon.dm"
 #include "code\modules\test_chamber\kits\pr_744_fauna_planet.dm"
 #include "code\modules\test_chamber\kits\pr_724_drobiazgi_2711.dm"
 #include "code\modules\test_chamber\kits\pr_716_mapy_padalec.dm"
@@ -2289,6 +2290,7 @@
 #include "code\datums\mutations\yog\_yog.dm"
 #include "code\datums\mutations\monke\_monke.dm"
 #include "code\datums\mutations\paradise\_paradise.dm"
+#include "code\datums\mutations\goon\_goon.dm"
 #include "code\datums\mutations\goon_ikony.dm"
 #include "code\game\machinery\dna_infuser\_dna_infuser.dm"
 
@@ -3102,6 +3104,7 @@
 #include "code\modules\unit_tests\aquila_kaplan.dm"
 #include "code\modules\unit_tests\aquila_tg_kosz_ekspres.dm"
 #include "code\modules\unit_tests\aquila_goon_genetics_icons.dm"
+#include "code\modules\unit_tests\aquila_goon_mutations.dm"
 #include "code\modules\unit_tests\aquila_polonium_polskie.dm"
 #include "code\modules\unit_tests\aquila_iv_drip_beam.dm"
 #include "code\modules\unit_tests\aquila_infiltrator_uplink.dm"
