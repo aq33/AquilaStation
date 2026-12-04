@@ -3,8 +3,8 @@
 /// sprite'y i Padalec 1, Atlas i Von Neumann 1,5, myśliwce 0,5). Odległości, prędkości, zasięgi, AI i hitboksy zostają jak
 /// dawniej: zmienia się tylko macierz rysowania (hook w /obj/structure/overmap/process(), physics.dm).
 /// Okręty z nowymi sprite'ami (ship_sprites.dm) rysują się 1:1 ze swoich pikseli i proporcji nie mają.
-/// Aspala dostaje z powrotem dawny duży sprite; hitbox liczy się wtedy z dzisiejszego sprite'a (overmap_hitbox_icon),
-/// a środek rysunku stoi tam, gdzie był środek dzisiejszego sprite'a.
+/// Okręt rysowany dawnym dużym sprite'em może liczyć hitbox z dzisiejszego sprite'a (overmap_hitbox_icon); środek
+/// rysunku stoi wtedy tam, gdzie był środek dzisiejszego sprite'a.
 /// Efekt trafienia pocisku rysuje się na obrysie kadłuba, a nie przy rogu hitboksu.
 /// Obrysy sprite'ów: tools/overmap_scale/sprite_bounds.py -> overmap_sprite_bounds.dm
 /// Myśliwce na pokładzie (hangar, doki) mają sprite'y przerysowane w 192×192 (Scale2x z dawnych 96×96, aquila/icons/overmap/fighters/),
@@ -237,15 +237,3 @@
 /obj/structure/overmap/nanotrasen/solgov/vnc
 	overmap_display_proportion = 1.5
 
-// Stary duży sprite dla Aspali (okręt bez nowego sprite'a)
-
-/obj/structure/overmap/syndicate/ai/submarine
-	icon = 'nsv13/icons/overmap/syndicate/submarine.dmi'
-	icon_state = "submarine"
-	damage_states = TRUE
-	overmap_hitbox_icon = 'nsv13/icons/overmap/new/syndicate/cruiser.dmi'
-	overmap_hitbox_state = "aspala"
-
-/obj/structure/overmap/syndicate/ai/submarine/elite
-	icon_state = "submarine"
-	overmap_hitbox_state = "aspala_elite"
