@@ -3617,6 +3617,7 @@
 #include "code\modules\religion\swieta_ziemia.dm"
 #include "code\modules\religion\kaplan_wampir.dm"
 #include "code\modules\religion\kaplan_kult.dm"
+#include "code\modules\religion\konfesjonal.dm"
 // KAPŁAN: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
