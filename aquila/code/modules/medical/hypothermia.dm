@@ -39,9 +39,9 @@
 // --- Hipotermia ---
 
 /// Cold-blooded species (NSV13 lizards) sit at room temperature on purpose, and a cryo cell chills its patient
-/// as treatment: neither is hypothermia
+/// as treatment: neither is hypothermia. GODMODE neither (admins, test mobs): stage 2 dropped the held item
 /mob/living/carbon/human/proc/aq_hypothermia_stage()
-	if(HAS_TRAIT(src, TRAIT_RESISTCOLD) || HAS_TRAIT(src, TRAIT_COLDBLOODED) || istype(loc, /obj/machinery/atmospherics/components/unary/cryo_cell))
+	if((status_flags & GODMODE) || HAS_TRAIT(src, TRAIT_RESISTCOLD) || HAS_TRAIT(src, TRAIT_COLDBLOODED) || istype(loc, /obj/machinery/atmospherics/components/unary/cryo_cell))
 		return 0
 	if(bodytemperature < AQ_HYPOTHERMIA_SEVERE)
 		return 3
@@ -99,7 +99,7 @@
 	// The air around the body: a fighter cockpit, a mech or a locker hand out their own, not the tile's
 	var/datum/gas_mixture/air = loc?.return_air()
 	var/air_temp = air ? air.return_temperature() : T0C
-	var/freezing = air_temp < AQ_FROSTBITE_AIR && !HAS_TRAIT(src, TRAIT_RESISTCOLD) && !istype(loc, /obj/machinery) && !istype(loc, /obj/structure/closet)
+	var/freezing = air_temp < AQ_FROSTBITE_AIR && !(status_flags & GODMODE) && !HAS_TRAIT(src, TRAIT_RESISTCOLD) && !istype(loc, /obj/machinery) && !istype(loc, /obj/structure/closet)
 	var/protected = freezing ? get_cold_protection_flags(air_temp) : 0
 	for(var/obj/item/bodypart/limb as anything in bodyparts)
 		if(!IS_ORGANIC_LIMB(limb) || limb.body_zone == BODY_ZONE_CHEST || limb.body_zone == BODY_ZONE_HEAD)
