@@ -3671,6 +3671,7 @@
 #include "code\modules\psionics\glimmer.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_psionics.dm"
+#include "code\modules\unit_tests\aquila_nauka_c_review.dm"
 #endif
 // NAUKA C: koniec
 
