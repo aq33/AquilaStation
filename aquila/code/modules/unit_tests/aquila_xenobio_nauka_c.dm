@@ -34,7 +34,8 @@
 	slime.forceMove(far)
 	TEST_ASSERT(!feeder.feed_once(), "Feeder fed a slime 4 tiles away")
 
-/// AQUILA - NAUKA C (BIO3): dorosły szlam starzeje się do starego i prastarego (więcej PŻ i rdzeni), stary dzieli się na więcej młodych
+/// AQUILA - NAUKA C (BIO3): dorosły szlam starzeje się do starego i prastarego (więcej PŻ i rdzeni), stary dzieli się na więcej młodych,
+/// śmierć prastarego w trakcie ankiety duchów unieważnia jej wynik
 /datum/unit_test/aquila_slime_age
 
 /datum/unit_test/aquila_slime_age/Run()
@@ -61,6 +62,30 @@
 	for(var/mob/living/simple_animal/slime/rabid in range(1, run_loc_floor_bottom_left))
 		if(rabid != slime)
 			qdel(rabid)
+
+	// śmierć prastarego w trakcie ankiety duchów unieważnia jej wynik: odmłodzony szlam nie zmienia się w szlamoczłowieka
+	// (3 kafle dalej, żeby odmłodzony szlam i jego wściekłe młode nie wpadły do liczenia podziału niżej)
+	var/turf/poll_turf = get_step(get_step(get_step(run_loc_floor_bottom_left, EAST), EAST), EAST)
+	var/mob/living/carbon/human/candidate = allocate(/mob/living/carbon/human, poll_turf)
+	var/mob/living/simple_animal/slime/dying_elder = allocate(/mob/living/simple_animal/slime, poll_turf, "grey", TRUE)
+	dying_elder.toggle_ai(AI_OFF)
+	dying_elder.age_up()
+	dying_elder.age_up()
+	var/poll_serial = ++dying_elder.slimeman_poll_serial // jak poll_slimeperson() przed ankietą
+	dying_elder.death()
+	TEST_ASSERT(!dying_elder.is_adult, "Test setup: a dead elder slime did not rejuvenate")
+	TEST_ASSERT(!dying_elder.finish_slimeperson_poll(candidate, poll_serial), "A slime that died and rejuvenated during the ghost poll still became a slimeperson")
+	TEST_ASSERT(!QDELETED(dying_elder), "A slime that rejuvenated during the ghost poll was deleted by its result")
+	// prastary z aktualną ankietą nadal przyjmuje wybranego ducha
+	var/mob/living/simple_animal/slime/elder = allocate(/mob/living/simple_animal/slime, poll_turf, "grey", TRUE)
+	elder.toggle_ai(AI_OFF)
+	elder.age_up()
+	elder.age_up()
+	poll_serial = ++elder.slimeman_poll_serial
+	var/mob/living/carbon/human/slimeperson = elder.finish_slimeperson_poll(candidate, poll_serial)
+	TEST_ASSERT(istype(slimeperson), "An elder slime did not become a slimeperson after a valid ghost poll")
+	TEST_ASSERT(QDELETED(elder), "The elder slime stayed after turning into a slimeperson")
+	qdel(slimeperson)
 
 	// Stary szlam dzieli się na 6 młodych (4 zwykłe + 2)
 	var/mob/living/simple_animal/slime/old_slime = allocate(/mob/living/simple_animal/slime, run_loc_floor_bottom_left, "grey", TRUE)

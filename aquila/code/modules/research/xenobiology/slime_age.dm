@@ -19,6 +19,8 @@
 	var/slimeman_polling = FALSE
 	/// Nikt nie chciał zostać szlamoczłowiekiem, więc szlam dzieli się normalnie
 	var/slimeman_declined = FALSE
+	/// Numer bieżącej ankiety; odmłodzenie go podbija, więc wynik ankiety rozpoczętej przez prastarego szlama przepada
+	var/slimeman_poll_serial = 0
 
 /mob/living/simple_animal/slime/update_name()
 	// wracamy do nazwy dorosłego, żeby bazowe update_name ją rozpoznało (kolor), i dokładamy dokładnie jeden przedrostek wieku
@@ -44,6 +46,7 @@
 	if(!gibbed && is_adult && stat != DEAD && slime_age)
 		resize = (slime_age == SLIME_AGE_OLD) ? 1 / 1.25 : 1 / 1.75
 		slime_age = SLIME_AGE_NORMAL
+		slimeman_poll_serial++
 		cores = initial(cores)
 		update_transform()
 	return ..()
@@ -101,6 +104,7 @@
 /// Dziki prastary szlam szuka ducha, który zostanie szlamoczłowiekiem
 /mob/living/simple_animal/slime/proc/poll_slimeperson()
 	slimeman_polling = TRUE
+	var/serial = ++slimeman_poll_serial
 	var/mob/chosen = SSpolling.poll_ghost_candidates(new /datum/poll_config(
 		question = "Prastary szlam ([colour]) zmienia się w szlamoczłowieka. Chcesz nim zagrać?",
 		check_jobban = ROLE_SENTIENCE,
@@ -111,12 +115,16 @@
 		amount_to_pick = 1,
 	))
 	slimeman_polling = FALSE
-	if(QDELETED(src) || stat == DEAD)
-		return
+	finish_slimeperson_poll(chosen, serial)
+
+/// Wynik ankiety `serial`. Przepada, gdy szlam w trakcie zginął, odmłodził się (śmierć dorosłego) albo nie jest już prastary.
+/mob/living/simple_animal/slime/proc/finish_slimeperson_poll(mob/chosen, serial)
+	if(QDELETED(src) || stat == DEAD || serial != slimeman_poll_serial || !is_adult || slime_age != SLIME_AGE_ELDER)
+		return null
 	if(!chosen)
 		slimeman_declined = TRUE
-		return
-	become_slimeperson(chosen)
+		return null
+	return become_slimeperson(chosen)
 
 /// Przemiana prastarego szlama w szlamoczłowieka. `ghost` to wybrany duch albo null, gdy szlam ma już gracza.
 /mob/living/simple_animal/slime/proc/become_slimeperson(mob/ghost)

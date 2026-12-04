@@ -58,7 +58,10 @@
 	var/static/list/good_emotions = list("radość", "spokój", "nadzieję", "odwagę", "sympatię")
 	var/static/list/bad_emotions = list("smutek", "strach", "złość", "wstyd", "niepokój")
 	var/emotion = tgui_input_list(owner, "Jaką emocję podsunąć?", name, good_emotions + bad_emotions)
-	if(!emotion || QDELETED(cast_on) || QDELETED(owner))
+	if(!emotion || QDELETED(cast_on) || QDELETED(owner) || cast_on.stat == DEAD)
+		return
+	if(get_dist(get_turf(owner), get_turf(cast_on)) > psi_range) // cel odszedł w trakcie wyboru
+		cast_on.balloon_alert(owner, "za daleko!")
 		return
 	if(!psi_can_affect(cast_on)) // folia założona w trakcie wyboru
 		return

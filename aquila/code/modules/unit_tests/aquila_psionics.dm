@@ -5,8 +5,16 @@
 /// AQUILA - NAUKA C (PSI1, PSI2): uraz budzi tylko istniejący gen potencjału, limit 3 prób i 3 mocy, folia blokuje moce,
 /// implant lojalności nie, przebudzenie podnosi migotanie, prekognicja zapamiętuje przewidziany event
 /datum/unit_test/aquila_psionics
+	/// Migotanie sprzed testu (przebudzenia je podnoszą), przywracane w Destroy, także gdy asercja przerwie test
+	var/old_glimmer
+
+/datum/unit_test/aquila_psionics/Destroy()
+	if(!isnull(old_glimmer))
+		SSpsionics.adjust_glimmer(old_glimmer - SSpsionics.glimmer, null)
+	return ..()
 
 /datum/unit_test/aquila_psionics/Run()
+	old_glimmer = SSpsionics.glimmer
 	// bez genu uraz nic nie daje
 	var/mob/living/carbon/human/mundane = allocate(/mob/living/carbon/human)
 	TEST_ASSERT(!mundane.has_psionic_potential(), "A fresh human already has the psionic potential gene")
@@ -58,8 +66,9 @@
 	var/datum/round_event_control/foreseen = SSevents.control[1]
 	TEST_ASSERT(foreseen, "There are no event controllers to foresee")
 	SSevents.foreseen_event = foreseen
-	TEST_ASSERT_EQUAL(SSevents.foresee_next_event(), foreseen, "A second vision foresaw a different event")
-	SSevents.foreseen_event = old_foreseen
+	var/datum/round_event_control/second_vision = SSevents.foresee_next_event()
+	SSevents.foreseen_event = old_foreseen // przed asercją, żeby porażka nie zostawiła przewidzianego eventu kolejnym testom
+	TEST_ASSERT_EQUAL(second_vision, foreseen, "A second vision foresaw a different event")
 
 /// AQUILA - NAUKA C (PSI1): każda moc ma dziedzinę i nazwę, 6 mocy jest tylko dla antagonistów i załoga ich nie losuje,
 /// naprawa ciała leczy, wyssanie ucisza moce celu, zerwanie zabiera gen bez psucia genomu
@@ -114,9 +123,16 @@
 /// migotanie, drenaż je obniża, toksyna łamiąca umysł odbiera moce, olej lotofagów losuje tyle samo mocy od nowa,
 /// tłumik psioniczny chroni
 /datum/unit_test/aquila_glimmer
+	/// Migotanie sprzed testu, przywracane w Destroy, także gdy asercja przerwie test
+	var/old_glimmer
+
+/datum/unit_test/aquila_glimmer/Destroy()
+	if(!isnull(old_glimmer))
+		SSpsionics.adjust_glimmer(old_glimmer - SSpsionics.glimmer, null)
+	return ..()
 
 /datum/unit_test/aquila_glimmer/Run()
-	var/old_glimmer = SSpsionics.glimmer
+	old_glimmer = SSpsionics.glimmer
 	SSpsionics.adjust_glimmer(-GLIMMER_MAX * 2, null)
 	TEST_ASSERT_EQUAL(SSpsionics.glimmer, 0, "The glimmer went below zero")
 	SSpsionics.adjust_glimmer(GLIMMER_MAX * 2, null)
@@ -171,11 +187,10 @@
 	TEST_ASSERT(dampened.psionic_shielded(), "The psionic dampener quirk does not shield")
 	TEST_ASSERT(!dampened.give_psionic_potential(), "A psionic dampener got the potential gene")
 
-	SSpsionics.adjust_glimmer(old_glimmer - SSpsionics.glimmer, null)
-
 /// AQUILA - NAUKA C: regresje z review aq33/AquilaStation#748: pocisk psioniczny omija osłoniętego na klikniętym kaflu,
-/// rzut psychokinetyczny rani tylko trafieniem, zniewolenie tylko ofiary po oczekiwaniu, pancerz znika razem z mocami,
-/// samookaleczenie blokuje tylko świeży uraz, cisza noosfery ucisza moc z mutacji, quirk Telepata nie zabiera cudzej telepatii,
+/// rzut psychokinetyczny rani tylko trafieniem, przyciągnięcie nie łapie przedmiotu w locie, zniewolenie tylko ofiary po oczekiwaniu
+/// (nie po przeniesieniu chwytu, nie przy tłumieniu, nie przez osłonę), pancerz znika razem z mocami,
+/// samookaleczenie blokuje tylko świeży uraz, cisza noosfery ucisza moc z mutacji, odporność psioniczna z losowania nie blokuje własnych mocy, quirk Telepata nie zabiera cudzej telepatii,
 /// kolejne Wyssanie trwa swój pełny czas, event noosfery respektuje limit wystąpień, raport skryby nie przepada, osobliwość trwa 10 s
 /datum/unit_test/aquila_psionics_review
 
@@ -205,16 +220,52 @@
 	TEST_ASSERT_EQUAL(toolbox.throwforce, old_force, "The kinetic throw did not restore the item's throw force after landing")
 	qdel(hurl)
 
+	// przyciągnięcie nie przejmuje przedmiotu w locie (nowy rzut zgubiłby przywrócenie throwforce poprzedniego)
+	var/datum/action/cooldown/spell/psionic/pull/pull = new(psion)
+	pull.Grant(psion)
+	var/obj/item/flier = allocate(/obj/item/toy/crayon/red, get_step(run_loc_floor_bottom_left, NORTH))
+	TEST_ASSERT(pull.is_valid_target(flier), "Psionic pull cannot target an item lying on the floor")
+	flier.throw_at(get_ranged_target_turf(flier, NORTH, 5), 5, 1, quickstart = FALSE)
+	TEST_ASSERT(flier.throwing, "Test setup: the item is not in flight")
+	var/pull_in_flight = pull.is_valid_target(flier)
+	flier.throwing?.finalize()
+	TEST_ASSERT(!pull_in_flight, "Psionic pull can target an item that is already in flight")
+	qdel(pull)
+
 	// zniewolenie: kto nie przeszedł 8 s oczekiwania (np. chwyt zmieniony w trakcie), nie zostaje sługą
 	var/mob/living/carbon/human/grabbed = allocate(/mob/living/carbon/human, get_step(run_loc_floor_bottom_left, NORTH))
+	var/mob/living/carbon/human/second_victim = allocate(/mob/living/carbon/human, get_step(run_loc_floor_bottom_left, NORTHEAST))
 	psion.mind_initialize()
 	grabbed.mind_initialize()
+	second_victim.mind_initialize()
 	psion.start_pulling(grabbed)
 	TEST_ASSERT_EQUAL(psion.pulling, grabbed, "Test setup: the psion could not grab the target")
 	var/datum/action/cooldown/spell/psionic/enthrall/thrall_power = new(psion)
 	thrall_power.Grant(psion)
 	thrall_power.cast(grabbed)
 	TEST_ASSERT(!grabbed.mind.has_antag_datum(/datum/antagonist/psionic_thrall), "Enthralling worked on someone who did not go through the wait")
+	// oczekiwanie przeszła ofiara A, potem chwyt przeszedł na ofiarę B: B nie zostaje sługą (A też nie, bo już jej nie trzymamy)
+	TEST_ASSERT(thrall_power.still_holding(grabbed), "The enthrall wait breaks while the psion still holds the victim")
+	thrall_power.enthrall_target = WEAKREF(grabbed)
+	psion.start_pulling(second_victim)
+	TEST_ASSERT_EQUAL(psion.pulling, second_victim, "Test setup: the psion could not move the grab to the second victim")
+	TEST_ASSERT(!thrall_power.still_holding(grabbed), "The enthrall wait goes on after the grab moved to someone else")
+	thrall_power.cast(second_victim)
+	TEST_ASSERT(!second_victim.mind.has_antag_datum(/datum/antagonist/psionic_thrall), "Enthralling worked on victim B grabbed after victim A went through the wait")
+	TEST_ASSERT(!grabbed.mind.has_antag_datum(/datum/antagonist/psionic_thrall), "Enthralling worked on victim A after the grab moved to victim B")
+	psion.start_pulling(grabbed)
+	TEST_ASSERT_EQUAL(psion.pulling, grabbed, "Test setup: the psion could not grab the first victim again")
+	// tłumienie mocy w trakcie oczekiwania przerywa je
+	ADD_TRAIT(psion, TRAIT_PSIONIC_SUPPRESSED, "aquila_test")
+	var/holding_while_suppressed = thrall_power.still_holding(grabbed)
+	REMOVE_TRAIT(psion, TRAIT_PSIONIC_SUPPRESSED, "aquila_test")
+	TEST_ASSERT(!holding_while_suppressed, "The enthrall wait goes on while the psion's powers are suppressed")
+	// osłona założona przez ofiarę w trakcie oczekiwania chroni ją przed zniewoleniem
+	ADD_TRAIT(grabbed, TRAIT_PSY_RESIST, "aquila_test")
+	thrall_power.enthrall_target = WEAKREF(grabbed)
+	thrall_power.cast(grabbed)
+	REMOVE_TRAIT(grabbed, TRAIT_PSY_RESIST, "aquila_test")
+	TEST_ASSERT(!grabbed.mind.has_antag_datum(/datum/antagonist/psionic_thrall), "Enthralling worked on a victim who got psionic shielding during the wait")
 	thrall_power.enthrall_target = WEAKREF(grabbed)
 	thrall_power.cast(grabbed)
 	TEST_ASSERT(grabbed.mind.has_antag_datum(/datum/antagonist/psionic_thrall), "Enthralling did not work on the target that went through the wait")
@@ -257,6 +308,17 @@
 	TEST_ASSERT(!whisper.cast_check(TRUE, telepath), "Telepathy from a psionic mutation works during the noosphere silence")
 	REMOVE_TRAIT(telepath, TRAIT_PSIONIC_SUPPRESSED, "aquila_test")
 
+	// odporność psioniczna wylosowana jako moc osłania przed cudzymi mocami, ale nie blokuje własnych
+	var/mob/living/carbon/human/resistant = allocate(/mob/living/carbon/human)
+	resistant.give_psionic_potential()
+	resistant.psi_rank = 2
+	TEST_ASSERT(resistant.add_psionic_power(/datum/mutation/psy_resist), "Could not give psionic resistance as a psionic power")
+	TEST_ASSERT(resistant.psionic_shielded(), "Psionic resistance from a psionic power does not shield from other psions")
+	var/datum/action/cooldown/spell/psionic/psionic_radar/resistant_power = new(resistant)
+	resistant_power.Grant(resistant)
+	TEST_ASSERT(resistant_power.can_cast_spell(FALSE), "Psionic resistance rolled as a power blocks the psion's own powers")
+	qdel(resistant_power)
+
 	// quirk Telepata nie zabiera telepatii z innego źródła
 	var/mob/living/carbon/human/born_telepath = allocate(/mob/living/carbon/human)
 	born_telepath.dna.add_mutation(/datum/mutation/telepathy, MUT_OTHER)
@@ -281,8 +343,9 @@
 	TEST_ASSERT(revenant_control, "There is no revenant event controller")
 	var/old_occurrences = revenant_control.occurrences
 	revenant_control.occurrences = revenant_control.max_occurrences
-	TEST_ASSERT(!SSpsionics.run_existing_event(/datum/round_event_control/revenant), "A noosphere event ran the revenant over its occurrence limit")
-	revenant_control.occurrences = old_occurrences
+	var/revenant_ran = SSpsionics.run_existing_event(/datum/round_event_control/revenant)
+	revenant_control.occurrences = old_occurrences // przed asercją, żeby porażka nie zostawiła licznika kolejnym testom
+	TEST_ASSERT(!revenant_ran, "A noosphere event ran the revenant over its occurrence limit")
 
 	// bez skryby raport nie przepada (poziom nie zostaje zapisany jako ogłoszony)
 	var/old_tier = SSpsionics.last_announced_tier
@@ -290,17 +353,18 @@
 	GLOB.noosphere_scribes.Cut()
 	SSpsionics.last_announced_tier = null
 	SSpsionics.scribe_check()
-	TEST_ASSERT(isnull(SSpsionics.last_announced_tier), "The scribe report was used up with no scribe to announce it")
-	GLOB.noosphere_scribes += old_scribes
+	var/tier_after_check = SSpsionics.last_announced_tier
+	GLOB.noosphere_scribes += old_scribes // przed asercją, żeby porażka nie zostawiła pustego rejestru skrybów
 	SSpsionics.last_announced_tier = old_tier
+	TEST_ASSERT(isnull(tier_after_check), "The scribe report was used up with no scribe to announce it")
 
-	// osobliwość trwa 10 sekund niezależnie od tempa SSobj (5 wywołań co 2 s)
+	// osobliwość trwa 10 sekund niezależnie od tempa SSobj (wywołania co 2 s): po 8 s działa, w 10. sekundzie znika
 	var/obj/effect/psionic_singularity/vortex = new(run_loc_floor_bottom_left, psion)
-	for(var/i in 1 to 5)
+	for(var/i in 1 to 4)
 		vortex.process(2)
 	TEST_ASSERT(!QDELETED(vortex), "The psionic singularity vanished before 10 seconds")
 	vortex.process(2)
-	TEST_ASSERT(QDELETED(vortex), "The psionic singularity lasted longer than 10 seconds")
+	TEST_ASSERT(QDELETED(vortex), "The psionic singularity still works at 10 seconds")
 
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

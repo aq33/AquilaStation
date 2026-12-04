@@ -13,7 +13,8 @@
 	var/last_announced_tier
 	COOLDOWN_DECLARE(next_scribe_report)
 
-/datum/controller/subsystem/psionics/process_noosphere()
+/// Co odpalenie podsystemu: raport skryby i ewentualny event noosfery
+/datum/controller/subsystem/psionics/proc/process_noosphere()
 	scribe_check()
 	if(glimmer < 100 || !COOLDOWN_FINISHED(src, next_noosphere_event))
 		return

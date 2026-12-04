@@ -258,7 +258,9 @@ GLOBAL_LIST_INIT(psionic_mutation_powers, list(
 		if(feedback)
 			to_chat(owner, span_warning("Noosfera milczy. Nie możesz teraz użyć mocy."))
 		return FALSE
-	if(owner.psionic_shielded())
+	// odporność psioniczna wylosowana jako moc osłania przed cudzymi mocami, ale nie blokuje własnych (folia nadal blokuje)
+	var/self_blocked = (/datum/mutation/psy_resist in psion.psi_powers) ? owner.can_block_magic(MAGIC_RESISTANCE_MIND) : owner.psionic_shielded()
+	if(self_blocked)
 		if(feedback)
 			to_chat(owner, span_warning("Coś na twojej głowie albo w twoim umyśle tłumi moc."))
 		return FALSE
@@ -400,7 +402,3 @@ SUBSYSTEM_DEF(psionics)
 		if(500 to 899)
 			return "niebezpieczne"
 	return "krytyczne"
-
-/// Eventy noosfery (glimmer_events.dm)
-/datum/controller/subsystem/psionics/proc/process_noosphere()
-	return

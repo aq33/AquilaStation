@@ -105,9 +105,9 @@
 		return . | SPELL_CANCEL_CAST
 	enthrall_target = WEAKREF(victim)
 
-/// Chwyt nie przeszedł na kogoś innego w trakcie oczekiwania
+/// Chwyt nie przeszedł na kogoś innego w trakcie oczekiwania, a moc nie została w tym czasie stłumiona (cisza noosfery, Wyssanie, folia)
 /datum/action/cooldown/spell/psionic/enthrall/proc/still_holding(mob/living/victim)
-	return owner?.pulling == victim
+	return owner?.pulling == victim && can_cast_spell(FALSE)
 
 /datum/action/cooldown/spell/psionic/enthrall/cast(atom/cast_on)
 	. = ..()
@@ -115,6 +115,8 @@
 	var/mob/living/carbon/human/waited = enthrall_target?.resolve()
 	enthrall_target = null
 	if(!istype(victim) || victim != waited || !victim.mind || !owner.mind)
+		return
+	if(!psi_can_affect(victim)) // osłona założona w trakcie oczekiwania
 		return
 	var/datum/antagonist/psionic_thrall/thrall = new
 	thrall.master = owner.mind

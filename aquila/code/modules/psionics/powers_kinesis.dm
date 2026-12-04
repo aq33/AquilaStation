@@ -12,7 +12,8 @@
 
 /datum/action/cooldown/spell/psionic/pull/is_valid_target(atom/cast_on)
 	var/atom/movable/thing = cast_on
-	if(!istype(thing) || thing.anchored || thing == owner)
+	// przedmiot w locie ma już swój rzut (np. psychokinetyczny z podbitym throwforce), którego nowy throw_at by nie zakończył
+	if(!istype(thing) || thing.anchored || thing.throwing || thing == owner)
 		to_chat(owner, span_warning("Tego nie da się przyciągnąć."))
 		return FALSE
 	return TRUE
@@ -170,7 +171,7 @@
 
 /obj/effect/psionic_singularity/process(delta_time)
 	time_left -= delta_time
-	if(time_left < 0)
+	if(time_left <= 0)
 		qdel(src)
 		return
 	var/mob/caster = creator?.resolve()
