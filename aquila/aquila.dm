@@ -3674,6 +3674,21 @@
 #endif
 // NAUKA C: koniec
 
+// KURATOR Z PRZEGLĄDU KODÓW (raport/kurator_01_przeglad_kodow.md): mecenat, rzeźba, trofea, kamera nasobna, manuskrypty, odmiany
+#include "code\modules\broadcast\bodycam.dm"
+#include "code\modules\curator\curator_recipes.dm"
+#include "code\modules\curator\curator_specialty.dm"
+#include "code\modules\curator\manuscript.dm"
+#include "code\modules\curator\patronage.dm"
+#include "code\modules\curator\sculpting.dm"
+#include "code\modules\curator\trophy_mount.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_curator.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_753_kurator.dm"
+// KURATOR: koniec
+
 // KAPŁAN PRZECIW NADPRZYRODZONYM (raport/kaplan_01_przeglad_kodow.md). Po kulcie krwi, wampirze i upiorze, bo je nadpisuje.
 #include "code\modules\religion\swieta_ziemia.dm"
 #include "code\modules\religion\kaplan_wampir.dm"

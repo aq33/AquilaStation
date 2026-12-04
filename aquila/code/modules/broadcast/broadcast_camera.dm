@@ -32,6 +32,8 @@
 	var/obj/machinery/camera/internal_camera
 	/// Wirtualny mikrofon w kamerze
 	var/obj/item/radio/entertainment/microphone/internal_radio
+	/// Miejsca, z których kamera nadaje (kamera nasobna nadaje też z szyi i paska)
+	var/broadcast_slots = ITEM_SLOT_HANDS
 
 /obj/item/broadcast_camera/ComponentInitialize()
 	. = ..()
@@ -71,7 +73,7 @@
 
 /obj/item/broadcast_camera/equipped(mob/user, slot, initial)
 	. = ..()
-	if(active && !(slot & ITEM_SLOT_HANDS))
+	if(active && !(slot & broadcast_slots))
 		on_deactivating()
 
 /obj/item/broadcast_camera/AltClick(mob/user)
@@ -98,7 +100,7 @@
 	if(!isliving(loc))
 		return
 	var/mob/living/wielder = loc
-	if(!wielder.is_holding(src))
+	if(!in_broadcast_slot(wielder))
 		return
 	active = TRUE
 	update_icon()
@@ -136,3 +138,12 @@
 
 /obj/item/broadcast_camera/proc/set_microphone_state()
 	internal_radio?.broadcasting = active_microphone
+
+/// Czy kamera jest w miejscu, z którego nadaje (ręka, a kamera nasobna też szyja i pasek)
+/obj/item/broadcast_camera/proc/in_broadcast_slot(mob/living/wielder)
+	if(wielder.is_holding(src))
+		return broadcast_slots & ITEM_SLOT_HANDS
+	for(var/slot in list(ITEM_SLOT_NECK, ITEM_SLOT_BELT))
+		if((broadcast_slots & slot) && wielder.get_item_by_slot(slot) == src)
+			return TRUE
+	return FALSE
