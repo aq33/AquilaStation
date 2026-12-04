@@ -3621,6 +3621,8 @@
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_kaplan_swietosc.dm"
 #endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_750_kaplan.dm"
 // KAPŁAN: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
