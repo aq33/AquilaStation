@@ -18,6 +18,11 @@ type Data = {
   manual_control: BooleanLike;
   allow_manual_control: BooleanLike;
   lasertag_turret: BooleanLike;
+  // AQUILA: wieżyczka ST-580 (aquila/code/game/machinery/porta_turret/st580.dm)
+  aq_st580?: BooleanLike;
+  radial?: BooleanLike;
+  rounds?: number;
+  rounds_max?: number;
 };
 
 export const PortableTurret = (props) => {
@@ -36,12 +41,16 @@ export const PortableTurret = (props) => {
     manual_control,
     allow_manual_control,
     lasertag_turret,
+    aq_st580,
+    radial,
+    rounds,
+    rounds_max,
   } = data;
   return (
     <Window
       title="Przenośna wieżyczka"
       width={330}
-      height={lasertag_turret ? 130 : 320}
+      height={lasertag_turret ? 130 : aq_st580 ? 380 : 320}
     >
       <Window.Content>
         <NoticeBox>
@@ -76,6 +85,24 @@ export const PortableTurret = (props) => {
                 {on ? 'Włączona' : 'Wyłączona'}
               </Button>
             </LabeledList.Item>
+            {!!aq_st580 && (
+              <LabeledList.Item label="Tryb ostrzału">
+                <Button
+                  icon={radial ? 'circle-notch' : 'chevron-up'}
+                  disabled={locked}
+                  onClick={() => act('radial')}
+                >
+                  {radial
+                    ? 'Dookoła (zasięg 5)'
+                    : 'Sektor przed sobą (zasięg 7)'}
+                </Button>
+              </LabeledList.Item>
+            )}
+            {!!aq_st580 && (
+              <LabeledList.Item label="Bęben">
+                {`${rounds}/${rounds_max}`}
+              </LabeledList.Item>
+            )}
           </LabeledList>
         </Section>
         {!lasertag_turret && (

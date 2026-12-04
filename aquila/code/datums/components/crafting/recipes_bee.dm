@@ -173,6 +173,7 @@ GLOBAL_LIST_EMPTY(cooking_recipes_atoms)
 			GLOB.crafting_recipes += recipe
 
 	add_candy_mould_recipes() // foremki na cukierki w liście plastiku, zanim menu przejdzie po stosach
+	add_curator_stack_recipes() // bloki do rzeźbienia i tabliczka na trofea (aquila/code/modules/curator/curator_recipes.dm)
 	var/list/global_stack_recipes = list(
 		/obj/item/stack/sheet/glass = GLOB.glass_recipes,
 		/obj/item/stack/sheet/plasmaglass = GLOB.pglass_recipes,

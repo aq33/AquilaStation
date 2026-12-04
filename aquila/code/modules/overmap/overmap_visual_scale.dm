@@ -3,12 +3,12 @@
 /// sprite'y i Padalec 1, Atlas i Von Neumann 1,5, myśliwce 0,5). Odległości, prędkości, zasięgi, AI i hitboksy zostają jak
 /// dawniej: zmienia się tylko macierz rysowania (hook w /obj/structure/overmap/process(), physics.dm).
 /// Okręty z nowymi sprite'ami (ship_sprites.dm) rysują się 1:1 ze swoich pikseli i proporcji nie mają.
-/// Aspala dostaje z powrotem dawny duży sprite; hitbox liczy się wtedy z dzisiejszego sprite'a (overmap_hitbox_icon),
-/// a środek rysunku stoi tam, gdzie był środek dzisiejszego sprite'a.
+/// Okręt rysowany dawnym dużym sprite'em może liczyć hitbox z dzisiejszego sprite'a (overmap_hitbox_icon); środek
+/// rysunku stoi wtedy tam, gdzie był środek dzisiejszego sprite'a.
 /// Efekt trafienia pocisku rysuje się na obrysie kadłuba, a nie przy rogu hitboksu.
 /// Obrysy sprite'ów: tools/overmap_scale/sprite_bounds.py -> overmap_sprite_bounds.dm
-/// Myśliwce na pokładzie (hangar, doki) rysują się dwa razy większe, żeby w kabinie zmieścił się człowiek; hitbox na
-/// pokładzie (2×2 pola) zostaje, więc myśliwiec dalej mieści się w wyrzutniach i drzwiach hangaru.
+/// Myśliwce na pokładzie (hangar, doki) mają sprite'y przerysowane w 192×192 (Scale2x z dawnych 96×96, aquila/icons/overmap/fighters/),
+/// żeby w kabinie zmieścił się człowiek, a hitbox na pokładzie ma rozmiar kadłuba: lekki 4×4 pola, ciężki 6×6, SolGov 5×5.
 
 /obj/structure/overmap
 	/// AQUILA - rozmiar na mapie względem proporcji ze zrzutów; null = 1, a dla MASS_TINY OVERMAP_TINY_PROPORTION
@@ -18,19 +18,116 @@
 	var/overmap_hitbox_state
 	/// AQUILA - rozmiar poza overmapą (na pokładzie okrętu)
 	var/deck_display_proportion = 1
+	/// AQUILA - ile razy klatka ikony pokładowej jest większa od dawnej (myśliwce przerysowane Scale2x: 2). Środek okrętu
+	/// (get_center) i odstępy liczą się z pixel_collision_size, więc ten bierze rozmiar dawnej klatki.
+	var/deck_sprite_scale = 1
+	/// AQUILA - ikona i stan na pokładzie z chwili wylotu na overmapę (zestaw malowania zmienia ikonę z definicji typu)
+	var/deck_icon
+	var/deck_icon_state
 
-/obj/structure/overmap/small_craft/combat
-	deck_display_proportion = 2
+// Hitbox na pokładzie = kadłub sprite'a 192×192 (kadłub lekkiego 114×164, ciężkiego 186×180, SolGov 150×174 px).
+// pixel_w/pixel_z trzymają środek klatki w środku hitboksu, z dawnym przesunięciem 4 px w dół.
+/obj/structure/overmap/small_craft/combat/light
+	icon = 'aquila/icons/overmap/fighters/fighter.dmi'
+	deck_sprite_scale = 2
+	bound_width = 128
+	bound_height = 128
+	pixel_w = -32
+	pixel_z = -36
 
-// Myśliwce Syndykatu zostają ×1: stoją w zatokach map PvP i we wnętrzach abordażu lotniskowców, które nie mają miejsca na ×2
+/obj/structure/overmap/small_craft/combat/heavy
+	icon = 'aquila/icons/overmap/fighters/heavy_fighter.dmi'
+	deck_sprite_scale = 2
+	bound_width = 192
+	bound_height = 192
+	pixel_w = 0
+	pixel_z = -4
+
+/obj/structure/overmap/small_craft/combat/solgov
+	icon = 'aquila/icons/overmap/fighters/solgov_fighter.dmi'
+	deck_sprite_scale = 2
+	bound_width = 160
+	bound_height = 160
+	pixel_w = -16
+	pixel_z = -20
+	flight_pixel_w = -78
+	flight_pixel_z = -80
+	// nie ma nowego sprite'a na overmapę: rysuje się ikoną pokładową, która ma teraz dwa razy więcej pikseli
+	overmap_display_proportion = OVERMAP_TINY_PROPORTION / 2
+
+// Myśliwce Syndykatu zostają przy dawnym sprite'cie i hitboksie 2×2: stoją w zatokach map PvP i we wnętrzach abordażu
+// lotniskowców, które nie mają miejsca na większe
 /obj/structure/overmap/small_craft/combat/light/syndicate
-	deck_display_proportion = 1
+	deck_sprite_scale = 1
+	bound_width = 64
+	bound_height = 64
+	pixel_w = -16
+	pixel_z = -20
+
+// Malowanie tylko dla Rapiera NT: myśliwiec Syndykatu (podtyp) ma hitbox 2×2 pod dawny sprite i dostałby rysunek 192 px
+/obj/item/colorizer/fighterace
+	apply_icon = 'aquila/icons/overmap/fighters/fighter_ace.dmi'
+	forbidden_targets = list(/obj/structure/overmap/small_craft/combat/light/syndicate)
+
+/obj/item/colorizer/fightercindy
+	apply_icon = 'aquila/icons/overmap/fighters/fighter_cindy.dmi'
+	forbidden_targets = list(/obj/structure/overmap/small_craft/combat/light/syndicate)
+
+/// Rozmiar kolizji z klatki obecnej ikony; ikona pokładowa przerysowana w większej rozdzielczości liczy się jak dawna
+/obj/structure/overmap/proc/set_collision_from_icon()
+	var/icon/I = icon(icon, icon_state, SOUTH)
+	var/divisor = uses_native_sprite() ? 1 : deck_sprite_scale
+	pixel_collision_size_x = I.Width() / divisor
+	pixel_collision_size_y = I.Height() / divisor
+
+/// Pole, od którego (lewym dolnym rogiem) kadłub o hitboksie width×height px mieści się bez ścian i gęstych obiektów,
+/// obejmując pole near; najmniejsze przesunięcie najpierw. null, gdy nigdzie się nie mieści. Mobów nie liczy (zejdą).
+/proc/fighter_fit_turf(turf/near, width, height, list/ignore)
+	if(!near)
+		return null
+	var/tiles_x = max(1, CEILING(width / world.icon_size, 1))
+	var/tiles_y = max(1, CEILING(height / world.icon_size, 1))
+	for(var/shift in 0 to tiles_x + tiles_y - 2)
+		for(var/dx in 0 to min(shift, tiles_x - 1))
+			var/dy = shift - dx
+			if(dy >= tiles_y)
+				continue
+			var/turf/origin = locate(near.x - dx, near.y - dy, near.z)
+			if(origin && fighter_footprint_clear(origin, tiles_x, tiles_y, ignore))
+				return origin
+	return null
+
+/proc/fighter_footprint_clear(turf/origin, tiles_x, tiles_y, list/ignore)
+	if(!locate(origin.x + tiles_x - 1, origin.y + tiles_y - 1, origin.z))
+		return FALSE
+	for(var/atom/A as anything in bounds((origin.x - 1) * world.icon_size + 1, (origin.y - 1) * world.icon_size + 1, tiles_x * world.icon_size, tiles_y * world.icon_size, origin.z))
+		if(A.density && !ismob(A) && !(A in ignore))
+			return FALSE
+	return TRUE
+
+/// Katapulta łapie myśliwiec lewym dolnym polem hitboksu w punkcie dawnego myśliwca 2×2; większy przesuwa się w lewo
+/// i w dół o połowę nadmiaru, żeby stał na środku szyny.
+/obj/structure/fighter_launcher/on_entered(datum/source, atom/movable/AM)
+	. = ..()
+	if(mag_locked != AM)
+		return
+	var/shift = round((AM.bound_width / world.icon_size - 2) / 2)
+	if(shift <= 0)
+		return
+	// tylko zaraz po złapaniu (punkt jak w on_entered), a nie przy przesunięciu na pole samej katapulty
+	var/center_x = (dir & (NORTH|SOUTH)) ? x + 1 : x + 2
+	var/center_y = (dir & (NORTH|SOUTH)) ? y + 1 : y
+	if(AM.x != center_x || AM.y != center_y)
+		return
+	var/turf/T = locate(AM.x - shift, AM.y - shift, AM.z)
+	if(T)
+		AM.forceMove(T)
 
 /// Obrys stanu ikony z tabeli generowanej: list(klatka x, klatka y, kadłub x, kadłub y, przesunięcie środka x, y) albo null
 /proc/overmap_sprite_bounds_of(icon_file, state)
 	return GLOB.overmap_sprite_bounds["[icon_file]|[state]"]
 
-/// Łączna skala rysowania w tym miejscu: poza poziomami overmapy deck_display_proportion (promy w dokach 1, myśliwce 2)
+/// Łączna skala rysowania w tym miejscu: poza poziomami overmapy deck_display_proportion (1, chyba że typ ustawi inaczej)
 /obj/structure/overmap/proc/overmap_display_scale()
 	if(!z || !SSmapping.level_trait(z, ZTRAIT_OVERMAP))
 		return deck_display_proportion
@@ -84,6 +181,8 @@
 
 /obj/structure/overmap/Initialize(mapload)
 	. = ..()
+	if(deck_sprite_scale != 1)
+		set_collision_from_icon()
 	apply_overmap_hitbox()
 
 /// Punkt na obrysie kadłuba najbliższy kierunkowi, z którego przyleciał pocisk, w pikselach względem lewego dolnego
@@ -138,15 +237,3 @@
 /obj/structure/overmap/nanotrasen/solgov/vnc
 	overmap_display_proportion = 1.5
 
-// Stary duży sprite dla Aspali (okręt bez nowego sprite'a)
-
-/obj/structure/overmap/syndicate/ai/submarine
-	icon = 'nsv13/icons/overmap/syndicate/submarine.dmi'
-	icon_state = "submarine"
-	damage_states = TRUE
-	overmap_hitbox_icon = 'nsv13/icons/overmap/new/syndicate/cruiser.dmi'
-	overmap_hitbox_state = "aspala"
-
-/obj/structure/overmap/syndicate/ai/submarine/elite
-	icon_state = "submarine"
-	overmap_hitbox_state = "aspala_elite"

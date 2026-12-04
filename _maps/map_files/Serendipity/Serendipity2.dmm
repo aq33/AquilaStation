@@ -1397,6 +1397,10 @@
 /obj/machinery/light/floor,
 /turf/open/floor/plasteel/dark,
 /area/nsv/weapons)
+"ft" = (
+/obj/effect/landmark/event_spawn,
+/turf/open/floor/plasteel/dark/airless,
+/area/nsv/hanger)
 "fw" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/ship/delivery{
@@ -1699,6 +1703,12 @@
 /obj/item/radio/intercom/directional/west,
 /turf/open/floor/monotile/steel,
 /area/engine/armour_pump)
+"gO" = (
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 10
+	},
+/turf/open/floor/plasteel/dark/airless,
+/area/nsv/hanger)
 "gP" = (
 /obj/machinery/atmospherics/components/unary/shuttle/heater/ship{
 	dir = 4
@@ -2336,13 +2346,6 @@
 	},
 /turf/open/floor/monotile/steel,
 /area/quartermaster)
-"jG" = (
-/obj/item/fighter_component/armour_plating,
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 10
-	},
-/turf/open/floor/plasteel/dark/airless,
-/area/nsv/hanger)
 "jI" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -2728,18 +2731,6 @@
 	},
 /turf/open/floor/plating,
 /area/maintenance/fore)
-"lX" = (
-/obj/structure/rack,
-/obj/item/fighter_component/battery{
-	pixel_x = -5
-	},
-/obj/item/fighter_component/apu{
-	pixel_x = 7;
-	pixel_y = -2
-	},
-/obj/item/toy/crayon/spraycan,
-/turf/open/floor/engine/vacuum,
-/area/nsv/hanger)
 "ma" = (
 /obj/machinery/atmospherics/pipe/simple/orange/hidden{
 	dir = 10
@@ -3357,6 +3348,12 @@
 	},
 /turf/open/floor/carpet/ship/beige_carpet,
 /area/hallway/nsv/deck1/hallway)
+"pn" = (
+/obj/structure/reagent_dispensers/fueltank/cryogenic_fuel,
+/obj/structure/cable,
+/obj/item/radio/intercom/directional/west,
+/turf/open/floor/engine/vacuum,
+/area/nsv/hanger)
 "po" = (
 /obj/structure/cable,
 /turf/open/floor/mineral/titanium/yellow,
@@ -3450,6 +3447,18 @@
 /obj/machinery/firealarm/directional/west,
 /turf/open/floor/plasteel/dark,
 /area/nsv/hanger/notkmcstupidhanger/pilot)
+"pR" = (
+/obj/structure/rack,
+/turf/open/floor/engine/vacuum,
+/area/nsv/hanger)
+"pS" = (
+/obj/machinery/power/apc/auto_name/west,
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/flatpack_cart,
+/turf/open/floor/monotile/steel,
+/area/engine/storage_shared)
 "pT" = (
 /obj/machinery/button/door{
 	id = "muni_public";
@@ -4017,15 +4026,6 @@
 /obj/machinery/atmospherics/pipe/simple/orange/hidden,
 /turf/open/floor/plasteel/dark,
 /area/quartermaster/miningoffice)
-"sz" = (
-/obj/machinery/button/door{
-	id = "hangar_bay";
-	name = "Hangar Bay";
-	pixel_x = 24
-	},
-/obj/item/fighter_component/targeting_sensor,
-/turf/open/floor/engine/vacuum,
-/area/nsv/hanger)
 "sB" = (
 /obj/docking_port/stationary{
 	dheight = 1;
@@ -4445,6 +4445,12 @@
 	},
 /turf/open/floor/circuit/red/telecomms,
 /area/comms)
+"uN" = (
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 5
+	},
+/turf/open/floor/plasteel/dark/airless,
+/area/nsv/hanger)
 "uO" = (
 /obj/machinery/light/floor,
 /turf/open/floor/wood,
@@ -5412,6 +5418,22 @@
 	},
 /turf/open/floor/engine/air,
 /area/engine/atmos)
+"AM" = (
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/portable_atmospherics/canister/hydrogen,
+/turf/open/floor/plasteel/dark/side{
+	dir = 5
+	},
+/area/engine/engine_room)
 "AN" = (
 /obj/structure/railing{
 	dir = 1
@@ -5452,11 +5474,6 @@
 /obj/machinery/door/firedoor/border_only/directional/west,
 /turf/open/floor/plasteel/tiled/light,
 /area/hallway/nsv/deck1/hallway)
-"AZ" = (
-/obj/structure/fighter_frame/heavy,
-/obj/effect/landmark/event_spawn,
-/turf/open/floor/plasteel/dark/airless,
-/area/nsv/hanger)
 "Bc" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/stairs{
@@ -5804,6 +5821,21 @@
 /obj/machinery/telecomms/broadcaster/preset_left,
 /turf/open/floor/circuit/green/telecomms,
 /area/comms)
+"Dx" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/light/floor,
+/obj/structure/sign/poster/official/random{
+	pixel_x = -32
+	},
+/obj/machinery/portable_atmospherics/canister/methane,
+/turf/open/floor/plasteel/dark/side{
+	dir = 4
+	},
+/area/engine/engine_room)
 "Dy" = (
 /obj/structure/disposalpipe/trunk{
 	dir = 4
@@ -6400,13 +6432,6 @@
 	},
 /turf/open/floor/mineral/titanium/yellow,
 /area/hallway/nsv/deck1/hallway)
-"Gx" = (
-/obj/structure/closet/crate,
-/obj/item/fighter_component/secondary/ordnance_launcher/torpedo,
-/obj/structure/cable,
-/obj/structure/extinguisher_cabinet/west,
-/turf/open/floor/engine/vacuum,
-/area/nsv/hanger)
 "Gy" = (
 /obj/machinery/camera/autoname,
 /obj/machinery/recharge_station,
@@ -6484,6 +6509,12 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/nsv/weapons)
+"GY" = (
+/obj/structure/closet/crate,
+/obj/structure/cable,
+/obj/structure/extinguisher_cabinet/west,
+/turf/open/floor/engine/vacuum,
+/area/nsv/hanger)
 "Hf" = (
 /obj/machinery/computer/ammo_sorter{
 	id = "serendipity_torpbay"
@@ -6817,13 +6848,6 @@
 	},
 /turf/closed/wall/ship,
 /area/engine/storage)
-"Ja" = (
-/obj/structure/reagent_dispensers/fueltank/cryogenic_fuel,
-/obj/structure/cable,
-/obj/item/radio/intercom/directional/west,
-/obj/item/fighter_component/fuel_tank,
-/turf/open/floor/engine/vacuum,
-/area/nsv/hanger)
 "Jb" = (
 /obj/machinery/airalarm/directional/north,
 /turf/open/floor/plasteel/dark,
@@ -6924,6 +6948,14 @@
 /obj/structure/cable,
 /turf/open/floor/plasteel/tiled/light,
 /area/quartermaster/warehouse)
+"JO" = (
+/obj/machinery/button/door{
+	id = "hangar_bay";
+	name = "Hangar Bay";
+	pixel_x = 24
+	},
+/turf/open/floor/engine/vacuum,
+/area/nsv/hanger)
 "JQ" = (
 /obj/machinery/vending/wardrobe/cargo_wardrobe,
 /turf/open/floor/monotile/light,
@@ -7275,6 +7307,18 @@
 /obj/machinery/firealarm/directional/north,
 /turf/open/floor/monotile/steel,
 /area/engine/storage_shared)
+"LO" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/firealarm/directional/west,
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
+	dir = 8
+	},
+/obj/machinery/portable_atmospherics/canister/frezon,
+/turf/open/floor/plasteel/dark/side{
+	dir = 4
+	},
+/area/engine/engine_room)
 "LR" = (
 /obj/structure/railing{
 	dir = 1
@@ -7477,6 +7521,16 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /turf/open/floor/carpet/ship/beige_carpet,
 /area/hallway/nsv/deck1/hallway)
+"MU" = (
+/obj/structure/closet/crate,
+/obj/machinery/requests_console{
+	department = "Hangar";
+	departmentType = 5;
+	name = "Hangar RC";
+	pixel_y = 26
+	},
+/turf/open/floor/engine/vacuum,
+/area/nsv/hanger)
 "MV" = (
 /obj/structure/window/plasma/reinforced{
 	dir = 4
@@ -7502,9 +7556,6 @@
 	},
 /turf/closed/wall/ship,
 /area/quartermaster/lobby)
-"MZ" = (
-/turf/closed/wall/r_wall/ship,
-/area/engine/armour_pump)
 "Na" = (
 /obj/structure/table/reinforced,
 /obj/item/food/sosjerky/healthy,
@@ -7833,16 +7884,6 @@
 /obj/machinery/telecomms/receiver/preset_left,
 /turf/open/floor/circuit/telecomms,
 /area/comms)
-"OP" = (
-/obj/structure/rack,
-/obj/item/fighter_component/countermeasure_dispenser{
-	pixel_x = 7
-	},
-/obj/item/fighter_component/docking_computer{
-	pixel_x = -7
-	},
-/turf/open/floor/engine/vacuum,
-/area/nsv/hanger)
 "OR" = (
 /turf/closed/wall/r_wall/ship,
 /area/engine/atmos)
@@ -8211,15 +8252,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/monotile/light,
 /area/quartermaster/lobby)
-"Qm" = (
-/obj/item/fighter_component/engine{
-	pixel_x = -6
-	},
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 5
-	},
-/turf/open/floor/plasteel/dark/airless,
-/area/nsv/hanger)
 "Qo" = (
 /obj/machinery/ore_silo,
 /turf/open/floor/wood,
@@ -8297,6 +8329,20 @@
 /obj/machinery/power/apc/auto_name/north,
 /turf/open/floor/plating,
 /area/maintenance/starboard)
+"QK" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 1
+	},
+/obj/structure/sign/warning/nosmoking/circle{
+	pixel_x = -29
+	},
+/obj/machinery/portable_atmospherics/canister/helium,
+/turf/open/floor/plasteel/dark/side{
+	dir = 4
+	},
+/area/engine/engine_room)
 "QQ" = (
 /obj/machinery/lazylift/master/aircraft_elevator,
 /obj/machinery/camera/autoname{
@@ -8746,20 +8792,6 @@
 /obj/structure/ethernet_cable,
 /turf/open/floor/engine,
 /area/comms)
-"To" = (
-/obj/structure/rack,
-/obj/item/fighter_component/oxygenator{
-	pixel_x = -5
-	},
-/obj/item/fighter_component/oxygenator/plasmaman{
-	pixel_x = 6
-	},
-/obj/machinery/computer/ship/viewscreen{
-	pixel_x = 32;
-	pixel_y = -6
-	},
-/turf/open/floor/engine/vacuum,
-/area/nsv/hanger)
 "Tp" = (
 /obj/effect/landmark/event_spawn,
 /turf/open/floor/circuit/red,
@@ -9054,17 +9086,6 @@
 /obj/machinery/holopad,
 /turf/open/floor/monotile/steel,
 /area/comms)
-"Vg" = (
-/obj/structure/rack,
-/obj/item/fighter_component/avionics{
-	pixel_x = -5
-	},
-/obj/item/fighter_component/canopy{
-	pixel_x = 5;
-	pixel_y = 6
-	},
-/turf/open/floor/engine/vacuum,
-/area/nsv/hanger)
 "Vh" = (
 /obj/machinery/armour_plating_nanorepair_pump/forward_starboard{
 	apnw_id = "dipity";
@@ -9327,6 +9348,14 @@
 	},
 /turf/open/space/basic,
 /area/space/nearstation)
+"WG" = (
+/obj/structure/rack,
+/obj/machinery/computer/ship/viewscreen{
+	pixel_x = 32;
+	pixel_y = -6
+	},
+/turf/open/floor/engine/vacuum,
+/area/nsv/hanger)
 "WH" = (
 /obj/machinery/atmospherics/pipe/simple/orange/hidden{
 	dir = 6
@@ -9627,6 +9656,11 @@
 	},
 /turf/open/floor/carpet/ship/beige_carpet,
 /area/hallway/nsv/deck1/hallway)
+"YB" = (
+/obj/structure/rack,
+/obj/item/toy/crayon/spraycan,
+/turf/open/floor/engine/vacuum,
+/area/nsv/hanger)
 "YC" = (
 /obj/machinery/telecomms/processor/preset_one,
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple{
@@ -9807,17 +9841,6 @@
 	},
 /turf/open/floor/carpet/ship/beige_carpet,
 /area/hallway/nsv/deck1/hallway)
-"ZD" = (
-/obj/structure/closet/crate,
-/obj/item/fighter_component/primary/cannon,
-/obj/machinery/requests_console{
-	department = "Hangar";
-	departmentType = 5;
-	name = "Hangar RC";
-	pixel_y = 26
-	},
-/turf/open/floor/engine/vacuum,
-/area/nsv/hanger)
 "ZE" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
@@ -38264,10 +38287,10 @@ VL
 BU
 Ad
 VL
-Pg
-go
-ra
-eB
+AM
+QK
+Dx
+LO
 Rr
 vK
 vl
@@ -43687,9 +43710,9 @@ MI
 rI
 gl
 PE
-Gx
+GY
 ET
-Ja
+pn
 Wq
 tV
 sU
@@ -43913,7 +43936,7 @@ Ya
 SH
 mt
 Za
-Ze
+pS
 ye
 rU
 UN
@@ -43947,7 +43970,7 @@ Wq
 Bo
 jo
 jo
-Qm
+uN
 JY
 sU
 Ks
@@ -44203,7 +44226,7 @@ yA
 Wq
 Lm
 MA
-AZ
+ft
 Kp
 gl
 sU
@@ -44458,7 +44481,7 @@ MI
 NL
 MI
 vW
-jG
+gO
 ga
 ga
 Ww
@@ -44714,12 +44737,12 @@ kM
 MI
 OY
 MI
-ZD
-lX
-Vg
-OP
-To
-sz
+MU
+YB
+pR
+pR
+WG
+JO
 sU
 Ks
 Ks
@@ -46234,7 +46257,7 @@ oT
 yv
 Vi
 Lu
-MZ
+zb
 Wf
 Nm
 Jn
@@ -46491,7 +46514,7 @@ KR
 qE
 bh
 Pr
-MZ
+zb
 Pc
 aQ
 bv
@@ -46738,7 +46761,7 @@ Ks
 Ks
 dD
 dD
-MZ
+zb
 zk
 Sb
 wF
@@ -46748,7 +46771,7 @@ vZ
 nG
 Ey
 mJ
-MZ
+zb
 Cl
 bx
 Jn
@@ -46995,8 +47018,8 @@ Ks
 Ks
 Ks
 dD
-MZ
-MZ
+zb
+zb
 SO
 zy
 ay
@@ -47005,7 +47028,7 @@ Vh
 du
 zy
 xT
-MZ
+zb
 YC
 by
 Jn
@@ -47253,7 +47276,7 @@ Ks
 Ks
 dD
 dD
-MZ
+zb
 aM
 Hk
 zy
@@ -47262,7 +47285,7 @@ Zo
 MC
 qN
 rG
-MZ
+zb
 GH
 aW
 BM
@@ -47510,7 +47533,7 @@ Ks
 Ks
 Ks
 dD
-MZ
+zb
 zb
 zk
 DH
@@ -47519,7 +47542,7 @@ zk
 zk
 zk
 tN
-MZ
+zb
 xg
 bA
 Jn

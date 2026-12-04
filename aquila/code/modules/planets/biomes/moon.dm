@@ -84,7 +84,12 @@
 /// Powierzchnia księżyca: regolit z kraterami, greeble kraterów i żyły
 /datum/planet_biome/moon
 	open_turf_types = list(/turf/open/floor/plating/asteroid/moon/craters = 1)
-	mob_spawn_chance = 0
+	mob_spawn_chance = 0.5
+	mob_spawn_list = list(
+		/mob/living/basic/ksiezyc_space_wasp = 10,
+		/mob/living/basic/ksiezyc_moon_bee = 6,
+		/mob/living/basic/ksiezyc_space_tick = 8,
+	)
 	feature_spawn_chance = 1
 	feature_spawn_list = list(
 		/obj/effect/greeble_spawner/moon = 15,
@@ -111,7 +116,13 @@
 		/obj/structure/flora/ash/glowbell/cavern_candle = 2,
 		/obj/structure/flora/ash/glowbell/weeping_moon = 1,
 	)
-	mob_spawn_chance = 0
+	mob_spawn_chance = 2
+	mob_spawn_list = list(
+		/mob/living/basic/ksiezyc_space_worm/head = 10,
+		/mob/living/basic/bat/ksiezyc_swarm = 15,
+		/mob/living/basic/ksiezyc_space_tick = 10,
+		/mob/living/basic/ksiezyc_meteor_heart = 2,
+	)
 	feature_spawn_chance = 0.1
 	feature_spawn_list = list(
 		/obj/structure/vein/moon = 6,

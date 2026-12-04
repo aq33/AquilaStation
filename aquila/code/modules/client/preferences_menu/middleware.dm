@@ -325,6 +325,7 @@
 		/datum/antagonist/gang = list('icons/mob/hud.dmi', "gang_boss"),
 		/datum/antagonist/changeling = list('icons/mob/hud.dmi', "changeling"),
 		/datum/antagonist/abductor = list('icons/mob/hud.dmi', "abductor"),
+		/datum/antagonist/aq_enigmatic = list('icons/obj/abductor.dmi', "core"),
 		/datum/antagonist/fugitive = list('icons/mob/hud.dmi', "fugitive"),
 		/datum/antagonist/fugitive_hunter = list('icons/mob/hud.dmi', "fugitive_hunter"),
 		/datum/antagonist/ninja = list('icons/mob/hud.dmi', "ninja"),

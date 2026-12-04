@@ -161,6 +161,14 @@ export const medical_record: Feature<string> = {
   component: TextPreferenceInput,
 };
 
+export const aq_weaknesses: Feature<string> = {
+  name: 'Słabości i sekrety',
+  description:
+    'Dobrowolne. Zobaczy je tylko antagonista, którego celem zostanie twoja postać (w swoich notatkach). Nikt inny ich nie widzi.',
+  predictable: false,
+  component: TextPreferenceInput,
+};
+
 // Ustawienia gry
 
 export const sound_lobby: FeatureToggle = {

@@ -126,15 +126,15 @@
 	generate_image( text, target, hearers, language_icon, extra_classes, lifespan)
 
 /datum/chatmessage/Destroy()
+	// AQ EDIT START - zdejmuje obrazek każdej grupy u jej słuchaczy (po podziale grup w bump_chat_messages mapa słuchaczy nie wskazywała grupy, którą widzą, i dymek usunięty od razu wisiał na ekranie)
 	for (var/datum/chatmessage_group/group as() in groups)
+		for(var/client/C in group.clients)
+			C.images -= group.message
 		group.clients = null
 	if (hearers_to_groups)
 		for(var/client/C in hearers_to_groups)
-			if(!C)
-				continue
-			var/datum/chatmessage_group/group_heard = hearers_to_groups[C]
-			C.images.Remove(group_heard.message)
 			UnregisterSignal(C, COMSIG_PARENT_QDELETING)
+	// AQ EDIT END
 	if(!QDELETED(message_loc))
 		LAZYREMOVE(message_loc.chat_messages, src)
 	message_loc = null
@@ -350,7 +350,7 @@
 					if (client in hearers_to_groups)
 						// Belongs to the new group
 						new_group.clients += client
-						hearers_to_groups[client] = new_group
+						m.hearers_to_groups[client] = new_group // AQ EDIT - mapa starego dymku (było: nowego), inaczej Destroy zdejmował cudzy obrazek
 						// No longer see the old group's message but can instead
 						// see the new one
 						client.images -= group.message

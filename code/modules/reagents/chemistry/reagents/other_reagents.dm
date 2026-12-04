@@ -95,6 +95,7 @@
 /datum/reagent/blood/reaction_turf(turf/T, reac_volume)//splash the blood all over the place
 	if(!istype(T))
 		return
+	aq_spill_cloud(T, reac_volume) // AQ EDIT - rozlana krew z chorobą powietrzną uwalnia chmurę patogenów
 	if(reac_volume < 3)
 		return
 
@@ -291,6 +292,11 @@
 		data = list("misc" = 1)
 	data["misc"]++
 	M.jitteriness = min(M.jitteriness+4,10)
+	if(iscultist(M))
+		for(var/datum/action/innate/cult/blood_magic/BM in M.actions)
+			to_chat(M, "<span class='cultlarge'>Twoje krwawe obrzędy słabną, gdy woda święcona przeczyszcza twoje ciało!</span>")
+			for(var/datum/action/innate/cult/blood_spell/BS in BM.spells)
+				qdel(BS)
 	if(data["misc"] >= 25)		// 10 units, 45 seconds @ metabolism 0.4 units & tick rate 1.8 sec
 		if(!M.stuttering)
 			M.stuttering = 1
@@ -311,7 +317,8 @@
 				"Cała ta moc, a i tak zawodzisz?", "Jeśli nie umiesz wypalić tej trucizny, ja wypalę twoje marne życie!")].</span>")
 	if(data["misc"] >= 60)	// 30 units, 135 seconds
 		if(iscultist(M) || is_servant_of_ratvar(M))
-			// AQ EDIT - kult krwi „Cult 4”: woda święcona nie nawraca już kultystów (jak w drafcie Monke), robi to rytuał kapelana
+			if(iscultist(M))
+				SSticker.mode.remove_cultist(M.mind, FALSE, TRUE)
 			if(is_servant_of_ratvar(M))
 				remove_servant_of_ratvar(M.mind)
 			M.jitteriness = 0

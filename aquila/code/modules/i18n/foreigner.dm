@@ -9,6 +9,7 @@
 // Języki antagonistów i ras (Nar'Siański, Ksenowspólny, mowa cieni itd., aq_auto_translated_language()) tłumaczą się same, bez tłumacza:
 // obcokrajowiec mówi w nich angielskim tekstem, który polscy kultyści dostają po polsku, a polską mowę w nich słyszy po angielsku.
 // Kanały telepatyczne (kult, ul ksenomorfów, karpie, Mindlink) idą przez to_chat, więc tłumaczy je aq_to_chat_speech().
+// Wiadomości PDA tłumaczy samo PDA (pda_translation.dm).
 // Gracz z angielskim, który wszedł do ciała spoza pracy (antagonista, rola ducha, nowe ciało z nowym umysłem), zostaje obcokrajowcem
 // z wbudowanym tłumaczem. Wbudowany tłumacz siedzi w umyśle i przechodzi z nim na nowe ciało.
 
@@ -381,16 +382,20 @@
  * Mowa obcokrajowca przetłumaczona już przy mówieniu (TRAIT_AQ_TRANSLATED_SPEECH na czas powtórki) liczy się jako polska.
  * Od razu przychodzi bełkot, a tłumaczenie podmienia go w czacie (live_translation.dm). Z pamięci tłumaczeń linijka idzie od razu
  * przetłumaczona, bez klucza API zostaje oryginał, a przy błędzie bełkot przechodzi w oryginał.
+ * cut: gdzie w html zaczyna się message, gdy linijka ma coś za treścią (PDA: link „Odpowiedz”, w którym krótka treść też by się znalazła).
+ * from_english: język treści, gdy nie wynika z mówiącego (PDA: piszący zapisany przy wysyłce).
  */
-/proc/aq_to_chat_speech(mob/target, html, message, atom/movable/speaker)
+/proc/aq_to_chat_speech(mob/target, html, message, atom/movable/speaker, cut, from_english)
 	if(!target)
 		return
-	var/from_english = FALSE
-	if(isliving(speaker))
-		var/mob/living/talker = speaker
-		from_english = talker.mind?.aq_foreigner && !HAS_TRAIT(talker, TRAIT_AQ_TRANSLATED_SPEECH)
+	if(isnull(from_english))
+		from_english = FALSE
+		if(isliving(speaker))
+			var/mob/living/talker = speaker
+			from_english = talker.mind?.aq_foreigner && !HAS_TRAIT(talker, TRAIT_AQ_TRANSLATED_SPEECH)
 	var/to_english = aq_reads_english(target)
-	var/cut = length(message) ? findlasttext(html, message) : 0
+	if(!cut)
+		cut = length(message) ? findlasttext(html, message) : 0
 	if(!from_english == !to_english || !cut)
 		to_chat(target, html)
 		return

@@ -1,6 +1,6 @@
 /// AQUILA - nowe sprite'y okrętów (aquila/icons/overmap/ships/). Rysują się na overmapie w skali 1:1 ze swoich pikseli
 /// (overmap_native_sprite): wszystkie są narysowane w jednej skali, więc nie mają ręcznych proporcji, a hitbox i siatka
-/// modułów liczą się z ich klatki i obrysu. Statki bez nowego sprite'a (SolGov, Alicorn, Hellfire, Aspala, stacje) zostają
+/// modułów liczą się z ich klatki i obrysu. Statki bez nowego sprite'a (SolGov, Alicorn, stacje) zostają
 /// przy dawnej skali z overmap_visual_scale.dm.
 /// Małe jednostki (myśliwce, promy) dostają nowy sprite tylko na overmapie (overmap_sprite_icon); na pokładzie, w hangarze
 /// i w dokach rysują się dawnym sprite'em w skali pokładowej, żeby w kabinie mieścił się człowiek.
@@ -28,24 +28,26 @@
 		return icon == overmap_sprite_icon
 	return overmap_native_sprite
 
-/// Mała jednostka: na overmapie nowy sprite, poza nią sprite z definicji typu. Hitbox idzie za klatką sprite'a.
+/// Mała jednostka: na overmapie nowy sprite, poza nią sprite pokładowy (z definicji typu albo z malowania). Hitbox idzie za klatką sprite'a.
 /obj/structure/overmap/proc/update_overmap_sprite()
 	var/on_overmap = z && SSmapping.level_trait(z, ZTRAIT_OVERMAP)
-	var/new_icon = on_overmap ? overmap_sprite_icon : initial(icon)
-	var/new_state = on_overmap ? overmap_sprite_state : initial(icon_state)
+	// ikona pokładowa z chwili wylotu: zestaw malowania podmienia ją w locie i ma zostać po powrocie
+	if(on_overmap && icon != overmap_sprite_icon)
+		deck_icon = icon
+		deck_icon_state = icon_state
+	var/new_icon = on_overmap ? overmap_sprite_icon : (deck_icon || initial(icon))
+	var/new_state = on_overmap ? overmap_sprite_state : (deck_icon ? deck_icon_state : initial(icon_state))
 	if(icon == new_icon && icon_state == new_state)
 		return
 	icon = new_icon
 	icon_state = new_state
-	var/icon/I = icon(icon, icon_state, SOUTH)
-	pixel_collision_size_x = I.Width()
-	pixel_collision_size_y = I.Height()
+	set_collision_from_icon()
 	var/obj/structure/overmap/small_craft/craft = src
 	if(istype(craft))
 		craft.update_visuals() // owiewka z ikony pokładowej; nowy sprite jej nie ma, więc na overmapie znika
 	apply_overmap_hitbox()
 
-// Typy, które rysują się nowym sprite'em. Wersje elitarne mają ten sam sprite co zwykłe.
+// Typy, które rysują się nowym sprite'em. Wersje elitarne mają zwykle ten sam sprite co zwykłe (wyjątki: Nightmare, Stalker).
 
 // --- Nanotrasen ---
 
@@ -104,9 +106,6 @@
 	icon_state = "aquilas-no-weapons"
 	overmap_native_sprite = TRUE
 	damage_states = FALSE
-
-/obj/structure/overmap/nanotrasen/frigate/starter/shrike
-	icon_state = "aquilas-no-weapons"
 
 /obj/structure/overmap/nanotrasen/frigate/Initialize(mapload)
 	turret_mounts = GLOB.aquilas_turret_mounts
@@ -207,12 +206,25 @@
 	overmap_native_sprite = TRUE
 	damage_states = FALSE
 
-// Hellfire i Aspala nie mają nowego sprite'a: zostają w dawnej skali
+// Hellfire i elitarny Nightmare: krótkie, ciężkie niszczyciele z wyrzutniami torped na dziobie
 /obj/structure/overmap/syndicate/ai/conflagration
-	overmap_native_sprite = FALSE
+	icon = 'aquila/icons/overmap/ships/syndie-hellfire.dmi'
+	icon_state = "hellfire"
+	overmap_native_sprite = TRUE
+	damage_states = FALSE
 
+/obj/structure/overmap/syndicate/ai/conflagration/elite
+	icon_state = "nightmare"
+
+// Aspala i elitarny Stalker: długie, ciemne okręty podprzestrzenne
 /obj/structure/overmap/syndicate/ai/submarine
-	overmap_native_sprite = FALSE
+	icon = 'aquila/icons/overmap/ships/syndie-submarine.dmi'
+	icon_state = "aspala"
+	overmap_native_sprite = TRUE
+	damage_states = FALSE
+
+/obj/structure/overmap/syndicate/ai/submarine/elite
+	icon_state = "stalker"
 
 /obj/structure/overmap/syndicate/ai/gunboat
 	icon = 'aquila/icons/overmap/ships/syndie-frigate.dmi'

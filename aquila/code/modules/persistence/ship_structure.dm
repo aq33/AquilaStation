@@ -84,6 +84,8 @@
 	/obj/machinery/the_singularitygen,
 	// Osłonę tworzy wieżyczka w Initialize; zapisana dawałaby drugą, osieroconą osłonę co rundę
 	/obj/machinery/porta_turret_cover,
+	// Rozstawiona wieżyczka ST-580: przenośna jak przedmiot, odtworzona z typu miałaby darmowy pełny bęben
+	/obj/machinery/porta_turret/aq_st580,
 	// Cel gangu: bez swojego gangu w następnej rundzie to tylko przeszkoda
 	/obj/machinery/dominator
 	)
@@ -1530,6 +1532,11 @@ GLOBAL_LIST_INIT(ship_structure_wallmounts, typecacheof(list(
 			holes++
 	return holes >= ship_turfs * SHIP_STRUCTURE_HEAVY_DAMAGE
 
+/datum/ship_structure/proc/ship_map_key()
+	if(save_path && copytext(save_path, 1, length(SHIP_STRUCTURE_DIR) + 1) == SHIP_STRUCTURE_DIR && copytext(save_path, -5) == ".json")
+		return copytext(save_path, length(SHIP_STRUCTURE_DIR) + 1, length(save_path) - 4)
+	return aquila_persistence_map_key()
+
 /datum/ship_structure/proc/wipe(reason)
 	skip_save = TRUE
 	saved_this_round = FALSE
@@ -1537,11 +1544,16 @@ GLOBAL_LIST_INIT(ship_structure_wallmounts, typecacheof(list(
 		for(var/path in list(save_path, "[save_path].bak"))
 			if(fexists(path))
 				fdel(path)
+	SSaquila_ship_persistence?.wipe_ship(ship_map_key(), reason)
 	log_game("Ship structure: save [save_path] wiped ([reason])")
 
 /datum/ship_structure/proc/on_round_end()
+	// Runda niekanoniczna nie zmienia zapisu: ani nie zapisuje, ani nie kasuje po zniszczeniu
+	if(CONFIG_GET(flag/aquila_persistence_non_canon))
+		log_game("Ship structure: non-canon round, save left unchanged")
+		return
 	// Zniszczenie statku kasuje zapis także wtedy, gdy admin wyłączył zapis tej rundy
-	if(SSticker.news_report == SHIP_DESTROYED || QDELETED(SSstar_system.main_overmap))
+	if(aquila_ship_was_destroyed())
 		wipe("the ship was destroyed")
 		return
 	if(skip_save)
@@ -1561,6 +1573,7 @@ GLOBAL_LIST_INIT(ship_structure_wallmounts, typecacheof(list(
 	for(var/file_name in flist(SHIP_STRUCTURE_DIR))
 		if(copytext(file_name, -5) == ".json" || copytext(file_name, -9) == ".json.bak")
 			fdel("[SHIP_STRUCTURE_DIR][file_name]")
+	SSaquila_ship_persistence?.wipe_all_ships(reason)
 	log_game("Ship structure: all ship saves wiped ([reason])")
 
 /**

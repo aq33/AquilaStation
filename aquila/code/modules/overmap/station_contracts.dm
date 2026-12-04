@@ -597,6 +597,7 @@ GLOBAL_LIST_INIT(aq_contract_types, list(
 	/datum/aq_contract/delivery/artifact,
 	/datum/aq_contract/delivery/slime,
 	/datum/aq_contract/boarding,
+	/datum/aq_contract/prisoners,
 	/datum/aq_contract/wounded,
 	/datum/aq_contract/corpse,
 	/datum/aq_contract/customers

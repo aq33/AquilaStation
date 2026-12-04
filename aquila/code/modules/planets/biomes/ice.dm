@@ -13,6 +13,9 @@
 	/mob/living/basic/mining/ice_demon/random = 1,\
 	/mob/living/basic/mining/ice_whelp = 1,\
 	/mob/living/basic/mining/lobstrosity = 5,\
+	/obj/effect/spawner/woda_seal_herd = 5,\
+	/mob/living/basic/walrus = 5,\
+	/mob/living/basic/samak = 5,\
 )
 
 /datum/planet_generator/ice
@@ -120,6 +123,14 @@
 		/mob/living/basic/mining/ice_whelp = 5,
 		/mob/living/basic/mining/lobstrosity = 10,
 		/obj/effect/spawner/lootdrop/snow_monkey_pack = 5,
+		/mob/living/basic/pet/fox/arctic = 10,
+		/mob/living/basic/pet/fox/icemoon = 5,
+		/mob/living/basic/samak = 7,
+		/mob/living/basic/samak/alt = 3,
+		/mob/living/basic/yeti = 3,
+		/mob/living/basic/mining/legion/lesser/snow = 15,
+		/mob/living/basic/stoat = 5,
+		/mob/living/basic/pet/penguin/grenade = 1,
 	)
 	feature_spawn_chance = 0.5
 	feature_spawn_list = list(
@@ -195,6 +206,14 @@
 		/mob/living/basic/mining/ice_demon/random = 1,
 		/mob/living/basic/mining/ice_whelp = 1,
 		/mob/living/basic/mining/lobstrosity = 5,
+		/mob/living/basic/pet/fox/arctic = 10,
+		/mob/living/basic/pet/fox/icemoon = 5,
+		/mob/living/basic/samak = 7,
+		/mob/living/basic/samak/alt = 3,
+		/mob/living/basic/yeti = 3,
+		/mob/living/basic/mining/legion/lesser/snow = 15,
+		/obj/effect/spawner/woda_seal_herd = 5,
+		/mob/living/basic/walrus = 5,
 	)
 
 /datum/planet_biome/ice/arctic/rocky
@@ -259,6 +278,11 @@
 		/mob/living/basic/mining/ice_demon/random = 1,
 		/mob/living/basic/mining/ice_whelp = 1,
 		/mob/living/basic/mining/lobstrosity = 10,
+		/mob/living/basic/mining/lobstrosity/juvenile = 5,
+		/mob/living/basic/mining/legion/lesser/snow = 10,
+		/mob/living/basic/samak = 5,
+		/mob/living/basic/yeti = 3,
+		/mob/living/basic/yeti/super = 1,
 	)
 	feature_spawn_chance = 0.2
 	feature_spawn_list = list(

@@ -8,12 +8,14 @@ type Data = {
   auth_required: number | string;
   // NSV13: -1 poza overmapą, 0 zabezpieczenia aktywne, 1 obejście włączone
   ftl_safety_override: number;
+  // AQUILA: czy ochrona ma dostęp do zbrojowni (armory_auth.dm)
+  armory_authorized: number;
 };
 
 export const KeycardAuth = (props) => {
   const { act, data } = useBackend<Data>();
   return (
-    <Window width={375} height={150}>
+    <Window width={375} height={175}>
       <Window.Content>
         <Section>
           <Box>
@@ -58,6 +60,15 @@ export const KeycardAuth = (props) => {
                       onClick={() => act('bsa_unlock')}
                     >
                       Odblokowanie artylerii bluespace
+                    </Button>
+                    <Button
+                      icon="shield-alt"
+                      fluid
+                      onClick={() => act('armory_auth')}
+                    >
+                      {data.armory_authorized
+                        ? 'Odwołanie autoryzacji zbrojowni'
+                        : 'Autoryzacja zbrojowni'}
                     </Button>
                     {data.ftl_safety_override >= 0 && (
                       <Button

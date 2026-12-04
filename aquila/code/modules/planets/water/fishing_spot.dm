@@ -128,6 +128,10 @@ GLOBAL_LIST_INIT(preset_fish_sources, init_fishing_configurations())
 	var/atom/movable/reward
 	if(ispath(reward_path, /datum/aquarium_behaviour/fish))
 		reward = generate_fish(get_turf(fisherman), reward_path)
+		if(istype(reward, /obj/item/fish))
+			var/obj/item/fish/caught_fish = reward
+			aquila_fish_roll_metrics(caught_fish, reward_path, fisherman)
+			aquila_fish_progress_record(fisherman?.ckey, reward_path, caught_fish.fish_size, caught_fish.fish_weight)
 	else if(ispath(reward_path, /atom/movable))
 		reward = new reward_path(get_turf(fisherman))
 	if(!reward)
