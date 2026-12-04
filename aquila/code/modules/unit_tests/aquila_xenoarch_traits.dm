@@ -106,5 +106,55 @@
 	patient.dropItemToGround(talisman, TRUE)
 	TEST_ASSERT(!patient.has_status_effect(/datum/status_effect/xenoa_worn), "Premia talizmanu została po zdjęciu")
 
+/// AQUILA - nauka PR A, regresje z przeglądu: druga przemiana nie utrwala rasy, Materializing ma limit, Omnipresent szanuje HEV
+/datum/unit_test/aquila_xenoarch_traits_review
+
+/datum/unit_test/aquila_xenoarch_traits_review/Run()
+	var/turf/origin = run_loc_floor_bottom_left
+	//Polymorphic: dwie aktywacje w ciągu minuty, a po końcu efektu wraca pierwotna rasa
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, origin)
+	var/original_species = victim.dna.species.type
+	var/obj/item/shifter = aquila_xenoa_test_artifact(src, origin, list(/datum/xenoartifact_trait/major/polymorphic))
+	var/datum/component/xenoartifact/shifter_component = shifter.GetComponent(/datum/component/xenoartifact)
+	shifter_component.register_target(victim, TRUE)
+	shifter_component.trigger(TRUE)
+	TEST_ASSERT(victim.dna.species.type != original_species, "Polymorphic nie zmienił rasy")
+	shifter_component.register_target(victim, TRUE)
+	shifter_component.trigger(TRUE)
+	victim.remove_status_effect(/datum/status_effect/xenoa_polymorph)
+	TEST_ASSERT_EQUAL(victim.dna.species.type, original_species, "Po dwóch przemianach rasa nie wróciła do pierwotnej")
+
+	//Materializing: po wyczerpaniu limitu nic już nie wytwarza
+	var/obj/item/maker = aquila_xenoa_test_artifact(src, origin, list(/datum/xenoartifact_trait/major/materializing))
+	var/datum/component/xenoartifact/maker_component = maker.GetComponent(/datum/component/xenoartifact)
+	var/datum/xenoartifact_trait/major/materializing/making = locate() in maker_component.traits_catagories[TRAIT_PRIORITY_MAJOR]
+	var/turf/maker_spot = locate(origin.x + 1, origin.y + 1, origin.z)
+	maker.forceMove(maker_spot)
+	for(var/i in 1 to making.uses_left)
+		maker_component.trigger(TRUE)
+	TEST_ASSERT_EQUAL(making.uses_left, 0, "Licznik Materializing nie spadł do zera")
+	var/amount_before = 0
+	for(var/obj/item/stack/stack in maker_spot)
+		amount_before += stack.amount
+	maker_component.trigger(TRUE)
+	var/amount_after = 0
+	for(var/obj/item/stack/stack in maker_spot)
+		amount_after += stack.amount
+	TEST_ASSERT(amount_before > 0, "Materializing nic nie wytworzył")
+	TEST_ASSERT_EQUAL(amount_after, amount_before, "Materializing wytwarza po wyczerpaniu limitu")
+	for(var/obj/item/stack/stack in maker_spot)
+		qdel(stack)
+
+	//Omnipresent: noszący HEV z włączoną ochroną nie zostaje celem
+	var/mob/living/carbon/human/scientist = allocate(/mob/living/carbon/human, locate(origin.x + 2, origin.y, origin.z))
+	var/obj/item/clothing/suit/space/hardsuit/aquila/hazard_suit/science/suit = allocate(/obj/item/clothing/suit/space/hardsuit/aquila/hazard_suit/science, scientist.loc)
+	scientist.equip_to_slot(suit, ITEM_SLOT_OCLOTHING)
+	var/obj/item/omni = aquila_xenoa_test_artifact(src, origin, list(/datum/xenoartifact_trait/minor/omnipresent))
+	var/datum/component/xenoartifact/omni_component = omni.GetComponent(/datum/component/xenoartifact)
+	var/datum/xenoartifact_trait/minor/omnipresent/omnipresent = locate() in omni_component.traits_catagories[TRAIT_PRIORITY_MINOR]
+	omnipresent.trigger(null, TRAIT_PRIORITY_MINOR)
+	TEST_ASSERT(!(scientist in omni_component.targets), "Omnipresent ominął ochronę HEV")
+	TEST_ASSERT(victim in omni_component.targets, "Omnipresent nie objął zwykłego celu")
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

@@ -22,6 +22,10 @@
 	TEST_ASSERT(artifact_component.calcified, "Drugi zbiór nie zwapnił artefaktu")
 	TEST_ASSERT(!xenoa_harvestable(/datum/xenoartifact_trait/major/projectile), "Efekt-pocisk da się zebrać")
 	TEST_ASSERT(!xenoa_harvestable(/datum/xenoartifact_trait/major/borging), "Groźny efekt da się zebrać")
+	//Regresja: utylizator buduje cechę od nowa przy każdej baterii, więc Mitotic dawałby nowy artefakt na każdy ładunek
+	TEST_ASSERT(!xenoa_harvestable(/datum/xenoartifact_trait/major/mitotic), "Mitotic da się zebrać (farma artefaktów)")
+	TEST_ASSERT(!xenoa_harvestable(/datum/xenoartifact_trait/major/materializing/parts), "Wytwórca części da się zebrać")
+	TEST_ASSERT(!xenoa_harvestable(/datum/xenoartifact_trait/major/stunning), "Paraliż da się zebrać (utylizator jako pałka)")
 
 	harvester.battery = null
 	var/obj/item/xenoa_utilizer/utilizer = allocate(/obj/item/xenoa_utilizer, origin)
@@ -104,6 +108,11 @@
 		if(effect.bonus == "bullet" && effect.active)
 			bullet_active++
 	TEST_ASSERT_EQUAL(bullet_active, 1, "Dwa takie same kamienie się zsumowały")
+	//Regresja: tick efektu nie może zdejmować premii kamieniowi w założonym pasie (jego loc to pas, nie mob)
+	var/list/effects = wearer.status_effects.Copy()
+	for(var/datum/status_effect/xenoa_worn/effect in effects)
+		effect.tick()
+	TEST_ASSERT_EQUAL(xenoa_stones_worn(wearer), 3, "Kamienie w założonym pasie straciły premię po ticku efektu")
 	for(var/obj/item/xenoa_stone/stone as anything in stones)
 		stone.forceMove(origin)
 	TEST_ASSERT_EQUAL(xenoa_stones_worn(wearer), 0, "Kamień działa po zdjęciu z pasa")
