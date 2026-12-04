@@ -5058,10 +5058,32 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | patronage / patron (painting) | patronat / mecenas | m; istniejące (archiwum galerii); „mecenat” w opisach mechaniki |
 | Journalist / Archivist / Game Master / Artist (curator specialty) | Dziennikarz / Archiwista / Mistrz Gry / Artysta | specjalizacje bibliotekarza, tytuł na karcie ID |
 
-## Wykopaliska (ksenoarcheologia terenowa, nauka PR B)
+## Ksenoarcheologia: pracownia i artefakty (nauka, PR A)
 
 | EN | PL | rodzaj/uwagi |
 |---|---|---|
+| heating pad | mata grzewcza | ż; bodziec ciepła i zimna (Monke) |
+| impact pad | płyta udarowa | ż; bodziec uderzenia, pomiar drgań (Goon) |
+| pitching machine | wyrzutnia | ż; bodziec rzutu (Goon) |
+| zapper | zapper | m; cewka Tesli, bodziec prądu (Monke) |
+| artifact x-ray | rentgen artefaktów | m; bodziec promieniowania, wykrywa usterki |
+| stimulus | bodziec | m; to, co maszyna podaje artefaktowi |
+| anomaly analyzer | analizator anomalii | m; rodzina efektu, zasięg, usterki, niestabilność |
+| anomaly container | kontener anomalii | m; artefakt w środku nie działa |
+| effect family | rodzina efektu | ż; organiczna, psioniczna, elektromagnetyczna, energetyczna, bluespace, syntezy, nekrotyczna, bierna |
+| activator / major / minor / malfunction | aktywator / efekt / właściwość / usterka | etykiety cech (Sturdy, Cold…) zostają po angielsku |
+| malfunction warning | ostrzeżenie usterki | n; brzęczenie i iskry 3 s przed działaniem nowej usterki |
+| Timed Countdown Device (T.C.D.) | Ładunek z Odliczaniem | m; usterka-bomba, warianty Δ Σ Ω Ψ Φ, rozbrajanie multitoolem |
+| effect harvester | zbieracz efektów | m; kopiuje efekt do baterii, artefakt traci stabilność |
+| anomaly battery | bateria anomalii | ż; poziomy: zwykła, zaawansowana, super, bluespace'owa |
+| anomaly utilizer | utylizator anomalii | m; odpala efekt z baterii z bliska |
+| artifact origin | pochodzenie artefaktu | n; starożytny, marsjański, czarodziejski, pradawny (eldritch), prekursorów (Goon) |
+| cursed item | przeklęty przedmiot | m; klątwa kultu albo heretyka, zdejmuje ją kapelan |
+| item demon | demon (w przedmiocie) | m; świadomość w przeklętym przedmiocie, gra nim duch |
+| anomaly stone | kamień anomalii | m; noszony na pasie, do 3 naraz: żelazny węzeł, błękitny pryzmat, ołowiana łza, krwawnik, bursztynowe serce, turkusowy filtr, ognisty kolec, nocne oko, żółta gąbka |
+
+## Wykopaliska (ksenoarcheologia terenowa, nauka PR B)
+
 | strange rock | dziwna skała | ż; skała ze znaleziskiem z żył na planetach i asteroidach |
 | boulder | głaz | m; kruchy, kryje duży artefakt albo zwykły artefakt |
 | large artifact | duży artefakt | m; autokloner, obcy replikator, giga wiertło, poduszkowiec obcych, głodny posąg, wielki kryształ bluespace, wielki kryształ energii |

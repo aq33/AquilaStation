@@ -7532,10 +7532,7 @@
 /obj/item/xenoarchaeology_labeler{
 	pixel_y = 7
 	},
-/obj/item/clothing/gloves/artifact_pinchers,
-/obj/item/clothing/gloves/artifact_pinchers{
-	pixel_y = 3
-	},
+/obj/item/clothing/suit/space/hardsuit/aquila/hazard_suit/science,
 /turf/open/floor/plasteel/techmaint,
 /area/mine/science/xenoarch)
 "GP" = (
