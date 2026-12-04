@@ -12,18 +12,21 @@
 /mob/living/carbon/var/aq_heard_pitch = 1
 
 /mob/living/carbon/playsound_local(turf/turf_source, soundin, vol as num, vary, frequency, falloff_exponent = SOUND_FALLOFF_EXPONENT, channel = 0, pressure_affected = TRUE, sound/S, max_distance, falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE, distance_multiplier = 1, use_reverb = TRUE, volume_pref)
-	if(aq_heard_pitch != 1)
-		var/base_frequency = frequency
-		if(!base_frequency)
-			if(vary)
-				base_frequency = get_rand_frequency()
-			else if(S?.frequency)
-				base_frequency = S.frequency
-			else
-				base_frequency = 1
-		frequency = base_frequency * aq_heard_pitch
-		vary = TRUE
-	return ..(turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, S, max_distance, falloff_distance, distance_multiplier, use_reverb, volume_pref)
+	if(aq_heard_pitch == 1)
+		return ..()
+	// playsound() daje wszystkim słuchaczom ten sam obiekt /sound, więc po wysłaniu oddajemy mu jego częstotliwość
+	var/original_frequency = S?.frequency
+	var/base_frequency = frequency
+	if(!base_frequency)
+		if(vary)
+			base_frequency = get_rand_frequency()
+		else if(original_frequency)
+			base_frequency = original_frequency
+		else
+			base_frequency = 1
+	. = ..(turf_source, soundin, vol, TRUE, base_frequency * aq_heard_pitch, falloff_exponent, channel, pressure_affected, S, max_distance, falloff_distance, distance_multiplier, use_reverb, volume_pref)
+	if(S)
+		S.frequency = original_frequency
 
 /datum/mutation/aq_inner_ear
 	name = "Odwrócony słuch"
@@ -329,7 +332,7 @@
 	// ciekła plazma we krwi nie truje, tylko jest przyswajana
 	var/datum/reagent/liquid = owner.reagents.has_reagent(/datum/reagent/toxin/plasma)
 	if(liquid)
-		var/amount = min(liquid.volume, 5)
+		var/amount = liquid.volume
 		owner.reagents.remove_reagent(/datum/reagent/toxin/plasma, amount)
 		aq_gain_plasma(amount)
 	if(stored < 10)

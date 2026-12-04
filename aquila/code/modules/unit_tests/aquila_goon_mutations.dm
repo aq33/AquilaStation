@@ -124,6 +124,12 @@
 	TEST_ASSERT(istype(melt_spell), "Rozpłynięcie nie dało zdolności")
 	melt_spell.lose_belongings(caster, FALSE)
 	TEST_ASSERT_EQUAL(crayon.loc, start, "Rozpłynięcie bez synchronizatora nie zrzuciło przedmiotu z ręki")
+	// nieudane rozpłynięcie bez synchronizatora zrzuca ekwipunek i dodatkowo zabiera narząd
+	caster.put_in_hands(crayon)
+	var/organs_before = length(caster.internal_organs)
+	melt_spell.lose_belongings(caster, TRUE)
+	TEST_ASSERT_EQUAL(crayon.loc, start, "Nieudane rozpłynięcie bez synchronizatora nie zrzuciło przedmiotu z ręki")
+	TEST_ASSERT_EQUAL(length(caster.internal_organs), organs_before - 1, "Nieudane rozpłynięcie nie zabrało narządu")
 
 	// Dotyk Midasa: przedmiot złocieje, mebel tylko przy mocnej mutacji
 	caster.dna.add_mutation(/datum/mutation/aq_midas)
@@ -163,9 +169,9 @@
 	eater.attackby(sheet, eater)
 	TEST_ASSERT_EQUAL(sheet.amount, 1, "Kliknięcie siebie arkuszem plazmy go nie zjadło")
 	TEST_ASSERT_EQUAL(plasma.stored, 10, "Zjedzona plazma nie trafiła do zapasu")
-	eater.reagents.add_reagent(/datum/reagent/toxin/plasma, 4)
+	eater.reagents.add_reagent(/datum/reagent/toxin/plasma, 8)
 	plasma.on_life()
-	TEST_ASSERT(!eater.reagents.has_reagent(/datum/reagent/toxin/plasma), "Ciekła plazma nie została przyswojona")
+	TEST_ASSERT(!eater.reagents.has_reagent(/datum/reagent/toxin/plasma), "Ciekła plazma nie została przyswojona w jednym cyklu")
 	var/obj/item/stock_parts/cell/cell = allocate(/obj/item/stock_parts/cell, start)
 	cell.charge = 0
 	eater.put_in_hands(cell)

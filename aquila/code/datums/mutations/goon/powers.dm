@@ -195,7 +195,7 @@
 	return_action = new(src)
 	return_action.Grant(src)
 	body.visible_message("<span class='warning'>[body] nagle wiotczeje i osuwa się bezwładnie.</span>")
-	body.Unconscious(duration)
+	body.Unconscious(duration, ignore_canstun = TRUE) // ciało bez gracza ma leżeć także u odpornych na ogłuszenie
 	key = body.key
 	to_chat(src, "<span class='notice'>Wychodzisz z ciała. Masz [DisplayTimeText(duration)], możesz odejść najwyżej [max_distance] kratek. Przycisk na pasku sprowadza cię z powrotem.</span>")
 	addtimer(CALLBACK(src, PROC_REF(return_to_body)), duration)
@@ -205,7 +205,7 @@
 	// Usunięty z zewnątrz (np. przez admina) - gracz nie może utknąć bez ciała
 	if(!returning && key && !QDELETED(body))
 		body.key = key
-		body.SetUnconscious(0)
+		body.SetUnconscious(0, ignore_canstun = TRUE)
 	if(body)
 		UnregisterSignal(body, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING))
 		body = null
@@ -253,7 +253,7 @@
 	else
 		if(key)
 			body.key = key
-		body.SetUnconscious(0)
+		body.SetUnconscious(0, ignore_canstun = TRUE)
 		to_chat(body, "<span class='notice'>Wracasz do swojego ciała.</span>")
 		playsound(body, 'sound/magic/ethereal_exit.ogg', 30, TRUE)
 	qdel(src)
@@ -458,11 +458,11 @@
 
 /// Cena rozpłynięcia: bez synchronizatora wypada ekwipunek albo narząd, z nim czasem jedna rzecz
 /datum/action/cooldown/spell/jaunt/ethereal_jaunt/aq_melt/proc/lose_belongings(mob/living/carbon/user, misfire)
-	if(!synchronized && !misfire)
+	if(!synchronized)
 		to_chat(user, "<span class='userdanger'>Wszystko, co miałeś przy sobie, spada z ciebie, gdy się rozpływasz!</span>")
 		user.unequip_everything()
-		return
-	if(!synchronized)
+		if(!misfire)
+			return
 		var/list/organs = list()
 		for(var/slot in list(ORGAN_SLOT_APPENDIX, ORGAN_SLOT_LIVER, ORGAN_SLOT_STOMACH))
 			var/obj/item/organ/organ = user.getorganslot(slot)
