@@ -12,6 +12,7 @@
 	//NSV13 Added 3 ids for NSV13 hull materials
 	design_ids = list("basic_matter_bin", "basic_cell", "basic_scanning", "basic_capacitor", "basic_micro_laser", "micro_mani", "dest_tagger", "handlabel", "larry", "package_wrap",
 	"destructive_analyzer", "circuit_imprinter", "experimentor", "rdconsole", "design_disk", "tech_disk", "rdserver", "rdservercontrol", "mechfab", "paystand",
+	"personal_atm", "centcom_vault", // AQ EDIT - bankomat osobisty i Sejf CentCom
 	"space_heater", "beaker", "large_beaker", "bucket", "oven_tray", "xlarge_beaker", "pillbottle", "sec_rshot", "sec_beanbag_slug", "sec_bshot", "sec_slug", "sec_Islug", "sec_Brslug", "sec_dart", "sec_38", "sec_38b",
 	"rglass","plasteel","plastitanium","plasmaglass","plasmareinforcedglass","titaniumglass","plastitaniumglass","plumbing_rcd", "antivirus", "glasses_prescription", "light_replacer", "xenoa_labeler", "nanocarbon_glass", "durasteel", "duranium", "coffeemaker", "coffeepot", "coffee_cartridge", "syrup_bottle", "fax") //NSV13 - BLOOD FOR THE BLOOD GOD, COFFEE FOR THE NAVY!!
 
@@ -83,7 +84,7 @@
 	description = "Co sprawia, że działamy."	//the MC, silly!
 	prereq_ids = list("base")
 	// NSV13 - added design for refillable chem dispenser
-	design_ids = list("chem_heater", "chem_master", "chem_dispenser", "refillable_chem_dispenser", "pandemic", "sleeper", "defibrillator", "defibmount", "operating", "soda_dispenser", "beer_dispenser", "healthanalyzer", "medspray","genescanner", "medipen_epi", "medipen_dex", "medipen_atropine", "ph_meter") // AQ EDIT - ph_meter: fermichem z tg
+	design_ids = list("chem_heater", "chem_master", "chem_dispenser", "refillable_chem_dispenser", "pandemic", "sleeper", "defibrillator", "defibmount", "operating", "soda_dispenser", "beer_dispenser", "healthanalyzer", "medspray","genescanner", "medipen_epi", "medipen_dex", "medipen_atropine", "ph_meter", "pathology_glasses", "vitals_scanning_pad") // AQ EDIT - ph_meter + wirusologia
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 2500)
 	export_price = 5000
 
@@ -665,7 +666,7 @@
 	display_name = "Implanty podskórne"
 	description = "Elektroniczne implanty umieszczane pod skórą."
 	prereq_ids = list("biotech")
-	design_ids = list("implanter", "implantcase", "implant_chem", "implant_security_down", "implant_tracking", "locator", "c38_trac") // AQ EDIT: implant_security_down
+	design_ids = list("implanter", "implantcase", "implant_chem", "implant_security_down", "implant_death_alarm", "implant_tracking", "locator", "c38_trac") // AQ EDIT: implant_security_down, implant_death_alarm
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 2500)
 	export_price = 5000
 

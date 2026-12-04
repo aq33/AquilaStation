@@ -51,21 +51,12 @@ GLOBAL_LIST_INIT(aquila_prisoner_crimes, list(
 	var/sentence_minutes = rand(15, 30)
 
 	var/obj/structure/closet/supplypod/centcompod/pod = new()
-	var/mob/living/carbon/human/prisoner = new(pod)
-	randomize_human(prisoner)
-	prisoner.dna.update_dna_identity()
+	var/mob/living/carbon/human/prisoner = aquila_spawn_transfer_prisoner(pod, selected.key)
+	var/datum/mind/player_mind = prisoner.mind
 
-	var/datum/mind/player_mind = new /datum/mind(selected.key)
-	player_mind.active = TRUE
-	player_mind.transfer_to(prisoner)
-	player_mind.assigned_role = JOB_NAME_PRISONER
-
-	prisoner.equipOutfit(/datum/outfit/aquila_transferred_prisoner)
 	// The prisoner card counts the sentence down by itself and gives prisoner access once it is served
 	var/obj/item/card/id/prisoner/card = new(prisoner, sentence_minutes * 60, crime, prisoner.real_name)
 	prisoner.equip_to_slot_or_del(card, ITEM_SLOT_ID)
-	// Tatuaże z opowieści wyrytych w poprzednich rundach (wspomnienia z tg)
-	apply_prisoner_tattoos(prisoner, rand(1, 2))
 
 	new /obj/effect/pod_landingzone(landing, pod)
 
@@ -83,6 +74,22 @@ GLOBAL_LIST_INIT(aquila_prisoner_crimes, list(
 	log_game("[key_name(prisoner)] was spawned as a transferred prisoner by an event at [AREACOORD(landing)].")
 	spawned_mobs += prisoner
 	return SUCCESSFUL_SPAWN
+
+/// Więzień od Centrali: losowy człowiek w stroju więziennym z tatuażami, z graczem (key) albo bez.
+/// Wspólne dla eventu transferu i zlecenia „prom z więźniami” (aquila/code/modules/overmap/contract_prisoners.dm)
+/proc/aquila_spawn_transfer_prisoner(atom/destination, key)
+	var/mob/living/carbon/human/prisoner = new(destination)
+	randomize_human(prisoner)
+	prisoner.dna.update_dna_identity()
+	if(key)
+		var/datum/mind/player_mind = new /datum/mind(key)
+		player_mind.active = TRUE
+		player_mind.transfer_to(prisoner)
+		player_mind.assigned_role = JOB_NAME_PRISONER
+	prisoner.equipOutfit(/datum/outfit/aquila_transferred_prisoner)
+	// Tatuaże z opowieści wyrytych w poprzednich rundach (wspomnienia z tg)
+	apply_prisoner_tattoos(prisoner, rand(1, 2))
+	return prisoner
 
 /datum/outfit/aquila_transferred_prisoner
 	name = "Transferred Prisoner"

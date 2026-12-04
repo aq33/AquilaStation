@@ -682,6 +682,30 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | Miasma | miazma | ż; istniejące (9×) |
 | Hydrogen | wodór | m; istniejące |
 | Freon | freon | m; nowe |
+| Frezon (SS14) | frezon | m; nowe (plan maszynowni E7), jedyne chłodziwo; freonu w grze nie ma |
+| Methane | metan | m; nowe (plan maszynowni E8) |
+| swamp gas | gaz bagienny | m; nowe (bańka gazu bagiennego na planetach dżungli) |
+| electrolyzer | elektrolizer | m; nowe (plan maszynowni E6) |
+| crystallizer | krystalizator | m; nowe (plan maszynowni E14) |
+| gas condenser | kondensator gazu | m; nowe (plan maszynowni E15), skrapla gaz w płyn |
+| ammonia crystals | kryształy amoniaku | mn; nowe (krystalizator), lp. „kryształ amoniaku” |
+| fuel pellet (standard / advanced / exotic) | pellet paliwowy (standardowy / zaawansowany / egzotyczny) | m; istniejące (exodrony) |
+| masterwork / supreme / good / decent / average / okay / poor / ugly / cracked / terrible (jakość z krystalizatora) | mistrzowski / znakomity / dobry / przyzwoity / przeciętny / znośny / słaby / brzydki / pęknięty / fatalny | przymiotniki w rodzaju męskim (wszystkie produkty są rodzaju męskiego) |
+| Helium | hel | m; nowe (plan maszynowni E17, produkt fuzji HFR) |
+| Hypertorus Fusion Reactor (HFR) | hipertoroidalny reaktor fuzyjny (HFR), hipertorus | m; nowe (plan maszynowni E17) |
+| fusion level | poziom fuzji | m; nowe (HFR) |
+| fusion mix | mieszanka fuzji / komora fuzji | ż; nowe (HFR) |
+| moderator (HFR) | moderator | m; nowe (HFR) |
+| heating conductor | przewodnik ciepła | m; nowe (HFR) |
+| magnetic constrictor | zwężacz magnetyczny | m; nowe (HFR) |
+| current damper | tłumik prądu | m; nowe (HFR) |
+| fuel input / moderator input / waste output (HFR) | wlot paliwa / wlot moderatora / wylot odpadów | m; nowe (HFR) |
+| interface (HFR) | panel sterowania | m; nowe (HFR) |
+| iron content | zawartość żelaza | ż; nowe (HFR) |
+| oxygen regenerator | regenerator tlenu | m; nowe (plan maszynowni E11) |
+| biogas plant | biogazownia | ż; nowe (plan maszynowni E20) |
+| biogas | biogaz | m; nowe |
+| sewage | ścieki | mn; nowe (kanalizacja statku, z sedesów i odpływów) |
 | air | powietrze | n; istniejące |
 | pressure | ciśnienie | n; istniejące (75×) |
 | output pressure | ciśnienie wyjściowe | n; istniejące (TGUI) |
@@ -705,6 +729,10 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | pipe sparker | iskrownik rurowy | m; nowe |
 | high-flow (pump, filter) | wysokiego przepływu | nowe; pompa ciśnieniowa w tej wersji: „pompa wysokiego ciśnienia” |
 | reinforced pipe / burst pipe | rura wzmocniona / pęknięta | ż; nowe |
+| gas turbine (blade turbine, Goon) | turbina gazowa | ż; nowe (plan maszynowni E16); stara turbina spalinowa z tg zostaje „turbiną” |
+| turbine blade / stator | łopatki turbiny / stator turbiny | lm / m; nowe |
+| stator load | obciążenie statora | n; nowe (J na obrót) |
+| overspeed / stall | nadobroty / zdławienie | nowe |
 | gas filter | filtr gazów | m; istniejące (TGUI) |
 | gas mixer | mieszacz gazów | m; nowe |
 | connector port | port przyłączeniowy | m; istniejące („Port” w TGUI) |
@@ -886,6 +914,8 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | barrier tape | taśma odgradzająca | ż; istniejące |
 | wet floor sign | znak „mokra podłoga” | m; nowe |
 | mop bucket / janitor cart | wiadro z mopem / wózek woźnego | n / m; nowe |
+| floor buffer upgrade / vacuum upgrade | ulepszenie: polerka do podłóg / ulepszenie: odkurzacz | n; istniejące / nowe (port techweb z tg) |
+| ticket machine / ticket / ticket machine controller | automat z numerkami / numerek / sterownik automatu z numerkami | m; nowe (port techweb z tg) |
 | plant pot | doniczka | ż; istniejące |
 | shuttle | prom | m; istniejące (383×); odrzucone: wahadłowiec (7×, tylko w nazwach obszarów) |
 | escape pod | kapsuła ratunkowa | ż; istniejące |
@@ -1077,6 +1107,7 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | shield | tarcza | ż; istniejące (33×) |
 | riot shield | tarcza prewencyjna | ż; nowe |
 | energy shield | tarcza energetyczna | ż; istniejące |
+| ballistic shield | tarcza balistyczna | ż; nowe |
 | handcuffs | kajdanki | mn; istniejące (14×) |
 | zipties / cable restraints | opaski zaciskowe | mn; istniejące (4×) |
 | flash | flash | m; istniejące (20×, „flasha”) |
@@ -1111,8 +1142,21 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | energy gun | broń energetyczna | ż; istniejące (7×) |
 | disabler | disabler | m; istniejące (3×) |
 | taser | paralizator | m; istniejące (8×); odrzucone: taser |
+| magnetic door lock | zamek magnetyczny | m; Żandarmeria cz. 2 (E11) |
+| breaching hammer | młot taranujący | m; Żandarmeria cz. 2 (B10) |
+| breaching charge | ładunek wyłomowy | m; Żandarmeria cz. 2 (G09), warianty: gumowy śrut, odłamkowy |
+| quick cell | szybkie ogniwo | n; Żandarmeria cz. 2 (C17) |
+| motion detector | wykrywacz ruchu | m; Żandarmeria cz. 2 (H23) |
+| tased (status) | rażenie paralizatorem | n; Żandarmeria cz. 2 (A27) |
 | ion rifle | karabin jonowy | m; nowe |
 | pulse rifle | karabin pulsacyjny | m; istniejące (3×) |
+| military pulse rifle | wojskowy karabin pulsacyjny | m; nowe (M19C4) |
+| battle rifle | karabin bojowy | m; nowe |
+| anti-particle rifle | karabin antycząstkowy | m; nowe; pocisk: „drobina antymaterii” |
+| PDW (personal defense weapon) | PDW | m; skrót bez tłumaczenia („PDW P90K”) |
+| caseless round | nabój bezłuskowy | m; istniejące |
+| jam (broni) | zacięcie / broń się zacina | n; nowe |
+| fizzle (strzał) | przepalony strzał, pocisk rozpada się w powietrzu | m; nowe |
 | kinetic accelerator | kinetyczny akcelerator | m; istniejące („moduły kinetycznego akceleratora”) |
 | kinetic crusher | kinetyczny miażdżyciel | m; istniejące |
 | syringe gun | wyrzutnia strzykawek | ż; nowe |
@@ -1320,6 +1364,9 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | penlight | latarka diagnostyczna | ż; nowe |
 | seclite | latarka żandarmska | ż; istniejące |
 | flare | raca | ż; nowe |
+| extraction flare (exfiltration) | raca ewakuacyjna | ż; nowe (Paradise) |
+| extraction portal | portal ewakuacyjny | m; nowe |
+| writhing mass / Extraction Mass (changeling) | wijąca się masa / Masa ewakuacyjna | ż; nowe |
 | glowstick | świetlik chemiczny | m; nowe |
 | lantern | latarenka | ż; nowe |
 | umbrella | parasol | m; nowe |
@@ -1337,6 +1384,7 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | drinking glass | szklanka | ż; istniejące (28×) |
 | shot glass | kieliszek | m; istniejące |
 | mug | kubek | m; istniejące (7×) |
+| mauna mug | kubek Mauna | m; nowe (port techweb z tg) |
 | cup / paper cup | kubek / kubek papierowy | m; istniejące |
 | flask | piersiówka | ż; nowe; „flaszka” (istniejące 5×) dla flasks alchemicznych i ekstraktu |
 | captain's flask | piersiówka kapitana | ż; nowe |
@@ -1445,6 +1493,8 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | vitamin | witaminy | mn; istniejące |
 | protein | białko | n; istniejące |
 | ration pack | racja żywnościowa | ż; istniejące |
+| MRE (Meal Ready to Eat) | racja żywnościowa Nanotrasen (menu N) | ż; nowe (skrzynia „Racje żywnościowe”) |
+| instant coffee | kawa rozpuszczalna | ż; nowe |
 | snack | przekąska | ż; istniejące |
 | candy | cukierek | m; istniejące |
 | chocolate bar | tabliczka czekolady | ż; nowe |
@@ -2061,6 +2111,14 @@ Hasła zgłoszone przez tłumaczy paczek i sprawdzone w kodzie. Projekt (`/datum
 | lanyard (NSV13) | smycz | ż; „smycz dowódcy drużyny” |
 | MOD module (projekt) | Moduł MODsuitu: X | przedmiot: „moduł X MOD” (ten sam X w dopełniaczu, np. „moduł wiązki mikrofalowej MOD” / „Moduł MODsuitu: wiązka mikrofalowa”) |
 | MOD external plating | zewnętrzne poszycie MOD | n |
+| hardsuit module (Aquila, dawne MOD) | Moduł hardsuitu: X | projekt; przedmiot zostaje „moduł X MOD” |
+| kinesis (module) | kineza | ż; nowe: „moduł kinezy MOD”, „Moduł hardsuitu: kineza” |
+| patient transport / criminal capture (module) | transport pacjenta / zatrzymywanie przestępców | m / n; nowe |
+| joint torsion ratchet (module) | prądnica stawowa | ż; nowe; odrzucone: „zapadka skrętna stawów” |
+| waddle (module) | kaczy chód | m; nowe |
+| hardlight body bag / hardlight prisoner bag | holoworek na zwłoki / holoworek na więźnia | m; nowe; hardlight = twarde światło |
+| cinch (prisoner bag) | zaciągnąć pasy / poluzować pasy | nowe |
+| air tank (mech equipment) / air pump | montowany zbiornik powietrza / pompa powietrza | m / ż; nowe |
 | Kinetic Accelerator X Mod | Moduł kinetycznego akceleratora: X | m; odrzucone: „Mod kinetycznego…” |
 | night vision X HUD/goggles | noktowizyjny X | „noktowizyjny HUD medyczny”, „noktowizyjne gogle mezonowe” |
 | mech control module (płytka) | moduł sterowania uzbrojeniem i celowaniem X | m |
@@ -2071,6 +2129,12 @@ Hasła zgłoszone przez tłumaczy paczek i sprawdzone w kodzie. Projekt (`/datum
 | torpedo warhead (bunker buster / decoy) | głowica torpedy przeciwbunkrowej / torpedy-wabika | ż |
 | aircraft elevator | winda lotnicza | ż |
 | boarding firing pin | iglica abordażowa | ż |
+| outback / explorer firing pin | iglica „tylko poza okrętem” | ż; nowe (w tg „poza stacją”, u nas stacją jest okręt) |
+| enhanced interrogation chamber | komora wzmocnionych przesłuchań | ż; nowe |
+| hypnotic trigger (trauma) / trigger phrase | wyzwalacz hipnotyczny / fraza-wyzwalacz | m / ż; nowe |
+| bluespace anchor | kotwica bluespace | ż; nowe |
+| bot pad / bot pad controller | wyrzutnia botów / pilot wyrzutni botów | ż / m; nowe (jak „wyrzutnia bluespace”) |
+| biscuit card (paper biscuit) / confidential biscuit card | zapieczętowana koperta / poufna zapieczętowana koperta | ż; nowe; niezapieczętowana z autolatu: „koperta do zapieczętowania”; otwarcie to „rozerwać” |
 | acceleration chair | fotel przeciążeniowy | m |
 | flight control console / IFF console | konsola sterowania lotem / konsola IFF | ż |
 | airtight hatch | hermetyczny właz | m |
@@ -2824,6 +2888,58 @@ Nazwa rasy w nawiasie to mianownik z sekcji 04 §6, małą literą (przegląd sp
 | Yellow Crayon Powder (`/colorful_reagent/powder/yellow/crayon`) | Proszek z żółtej kredki | m; nowe |
 | Yellow Powder (`/colorful_reagent/powder/yellow`) | Żółty proszek | m; nowe |
 
+### A.14 Reagenty z przeglądu 246 kodów (2026-11)
+
+Plan: `raport/reagenty_02_plan_portu.md`. Pliki: `aquila/code/modules/reagents/chemistry/reagents/reagenty_*.dm`.
+
+| Oryginał | Polski | Uwagi |
+|---|---|---|
+| Osteodaxon (`/medicine/osteodaxon`) | Osteodaksyn | nowe; plik: `reagenty_medycyna.dm` |
+| Sanguirite (`/medicine/sanguirite`) | Sangwiryt | nowe; plik: `reagenty_medycyna.dm` |
+| Quick Clot (`/medicine/quickclot`) | Szybkie krzepnięcie | nowe; plik: `reagenty_medycyna.dm` |
+| Peridaxon (`/medicine/peridaxon`) | Perydaksyna | nowe; plik: `reagenty_medycyna.dm` |
+| Bupropion (`/medicine/bupropion`) | Bupropion | nowe; plik: `reagenty_medycyna.dm` |
+| Naltrexone (`/medicine/naltrexone`) | Naltreksan | nowe; plik: `reagenty_medycyna.dm` |
+| Aminazine (`/medicine/aminazine`) | Aminazyna | nowe; plik: `reagenty_medycyna.dm` |
+| Addictol (`/medicine/addictol`) | Addyktol | nowe; plik: `reagenty_medycyna.dm` |
+| Smelling Salts (`/medicine/ammonium_bicarbonate`) | Sole trzeźwiące | nowe; plik: `reagenty_medycyna.dm` |
+| Ignisol (`/medicine/ignisol`) | Ignizol | nowe; plik: `reagenty_medycyna.dm` |
+| Metabolism-Inhibiting Toxin (`/toxin/metabolism_inhibitor`) | Toksyna hamująca metabolizm | nowe; plik: `reagenty_medycyna.dm` |
+| Equalizone (`/medicine/equalizone`) | Equalizon | nowe; plik: `reagenty_medycyna.dm` |
+| Microplastics (`/toxin/microplastics`) | Mikroplastik | nowe; plik: `reagenty_medycyna.dm` |
+| Dermagen (`/medicine/dermagen`) | Dermagen | nowe; plik: `reagenty_medycyna.dm` |
+| Superglue (`/superglue`) | Superklej | nowe; plik: `reagenty_narzedzia.dm` |
+| Silicate (`/silicate`) | Krzemian | nowe; plik: `reagenty_narzedzia.dm` |
+| Concrete (`/concrete`) | Beton | nowe; plik: `reagenty_narzedzia.dm` |
+| Matter Deconstructor (`/matter_deconstructor`) | Dekonstruktor materii | nowe; plik: `reagenty_narzedzia.dm` |
+| Grass Gro (`/grassgro`) | Trawo-gro | nowe; plik: `reagenty_narzedzia.dm` |
+| Genesis Serum (`/genesis`) | Serum genezy | nowe; plik: `reagenty_narzedzia.dm` |
+| Silver Nitrate (`/silver_nitrate`) | Azotan srebra | nowe; plik: `reagenty_narzedzia.dm` |
+| Fingerprint Nanites (`/fingerprint_nanites`) | Odciskowe nanoboty | nowe; plik: `reagenty_narzedzia.dm` |
+| Holy Salt (`/holy_salt`) | Sól święcona | nowe; plik: `reagenty_narzedzia.dm` |
+| Obscuritol (`/obscuritol`) | Obskurytol | nowe; plik: `reagenty_sabotaz.dm` |
+| Radiomagnetic Disruptor (`/toxin/radiomagnetic_disruptor`) | Rozrusznik radiomagnetyczny | nowe; plik: `reagenty_sabotaz.dm` |
+| Fulguracin (`/fulguracin`) | Fulguracyna | nowe; plik: `reagenty_sabotaz.dm` |
+| Cardox (`/toxin/cardox`) | Kardoks | nowe; plik: `reagenty_sabotaz.dm` |
+| Malaxitol (`/malaxitol`) | Malaksytol | nowe; plik: `reagenty_sabotaz.dm` |
+| Booster Enzyme (`/medicine/booster_enzyme`) | Enzym wzmacniający | nowe; plik: `reagenty_sabotaz.dm` |
+| Glucose Polymer (`/consumable/glucose_polymer`) | Polimer glukozy | nowe; plik: `reagenty_sabotaz.dm` |
+| Cordiolis Hepatico (`/medicine/cordiolis_hepatico`) | Kordiolis hepatyczny | nowe; plik: `reagenty_sabotaz.dm` |
+| Class-A Amnestics (`/aq_amnestics`) | Amnestyki klasy A | nowe; plik: `reagenty_umysl.dm` |
+| Locutogen (`/aq_locutogen`) | Lokutogen | nowe; plik: `reagenty_umysl.dm` |
+| Solipsizine (`/aq_solipsizine`) | Solipsizyna | nowe; plik: `reagenty_umysl.dm` |
+| Pain Enzyme (`/aq_pain_enzyme`) | Enzym bólu | nowe; plik: `reagenty_umysl.dm` |
+| Brain Hurting Juice (`/toxin/aq_brain_hurting_juice`) | Sok bolących mózgów | nowe; plik: `reagenty_umysl.dm` |
+| Hyperpsychotic Drug (`/toxin/aq_hyperpsy`) | Lek hiperpsychotyczny | nowe; plik: `reagenty_umysl.dm` |
+| Randonium (`/aq_randonium`) | Randonium | nowe; plik: `reagenty_umysl.dm` |
+| Splitting Poison (`/toxin/aq_splitting_poison`) | Rozłupująca trucizna | nowe; plik: `reagenty_umysl.dm` |
+| Energetic Nanobots (`/aq_energetic_nanobots`) | Nanoboty energetyczne | nowe; plik: `reagenty_umysl.dm` |
+| Synthetic-Derived Growth Factor (`/aq_sdgf`) | Syntetyczny czynnik wzrostu | nowe; plik: `reagenty_umysl.dm` |
+| Nitrogen Triiodide (`/aq_nitrogen_triiodide`) | Trijodek azotu | nowe; plik: `reagenty_umysl.dm` |
+| Photophosphide (`/aq_photophosphide`) | Fotofosfid | nowe; plik: `reagenty_umysl.dm` |
+| Argine (`/aq_argine`) | Argina | nowe; plik: `reagenty_umysl.dm` |
+| Punctualite (`/aq_punctualite`) | Punktualit | nowe; plik: `reagenty_umysl.dm` |
+
 ## Część B. Medycyna
 
 ### B.1 Rodzaje obrażeń i parametry zdrowia
@@ -2983,6 +3099,7 @@ Odmianę stref daje helper `strefa_pl(zone, biernik)` z `aquila/code/__HELPERS/p
 | glands | gruczoły | mn; istniejące |
 | alien X (organ obcego) | X obcego (np. wątroba obcego) | wg organu; nowe |
 | cybernetic heart / liver / lungs / stomach | cybernetyczne serce / cybernetyczna wątroba / cybernetyczne płuca / cybernetyczny żołądek | wg organu; istniejące („cybernetyczne serce”) |
+| cybernetic ears / whisper-sensitive / x-ray ears | podstawowe cybernetyczne uszy / cybernetyczne uszy czułe na szept / cybernetyczne uszy rentgenowskie | mn; nowe (tg) |
 | upgraded cybernetic X | ulepszone cybernetyczne X | wg organu; nowe |
 | robotic eyes | robotyczne oczy | mn; nowe |
 | robotic voicebox | robotyczny syntezator mowy | m; nowe |
@@ -3127,6 +3244,9 @@ Odmianę stref daje helper `strefa_pl(zone, biernik)` z `aquila/code/__HELPERS/p
 | chemical bag / blood pack | worek chemiczny / worek z krwią | m; istniejące („Worki”) |
 | IV drip / saline drip | kroplówka / kroplówka z solą fizjologiczną | ż; istniejące |
 | automated IV drip | automatyczna kroplówka | ż; nowe (AquilaMed 5) |
+| intravenous medicine bag (chem pack) | worek na lek do kroplówki | m; nowe (port techweb z tg); zgrzewa się Alt+klikiem: „zgrzany worek” |
+| portable chemical mixer | przenośny mikser chemiczny | m; nowe (port techweb z tg) |
+| medical bed / brakes | łóżko medyczne / hamulce | n / mn; nowe (port techweb z tg); osobne od łóżka na kółkach (roller) |
 | splint | szyna | ż; nowe (AquilaMed 5) |
 | crutch / wooden crutch | kula medyczna / drewniana kula | ż; nowe (AquilaMed 5) |
 | amputation shears | nożyce do amputacji | mn; nowe (AquilaMed 5) |
@@ -3163,6 +3283,7 @@ Odmianę stref daje helper `strefa_pl(zone, biernik)` z `aquila/code/__HELPERS/p
 | chem sprayer | rozpylacz chemiczny | m; istniejące („rozpylacz”) |
 | defibrillator / compact / combat | defibrylator / kompaktowy / bojowy | m; istniejące |
 | defibrillator paddles | łopatki defibrylatora | mn; istniejące |
+| (PENLITE) defibrillator mount | uchwyt defibrylatora (PENLITE) | m; istniejące / nowe (PENLITE bez tłumaczenia, to nazwa modelu) |
 | roller bed | nosze na kółkach | mn; nowe |
 | stasis unit, lifeform stasis unit | łóżko stazy | n; istniejące |
 | sleeper | sleeper | m; istniejące (sleepera, sleeperem). Odrzucony: uśpiacz. **Uwaga (C2, 29.10.2026):** sekcja 02 („sleeper → uśpiacz”) mówi co innego, a w kodzie są oba: maszyna `Sleeper.dm` ma `name = "sleeper"`, płytka, projekt w R&D, sprzęt mecha i bitrunning mają „uśpiacz”. Do rozstrzygnięcia przez koordynatora, nie ujednolicałem |
@@ -3359,6 +3480,24 @@ Pojęcia z okna PANDEMIC są już po polsku i to one są wzorem.
 | booze | alkohol | m; istniejące |
 | fertilizer (plant nutriment) | nawóz | m; istniejące |
 | virus food | pożywka dla wirusów | ż; nowe |
+
+### B.11 Mutacje genetyczne z Goonstation, CEV-Eris i vgstation
+
+| EN | PL | Uwagi |
+|---|---|---|
+| Mass Emesis / Acidic Mass Emesis | Masowe wymioty / Kwasowe masowe wymioty | mnoga; nowe (Goonstation) |
+| Spectral Ascent | Duchowa wędrówka | ż; nowe (Goonstation) |
+| Photokinesis / Erebokinesis | Fotokineza / Erebokineza | ż; nowe (Goonstation) |
+| Self Biomass Manipulation (Dissolve) | Rozpłynięcie (zdolność: Rozpłyń się) | n; nowe (Goonstation) |
+| Midas Touch | Dotyk Midasa | m; nowe (Goonstation) |
+| Phazing | Przenikanie (zdolność: Przeniknij) | n; nowe (CEV-Eris) |
+| Antitemporal / Leisurely / Hurried Inner Ear | Odwrócony słuch / Leniwe ucho / Pośpieszne ucho | m / n / n; nowe (Goonstation) |
+| Pseudonecrosis | Pseudonekroza | ż; nowe (Goonstation) |
+| Electromagnetic Field / Electromagnetic Hypersensitivity | Pole elektromagnetyczne / Nadwrażliwość elektromagnetyczna | n / ż; nowe (Goonstation, vgstation) |
+| Mutagenic Field / High-Power Mutagenic Field | Pole mutagenne / Silne pole mutagenne | n; nowe (Goonstation) |
+| Meta-Neural Haze | Mgła umysłu | ż; nowe (Goonstation) |
+| Noir | Noir | n; nowe (Goonstation), bez tłumaczenia |
+| Plasma Metabolism | Metabolizm plazmy | m; nowe (Goonstation) |
 
 
 
@@ -3879,6 +4018,8 @@ Oznaczenia w kolumnie uwag:
 | killer tomato | pomidor zabójca | m; nowe |
 | eyeball | gałka oczna | ż; nowe |
 | goldfish / fish | złota rybka / ryba | ż; nowe |
+| bleak (fish) | ukleja | ż; nowe (ryba Akwarianina) |
+| bare metal (Aquarian armour) | goły metal | m; nowe |
 
 ### 8b. Wrogie moby, megafauna, Lavaland
 
@@ -3969,6 +4110,16 @@ Oznaczenia w kolumnie uwag:
 | transfusion (anomaly) | anomalia transfuzyjna | ż; nowe (Shiptest) |
 | chronograph (anomaly) | chronograf | m; nowe (Shiptest); efekt: przyspieszenie (accelerando) |
 | big / high (anomaly variants) | ogromna / silna anomalia … | nowe (Shiptest) |
+| bioscrambler (anomaly) | anomalia bioprzetasowania | ż; nowe (Bee, eventy mapy FTL) |
+| radioactive (anomaly) | anomalia radioaktywna | ż; nowe (Monke) |
+| storm (anomaly) | anomalia burzowa | ż; nowe (Monke) |
+| frost / glacial (anomaly) | anomalia mrozu | ż; nowe (Monke) |
+| phasing gas (anomaly) | fazująca anomalia gazowa | ż; nowe (TauCeti) |
+| Lifebringer (anomaly) | Dawczyni życia (anomalia Dawczyni życia) | ż; nowe (Monke) |
+| sanity disruptor (anomaly) | anomalia zakłócająca psychikę, zakłócacz psychiki | ż/m; nowe (Bee) |
+| blood (anomaly) | anomalia krwi | ż; nowe (Bee) |
+| dimensional (anomaly) | anomalia wymiarowa, niestabilność wymiarowa | ż; nowe (tg) |
+| cult portal | portal kultu | m; nowe (TauCeti) |
 | waste planet | planeta-śmietnisko | ż; nowe (planety, Shiptest) |
 | battlefield (planet) | pole bitwy | n; nowe (planety, Shiptest) |
 | automaton (Shiptest drones) | automat | m; nowe |
@@ -4048,6 +4199,121 @@ Oznaczenia w kolumnie uwag:
 | Rustle (clownana) | Szelest | m; nowe |
 | banana glutton | coś, co kiedyś było klaunem | n; istniejące (nasz mutant/blob) |
 | Space Dragon / Fire Breath / Wing Buffet | Kosmiczny smok / Ogniste tchnienie / Atak podmuchem | m / n / m; istniejące / nowe / istniejące |
+| hellhound / hellhound pack leader | piekielny ogar / przewodnik sfory piekielnych ogarów | m; nowe (event Rozdarcie wymiarów) |
+| dimensional tear / honkmensional tear (Honknomoly) | rozdarcie wymiarów / rozdarcie klaunów (honkomalia) | n / ż; nowe (eventy mapy FTL) |
+| demonic portal / demon incursion | demoniczny portal / inwazja demonów | m / ż; nowe |
+| sleeper agent / numbers station | uśpiony agent / stacja numeryczna | m / ż; nowe |
+| bomb squad (Syndicate) | oddział saperów Syndykatu | m; nowe |
+| abandoned IPC | porzucony IPC | m; nowe |
+
+### 8c. Fauna planet (aq33/AquilaStation#744)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| diyaab | diyaab | nowe |
+| shantak | shantak | nowe |
+| big shantak | przywódca shantaków | nowe |
+| yithian | yithianin | nowe |
+| tindalos | tindalos | nowe |
+| minor amaros | mały amaros | nowe |
+| man-eating plant | roślina ludożerna | nowe |
+| plant mutant | zmutowany od zarodników | nowe |
+| meteor heart | serce meteoru | nowe |
+| space bat swarm | rój kosmicznych nietoperzy | nowe |
+| space tick | kosmiczny kleszcz | nowe |
+| space pike | kosmiczny szczupak | nowe |
+| space wasp | kosmiczna osa | nowe |
+| moon bee | pszczoła księżycowa | nowe |
+| space worm segment | segment kosmicznego robaka | nowe |
+| space worm | kosmiczny robak | nowe |
+| icemoon fox | lis lodowy | nowe |
+| arctic fox | lis polarny | nowe |
+| grenade penguin | pingwin z granatem | nowe |
+| juvenile arctic lobstrosity | młode arktyczne homarzysko | nowe |
+| rabble | motłoch | nowe |
+| snow rabble | motłoch śnieżny | nowe |
+| samak | samak | nowe |
+| stoat | gronostaj | nowe |
+| stoat kit | młody gronostaj | nowe |
+| space yeti | kosmiczny yeti | nowe |
+| super space yeti | superkosmiczny yeti | nowe |
+| gelatinous cube | kostka galaretowata | nowe |
+| Sholean grapes | kiście sholeańskie | nowe |
+| floating thing | unoszący się stwór | nowe |
+| plasma spore | zarodnik plazmowy | nowe |
+| zeq | zeq | nowe |
+| zeq queen | królowa zeq | nowe |
+| zeq duchess | księżna zeq | nowe |
+| zeqling | zeqlątko | nowe |
+| molder | pleśniak | nowe |
+| aberrant flesh | zdeformowane mięso | nowe |
+| Syndicate drone | dron Syndykatu | nowe |
+| Syndicate hunter-killer drone | dron łowca-zabójca Syndykatu | nowe |
+| Syndicate artillery drone | dron artyleryjski Syndykatu | nowe |
+| Syndicate railgun drone | dron z railgunem Syndykatu | nowe |
+| Syndicate salvage drone | dron złomiarski Syndykatu | nowe |
+| \improper Syndicate ED-209(+1) Robot | \improper Robot ED-209(+1) Syndykatu | nowe |
+| looter shipbreaker | szabrownik rozbiórkowy | nowe |
+| laser looter shipbreaker | szabrownik rozbiórkowy z laserem | nowe |
+| banded snake | wąż pasiasty | nowe |
+| fennec | fenek | nowe |
+| ferret | fretka | nowe |
+| Bandito | Bandito | nowe |
+| mutant lizard | zmutowana jaszczurka | nowe |
+| ore crab | krab rudny | nowe |
+| quartz crab | krab kwarcowy | nowe |
+| iron crab | krab żelazny | nowe |
+| coal crab | krab węglowy | nowe |
+| silver crab | krab srebrny | nowe |
+| gold crab | krab złoty | nowe |
+| uranium crab | krab uranowy | nowe |
+| bananium crab | krab bananowy | nowe |
+| rock worm | robak skalny | nowe |
+| giant scorpion | wielki skorpion | nowe |
+| looter | szabrownik | nowe |
+| big looter | wielki szabrownik | nowe |
+| heavy looter | ciężki szabrownik | nowe |
+| axe looter | szabrownik z toporem | nowe |
+| looter gunner | szabrownik strzelec | nowe |
+| ranged hivebot | hivebot strzelec | nowe |
+| rapid hivebot | szybkostrzelny hivebot | nowe |
+| laser hivebot | laserowy hivebot | nowe |
+| ionic hivebot | jonowy hivebot | nowe |
+| ember hivebot | żarowy hivebot | nowe |
+| guard hivebot | hivebot strażnik | nowe |
+| armored hivebot | pancerny hivebot | nowe |
+| riot hivebot | hivebot do tłumienia zamieszek | nowe |
+| commander hivebot | hivebot dowódca | nowe |
+| malfunctioning military robot | zepsuty robot wojskowy | nowe |
+| glockroach | glokaluch | nowe |
+| gangroach | gangaluch | nowe |
+| mobroach | mafialuch | nowe |
+| bloodroach | krwawy karaluch | nowe |
+| diseased rat | chory szczur | nowe |
+| cancer mouse | rakowa mysz | nowe |
+| seal | foka | nowe |
+| seal pup | foczka | nowe |
+| seal matriarch | matriarchini fok | nowe |
+| walrus | mors | nowe |
+| sharkminnow | rekinek | nowe |
+| cosmoshark | kosmorekin | nowe |
+| whale | wieloryb | nowe |
+| small fish | mała ryba | nowe |
+| pike | szczupak | nowe |
+| shark | rekin | nowe |
+| eel | węgorz | nowe |
+| giant crab | olbrzymi krab | nowe |
+| carcinus | karcynus | nowe |
+| trash frog | śmieciowa żaba | nowe |
+| crazy frog | szalona żaba | nowe |
+| suicide frog | żaba samobójca | nowe |
+| ash whelp | młody smok popielny | nowe |
+| bileworm | żółciowiec | nowe |
+| vileworm | plugawiec | nowe |
+| chasm lobstrosity | homarzysko otchłani | nowe |
+| juvenile chasm lobstrosity | młode homarzysko otchłani | nowe |
+| magma crab | krab magmowy | nowe |
+| deep magma crab | głębinowy krab magmowy | nowe |
 
 ## 9. Obszary i pomieszczenia (nazwy `/area`)
 
@@ -4424,6 +4690,7 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | helm / helm console | ster / konsola steru | m / ż; istniejące „ster” |
 | helmsman | sternik | m; nowe |
 | tactical console | konsola taktyczna | ż; istniejące (STEROWANIE TAKTYCZNE) |
+| tactical screen | ekran taktyczny | m; okno z trybami Rozpoznanie (Recon), Ogień (Fire), Podgląd (View) |
 | navigation | nawigacja | ż; istniejące (dane nawigacyjne) |
 | DRADIS | DRADIS | m; istniejące (DRADIS-u) |
 | cargo DRADIS | DRADIS ładunkowy | m; istniejące |
@@ -4547,10 +4814,10 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | Psyphoza | Borowik | m; rasa (BeeStation), grzybowa; dawniej Psyfoza |
 | Diona / nymph / gestalt | Diona / nimfa / gestalt | ż / ż / m; rasa (BeeStation), l.mn. diony |
 | Sonus | Sonus | m; język borowików |
-| Pug (rasa) | Mops | m; rasa (Goonstation) |
+| Pug (rasa) | Fion | m; rasa (Goonstation), l.mn. Fiony |
 | Amphibian (rasa) | Żaba | ż; rasa (Goonstation) |
 | Sticky Tongue | Lepki język | m; akcja Żaby |
-| sleuth | węszenie | n; emotka Mopsa |
+| sleuth | węszenie | n; emotka Fiona |
 | coat | umaszczenie | n; wybór w oknie postaci |
 | Aquarian / dome | Akwarianin (l.mn. akwarianie) / klosz | m; nasza rasa (ryba w kloszu) |
 ## 25. Mechy: sloty, overclock, nowe podwozia i wyposażenie (2026-11)
@@ -4711,3 +4978,103 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | vibing scanners | skanery wajbu | m mn.; nowe |
 | task module (Secbuddy) | moduł zadań | m; nowe |
 | bot elevator | winda dla botów | ż; istniejące |
+
+## Wirusologia (nowy moduł SS13)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| pathogen cloud | chmura patogenów | ż; suchy aerozol niosący szczepy w powietrzu |
+| pathology glasses | okulary patologiczne | pl; HUD medyczny + widzenie chmur patogenów |
+| Vitals Scanning Pad | mata skanująca parametry życiowe | ż; skan przejściowy z maptextem w śluzie |
+| immune overload | awaryjne przeładowanie odporności | n; wypalanie słabych chorób przez rad lub wysoką gorączkę |
+| Genetic Template | Szablon genetyczny | m; objaw nadający korzystną mutację |
+| Necrotic Resurrection | Martwicze wskrzeszenie | n; objaw wskrzeszenia, raz na nosiciela |
+| Inotropical Hyperfunction | Hiperfunkcja inotropowa | ż; adrenalina ratunkowa do 20 j., ponad to uszkodzenie serca |
+| Neural Blockade | Blokada neuronalna | ż; spowolnienie na wczesnych stadiach, oksykodon w 5. |
+| Alien Hand Syndrome | Zespół obcej ręki | m; samoczynne użycie trzymanego przedmiotu / przycisków |
+| Wild Snaps | Dzikie pstryknięcia | n mn.; narastające pstrykanie do wybuchu |
+| Projectile Bee Egg Sneezing | Kichanie pszczelimi jajami | n; wystrzeliwanie pszczelich jaj przy kichaniu |
+| Black Goo | Czarna maź | ż; ukryty przed MedHUD mutagen 7x szybszy na zwłokach |
+| Vastantes Carnes | Vastantes Carnes | łac.; choroba prionowa ukryta przed MedHUD |
+| Lycancoughy | Likankaszel | m; wykasływanie pluszaków i szczeniaków corgi |
+| Crab Cancer | Rak krabi | m; chitynowe zwyrodnienie (lek: spacyklina/mutadon) |
+| Carpellosis / Gastritium / Nebula Nausea | Karpelloza / Gastrytium / Mgławicowe mdłości | ż / n / n mn.; zatrucia podłogowe |
+| survey scanner | skaner pomiarowy | m; nowe (planety, shiptest-ss13/Shiptest#2103) |
+| survey point | punkt pomiarowy | m; nowe |
+| post-traumatic stress | stres pourazowy | m; nowe (licznik traumy psychicznej, analizator zdrowia) |
+| therapy session | rozmowa terapeutyczna | ż; nowe (teczka terapeuty) |
+| therapist's folder | teczka terapeuty | ż; nowe |
+| Syndicate sapper | saper Syndykatu | m; nowe (antagonista midround) |
+| sapper leader | dowódca saperów | m; nowe |
+| sapper zone | strefa saperów | ż; nowe |
+| zone marker | znacznik strefy | m; nowe |
+| Syndicate foothold | przyczółek Syndykatu | m; nowe |
+| Enigmatic Extraterrestrials | Tajemniczy Pozaziemscy | m mn.; nowe (antagonista) |
+| Enigmatic (language) | Enigmatyczny | m; nowe (język kosmitów) |
+| alien capsule | obca kapsuła | ż; nowe |
+| alien sampler | obcy próbnik | m; nowe |
+| alien gift | obcy dar | m; nowe |
+| obedient xenomorph (leashed) | posłuszny ksenomorf | m; nowe (ksenomorf na smyczy, cmss13-devs/cmss13#11199) |
+| feral xenomorph | zdziczały ksenomorf | m; nowe |
+| embryo incubator | inkubator zarodków | m; nowe (maszyna nauki) |
+| xenomorph control headphones | słuchawki sterujące ksenomorfem | mn; nowe |
+| control headset (on the xenomorph) | słuchawka kontrolna | ż; nowe |
+| arrival ship / arrival from the map | statek przylotu / przylot z mapy | m; nowe (antagoniści przylatują własnym statkiem na overmapie) |
+| Skipjack (Vox raider ship) | Skipjack | m; nowe, nazwa własna statku |
+| fuel heater (shuttle) | podgrzewacz paliwa | m; istniejące |
+| pilot station / helm (small craft) | stanowisko pilota | n; istniejące |
+| Expedition (overmap mission) | Wyprawa | ż; nowe (misja: placówki z zagadkami po kolei, skarbiec na końcu) |
+| expedition outpost | placówka wyprawy | ż; nowe |
+| security lock (puzzle) / lock released | zabezpieczenie / zabezpieczenie zwolnione | n; nowe |
+| security bolt (puzzle blast door) | rygiel zabezpieczenia | m; nowe |
+| data core | rdzeń danych | m; nowe |
+| manual terminal | terminal instrukcji | m; nowe |
+| wire panel | panel przewodów | m; nowe |
+| dial board | tablica pokręteł | ż; nowe |
+| capacitor bank | bateria kondensatorów | ż; nowe |
+| corporate vault | skarbiec korporacji | m; nowe |
+
+## Ekonomia, waluty i sejf CentCom
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| Syndicate token | żeton Syndykatu | m; waluta Syndykatu (`żet.`): przy agentach Syndykatu, wymiana w bankomacie, płatność na czarnym rynku |
+| Medical insurance (NFZ Standard / Premium) | ubezpieczenie NFZ (Standard / Premium) | n; składka na Medbay, priorytet klonowania; w EN wraca do `Medical` |
+| scratchcard | zdrapka | ż; los w automatach ShadyCigs i bankomatach |
+| CentCom vault | Sejf CentCom | m; persystentna skrytka per `ckey` |
+| department stocks | giełda działów | ż; udziały działów wypłacające kwartalne dywidendy |
+| body camera | kamera nasobna | ż; nowe; mała kamera reporterska na szyję lub pasek, nadaje do telewizorów rozrywkowych |
+| carving block | blok do rzeźbienia | m; nowe; z 5 arkuszy minerału, rzeźbi się dłutem |
+| trophy mount | tabliczka na trofea | ż; nowe; drewniana, na ścianie, wisi na niej dowolny przedmiot |
+| manuscript (job) | manuskrypt | m; nowe; „manuskrypt: [zawód]”, zlecenie Dowództwa w ładowni |
+| patronage / patron (painting) | patronat / mecenas | m; istniejące (archiwum galerii); „mecenat” w opisach mechaniki |
+| Journalist / Archivist / Game Master / Artist (curator specialty) | Dziennikarz / Archiwista / Mistrz Gry / Artysta | specjalizacje bibliotekarza, tytuł na karcie ID |
+
+## Techweb: inżynieria, zaopatrzenie i górnictwo
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| rapid tiling device (RTD) | szybki układacz płytek (RTD) | m; RTD ndm |
+| atmospheric shield generator | generator tarczy atmosferycznej | m; nowe |
+| atmospheric shield | tarcza atmosferyczna | ż; nowe (pole generatora) |
+| atmospheric thermal imaging goggles | gogle termowizyjne atmosferyki | lm; nowe |
+| bolter wrench | klucz do rygli | m; nowe |
+| tinker's gloves | rękawice majsterkowicza | lm; nowe |
+| oxygen candle | świeca tlenowa | ż; nowe |
+| generic gas tank | butla gazowa | ż; nowe (pusta) |
+| heatproof rods | pręty żaroodporne | lm; nowe |
+| heatproof catwalk | kładka żaroodporna | ż; nowe (nad lawą) |
+| emitter diode disk | dysk diody emitera | m; nowe (elektrozakłócanie, regeneracja, podpalanie, magnetyzm) |
+| RCD upgrade: furnishing / anti-interrupt / cooling | ulepszenie RCD: meble / praca bez przerw / wzmocnione chłodzenie | n; nowe |
+| RPD upgrade: unwrench | ulepszenie RPD: odkręcanie | n; nowe |
+
+## Skrzynie z przeglądu kodów (zaopatrzenie)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| portable gravity unit | przenośna jednostka grawitacji | ż; nowe |
+| wedding dress | suknia ślubna | ż; nowe |
+| tuxedo | smoking | m; nowe |
+| cummerbund | pas smokingowy | m; nowe |
+| wedding veil | welon ślubny | m; nowe |
+| bouquet (mixed / sunflower / poppy) | bukiet (mieszany / słoneczników / maków) | m; nowe |

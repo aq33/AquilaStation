@@ -128,6 +128,10 @@ GLOBAL_LIST_INIT(preset_fish_sources, init_fishing_configurations())
 	var/atom/movable/reward
 	if(ispath(reward_path, /datum/aquarium_behaviour/fish))
 		reward = generate_fish(get_turf(fisherman), reward_path)
+		if(istype(reward, /obj/item/fish))
+			var/obj/item/fish/caught_fish = reward
+			aquila_fish_roll_metrics(caught_fish, reward_path, fisherman)
+			aquila_fish_progress_record(fisherman?.ckey, reward_path, caught_fish.fish_size, caught_fish.fish_weight)
 	else if(ispath(reward_path, /atom/movable))
 		reward = new reward_path(get_turf(fisherman))
 	if(!reward)
@@ -154,7 +158,6 @@ GLOBAL_LIST_INIT(preset_fish_sources, init_fishing_configurations())
 		/datum/aquarium_behaviour/fish/planet/stingray = 5,
 		/datum/aquarium_behaviour/fish/planet/squid = 5,
 		/obj/item/clothing/shoes/sandal = 3,
-		/obj/item/plant_seeds/preset/barnacle = 3, // larwy pąkli: jedyne źródło (botany/aquila/ported/akwa.dm)
 	)
 	fishing_difficulty = FISHING_DEFAULT_DIFFICULTY + 5
 
@@ -169,7 +172,6 @@ GLOBAL_LIST_INIT(preset_fish_sources, init_fishing_configurations())
 		/datum/aquarium_behaviour/fish/gunner_jellyfish = 10,
 		/datum/aquarium_behaviour/fish/dwarf_moonfish = 10,
 		/datum/aquarium_behaviour/fish/planet/arctic_char = 10,
-		/obj/item/plant_seeds/preset/barnacle = 5,
 	)
 	fishing_difficulty = FISHING_DEFAULT_DIFFICULTY + 15
 	background = "background_ice"

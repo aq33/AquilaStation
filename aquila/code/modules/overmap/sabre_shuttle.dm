@@ -440,8 +440,8 @@
 
 /obj/machinery/atmospherics/components/unary/shuttle/heater/sabre/Initialize(mapload)
 	. = ..()
-	var/datum/gas_mixture/air_contents = airs[1]
-	air_contents.set_moles(GAS_PLASMA, rand(250, 500))
+	var/datum/gas_mixture/air_contents = length(airs) ? airs[1] : null
+	air_contents?.set_moles(GAS_PLASMA, rand(250, 500))
 
 // Wąż kriopaliwa nie tankuje Sabre: paliwem jest plazma z kanistra w ładowni
 /obj/item/cryofuel_nozzle/afterattack(atom/target, mob/user, proximity)
@@ -474,10 +474,13 @@
 /obj/machinery/computer/ship/helm/console/dropship/sabre
 	name = "stanowisko pilota Sabre"
 
-/// Ster zawsze steruje swoim Sabre, także w doku, gdzie pola wnętrza należą do okrętu gospodarza
-/obj/machinery/computer/ship/helm/console/dropship/sabre/get_overmap(failsafe = FALSE)
+/// Konsole we wnętrzu (ster, DRADIS, konsola taktyczna, ekrany) zawsze należą do swojego Sabre, także w doku, gdzie pola
+/// wnętrza są na poziomie okrętu gospodarza: inaczej DRADIS Sabre otwierał ekran taktyczny gospodarza i podmieniał jego konsole
+/obj/machinery/computer/ship/get_overmap(failsafe = FALSE)
 	var/area/shuttle/sabre/A = get_area(src)
-	return istype(A) ? A.sabre : null
+	if(istype(A))
+		return A.sabre
+	return ..()
 
 /obj/machinery/computer/ship/helm/console/dropship/sabre/attack_hand(mob/living/user)
 	var/obj/structure/overmap/small_craft/transport/sabre/shuttle/S = has_overmap()

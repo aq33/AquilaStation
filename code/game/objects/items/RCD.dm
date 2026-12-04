@@ -499,10 +499,10 @@ GLOBAL_VAR_INIT(icon_holographic_window, init_holographic_window())
 	var/list/rcd_results = A.rcd_vals(user, src)
 	if(!rcd_results)
 		return FALSE
-	var/delay = rcd_results["delay"] * delay_mod
-	var/obj/effect/constructing_effect/rcd_effect = new(get_turf(A), delay, src.mode)
+	var/delay = aq_rcd_upgrade_delay(rcd_results["delay"] * delay_mod) // AQ EDIT - ulepszenie chłodzenia (aquila/code/game/objects/items/rcd_upgrades.dm)
+	var/obj/effect/constructing_effect/rcd_effect = new(get_turf(A), delay, src.mode, upgrade) // AQ EDIT - ulepszenie pracy bez przerw
 	if(checkResource(rcd_results["cost"], user))
-		if(do_after(user, delay, target = A))
+		if(do_after(user, delay, target = A) && !QDELETED(rcd_effect)) // AQ EDIT - zbity hologram przerywa budowę
 			if(checkResource(rcd_results["cost"], user))
 				if(A.rcd_act(user, src, rcd_results["mode"]))
 					rcd_effect.end_animation()

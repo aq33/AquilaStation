@@ -51,6 +51,7 @@
 	if(!affected_trader)
 		return kill()
 	apply_price_change()
+	aquila_fluctuate_syndicate_rate() // AQ - aktualizacja kursu Żetonów Syndykatu przy wydarzeniach gospodarczych
 	log_game("Economic News: [affected_trader.name] ([affected_trader.system?.name]) prices x[price_multiplier] ([news_type]) for [endWhen * 2] seconds.")
 
 /datum/round_event/aquila_hex_economic_news/announce(fake)

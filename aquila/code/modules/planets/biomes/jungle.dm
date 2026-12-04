@@ -109,6 +109,10 @@
 		/mob/living/carbon/monkey = 10,
 		/mob/living/basic/chicken = 10,
 		/obj/effect/spawner/lootdrop/jungle_chicken_flock = 1,
+		/mob/living/basic/diyaab = 6,
+		/mob/living/basic/dzungla_critter/yithian = 4,
+		/mob/living/basic/dzungla_critter/tindalos = 4,
+		/mob/living/basic/dzungla_critter/amaros = 2,
 	)
 	feature_spawn_chance = 1.4
 	feature_spawn_list = list(
@@ -151,6 +155,11 @@
 		/mob/living/carbon/monkey = 6,
 		/mob/living/basic/chicken = 4,
 		/obj/effect/spawner/lootdrop/jungle_chicken_flock = 1,
+		/mob/living/basic/shantak = 2,
+		/mob/living/basic/shantak/alt = 1,
+		/mob/living/basic/shantak/leader = 1,
+		/mob/living/basic/maneater = 1,
+		/mob/living/basic/plant_mutant = 1,
 	)
 	feature_spawn_chance = 2
 
@@ -161,6 +170,8 @@
 	mob_spawn_list = list(
 		/mob/living/carbon/monkey = 1,
 		/mob/living/basic/chicken = 1,
+		/mob/living/basic/diyaab = 1,
+		/mob/living/basic/dzungla_critter/yithian = 1,
 	)
 
 /// Błota
@@ -175,9 +186,17 @@
 		/obj/structure/flora/ash/magnus_purpura = 1,
 	)
 	mob_spawn_chance = 0.05
-	mob_spawn_list = list(/mob/living/simple_animal/hostile/spider/giant/tarantula = 1)
-	feature_spawn_chance = 0.1
-	feature_spawn_list = list(/obj/effect/greeble_spawner/jungle = 1)
+	mob_spawn_list = list(
+		/mob/living/simple_animal/hostile/spider/giant/tarantula = 1,
+		/mob/living/basic/maneater = 1,
+		/mob/living/basic/frog/crazy = 1,
+		/mob/living/basic/snake/banded = 1,
+	)
+	feature_spawn_chance = 0.3
+	feature_spawn_list = list(
+		/obj/effect/greeble_spawner/jungle = 1,
+		/obj/structure/swamp_gas = 2,
+	)
 
 /// Spękane pustkowia
 /datum/planet_biome/jungle/wasteland
@@ -197,7 +216,12 @@
 	flora_spawn_chance = 1
 	flora_spawn_list = list(/obj/structure/flora/rock = 1)
 	mob_spawn_chance = 1
-	mob_spawn_list = list(/mob/living/basic/carp = 1)
+	mob_spawn_list = list(
+		/mob/living/basic/carp = 1,
+		/mob/living/basic/planet_shark/eel = 2,
+		/mob/living/basic/planet_fish = 3,
+		/mob/living/basic/axolotl = 2,
+	)
 	feature_spawn_chance = 0
 
 /// Jaskinie w boksycie
@@ -280,6 +304,8 @@
 		/mob/living/simple_animal/hostile/poison/bees = 1,
 		/mob/living/basic/mushroom = 1,
 		/mob/living/basic/capybara = 1,
+		/mob/living/basic/dzungla_critter/amaros = 1,
+		/mob/living/basic/dzungla_critter/tindalos = 1,
 	)
 
 /datum/planet_biome/cave/jungle/lush/bright

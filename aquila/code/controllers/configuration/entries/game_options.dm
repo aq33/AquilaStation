@@ -25,6 +25,11 @@
 // Admins can cancel this manually if they are quick enough.
 /datum/config_entry/flag/allow_crew_wake_request_auto_accept
 
+// Ile minut na zapłatę mandatu, zanim kartoteka sama zmieni status na „do aresztowania” (0 = bez terminu)
+/datum/config_entry/number/citation_payment_minutes
+	config_entry_value = 10
+	min_val = 0
+
 // Toggle defacation and all associated things
 /datum/config_entry/flag/shitting_enabled
 
@@ -76,3 +81,9 @@
 
 /// Trwała struktura statku: ściany, okna, drzwi, kable i rury zostają między rundami (aquila/code/modules/persistence/ship_structure.dm)
 /datum/config_entry/flag/ship_structure_persistence
+
+/// Trwała pamięć statku między zmianami (moduły SSaquila_ship_persistence w data/persistence/ships/)
+/datum/config_entry/flag/aquila_ship_persistence
+
+/// Wyłącza zapisywanie trwałych danych na koniec obecnej rundy (runda niekanoniczna / event)
+/datum/config_entry/flag/aquila_persistence_non_canon

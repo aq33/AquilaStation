@@ -94,6 +94,28 @@ type Data = {
   active_ref?: string | null;
   general?: General | null;
   security?: SecurityRecord | null;
+  /** AQUILA: trwały stopień osoby (service_ranks.dm) */
+  service_rank?: { rank: string; can_change: BooleanLike } | null;
+  /** AQUILA: zakładka „Broń” (gun_registry.dm, armory_manifest.dm) */
+  gun_view?: BooleanLike;
+  guns?: GunEntry[];
+  armory_manifest_ready?: BooleanLike;
+  armory_manifest_time?: string | null;
+  armory_missing?: ArmoryItem[] | null;
+  armory_checked_at?: string | null;
+};
+
+type GunEntry = {
+  serial: string;
+  name: string;
+  owner: string;
+  source: string;
+  time: string;
+};
+
+type ArmoryItem = {
+  name: string;
+  serial: string | null;
 };
 
 const STATUS_COLORS = {
@@ -239,6 +261,8 @@ const AuthView = () => {
   let content: ReactNode;
   if (temp) {
     content = <TempScreen temp={temp} />;
+  } else if (data.gun_view) {
+    content = <GunRegistry />;
   } else if (screen === 2) {
     content = <Maintenance />;
   } else if (screen === 3) {
@@ -276,7 +300,7 @@ const AuthView = () => {
 /** Lista rekordów po lewej, z wyszukiwarką */
 const RecordTabs = () => {
   const topic = useTopic();
-  const { data } = useBackend<Data>();
+  const { act, data } = useBackend<Data>();
   const { records = [], active_ref } = data;
   const [search, setSearch] = useState('');
   const query = search.toLowerCase();
@@ -347,6 +371,13 @@ const RecordTabs = () => {
         <ChoiceButton choice="Record Maintenance" icon="tools">
           Konserwacja
         </ChoiceButton>
+        <Button
+          icon="gun"
+          selected={!!data.gun_view}
+          onClick={() => act('gun_view')}
+        >
+          Broń
+        </Button>
       </Stack.Item>
     </Stack>
   );
@@ -378,6 +409,104 @@ const TempScreen = (props: { temp: Temp }) => {
         ))}
       </Stack>
     </Section>
+  );
+};
+
+/** AQUILA: rejestr broni (numer seryjny -> właściciel) i braki względem spisu zbrojowni */
+const GunRegistry = () => {
+  const { act, data } = useBackend<Data>();
+  const {
+    guns = [],
+    armory_manifest_ready,
+    armory_manifest_time,
+    armory_missing,
+    armory_checked_at,
+  } = data;
+  const [search, setSearch] = useState('');
+  const query = search.toLowerCase();
+  const shown = sortBy(
+    guns.filter((gun) =>
+      [gun.serial, gun.name, gun.owner]
+        .join(' ')
+        .toLowerCase()
+        .includes(query),
+    ),
+    [(gun) => gun.owner],
+  );
+  return (
+    <Stack fill vertical>
+      <Stack.Item grow>
+        <Section fill scrollable title="Rejestr broni">
+          <Input
+            fluid
+            placeholder="Numer/broń/właściciel"
+            value={search}
+            onChange={setSearch}
+          />
+          {!shown.length ? (
+            <NoticeBox mt={1}>
+              {!guns.length
+                ? 'Rejestr jest pusty.'
+                : 'Brak wyników. Zawęź wyszukiwanie.'}
+            </NoticeBox>
+          ) : (
+            <Table mt={1}>
+              <Table.Row header>
+                <Table.Cell>Numer</Table.Cell>
+                <Table.Cell>Broń</Table.Cell>
+                <Table.Cell>Właściciel</Table.Cell>
+                <Table.Cell>Skąd</Table.Cell>
+                <Table.Cell>Godzina</Table.Cell>
+              </Table.Row>
+              {shown.map((gun) => (
+                <Table.Row key={gun.serial} className="candystripe">
+                  <Table.Cell bold>{gun.serial}</Table.Cell>
+                  <Table.Cell>{gun.name}</Table.Cell>
+                  <Table.Cell>{gun.owner}</Table.Cell>
+                  <Table.Cell color="label">{gun.source}</Table.Cell>
+                  <Table.Cell color="label">{gun.time}</Table.Cell>
+                </Table.Row>
+              ))}
+            </Table>
+          )}
+        </Section>
+      </Stack.Item>
+      <Stack.Item>
+        <Section
+          title="Spis zbrojowni"
+          buttons={
+            <Button
+              icon="clipboard-check"
+              disabled={!armory_manifest_ready}
+              onClick={() => act('armory_check')}
+            >
+              Sprawdź braki
+            </Button>
+          }
+        >
+          {!armory_manifest_ready ? (
+            <NoticeBox>Spis zbrojowni powstanie po starcie rundy.</NoticeBox>
+          ) : (
+            <Box color="label">Spis z godziny {armory_manifest_time}.</Box>
+          )}
+          {!!armory_checked_at && (
+            <Box mt={1}>
+              <Box bold>Sprawdzono o {armory_checked_at}.</Box>
+              {!armory_missing?.length ? (
+                <Box color="good">Niczego nie brakuje.</Box>
+              ) : (
+                armory_missing.map((item, index) => (
+                  <Box key={index} color="bad">
+                    Brak: {item.name}
+                    {!!item.serial && ` (nr ${item.serial})`}
+                  </Box>
+                ))
+              )}
+            </Box>
+          )}
+        </Section>
+      </Stack.Item>
+    </Stack>
   );
 };
 
@@ -603,6 +732,8 @@ enum SECURETAB {
 
 const SecurityData = (props: { security: SecurityRecord }) => {
   const { security } = props;
+  const { act, data } = useBackend<Data>();
+  const { service_rank } = data;
   const [tab, setTab] = useState(SECURETAB.Crimes);
   return (
     <>
@@ -614,6 +745,32 @@ const SecurityData = (props: { security: SecurityRecord }) => {
           >
             {security.notes}
           </LabeledList.Item>
+          {!!service_rank && (
+            <LabeledList.Item
+              label="Stopień"
+              buttons={
+                !!service_rank.can_change && (
+                  <>
+                    <Button.Confirm
+                      icon="arrow-up"
+                      tooltip="Awansuj"
+                      confirmContent="Awans?"
+                      onClick={() => act('rank_up')}
+                    />
+                    <Button.Confirm
+                      icon="arrow-down"
+                      color="bad"
+                      tooltip="Degraduj"
+                      confirmContent="Degradacja?"
+                      onClick={() => act('rank_down')}
+                    />
+                  </>
+                )
+              }
+            >
+              {service_rank.rank}
+            </LabeledList.Item>
+          )}
           <LabeledList.Item label="Przeszłość">
             <ChoiceButton choice="View Past Security" icon="book">
               Pokaż

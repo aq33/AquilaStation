@@ -682,7 +682,8 @@
 			clusters++
 	TEST_ASSERT(clusters, "No anomaly cluster to scan in any anomaly field")
 
-/// Eskorta ze stacji: okręt dołącza do eskorty, skacze za okrętem gracza, a stacja nie sprzedaje ponad limit
+/// Eskorta ze stacji: okręt dołącza do eskorty, skacze za okrętem gracza, a stacja nie sprzedaje ponad limit; myśliwce
+/// eskorty liczą się osobno od okrętów
 /datum/unit_test/hexmap_war_escort
 
 /datum/unit_test/hexmap_war_escort/Run()
@@ -714,6 +715,17 @@
 		ship.hex_add_escort(/obj/structure/overmap/nanotrasen/frigate/ai)
 	var/full = ship.hex_escort_count() >= HEX_ESCORT_MAX
 	qdel(item)
+	// klucz myśliwców: dwa myśliwce w grupie myśliwców eskorty, liczone osobno od okrętów
+	var/ships_before = ship.hex_escort_count()
+	var/datum/trader_item/aquila_escort/fighters/wing = new
+	wing.on_purchase(ship)
+	qdel(wing)
+	if(!fail && ship.hex_escort_count(TRUE) != 2)
+		fail = "A fighter wing purchase gave [ship.hex_escort_count(TRUE)] escort fighters instead of 2"
+	if(!fail && ship.hex_escort_count() != ships_before)
+		fail = "Escort fighters count against the escort ship limit"
+	if(!fail && length(F.taskforces["fighters"]) != 2)
+		fail = "Escort fighters are not in the fleet's fighter group"
 	F.hex_war_dispose()
 	if(fail)
 		return Fail(fail)
@@ -799,9 +811,13 @@
 	var/datum/overmap_objective/aquila_retake_hq/mission = new
 	mission.target_system = hq
 	hq.alignment = "syndicate"
+	var/list/saved_objectives = SSovermap_mode.mode?.objectives?.Copy()
+	// Inna otwarta misja trzyma odbicie otwarte; w pełnym przebiegu wcześniejsze testy zamykają misje rundy, więc dajemy własną
+	var/datum/overmap_objective/other_open = new
+	if(SSovermap_mode.mode)
+		SSovermap_mode.mode.objectives = list(mission, other_open)
 	mission.check_completion()
 	var/open_status = mission.status
-	var/list/saved_objectives = SSovermap_mode.mode?.objectives?.Copy()
 	if(SSovermap_mode.mode)
 		SSovermap_mode.mode.objectives = list(mission)
 	mission.check_completion()
@@ -814,6 +830,7 @@
 		SSovermap_mode.mode.objectives = saved_objectives
 	hq.alignment = saved_alignment
 	qdel(mission)
+	qdel(other_open)
 	if(saved_objectives) // bez trybu overmapy nie ma innych misji do sprawdzenia
 		TEST_ASSERT_EQUAL(alone_status, 2, "The retake mission kept the round open with every other objective closed")
 	TEST_ASSERT_EQUAL(done_status, 1, "Retaking the headquarters did not complete the mission")

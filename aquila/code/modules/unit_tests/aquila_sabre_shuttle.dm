@@ -35,6 +35,11 @@
 	TEST_ASSERT_EQUAL(sabre.invisibility, INVISIBILITY_ABSTRACT, "The docked Sabre is visible in the hangar")
 	TEST_ASSERT_EQUAL(length(sabre.shuttle_exit_turfs()), 2, "The hatch should open onto two tiles")
 	TEST_ASSERT(length(sabre.interior_entry_points), "The Sabre has no entry points inside")
+	// Kamera pokładowa: stoi we wnętrzu i nadaje w stałej sieci Sabre (sabre_camera.dm)
+	var/obj/machinery/camera/sabre_onboard/onboard = shuttle_port.onboard_camera
+	TEST_ASSERT(istype(onboard), "The Sabre has no onboard camera")
+	TEST_ASSERT(istype(get_area(onboard), /area/shuttle/sabre), "The onboard camera isn't inside the Sabre")
+	TEST_ASSERT(CAMERANET_NETWORK_SABRE in onboard.network, "The onboard camera isn't on the Sabre network")
 	for(var/turf/T as anything in sabre.shuttle_exit_turfs())
 		TEST_ASSERT(!istype(T.loc, /area/shuttle/sabre), "An exit tile [COORD(T)] is inside the Sabre")
 	var/obj/machinery/computer/ship/helm/console/dropship/sabre/helm
@@ -44,6 +49,17 @@
 			break
 	TEST_ASSERT(helm, "The Sabre interior has no helm")
 	TEST_ASSERT_EQUAL(helm.has_overmap(), sabre, "The docked helm doesn't control its own Sabre")
+	// DRADIS i konsola taktyczna w doku też należą do Sabre: wcześniej otwierały ekran taktyczny gospodarza i podmieniały jego konsole
+	var/obj/machinery/computer/ship/dradis/sabre_dradis
+	var/obj/machinery/computer/ship/tactical/sabre_tactical
+	for(var/turf/T as anything in shuttle_port.return_turfs())
+		sabre_dradis = sabre_dradis || (locate(/obj/machinery/computer/ship/dradis) in T)
+		sabre_tactical = sabre_tactical || (locate(/obj/machinery/computer/ship/tactical) in T)
+	TEST_ASSERT(sabre_dradis && sabre_tactical, "The Sabre interior has no DRADIS or tactical console")
+	TEST_ASSERT_EQUAL(sabre_dradis.has_overmap(), sabre, "The docked Sabre's DRADIS belongs to [sabre_dradis.linked] instead of the Sabre")
+	TEST_ASSERT_EQUAL(sabre_tactical.has_overmap(), sabre, "The docked Sabre's tactical console belongs to [sabre_tactical.linked] instead of the Sabre")
+	TEST_ASSERT(host.dradis != sabre_dradis && host.tactical != sabre_tactical, "The docked Sabre's consoles replaced the host ship's DRADIS or tactical console")
+	TEST_ASSERT(!sabre_dradis.tactical_screen_ship(), "The Sabre's DRADIS opens a tactical screen instead of its own radar window")
 
 	sabre.set_fuel(500)
 	TEST_ASSERT(sabre.shuttle_launch(), "The Sabre didn't launch")

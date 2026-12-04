@@ -1,9 +1,11 @@
-// AQUILA - konsola sensorów, stanowisko operatora radaru (aquila/code/modules/overmap/sensor_console.dm,
-// sensory okrętu gracza: aquila/code/modules/overmap/player_sensors.dm)
+// AQUILA - tryb Rozpoznanie ekranu taktycznego (TacticalScreen.tsx): stanowisko operatora radaru
+// (aquila/code/modules/overmap/sensor_console.dm, sensory okrętu gracza: aquila/code/modules/overmap/player_sensors.dm)
 import {
+  createContext,
   type CSSProperties,
   type MouseEvent,
   type ReactNode,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -11,7 +13,6 @@ import {
 import { Box, Button } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { Window } from '../layouts';
 
 export type Designation = 'primary' | 'secondary' | null;
 
@@ -34,10 +35,27 @@ export type Contact = {
   painted: boolean;
   locked: boolean;
   designation: Designation;
+  // Mała jednostka: "fighter" rozpoznany myśliwiec, "small" inna albo nierozpoznana
+  craft?: 'fighter' | 'small' | null;
   vx: number;
   vy: number;
   sensor?: string | null;
   suites?: SuiteReport[];
+  // Analiza sygnatury (aquila/code/modules/overmap/signature_analysis.dm)
+  civilian?: boolean;
+  classified?: string | null;
+  classified_id?: string | null;
+  classified_hostile?: boolean;
+  // Sekundy do możliwej ponownej klasyfikacji
+  class_wait?: number;
+  signature?: { bands: number[]; quality: number };
+};
+
+type SignatureClass = {
+  id: string;
+  name: string;
+  civilian: boolean;
+  bands: number[];
 };
 
 type Marker = {
@@ -54,6 +72,11 @@ type Marker = {
 };
 
 type Data = {
+  readonly?: boolean;
+  can_hail?: boolean;
+  // Specjalne DRADIS-y (Dradis.tsx): co robi „hail” w karcie kontaktu (dostawa ładunku, namierzanie)
+  hail_label?: string;
+  hail_tooltip?: string;
   radar_mode: boolean;
   radar_delay: number;
   radar_delay_min: number;
@@ -93,6 +116,10 @@ type Data = {
   radar_reach: number;
   objects: ScopeObject[];
   sensor_array?: SensorArray;
+  signature_analysis?: boolean;
+  signature_catalog?: SignatureClass[];
+  signature_bands?: string[];
+  signature_min_quality?: number;
 };
 
 // Matryce sensorów okrętu (aquila/code/modules/overmap/ship_sensor_array.dm)
@@ -126,6 +153,25 @@ export const OBJECT_KIND = {
   planet: 'planeta',
 };
 
+// Dane konsoli rozpoznania w ekranie taktycznym (data.sensor z aquila/code/modules/overmap/tactical_screen.dm)
+export type SensorConsoleData = Data;
+
+export const SensorData = createContext<Data | null>(null);
+
+const useSensor = () => {
+  const { act, data } = useBackend<Data>();
+  const section = useContext(SensorData);
+  return { act, data: section || data };
+};
+
+// Zablokowane sterowanie: widać, ale nie da się kliknąć
+export const LockBox = (props: { locked: boolean; children: ReactNode }) =>
+  props.locked ? (
+    <Box style={{ pointerEvents: 'none', opacity: 0.55 }}>{props.children}</Box>
+  ) : (
+    <Box>{props.children}</Box>
+  );
+
 // Fala impulsu dochodzi do granicy zasięgu w tyle sekund
 const PULSE_WAVE_SECONDS = 1.8;
 export const LABEL_CHAR_PX = 6.6;
@@ -148,6 +194,7 @@ export const COLOR = {
   hostile: '#ff5d5d',
   friend: '#4fd17a',
   unknown: '#f0b44c',
+  civil: '#66ccff',
   desig: '#ffd23f',
   desig2: '#e6cf7a',
   tel: '#4cc9f0',
@@ -184,15 +231,22 @@ const CENTER = SCOPE / 2;
 const RADIUS = 208;
 export const MONO = 'Consolas, monospace';
 
-export type Side = 'hostile' | 'friend' | 'unknown';
+export type Side = 'hostile' | 'friend' | 'civil' | 'unknown';
 
 export const distanceOf = (c: { dx: number; dy: number }) =>
   Math.round(Math.sqrt(c.dx * c.dx + c.dy * c.dy));
 export const bearingOf = (c: { dx: number; dy: number }) =>
   (Math.round((Math.atan2(c.dx, c.dy) * 180) / Math.PI) + 360) % 360;
 export const pad = (n: number) => ('00' + Math.round(n)).slice(-3);
+// Cywil: rozpoznany transportowiec albo kontakt sklasyfikowany po sygnaturze jako cywilny
 export const sideOf = (c: Contact): Side =>
-  !c.hostile ? 'friend' : c.identified ? 'hostile' : 'unknown';
+  !c.hostile
+    ? 'friend'
+    : c.civilian
+      ? 'civil'
+      : c.identified || c.classified_hostile
+        ? 'hostile'
+        : 'unknown';
 export const shortOf = (c: Contact) => 'K' + c.number;
 const angleDiff = (a: number, b: number) =>
   Math.abs(((a - b + 540) % 360) - 180);
@@ -249,6 +303,14 @@ export const Symbol = (props: { side: Side; size?: number }) => {
           strokeWidth={1.6}
         />
       )}
+      {side === 'civil' && (
+        <path
+          d="M6 1 10.5 3.5 10.5 8.5 6 11 1.5 8.5 1.5 3.5Z"
+          fill="none"
+          stroke={colour}
+          strokeWidth={1.6}
+        />
+      )}
       {side === 'unknown' && (
         <rect
           x={1.5}
@@ -289,6 +351,16 @@ const ContactTags = (props: { contact: Contact }) => {
   const { contact } = props;
   return (
     <>
+      {contact.craft === 'fighter' && (
+        <Tag colour="#bcd7ff" background="#1a2a40">
+          myśliwiec
+        </Tag>
+      )}
+      {contact.craft === 'small' && (
+        <Tag colour="#bcd7ff" background="#1a2a40">
+          mała jednostka
+        </Tag>
+      )}
       {!!contact.locking_us && (
         <Tag colour="#ff9a9a" background="#3a1515">
           namierza nas
@@ -308,8 +380,86 @@ const ContactTags = (props: { contact: Contact }) => {
   );
 };
 
+// Symbol kontaktu na radarze: kształt według strony, a mała jednostka mniejszym kształtem ze strzałką kursu
+// i przy dużym oddaleniu obrysem, żeby nie zginęła przy okręcie
+export const ContactShape = (props: {
+  contact: Contact;
+  x: number;
+  y: number;
+  far: boolean;
+}) => {
+  const { contact, x, y, far } = props;
+  const side = sideOf(contact);
+  const colour = COLOR[side];
+  const small = !!contact.craft;
+  const s = small ? 3.5 : 6;
+  const speed = Math.hypot(contact.vx, contact.vy);
+  const angle = Math.atan2(-contact.vy, contact.vx);
+  const point = (distance: number, turn: number) =>
+    `${x + Math.cos(angle + turn) * distance},${y + Math.sin(angle + turn) * distance}`;
+  return (
+    <>
+      {small && far && (
+        <circle
+          cx={x}
+          cy={y}
+          r={9}
+          fill="none"
+          stroke={colour}
+          strokeWidth={1}
+          strokeDasharray="2 2"
+          opacity={0.8}
+        />
+      )}
+      {small && speed > 0.05 && (
+        <path
+          d={`M${point(9, 0)} L${point(5.5, 0.6)} L${point(5.5, -0.6)} Z`}
+          fill={colour}
+        />
+      )}
+      {side === 'hostile' && (
+        <path
+          d={`M${x},${y - s} L${x + s},${y} L${x},${y + s} L${x - s},${y} Z`}
+          fill={small ? colour : 'none'}
+          stroke={colour}
+          strokeWidth={2}
+        />
+      )}
+      {side === 'friend' && (
+        <circle
+          cx={x}
+          cy={y}
+          r={s * 0.85}
+          fill={small ? colour : 'none'}
+          stroke={colour}
+          strokeWidth={2}
+        />
+      )}
+      {side === 'civil' && (
+        <path
+          d={`M${x},${y - s} L${x + s * 0.87},${y - s / 2} L${x + s * 0.87},${y + s / 2} L${x},${y + s} L${x - s * 0.87},${y + s / 2} L${x - s * 0.87},${y - s / 2} Z`}
+          fill={small ? colour : 'none'}
+          stroke={colour}
+          strokeWidth={2}
+        />
+      )}
+      {side === 'unknown' && (
+        <rect
+          x={x - s * 0.8}
+          y={y - s * 0.8}
+          width={s * 1.6}
+          height={s * 1.6}
+          fill={small ? colour : 'none'}
+          stroke={colour}
+          strokeWidth={2}
+        />
+      )}
+    </>
+  );
+};
+
 // Wycinek od środka ekranu w kierunku bearing (stopnie od północy, zgodnie z zegarem)
-const wedgePath = (bearing: number, half: number, length: number) => {
+export const wedgePath = (bearing: number, half: number, length: number) => {
   const r = Math.min(length, RADIUS);
   const a0 = ((bearing - half - 90) * Math.PI) / 180;
   const a1 = ((bearing + half - 90) * Math.PI) / 180;
@@ -322,7 +472,7 @@ const wedgePath = (bearing: number, half: number, length: number) => {
 };
 
 const TopBar = () => {
-  const { data } = useBackend<Data>();
+  const { data } = useSensor();
   const exposed = data.radar_mode || data.pulse_active;
   const heatPct = Math.round((data.heat || 0) * 100);
   return (
@@ -420,7 +570,7 @@ const TopBar = () => {
 };
 
 const ArrayBar = () => {
-  const { act, data } = useBackend<Data>();
+  const { act, data } = useSensor();
   const array = data.sensor_array;
   if (!array) {
     return null;
@@ -452,8 +602,7 @@ const ArrayBar = () => {
             style={{
               padding: '2px 8px',
               borderRadius: '999px',
-              border:
-                '1px solid ' + (unit.working ? '#2b6b45' : '#7a2d2d'),
+              border: '1px solid ' + (unit.working ? '#2b6b45' : '#7a2d2d'),
               color: unit.working ? COLOR.good : COLOR.bad,
             }}
           >
@@ -528,7 +677,7 @@ const PulseWave = (props: {
 };
 
 const Scope = (props: ScopeProps) => {
-  const { act, data } = useBackend<Data>();
+  const { act, data } = useSensor();
   const { range, contacts, heading, pulseAge, aimTarget, selected, onSelect } =
     props;
   const markers = data.markers || [];
@@ -639,7 +788,7 @@ const Scope = (props: ScopeProps) => {
   const ha = ((heading - 90) * Math.PI) / 180;
   const labelled = new Set<string>();
   const placed: [number, number, number, number][] = [];
-  const contactRank = { hostile: 0, unknown: 1, friend: 2 };
+  const contactRank = { hostile: 0, unknown: 1, civil: 2, friend: 3 };
   const candidates = [
     ...[...contacts]
       .sort(
@@ -872,9 +1021,7 @@ const Scope = (props: ScopeProps) => {
       {contacts.map((contact) => {
         const [x, y, outside] = toPoint(contact.dx, contact.dy);
         const side = sideOf(contact);
-        const colour = COLOR[side];
         const uncertainty = Math.max(0, contact.uncertainty * scale);
-        const s = 6;
         const label = shortOf(contact);
         return (
           <g
@@ -897,35 +1044,7 @@ const Scope = (props: ScopeProps) => {
                 strokeDasharray="3 3"
               />
             )}
-            {side === 'hostile' && (
-              <path
-                d={`M${x},${y - s} L${x + s},${y} L${x},${y + s} L${x - s},${y} Z`}
-                fill="none"
-                stroke={colour}
-                strokeWidth={2}
-              />
-            )}
-            {side === 'friend' && (
-              <circle
-                cx={x}
-                cy={y}
-                r={s * 0.85}
-                fill="none"
-                stroke={colour}
-                strokeWidth={2}
-              />
-            )}
-            {side === 'unknown' && (
-              <rect
-                x={x - s * 0.8}
-                y={y - s * 0.8}
-                width={s * 1.6}
-                height={s * 1.6}
-                fill="none"
-                stroke={colour}
-                strokeWidth={2}
-              />
-            )}
+            <ContactShape contact={contact} x={x} y={y} far={range >= 150} />
             {!!contact.designation &&
               [
                 [-1, -1],
@@ -1010,8 +1129,23 @@ const Legend = () => (
       sojusznik
     </span>
     <span>
+      <Symbol side="civil" />
+      cywil
+    </span>
+    <span>
       <Symbol side="unknown" />
       nierozpoznany
+    </span>
+    <span>
+      <span
+        style={{
+          ...swatch(COLOR.ink2),
+          width: '7px',
+          height: '7px',
+          borderRadius: '50%',
+        }}
+      />
+      myśliwiec lub mała jednostka
     </span>
     <span>
       <span
@@ -1085,7 +1219,7 @@ const Sensors = (props: {
   contacts: Contact[];
   onAimTarget: (target: AimTarget) => void;
 }) => {
-  const { act, data } = useBackend<Data>();
+  const { act, data } = useSensor();
   const cooldown = data.pulse_cooldown || 0;
   const delay = Math.max(1, data.radar_delay);
   const loaded = data.pulse_active ? 1 : 1 - Math.min(cooldown / delay, 1);
@@ -1325,9 +1459,9 @@ const ContactList = (props: {
   selected: string | null;
   onSelect: (id: string) => void;
 }) => {
-  const { data } = useBackend<Data>();
+  const { data } = useSensor();
   const { contacts, selected, onSelect } = props;
-  const order = { hostile: 0, unknown: 1, friend: 2 };
+  const order = { hostile: 0, unknown: 1, civil: 2, friend: 3 };
   const sorted = [...contacts].sort(
     (a, b) =>
       order[sideOf(a)] - order[sideOf(b)] || distanceOf(a) - distanceOf(b),
@@ -1437,8 +1571,174 @@ const ContactList = (props: {
   );
 };
 
+// Analiza sygnatury: odczyt pasm kontaktu na tle wzorca z katalogu. Operator porównuje je sam
+// i nadaje klasę, zanim kontakt da się rozpoznać z bliska (aquila/code/modules/overmap/signature_analysis.dm)
+const SignaturePanel = (props: { contact: Contact }) => {
+  const { act, data } = useSensor();
+  const { contact } = props;
+  const catalog = data.signature_catalog || [];
+  const bandNames = data.signature_bands || [];
+  const minQuality = data.signature_min_quality || 0;
+  const [pattern, setPattern] = useState<string | null>(
+    contact.classified_id || null,
+  );
+  const reading = contact.signature!;
+  const chosen = catalog.find((c) => c.id === pattern);
+  const quality = Math.round(reading.quality * 100);
+  const enough = reading.quality >= minQuality;
+  const wait = contact.class_wait || 0;
+  const W = 440;
+  const H = 96;
+  const slot = W / Math.max(1, bandNames.length);
+  const bar = slot * 0.5;
+  const top = 6;
+  const base = H - 16;
+  const scale = (v: number) => Math.min(1, Math.max(0, v)) * (base - top);
+  const qualityColour =
+    reading.quality >= 0.75 ? COLOR.good : enough ? COLOR.warn : COLOR.bad;
+  return (
+    <Box
+      style={{
+        marginTop: '8px',
+        padding: '7px 8px',
+        border: '1px solid ' + COLOR.line,
+        borderRadius: '4px',
+        background: COLOR.panel2,
+      }}
+    >
+      <div style={{ ...sectionTitle, marginBottom: '4px' }}>
+        Analiza sygnatury
+        <span
+          style={{
+            marginLeft: 'auto',
+            textTransform: 'none',
+            letterSpacing: 0,
+            fontWeight: 400,
+            color: qualityColour,
+          }}
+        >
+          jakość odczytu {quality}%
+        </span>
+      </div>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        width={W}
+        style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
+      >
+        <line
+          x1={0}
+          x2={W}
+          y1={base}
+          y2={base}
+          stroke={COLOR.line}
+          strokeWidth={1}
+        />
+        {bandNames.map((band, i) => {
+          const x = i * slot + (slot - bar) / 2;
+          const value = reading.bands[i] || 0;
+          const expected = chosen ? chosen.bands[i] || 0 : null;
+          return (
+            <g key={band}>
+              <rect
+                x={x}
+                y={base - scale(value)}
+                width={bar}
+                height={scale(value)}
+                fill={COLOR.tel}
+                opacity={0.35 + reading.quality * 0.5}
+              />
+              {expected !== null && (
+                <line
+                  x1={x - 4}
+                  x2={x + bar + 4}
+                  y1={base - scale(expected)}
+                  y2={base - scale(expected)}
+                  stroke={chosen!.civilian ? COLOR.civil : COLOR.hostile}
+                  strokeWidth={2.5}
+                />
+              )}
+              <text
+                x={i * slot + slot / 2}
+                y={H - 4}
+                fill={COLOR.muted}
+                fontSize={10}
+                textAnchor="middle"
+              >
+                {band}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <div style={{ fontSize: '11.5px', color: COLOR.muted, margin: '3px 0' }}>
+        Słupki to odczyt kontaktu, kreski to wzorzec z katalogu. Dłuższa
+        obserwacja, teleskop albo podczerwień trzymane na kontakcie i radar
+        zmniejszają szum.
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '3px',
+          margin: '4px 0',
+        }}
+      >
+        {catalog.map((c) => (
+          <Button
+            key={c.id}
+            compact
+            selected={c.id === pattern}
+            onClick={() => setPattern(c.id === pattern ? null : c.id)}
+          >
+            {c.name + (c.civilian ? ' (cywil)' : '')}
+          </Button>
+        ))}
+      </div>
+      {!data.readonly && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <Button
+            icon="fingerprint"
+            disabled={!chosen || !enough || wait > 0}
+            tooltip={
+              !enough
+                ? 'Za słaby odczyt: obserwuj kontakt dłużej.'
+                : wait > 0
+                  ? 'Sygnatura musi się zmienić przed ponowną klasyfikacją.'
+                  : 'Nadaj kontaktowi klasę wybranego wzorca.'
+            }
+            onClick={() =>
+              chosen && act('classify', { id: contact.id, class: chosen.id })
+            }
+          >
+            {wait > 0
+              ? `Ponowna klasyfikacja za ${wait} s`
+              : chosen
+                ? 'Sklasyfikuj: ' + chosen.name
+                : 'Wybierz wzorzec'}
+          </Button>
+          {!!contact.classified && (
+            <Button
+              icon="times"
+              onClick={() => act('classify', { id: contact.id, class: null })}
+            >
+              Zdejmij klasyfikację
+            </Button>
+          )}
+        </div>
+      )}
+    </Box>
+  );
+};
+
 const ContactCard = (props: { contact: Contact | undefined }) => {
-  const { act, data } = useBackend<Data>();
+  const { act, data } = useSensor();
   const { contact } = props;
   if (!contact) {
     return null;
@@ -1489,7 +1789,11 @@ const ContactCard = (props: { contact: Contact | undefined }) => {
         </span>
         <span style={label}>tożsamość</span>
         <span style={fact}>
-          {contact.identified ? 'rozpoznany' : 'nierozpoznany'}
+          {contact.identified
+            ? 'rozpoznany'
+            : contact.classified
+              ? 'z sygnatury'
+              : 'nierozpoznany'}
         </span>
         {(!!contact.painted || !!contact.locked) && (
           <>
@@ -1567,7 +1871,32 @@ const ContactCard = (props: { contact: Contact | undefined }) => {
           })}
         </>
       )}
-      {!!contact.hostile && (
+      {!!data.signature_analysis && !!contact.signature && (
+        <SignaturePanel key={contact.id} contact={contact} />
+      )}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '6px',
+          marginTop: '8px',
+          flexWrap: 'wrap',
+        }}
+      >
+        {data.can_hail !== false && (
+          <Button
+            icon={data.hail_label ? 'crosshairs' : 'phone'}
+            tooltip={
+              data.hail_tooltip ||
+              'Połączenie z okrętem w zasięgu 50 pól (jak z DRADIS).'
+            }
+            onClick={() => act('hail', { target: contact.id })}
+          >
+            {data.hail_label || 'Wywołaj'}
+          </Button>
+        )}
+      </div>
+      {!!contact.hostile && !data.readonly && (
         <div
           style={{
             display: 'flex',
@@ -1608,7 +1937,7 @@ const ContactCard = (props: { contact: Contact | undefined }) => {
 };
 
 const ObjectCard = (props: { thing: ScopeObject }) => {
-  const { act } = useBackend<Data>();
+  const { act } = useSensor();
   const { thing } = props;
   const label: CSSProperties = { color: COLOR.muted };
   const fact: CSSProperties = { fontFamily: MONO, fontWeight: 500 };
@@ -1661,7 +1990,7 @@ const ObjectCard = (props: { thing: ScopeObject }) => {
 };
 
 const PassedToBridge = (props: { contacts: Contact[] }) => {
-  const { data } = useBackend<Data>();
+  const { data } = useSensor();
   const designated = props.contacts
     .filter((contact) => !!contact.designation)
     .sort((a, b) => (a.designation === 'primary' ? -1 : 1));
@@ -1737,8 +2066,10 @@ const PassedToBridge = (props: { contacts: Contact[] }) => {
   );
 };
 
-export const SensorConsole = (props) => {
-  const { data } = useBackend<Data>();
+// Okno stanowiska rozpoznania bez ramki; extra trafia na górę prawej kolumny (tryb Podgląd)
+// bare: bez pasków stanowiska (sygnatura, matryce, przekazane mostkowi), dla specjalnych DRADIS-ów (Dradis.tsx)
+export const SensorBody = (props: { extra?: ReactNode; bare?: boolean }) => {
+  const { data } = useSensor();
   const [selected, setSelected] = useState<string | null>(null);
   const [rangeIndex, setRangeIndex] = useState(1);
   const [aimTarget, setAimTarget] = useState<AimTarget>('telescope');
@@ -1781,80 +2112,77 @@ export const SensorConsole = (props) => {
   );
   const pulseAge = (data.pulse_age || 0) + elapsed;
   return (
-    <Window width={1140} height={740}>
-      <Window.Content
-        style={{
-          background: COLOR.bg,
-          color: COLOR.ink,
-          padding: 0,
-          fontSize: '13px',
-        }}
-      >
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      {!props.bare && <TopBar />}
+      {!props.bare && <ArrayBar />}
+      <Box style={{ flex: 1, display: 'flex', minHeight: 0 }}>
         <Box
-          style={{ display: 'flex', flexDirection: 'column', height: '100%' }}
+          style={{
+            width: '462px',
+            padding: '10px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+            borderRight: '1px solid ' + COLOR.line,
+          }}
         >
-          <TopBar />
-          <ArrayBar />
-          <Box style={{ flex: 1, display: 'flex', minHeight: 0 }}>
-            <Box
-              style={{
-                width: '462px',
-                padding: '10px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '6px',
-                borderRight: '1px solid ' + COLOR.line,
-              }}
-            >
-              <Box style={{ position: 'relative', width: SCOPE + 'px' }}>
-                <Scope
-                  range={SCOPE_RANGES[rangeIndex]}
-                  contacts={contacts}
-                  heading={heading}
-                  pulseAge={pulseAge}
-                  aimTarget={effectiveAim}
-                  selected={selected}
-                  onSelect={setSelected}
-                />
-                <Box style={{ position: 'absolute', top: '4px', right: '4px' }}>
-                  {SCOPE_RANGES.map((range, index) => (
-                    <Button
-                      key={range}
-                      selected={index === rangeIndex}
-                      onClick={() => setRangeIndex(index)}
-                    >
-                      <>{range} pól</>
-                    </Button>
-                  ))}
-                </Box>
-              </Box>
-              <Legend />
-            </Box>
-            <Box
-              style={{
-                flex: 1,
-                display: 'flex',
-                flexDirection: 'column',
-                minWidth: 0,
-                overflowY: 'auto',
-              }}
-            >
-              <Sensors contacts={contacts} onAimTarget={setAimTarget} />
-              <ContactList
-                contacts={contacts}
-                selected={selected}
-                onSelect={setSelected}
-              />
-              {currentObject ? (
-                <ObjectCard thing={currentObject} />
-              ) : (
-                <ContactCard contact={current} />
-              )}
+          <Box style={{ position: 'relative', width: SCOPE + 'px' }}>
+            <Scope
+              range={SCOPE_RANGES[rangeIndex]}
+              contacts={contacts}
+              heading={heading}
+              pulseAge={pulseAge}
+              aimTarget={effectiveAim}
+              selected={selected}
+              onSelect={setSelected}
+            />
+            <Box style={{ position: 'absolute', top: '4px', right: '4px' }}>
+              {SCOPE_RANGES.map((range, index) => (
+                <Button
+                  key={range}
+                  selected={index === rangeIndex}
+                  onClick={() => setRangeIndex(index)}
+                >
+                  <>{range} pól</>
+                </Button>
+              ))}
             </Box>
           </Box>
-          <PassedToBridge contacts={contacts} />
+          <Legend />
         </Box>
-      </Window.Content>
-    </Window>
+        <Box
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            minWidth: 0,
+            overflowY: 'auto',
+          }}
+        >
+          {props.extra}
+          {!props.extra && !!data.readonly && (
+            <Box style={{ ...card, color: COLOR.warn }}>
+              Podgląd: sensorami steruje operator na stanowisku rozpoznania.
+            </Box>
+          )}
+          {!props.extra && (
+            <LockBox locked={!!data.readonly}>
+              <Sensors contacts={contacts} onAimTarget={setAimTarget} />
+            </LockBox>
+          )}
+          <ContactList
+            contacts={contacts}
+            selected={selected}
+            onSelect={setSelected}
+          />
+          {currentObject ? (
+            <ObjectCard thing={currentObject} />
+          ) : (
+            <ContactCard contact={current} />
+          )}
+        </Box>
+      </Box>
+      {!props.bare && <PassedToBridge contacts={contacts} />}
+    </Box>
   );
 };

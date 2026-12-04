@@ -13,6 +13,12 @@
 	/mob/living/basic/mining/watcher/forgotten = 1,\
 	/mob/living/basic/mining/legion/crystal = 1,\
 	/obj/structure/spawner/burrow/lava_planet = 10,\
+	/mob/living/basic/mining/bileworm = 10,\
+	/mob/living/basic/mining/bileworm/vileworm = 1,\
+	/mob/living/basic/mining/ice_whelp/ash = 1,\
+	/mob/living/basic/mining/lobstrosity/juvenile/lava = 5,\
+	/mob/living/basic/crab/magma = 5,\
+	/mob/living/basic/mining/legion/lesser = 3,\
 )
 #define PLANET_LAVA_CAVE_FAUNA list(\
 	/mob/living/basic/mining/goliath = 50,\
@@ -20,6 +26,11 @@
 	/mob/living/basic/mining/legion = 30,\
 	/mob/living/basic/mining/goldgrub/lavagrub = 10,\
 	/obj/structure/spawner/burrow/lava_planet = 10,\
+	/mob/living/basic/mining/bileworm = 10,\
+	/mob/living/basic/mining/bileworm/vileworm = 1,\
+	/mob/living/basic/mining/lobstrosity/juvenile/lava = 5,\
+	/mob/living/basic/crab/magma = 3,\
+	/mob/living/basic/crab/magma/deep = 1,\
 )
 
 /datum/planet_generator/lava
@@ -246,9 +257,7 @@
 		/obj/structure/flora/ash/tall_shroom = 2,
 		/obj/structure/flora/ash/fern = 2,
 		/obj/structure/flora/ash/puce = 2,
-		/obj/structure/flora/ash/lightshroom = 1,
-		/obj/structure/flora/ash/lightshroom/blue = 1,
-		/obj/structure/flora/ash/lightshroom/green = 1,
+		/obj/structure/flora/ash/lightshroom = 3,
 	)
 	mob_spawn_chance = 1.5
 	mob_spawn_list = PLANET_LAVA_CAVE_FAUNA
@@ -272,9 +281,7 @@
 		/obj/structure/flora/ash/stem_shroom = 2,
 		/obj/structure/flora/ash/cacti = 1,
 		/obj/structure/flora/ash/tall_shroom = 2,
-		/obj/structure/flora/ash/lightshroom = 1,
-		/obj/structure/flora/ash/lightshroom/blue = 1,
-		/obj/structure/flora/ash/lightshroom/green = 1,
+		/obj/structure/flora/ash/lightshroom = 3,
 	)
 
 /datum/planet_biome/cave/lava/lava

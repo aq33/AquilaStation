@@ -27,6 +27,26 @@
 	/// Frakcja pocisku strategicznego, który zszedł do walki taktycznej (hex_incoming_nuke); zwykła torpeda: null
 	var/hex_strategic_faction
 
+/obj/structure/overmap
+	/// AQUILA - kiedy wolno znowu ogłosić nadlatującą atomówkę (salwa nie powtarza ostrzeżenia)
+	var/aq_nuke_warning_cooldown = 0
+
+/// Każda wystrzelona atomówka ostrzega okręt, w który leci, tym samym ogłoszeniem co pocisk strategiczny.
+/// Pocisk strategiczny (hex_incoming_nuke) ostrzega sam przed wystrzałem, więc tu go pomijamy.
+/obj/item/projectile/guided_munition/torpedo/nuclear/fire(angle, atom/direct_target)
+	. = ..()
+	if(hex_strategic_faction)
+		return
+	var/obj/structure/overmap/target = homing_target || original
+	if(istype(target) && !QDELETED(target))
+		target.aq_warn_incoming_nuke()
+
+/obj/structure/overmap/proc/aq_warn_incoming_nuke()
+	if(world.time < aq_nuke_warning_cooldown)
+		return
+	aq_nuke_warning_cooldown = world.time + 10 SECONDS
+	relay('nsv13/sound/effects/ship/incoming_missile.ogg', message = "<h1>Nieuchronne trafienie pociskiem</h1><br/><span class='danger'>Wykryto odpalenie głowicy termojądrowej. Cała załoga, przygotować się na uderzenie.</span>")
+
 /obj/item/projectile/guided_munition/torpedo/nuclear/spec_overmap_hit(obj/structure/overmap/target)
 	if(length(target.occupying_levels) || length(target.mobs_in_ship))
 		target.nuclear_impact()

@@ -223,7 +223,7 @@
 /datum/overmap_objective/planet/survey
 	name = "Badanie planety"
 	desc = "Zebrać z planety próbki skały, flory, fauny i atmosfery, dowieźć je na okręt i postawić sondę badawczą w punkcie badawczym."
-	equipment = list(/obj/item/planet_sample_kit, /obj/item/planet_sample_kit, /obj/item/planet_survey_probe, /obj/item/gps/mining)
+	equipment = list(/obj/item/planet_sample_kit, /obj/item/planet_sample_kit, /obj/item/planet_survey_probe, /obj/item/gps/mining, /obj/item/pinpointer/survey)
 	var/obj/structure/planet_survey_site/site
 	/// Sonda skończyła skan
 	var/probe_done = FALSE
@@ -443,7 +443,7 @@ GLOBAL_LIST_EMPTY(planet_survey_probes)
 /datum/overmap_objective/planet/evacuation
 	name = "Ewakuacja kolonii"
 	desc = "Dowieźć żywych kolonistów z planety na okręt."
-	equipment = list(/obj/item/gps/mining, /obj/item/storage/firstaid/regular, /obj/item/tank/internals/emergency_oxygen/engi, /obj/item/tank/internals/emergency_oxygen/engi, /obj/item/clothing/mask/breath, /obj/item/clothing/mask/breath)
+	equipment = list(/obj/item/gps/mining, /obj/item/storage/firstaid/regular, /obj/item/reagent_containers/hypospray/medipen/quickclot, /obj/item/tank/internals/emergency_oxygen/engi, /obj/item/tank/internals/emergency_oxygen/engi, /obj/item/clothing/mask/breath, /obj/item/clothing/mask/breath)
 	var/list/mob/living/carbon/human/colonists = list()
 	/// Schron już stoi
 	var/colony_ready = FALSE
