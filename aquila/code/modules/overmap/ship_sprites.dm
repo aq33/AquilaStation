@@ -1,6 +1,6 @@
 /// AQUILA - nowe sprite'y okrętów (aquila/icons/overmap/ships/). Rysują się na overmapie w skali 1:1 ze swoich pikseli
 /// (overmap_native_sprite): wszystkie są narysowane w jednej skali, więc nie mają ręcznych proporcji, a hitbox i siatka
-/// modułów liczą się z ich klatki i obrysu. Statki bez nowego sprite'a (SolGov, Alicorn, Hellfire, Aspala, stacje) zostają
+/// modułów liczą się z ich klatki i obrysu. Statki bez nowego sprite'a (SolGov, Alicorn, stacje) zostają
 /// przy dawnej skali z overmap_visual_scale.dm.
 /// Małe jednostki (myśliwce, promy) dostają nowy sprite tylko na overmapie (overmap_sprite_icon); na pokładzie, w hangarze
 /// i w dokach rysują się dawnym sprite'em w skali pokładowej, żeby w kabinie mieścił się człowiek.
@@ -47,7 +47,7 @@
 		craft.update_visuals() // owiewka z ikony pokładowej; nowy sprite jej nie ma, więc na overmapie znika
 	apply_overmap_hitbox()
 
-// Typy, które rysują się nowym sprite'em. Wersje elitarne mają ten sam sprite co zwykłe.
+// Typy, które rysują się nowym sprite'em. Wersje elitarne mają zwykle ten sam sprite co zwykłe (wyjątki: Nightmare, Stalker).
 
 // --- Nanotrasen ---
 
@@ -206,12 +206,25 @@
 	overmap_native_sprite = TRUE
 	damage_states = FALSE
 
-// Hellfire i Aspala nie mają nowego sprite'a: zostają w dawnej skali
+// Hellfire i elitarny Nightmare: krótkie, ciężkie niszczyciele z wyrzutniami torped na dziobie
 /obj/structure/overmap/syndicate/ai/conflagration
-	overmap_native_sprite = FALSE
+	icon = 'aquila/icons/overmap/ships/syndie-hellfire.dmi'
+	icon_state = "hellfire"
+	overmap_native_sprite = TRUE
+	damage_states = FALSE
 
+/obj/structure/overmap/syndicate/ai/conflagration/elite
+	icon_state = "nightmare"
+
+// Aspala i elitarny Stalker: długie, ciemne okręty podprzestrzenne
 /obj/structure/overmap/syndicate/ai/submarine
-	overmap_native_sprite = FALSE
+	icon = 'aquila/icons/overmap/ships/syndie-submarine.dmi'
+	icon_state = "aspala"
+	overmap_native_sprite = TRUE
+	damage_states = FALSE
+
+/obj/structure/overmap/syndicate/ai/submarine/elite
+	icon_state = "stalker"
 
 /obj/structure/overmap/syndicate/ai/gunboat
 	icon = 'aquila/icons/overmap/ships/syndie-frigate.dmi'
