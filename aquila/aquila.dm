@@ -3613,6 +3613,12 @@
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
 
+// KAPŁAN PRZECIW NADPRZYRODZONYM (raport/kaplan_01_przeglad_kodow.md). Po kulcie krwi, wampirze i upiorze, bo je nadpisuje.
+#include "code\modules\religion\swieta_ziemia.dm"
+#include "code\modules\religion\kaplan_wampir.dm"
+#include "code\modules\religion\kaplan_kult.dm"
+// KAPŁAN: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"

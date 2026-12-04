@@ -1,0 +1,40 @@
+// AQUILA - uświęcona kaplica (przegląd kapłana, raport/kaplan_01): w kaplicy nie działa magia kultu krwi,
+// moce wampira (dopóki nie osiągnie pełnej siły) ani zdolności upiora. Wzór: Paradise (holy_check), Bay i /vg/ (święte pola).
+
+/// Czy atom stoi w kaplicy (każdy podtyp /area/chapel, też klasztor i dok kaplicy)
+/proc/aq_on_holy_ground(atom/A)
+	return istype(get_area(A), /area/chapel)
+
+/// Po przyzwaniu Nar'Sie kaplica przestaje chronić przed kultem (jak w Paradise)
+/proc/aq_narsie_unleashed()
+	var/datum/team/cult/cult = locate_team(/datum/team/cult)
+	return cult?.stage == BLOODCULT_STAGE_NARSIE
+
+// --- Kult krwi: jedno miejsce, z którego korzystają runy, talizmany, krwawy skok, zaklęcia i rytuały ---
+
+/mob/occult_muted()
+	. = ..()
+	if(.)
+		return
+	if(aq_on_holy_ground(src) && !aq_narsie_unleashed())
+		return TRUE
+
+// --- Wampir ---
+
+/// Moce wampira (poza żerowaniem) nie działają w kaplicy, dopóki wampir nie osiągnie pełnej siły
+/datum/action/vampire/can_use()
+	. = ..()
+	if(!. || !vampiredatum_power || istype(src, /datum/action/vampire/targeted/feed))
+		return
+	if(aq_on_holy_ground(owner) && vampiredatum_power.vampire_level < AQ_VAMPIRE_FULL_POWER_LEVEL)
+		to_chat(owner, span_warning("Twoje moce są bezużyteczne na tej świętej ziemi."))
+		return FALSE
+
+// --- Upiór (revenant) ---
+
+/// Zdolności upiora nie działają w kaplicy. Zbieranie esencji (castcheck(0)) działa jak dotąd.
+/mob/living/simple_animal/revenant/castcheck(essence_cost)
+	if(essence_cost && aq_on_holy_ground(src))
+		to_chat(src, "<span class='revenwarning'>Twoje moce są bezużyteczne na tej świętej ziemi.</span>")
+		return FALSE
+	return ..()
