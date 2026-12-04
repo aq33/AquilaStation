@@ -3633,6 +3633,8 @@
 #endif
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_751_skrzynie.dm"
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_761_sygnatury.dm"
 // SKRZYNIE Z PRZEGLĄDU: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
