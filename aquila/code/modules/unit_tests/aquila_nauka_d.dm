@@ -1,4 +1,4 @@
-// AQUILA - testy PR-a „Nauka: planety i maszyny” (telenauka Goona, B.E.P.I.S. w bitrunningu, teleskop, skaner planet, stopy)
+// AQUILA - testy PR-a „Nauka: planety i maszyny” (telenauka Goona, B.E.P.I.S. w bitrunningu, teleskop, skaner planet)
 // The upstream assert macros are #undef'd at the end of code/modules/unit_tests/_unit_tests.dm, so this modular test carries its own copies
 #define TEST_ASSERT(assertion, reason) if (!(assertion)) { return Fail("Assertion failed: [reason || "No reason"]") }
 #define TEST_ASSERT_EQUAL(a, b, message) if ((a) != (b)) { return Fail("Expected [isnull(a) ? "null" : a] to be equal to [isnull(b) ? "null" : b]. [message]") }
@@ -321,36 +321,6 @@
 	qdel(bush)
 	qdel(ship_bug)
 	GLOB.planet_species_catalog = old_catalog
-
-/// Stopy: receptury w węźle, ściana z arkusza na dźwigarze i cechy ścian (kwas, termit, wybuch)
-/datum/unit_test/aquila_alloys
-
-/datum/unit_test/aquila_alloys/Run()
-	var/datum/techweb_node/node = SSresearch.techweb_node_by_id("adv_mining")
-	for(var/design_id in list("aq_uranium_steel", "aq_acidproof_alloy", "aq_thermosteel"))
-		TEST_ASSERT(design_id in node.design_ids, "Alloy design [design_id] is missing from the advanced mining node")
-		var/datum/design/design = SSresearch.techweb_design_by_id(design_id)
-		TEST_ASSERT(design.build_type & PROTOLATHE, "Alloy design [design_id] can't be printed in a protolathe")
-		var/obj/item/stack/sheet/sheet_type = design.build_path
-		var/turf/closed/wall/wall_type = initial(sheet_type.walltype)
-		TEST_ASSERT(ispath(wall_type, /turf/closed/wall), "Alloy [sheet_type] has no wall")
-		TEST_ASSERT_EQUAL(initial(wall_type.sheet_type), sheet_type, "Wall [wall_type] doesn't give back its alloy")
-
-	var/turf/spot = locate(run_loc_floor_bottom_left.x + 2, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z)
-	var/old_type = spot.type
-	var/obj/item/stack/sheet/aquila_alloy/acidproof/acid_sheet = allocate(/obj/item/stack/sheet/aquila_alloy/acidproof)
-	var/turf/closed/wall/wall = spot.PlaceOnTop(acid_sheet.walltype)
-	TEST_ASSERT(!wall.acid_act(1000, 1000), "Acid stuck to the acid-proof wall")
-	wall = wall.ChangeTurf(/turf/closed/wall/mineral/diamond/aquila_thermosteel)
-	var/datum/component/thermite/thermite = wall.AddComponent(/datum/component/thermite, 100)
-	TEST_ASSERT_EQUAL(thermite.amount, 0, "Thermite can burn through a thermosteel wall")
-	wall = wall.ChangeTurf(/turf/closed/wall/mineral/iron/aquila_uranium_steel)
-	// lekki wybuch nie rusza ściany na pewno; ciężki schodzi do lekkiego, który rodzic niszczy z małą szansą, więc go tu nie sprawdzamy
-	wall.ex_act(EXPLODE_LIGHT)
-	wall.ex_act(EXPLODE_LIGHT)
-	TEST_ASSERT(istype(spot, /turf/closed/wall/mineral/iron/aquila_uranium_steel), "Light explosions broke a uranium steel wall")
-	spot.ScrapeAway()
-	TEST_ASSERT_EQUAL(spot.type, old_type, "The test room floor wasn't restored")
 
 
 #undef TEST_ASSERT

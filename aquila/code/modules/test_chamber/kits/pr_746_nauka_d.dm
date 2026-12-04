@@ -12,8 +12,7 @@
 		7) Dyski B.E.P.I.S. z zestawu: włóż do konsoli badań, odblokowują po jednym węźle. \
 		8) Teleskop kwantowy (komputer obok padu): wybierz sygnał, klikaj w niebo, okręgi wskazują odległość. Trafienie blisko celu odkrywa planetę, wrak albo ukryty układ; przy planecie i wraku wydrukuj dysk i włóż go do teleportera dalekiego zasięgu, potem Wyślij (stań na nim) i Ściągnij. \
 		9) Skaner pomiarowy na planecie: kliknij zwierzę albo roślinę (także z dystansu do 7 kratek), nowy gatunek daje punkty, katalog widać przy oglądaniu skanera. \
-		10) Pad kwantowy zabrany na planetę wraca obok połączonego padu, gdy powierzchnia znika po odlocie. \
-		11) Stopy: stal uranowa, stop kwasoodporny i termostal (protolat, węzeł zaawansowanej technologii górniczej). Dwa arkusze na dźwigarze dają ścianę: uranowa znosi wybuchy, kwasoodporna kwas, termostali nie przepali termit."
+		10) Pad kwantowy zabrany na planetę wraca obok połączonego padu, gdy powierzchnia znika po odlocie."
 	items = list(
 		/obj/item/circuitboard/machine/telesci_pad = 1,
 		/obj/item/circuitboard/computer/telescience = 1,
@@ -29,9 +28,6 @@
 		/obj/item/disk/tech_disk/research/sticky_basic = 1,
 		/obj/item/pinpointer/survey = 1,
 		/obj/item/circuitboard/machine/quantumpad = 2,
-		/obj/item/stack/sheet/aquila_alloy/uranium_steel/fifty = 1,
-		/obj/item/stack/sheet/aquila_alloy/acidproof/fifty = 1,
-		/obj/item/stack/sheet/aquila_alloy/thermosteel/fifty = 1,
 		/obj/item/stack/sheet/iron/fifty = 1,
 	)
 
