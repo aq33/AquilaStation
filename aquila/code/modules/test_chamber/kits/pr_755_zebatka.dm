@@ -1,8 +1,8 @@
-// Kult Zębatki na NSV: prom, kompas, obrona Arki, kampania (aquila/code/modules/antagonists/zebatka/)
+// aq33/AquilaStation#755 - Kult Zębatki na NSV: prom, kompas, obrona Arki, kampania (aquila/code/modules/antagonists/zebatka/)
 
-/datum/test_chamber_kit/pr_zebatka
+/datum/test_chamber_kit/pr_755
 	name = "Kult Zębatki na NSV"
-	pr = "aq33/AquilaStation"
+	pr = "aq33/AquilaStation#755"
 	description = "Zestaw robi z ciebie sługę Zębatki (strój, łupek) i wysyła mosiężny prom w układ okrętu: budzisz się w łóżku na promie. Drugą postacią graj załogę. \
 		1) Usiądź przy stanowisku pilota w górnej komorze i wleć w okręt: prom znika z DRADIS-u, w czacie sług jest wiadomość o przyczepieniu i 60 minutach. \
 		2) Konsolą obserwacyjną (dolna komora) przenieś się na okręt, wstaw zębatkę integracji do APC. Kompas na promie (lewa dolna komora) pokazuje w opisie moc, przesłuchania i przedmioty. \
@@ -20,7 +20,7 @@
 		/obj/item/reagent_containers/food/drinks/bottle/holywater = 1,
 	)
 
-/datum/test_chamber_kit/pr_zebatka/setup(list/spawned, list/turfs, turf/center, mob/user)
+/datum/test_chamber_kit/pr_755/setup(list/spawned, list/turfs, turf/center, mob/user)
 	if(GLOB.zebatka || !ishuman(user) || !user.mind)
 		return
 	zebatka_przygotuj_slugi(list(user.mind), new /datum/team/clock_cult)
