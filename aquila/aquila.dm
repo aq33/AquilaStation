@@ -3720,6 +3720,22 @@
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
 
+// NAUKA D: planety i maszyny (telenauka Goona, punkty badań, B.E.P.I.S. w bitrunningu, teleskop, skaner planet)
+#include "code\modules\research\telescience\telesci_sectors.dm"
+#include "code\modules\research\telescience\telesci_pad.dm"
+#include "code\modules\research\telescience\telesci_console.dm"
+#include "code\modules\research\telescience\telescope.dm"
+#include "code\modules\research\discovery_data.dm"
+#include "code\modules\research\bepis_disks.dm"
+#include "code\modules\planets\planet_quantum_pads.dm"
+#include "code\modules\planets\species_catalog.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_nauka_d.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_746_nauka_d.dm"
+// NAUKA D: koniec
+
 // KURATOR Z PRZEGLĄDU KODÓW (raport/kurator_01_przeglad_kodow.md): mecenat, rzeźba, trofea, kamera nasobna, manuskrypty, odmiany
 #include "code\modules\broadcast\bodycam.dm"
 #include "code\modules\curator\curator_recipes.dm"
