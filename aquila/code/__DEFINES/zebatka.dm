@@ -23,6 +23,8 @@
 
 /// Ile prom może wisieć na okręcie, zanim sam odleci
 #define ZEBATKA_CZAS_ABORDAZU (60 MINUTES)
+/// Po takim czasie nieprzyczepiony prom podąża za okrętem graczy do innego układu
+#define ZEBATKA_CZAS_POGONI (2 MINUTES)
 /// Odliczanie od naładowania kompasu do odczepienia promu
 #define ZEBATKA_CZAS_ODLICZANIA (3 MINUTES)
 /// Ile Arka musi przetrwać

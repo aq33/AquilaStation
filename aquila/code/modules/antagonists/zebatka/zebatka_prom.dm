@@ -35,6 +35,8 @@
 	bound_height = 32
 	/// Prom wisi niewidocznie na okręcie graczy
 	var/zebatka_przyczepiony = FALSE
+	/// Prom czeka w nadprzestrzeni, aż okręt graczy skończy skok (zebatka_pokaz ponawia się sam)
+	var/zebatka_czeka = FALSE
 
 /obj/structure/overmap/small_craft/transport/sabre/shuttle/arrival/zebatka/Destroy()
 	var/datum/zebatka/Z = GLOB.zebatka
@@ -94,13 +96,30 @@
 	resistance_flags = initial(resistance_flags)
 	if(!main?.current_system || !main.z)
 		// Okręt jest w skoku FTL: prom wyjdzie przy nim, gdy okręt wróci do układu (inaczej utknąłby w nullspace)
-		if(!QDELETED(main))
+		zebatka_czeka = !QDELETED(main)
+		if(zebatka_czeka)
 			addtimer(CALLBACK(src, PROC_REF(zebatka_pokaz), main), 10 SECONDS)
 		return
+	zebatka_czeka = FALSE
 	var/turf/spot = locate(clamp(main.x + rand(-15, 15), 20, world.maxx - 20), clamp(main.y + rand(-15, 15), 20, world.maxy - 20), main.z)
 	main.current_system.add_ship(src, spot)
 	if(spot)
 		forceMove(spot)
+
+/// Pościg: prom skacze z obecnego układu do układu okrętu graczy
+/obj/structure/overmap/small_craft/transport/sabre/shuttle/arrival/zebatka/proc/zebatka_skocz_do(obj/structure/overmap/main)
+	if(pilot)
+		stop_piloting(pilot)
+	if(gunner)
+		stop_piloting(gunner)
+	velocity._set(0, 0)
+	angular_velocity = 0
+	user_thrust_dir = 0
+	if(current_system)
+		current_system.remove_ship(src, null, FALSE)
+		current_system = null
+	moveToNullspace()
+	zebatka_pokaz(main)
 
 /// Ster promu: przyczepiony prom można odczepić ręcznie, w Arce ster nie działa
 /obj/machinery/computer/ship/helm/console/dropship/sabre/arrival/zebatka

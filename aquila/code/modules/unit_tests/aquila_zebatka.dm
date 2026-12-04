@@ -108,5 +108,55 @@
 	zebatka_kampania_wynik(ZEBATKA_WYNIK_MALA_PORAZKA, null, FALSE)
 	TEST_ASSERT_EQUAL(W.zebatka_oslabienie, ZEBATKA_RUNDY_OSLABIENIA, "A minor loss didn't weaken the cult")
 
+/// AQUILA - Kult Zębatki: okręt graczy skoczył do innego układu, zanim prom się przyczepił. Prom nie zostaje
+/// w starym układzie bez końca: po czasie pościgu wychodzi przy okręcie (czekający albo przyczepiony prom nie skacze)
+/datum/unit_test/aquila_zebatka_pogon
+
+/datum/unit_test/aquila_zebatka_pogon/Run()
+	var/obj/structure/overmap/host = SSstar_system.find_main_overmap()
+	TEST_ASSERT(host?.current_system, "No main ship in a star system")
+	var/datum/star_system/other
+	for(var/datum/star_system/candidate as anything in SSstar_system.systems)
+		if(candidate != host.current_system)
+			other = candidate
+			break
+	TEST_ASSERT(other, "No other star system")
+	var/obj/structure/overmap/small_craft/transport/sabre/shuttle/arrival/zebatka/craft = antag_arrival_launch(/datum/map_template/shuttle/antag_arrival/zebatka, list(), host)
+	TEST_ASSERT(istype(craft), "The brass shuttle didn't arrive")
+	var/datum/zebatka/old = GLOB.zebatka
+	var/datum/zebatka/Z = new
+	Z.prom = craft
+	. = check(Z, craft, host, other)
+	Z.prom = null
+	qdel(Z)
+	GLOB.zebatka = old
+	qdel(craft)
+
+/datum/unit_test/aquila_zebatka_pogon/proc/check(datum/zebatka/Z, obj/structure/overmap/small_craft/transport/sabre/shuttle/arrival/zebatka/craft, obj/structure/overmap/host, datum/star_system/other)
+	Z.pogon()
+	TEST_ASSERT_EQUAL(Z.pogon_od, 0, "The pursuit started with the shuttle in the ship's system")
+	// Okręt odskoczył: prom zostaje w starym układzie
+	host.current_system.remove_ship(craft, null, FALSE)
+	craft.current_system = other
+	craft.zebatka_czeka = TRUE
+	Z.pogon()
+	TEST_ASSERT_EQUAL(Z.pogon_od, 0, "The pursuit started while the shuttle waits for the ship to leave FTL")
+	craft.zebatka_czeka = FALSE
+	Z.pogon()
+	TEST_ASSERT(Z.pogon_od, "The pursuit didn't start after the ship jumped away")
+	Z.pogon()
+	TEST_ASSERT_EQUAL(craft.current_system, other, "The shuttle jumped before the pursuit time")
+	Z.pogon_od = world.time - ZEBATKA_CZAS_POGONI
+	Z.pogon()
+	TEST_ASSERT_EQUAL(Z.pogon_od, 0, "The pursuit timer didn't reset after the jump")
+	TEST_ASSERT_EQUAL(craft.current_system, host.current_system, "The shuttle didn't follow the ship to its system")
+	TEST_ASSERT_EQUAL(craft.z, host.z, "The shuttle isn't on the ship's overmap level")
+	TEST_ASSERT(craft in host.current_system.system_contents, "The shuttle isn't listed in the ship's system")
+	// Przyczepiony prom nie jest w żadnym układzie i nie skacze
+	craft.zebatka_ukryj()
+	Z.pogon()
+	TEST_ASSERT_EQUAL(Z.pogon_od, 0, "The pursuit started for an attached shuttle")
+	TEST_ASSERT(!craft.current_system, "The attached shuttle came back on its own")
+
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

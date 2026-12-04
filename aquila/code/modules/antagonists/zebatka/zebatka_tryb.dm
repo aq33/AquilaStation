@@ -165,6 +165,8 @@ GLOBAL_DATUM(zebatka, /datum/zebatka)
 	var/arka_atakowana = FALSE
 	var/datum/zebatka_blokada_ftl/blokada
 	var/proby_przylotu = 0
+	/// Od kiedy prom jest w innym układzie niż okręt graczy (pościg w fazie przylotu)
+	var/pogon_od = 0
 	/// Wynik idzie do kampanii (FALSE w komorze testowej, żeby próba nie zmieniała zapisu hexmap.json)
 	var/kampania = TRUE
 
@@ -207,6 +209,8 @@ GLOBAL_DATUM(zebatka, /datum/zebatka)
 		if(ZEBATKA_FAZA_PRZYLOT)
 			if(abordaz_koniec && world.time >= abordaz_koniec)
 				odlot()
+				return
+			pogon()
 		if(ZEBATKA_FAZA_ABORDAZ)
 			proces_abordazu(delta_time)
 		if(ZEBATKA_FAZA_ODLICZANIE)
@@ -216,6 +220,23 @@ GLOBAL_DATUM(zebatka, /datum/zebatka)
 			zasob += (ZEBATKA_ZASOB_BAZA + ZEBATKA_ZASOB_ZA_ZEBATKE * zebatka_zebatki_w_apc()) * delta_time
 			if(world.time >= obrona_koniec)
 				wygrana()
+
+/// Okręt graczy odskoczył od nieprzyczepionego promu: po chwili kryształ przenosi prom do układu okrętu
+/datum/zebatka/proc/pogon()
+	var/obj/structure/overmap/main = SSstar_system.find_main_overmap()
+	if(QDELETED(prom) || prom.zebatka_przyczepiony || prom.zebatka_czeka || !main?.current_system || !main.z || prom.current_system == main.current_system)
+		pogon_od = 0
+		return
+	if(!pogon_od)
+		pogon_od = world.time
+		wiadomosc_slugom("Okręt Nanotrasen skoczył do układu [main.current_system]. Kryształ promu podąży za nim za [DisplayTimeText(ZEBATKA_CZAS_POGONI)].")
+		return
+	if(world.time - pogon_od < ZEBATKA_CZAS_POGONI)
+		return
+	pogon_od = 0
+	prom.zebatka_skocz_do(main)
+	wiadomosc_slugom("Prom wyszedł z nadprzestrzeni przy okręcie Nanotrasen w układzie [main.current_system].")
+	log_game("Clockcult shuttle followed [main] to [main.current_system]")
 
 /datum/zebatka/proc/proces_abordazu(delta_time)
 	if(world.time >= abordaz_koniec)

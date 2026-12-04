@@ -39404,5 +39404,7 @@
 "Datek": "Donation",
 "aquila/icons/overmap/zebatka/maruder.dmi|maruder": "aquila/icons/overmap/zebatka/maruder.dmi|maruder",
 "aquila/icons/overmap/zebatka/wartownik.dmi|wartownik": "aquila/icons/overmap/zebatka/wartownik.dmi|wartownik",
-"Kompas nie znalazł miejsca na Arkę. Prom skacze w nadprzestrzeń. Wrócicie innym razem.": "The compass found no place for the Ark. The shuttle jumps into hyperspace. You will return another time."
+"Kompas nie znalazł miejsca na Arkę. Prom skacze w nadprzestrzeń. Wrócicie innym razem.": "The compass found no place for the Ark. The shuttle jumps into hyperspace. You will return another time.",
+"Okręt Nanotrasen skoczył do układu [main.current_system]. Kryształ promu podąży za nim za [DisplayTimeText(ZEBATKA_CZAS_POGONI)].": "The Nanotrasen ship jumped to the [main.current_system] system. The shuttle crystal will follow it in [DisplayTimeText(ZEBATKA_CZAS_POGONI)].",
+"Prom wyszedł z nadprzestrzeni przy okręcie Nanotrasen w układzie [main.current_system].": "The shuttle left hyperspace next to the Nanotrasen ship in the [main.current_system] system."
 }
