@@ -3624,7 +3624,7 @@
 #include "code\modules\unit_tests\aquila_zebatka.dm"
 #endif
 // Komora testowa
-#include "code\modules\test_chamber\kits\pr_zebatka_kult.dm"
+#include "code\modules\test_chamber\kits\pr_755_zebatka.dm"
 // KULT ZĘBATKI: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
