@@ -189,7 +189,7 @@ GLOBAL_LIST_EMPTY(aq_prisoner_collars)
 	var/obj/item/clothing/neck/aq_prisoner_collar/antimagic/collar = get_item_by_slot(ITEM_SLOT_NECK)
 	return istype(collar) ? collar : null
 
-// Kult krwi: runy, talizmany, tatuaże, rytuały i zaklęcia kultu sprawdzają occult_muted() (jak przy wodzie święconej)
+// Kult krwi: runy, magia krwi i rytuały kultu sprawdzają occult_muted() (jak przy wodzie święconej)
 /mob/occult_muted()
 	if(aq_antimagic_collar())
 		return TRUE
