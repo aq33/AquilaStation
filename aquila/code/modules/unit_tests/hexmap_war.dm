@@ -675,7 +675,7 @@
 	var/clusters = 0
 	for(var/id in GLOB.hexmap.hexes)
 		var/datum/hex/H = GLOB.hexmap.hexes[id]
-		if(H.terrain != HEX_TERRAIN_ANOMALIES)
+		if(H.terrain != HEX_TERRAIN_ANOMALIES || H.wormhole_pair) // koniec tunelu ma anomalię tunelu, nie skupisko
 			continue
 		TEST_ASSERT(H.system, "Anomaly field [id] has no system with a scannable anomaly cluster")
 		for(var/obj/effect/overmap_anomaly/aquila_anomaly_cluster/A in H.system.system_contents)

@@ -19,18 +19,18 @@
 	var/list/event_terrains = list(
 		/datum/round_event_control/aquila_hex_mimics_invasion = HEX_TERRAIN_SIGNAL,
 		/datum/round_event_control/aquila_hex_station_incident_mimic = HEX_TERRAIN_JUNK,
-		/datum/round_event_control/aquila_hex_slimes_spawn_horde = HEX_TERRAIN_COMET,
-		/datum/round_event_control/aquila_hex_stray_facehugger = HEX_TERRAIN_COMET,
+		/datum/round_event_control/aquila_hex_slimes_spawn_horde = HEX_TERRAIN_ASTEROIDS,
+		/datum/round_event_control/aquila_hex_stray_facehugger = HEX_TERRAIN_ASTEROIDS,
 		/datum/round_event_control/aquila_hex_xenohive = HEX_TERRAIN_ASTEROIDS,
-		/datum/round_event_control/aquila_hex_hivebots = HEX_TERRAIN_WORMHOLE,
+		/datum/round_event_control/aquila_hex_hivebots = HEX_TERRAIN_ANOMALIES,
 		/datum/round_event_control/aquila_hex_rogue_maint_drones = HEX_TERRAIN_JUNK,
 		/datum/round_event_control/aquila_hex_cat_surgeon = HEX_TERRAIN_SIGNAL,
 		/datum/round_event_control/aquila_hex_irradiated_mouse = HEX_TERRAIN_RADIATION,
 	)
 	var/list/antag_terrains = list(
-		/datum/round_event_control/aquila_hex_living_lube = HEX_TERRAIN_WORMHOLE,
+		/datum/round_event_control/aquila_hex_living_lube = HEX_TERRAIN_ANOMALIES,
 		/datum/round_event_control/aquila_hex_derelict_syndicate_cyborg = HEX_TERRAIN_MINES,
-		/datum/round_event_control/aquila_hex_changeling_meteor = HEX_TERRAIN_COMET,
+		/datum/round_event_control/aquila_hex_changeling_meteor = HEX_TERRAIN_ASTEROIDS,
 	)
 	hex_terrain(HEX_TERRAIN_EMPTY)
 	for(var/path in event_terrains + antag_terrains)

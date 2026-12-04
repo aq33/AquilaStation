@@ -240,7 +240,8 @@
 				empty = H
 				break
 		TEST_ASSERT(empty, "No empty hex on the map")
-		empty.terrain = HEX_TERRAIN_WORMHOLE
+		empty.terrain = HEX_TERRAIN_ANOMALIES // koniec tunelu: pole anomalii z parą (tu sam ze sobą, tylko na czas testu)
+		empty.wormhole_pair = empty
 		var/datum/star_system/random/hex_empty/S = GLOB.hexmap.system_for(empty)
 		var/obj/effect/overmap_anomaly/wormhole/found
 		for(var/obj/effect/overmap_anomaly/wormhole/W in S.system_contents)
@@ -251,6 +252,7 @@
 			S.system_contents -= found
 			S.contents_positions -= found
 			qdel(found)
+		empty.wormhole_pair = null
 		empty.terrain = HEX_TERRAIN_EMPTY
 		S.try_release()
 		TEST_ASSERT(found, "A wormhole hex has no wormhole anomaly to probe")

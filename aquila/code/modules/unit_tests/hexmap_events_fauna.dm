@@ -23,7 +23,7 @@
 		/datum/round_event_control/aquila_hex_ray_migration = HEX_TERRAIN_CARP,
 		/datum/round_event_control/aquila_hex_shark_migration = HEX_TERRAIN_CARP,
 		/datum/round_event_control/aquila_hex_whale_migration = HEX_TERRAIN_CARP,
-		/datum/round_event_control/aquila_hex_comet_belt = HEX_TERRAIN_COMET,
+		/datum/round_event_control/aquila_hex_comet_belt = HEX_TERRAIN_ASTEROIDS,
 		/datum/round_event_control/aquila_hex_fun_swarm = HEX_TERRAIN_ASTEROIDS,
 	)
 	hex_terrain(HEX_TERRAIN_EMPTY)

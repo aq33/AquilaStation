@@ -1,7 +1,8 @@
 // AQUILA - teren kafli mapy hex (raport/ftl_mapa_06_plan_pr.md, PR B). Rodzaje i rozmieszczenie jak w makiecie v4:
 // teren wokół układów według ich typu, miny przy fortecach Syndykatu, tunele w parach. Ten teren trafia do zapisu kampanii.
-// Burze jonowe, ławice karpi i komety losują się co rundę i dryfują; nieznane sygnały i pola anomalii pojawiają się
-// losowo w trakcie rundy i znikają, gdy okręt je zbada (odleci z kafla).
+// Układ „Trzy szlaki” (config/starmap/hexmap_layout.json) daje stały teren z makiety; bez niego teren powstaje wokół układów.
+// Dryfujące burze, ławice karpi i komety (asteroidy w ruchu) losują się co rundę; nieznane sygnały i pola anomalii
+// pojawiają się losowo w trakcie rundy i znikają, gdy okręt je zbada (odleci z kafla). Tunel to para pól anomalii.
 
 GLOBAL_LIST_EMPTY(hex_terrains)
 
@@ -76,11 +77,21 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 		/datum/round_event_control/aquila_hex_resource_drift,
 		/datum/round_event_control/aquila_hex_bluespace_crystal_infestation,
 		/datum/round_event_control/aquila_hex_hog,
+		// dawna kometa: dryfujące asteroidy z lodowym ogonem
+		/datum/round_event_control/aquila_hex_comet_tail,
+		/datum/round_event_control/aquila_hex_rich_comet,
+		/datum/round_event_control/aquila_hex_slimes_spawn_horde,
+		/datum/round_event_control/aquila_hex_stray_facehugger,
+		/datum/round_event_control/aquila_hex_comet_belt,
+		/datum/round_event_control/aquila_hex_metroid_infestation,
+		/datum/round_event_control/aquila_hex_abominable_infestation,
 	)
 	antags = list(
 		/datum/round_event_control/spider_infestation,
 		/datum/round_event_control/crystal_invasion,
 		/datum/round_event_control/blob,
+		/datum/round_event_control/alien_infestation,
+		/datum/round_event_control/aquila_hex_changeling_meteor,
 	)
 
 /datum/hex_terrain/junk
@@ -133,10 +144,10 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 		/datum/round_event_control/aq_enigmatic,
 	)
 
-/datum/hex_terrain/electrical
-	id = HEX_TERRAIN_ELECTRICAL
-	name = "Burza elektryczna"
-	desc = "Wyładowania w instalacji okrętu."
+/datum/hex_terrain/storm
+	id = HEX_TERRAIN_STORM
+	name = "Burza"
+	desc = "Wyładowania w instalacji, prawa jonowe SI i zanik łączności. Część burz dryfuje."
 	parallax = "quasar"
 	events = list(
 		/datum/round_event_control/electrical_storm,
@@ -148,19 +159,6 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 		/datum/round_event_control/aquila_hex_electrical_fire,
 		/datum/round_event_control/aquila_hex_grub_infestation,
 		/datum/round_event_control/aquila_hex_powercreeper,
-	)
-	antags = list(
-		/datum/round_event_control/pulse_demon,
-		/datum/round_event_control/aquila_rogue_drone,
-	)
-
-/datum/hex_terrain/ion
-	id = HEX_TERRAIN_ION
-	name = "Burza jonowa"
-	desc = "Rodzi się przy kwazarach i dryfuje. Prawa jonowe SI, zanik łączności."
-	moving = TRUE
-	parallax = "quasar"
-	events = list(
 		/datum/round_event_control/ion_storm,
 		/datum/round_event_control/communications_blackout,
 		/datum/round_event_control/anomaly,
@@ -173,6 +171,7 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 	antags = list(
 		HEX_POOL_MALF,
 		/datum/round_event_control/pulse_demon,
+		/datum/round_event_control/aquila_rogue_drone,
 	)
 
 /datum/hex_terrain/radiation
@@ -221,7 +220,7 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 /datum/hex_terrain/anomalies
 	id = HEX_TERRAIN_ANOMALIES
 	name = "Pole anomalii"
-	desc = "Anomalie na pokładzie do zneutralizowania. Znika po zbadaniu."
+	desc = "Anomalie na pokładzie do zneutralizowania. Znika po zbadaniu. Para pól to tunel czasoprzestrzenny: wejście przenosi na drugi koniec."
 	moving = TRUE
 	parallax = "pitchblack"
 	events = list(
@@ -248,6 +247,11 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 		/datum/round_event_control/aquila_hex_anomaly_blood,
 		/datum/round_event_control/aquila_hex_anomaly_dimensional,
 		/datum/round_event_control/aquila_hex_artifact,
+		// dawny tunel czasoprzestrzenny
+		/datum/round_event_control/wormholes,
+		/datum/round_event_control/aquila_hex_ian_storm,
+		/datum/round_event_control/aquila_hex_hivebots,
+		/datum/round_event_control/aquila_hex_tear_honk,
 	)
 	antags = list(
 		/datum/round_event_control/aquila_chrono_legionnaire,
@@ -255,6 +259,8 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 		/datum/round_event_control/portal_storm_kurwinox,
 		/datum/round_event_control/portal_storm_syndicate,
 		/datum/round_event_control/obsessed,
+		/datum/round_event_control/abductor,
+		/datum/round_event_control/aquila_hex_living_lube,
 	)
 
 /datum/hex_terrain/gravity
@@ -292,57 +298,11 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 		/datum/round_event_control/space_dragon,
 	)
 
-/datum/hex_terrain/wormhole
-	id = HEX_TERRAIN_WORMHOLE
-	name = "Tunel czasoprzestrzenny"
-	desc = "Wejście przenosi na drugi koniec tunelu w tym samym sektorze."
-	parallax = "pitchblack"
-	events = list(
-		/datum/round_event_control/wormholes,
-		/datum/round_event_control/anomaly/anomaly_bluespace,
-		/datum/round_event_control/aquila_hex_bluespace_interphase,
-		/datum/round_event_control/aquila_hex_ian_storm,
-		/datum/round_event_control/aquila_hex_hivebots,
-		/datum/round_event_control/aquila_hex_mystery_gift,
-		/datum/round_event_control/aquila_hex_travelling_trader,
-		/datum/round_event_control/aquila_hex_tear_honk,
-	)
-	antags = list(
-		/datum/round_event_control/aquila_chrono_legionnaire,
-		/datum/round_event_control/paradox_clone,
-		/datum/round_event_control/abductor,
-		/datum/round_event_control/aquila_hex_living_lube,
-	)
-
 /datum/hex_terrain/black_hole
 	id = HEX_TERRAIN_BLACK_HOLE
 	name = "Czarna dziura"
 	desc = "Nieprzelotna dla wszystkich."
 	blocks = TRUE
-
-/datum/hex_terrain/comet
-	id = HEX_TERRAIN_COMET
-	name = "Kometa"
-	desc = "Leci po mapie, w ogonie lodowe meteory."
-	moving = TRUE
-	parallax = "icefield"
-	events = list(
-		/datum/round_event_control/space_dust,
-		/datum/round_event_control/meteor_wave/major_dust,
-		/datum/round_event_control/aquila_hex_comet_expulsion,
-		/datum/round_event_control/aquila_hex_comet_tail,
-		/datum/round_event_control/aquila_hex_rich_comet,
-		/datum/round_event_control/aquila_hex_slimes_spawn_horde,
-		/datum/round_event_control/aquila_hex_stray_facehugger,
-		/datum/round_event_control/aquila_hex_comet_belt,
-		/datum/round_event_control/aquila_hex_metroid_infestation,
-		/datum/round_event_control/aquila_hex_abominable_infestation,
-	)
-	antags = list(
-		/datum/round_event_control/blob,
-		/datum/round_event_control/alien_infestation,
-		/datum/round_event_control/aquila_hex_changeling_meteor,
-	)
 
 /datum/hex_terrain/mines
 	id = HEX_TERRAIN_MINES
@@ -379,6 +339,8 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 		/datum/round_event_control/aquila_hex_cat_surgeon,
 		/datum/round_event_control/aquila_hex_resource_pods,
 		/datum/round_event_control/aquila_hex_derelict_satellite,
+		/datum/round_event_control/aquila_hex_travelling_trader,
+		/datum/round_event_control/aquila_hex_mystery_gift,
 	)
 	antags = list(
 		/datum/round_event_control/fugitives,
@@ -408,16 +370,16 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 		"radioactive" = HEX_TERRAIN_RADIATION,
 		"nebula" = HEX_TERRAIN_NEBULA,
 		"gas" = HEX_TERRAIN_NEBULA,
-		"quasar" = HEX_TERRAIN_ION,
+		"quasar" = HEX_TERRAIN_STORM,
 		"accretiondisk" = HEX_TERRAIN_GRAVITY,
 		"blackhole" = HEX_TERRAIN_GRAVITY,
 		"graveyard" = HEX_TERRAIN_JUNK,
 		"pirate" = HEX_TERRAIN_JUNK,
 		"supernova" = HEX_TERRAIN_FLARE,
 		"demonstar" = HEX_TERRAIN_FLARE,
-		"wormhole" = HEX_TERRAIN_WORMHOLE,
-		"icefield" = HEX_TERRAIN_COMET,
-		"ice_planet" = HEX_TERRAIN_COMET,
+		"wormhole" = HEX_TERRAIN_ANOMALIES,
+		"icefield" = HEX_TERRAIN_ASTEROIDS,
+		"ice_planet" = HEX_TERRAIN_ASTEROIDS,
 		"hazardous" = HEX_TERRAIN_CARP,
 	)
 	return hex_terrain(by_tag[system.system_type?["tag"]])
@@ -425,34 +387,39 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 /// Zmienia teren kafla i tło jego pustego układu
 /datum/hex/proc/set_terrain(new_terrain)
 	terrain = new_terrain || HEX_TERRAIN_EMPTY
-	if(terrain != HEX_TERRAIN_WORMHOLE && wormhole_pair)
+	if(terrain != HEX_TERRAIN_ANOMALIES && wormhole_pair)
 		// Tunel ma dwa końce: drugi koniec bez pary prowadziłby donikąd, więc znika razem z tym
 		var/datum/hex/other_end = wormhole_pair
 		wormhole_pair = null
 		if(other_end.wormhole_pair == src)
 			other_end.wormhole_pair = null
-			if(other_end.terrain == HEX_TERRAIN_WORMHOLE)
+			if(other_end.terrain == HEX_TERRAIN_ANOMALIES)
 				other_end.set_terrain(HEX_TERRAIN_EMPTY)
 	if(istype(system, /datum/star_system/random/hex_empty))
 		system.parallax_property = terrain_datum().parallax
 
 /datum/hexmap
-	/// Ruchome zjawiska: list("terrain", "hex", "dir", "tail")
+	/// Ruchome zjawiska: list("terrain", "hex", "dir", "tail", "tail_len")
 	var/list/drifters = list()
+	/// Kafle z terenem położonym przez ruchome zjawiska (hex -> teren). Nie trafiają do zapisu kampanii, a przy każdym
+	/// dryfie znikają i kładą się od nowa. Burza i asteroidy bywają też stałe, więc liczy się kafel, nie rodzaj terenu.
+	var/list/moving_laid = list()
 
 /// Hex na brzegu sektora (tam nie kładziemy losowego terenu)
 /datum/hexmap/proc/is_edge(datum/hex/H)
 	var/list/dims = sectors["[H.sector]"]
 	return H.col < 2 || H.row < 2 || H.col > dims["cols"] - 3 || H.row > dims["rows"] - 3
 
-/// Wolne hexy: bez układu i bez terenu
-/datum/hexmap/proc/free_hexes(sector, no_edge = TRUE)
+/// Wolne hexy: bez układu i bez terenu. Szlak handlowy zostaje czysty, chyba że allow_lane.
+/datum/hexmap/proc/free_hexes(sector, no_edge = TRUE, allow_lane = FALSE)
 	. = list()
 	for(var/id in hexes)
 		var/datum/hex/H = hexes[id]
 		if(H.system || H.terrain != HEX_TERRAIN_EMPTY || (sector && H.sector != sector))
 			continue
 		if(no_edge && is_edge(H))
+			continue
+		if(!allow_lane && trade_lane[H])
 			continue
 		. += H
 
@@ -466,7 +433,7 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 	var/laid = 0
 	while(length(queue) && laid < amount)
 		var/datum/hex/H = pick_n_take(queue)
-		if(!H.system && H.terrain == HEX_TERRAIN_EMPTY)
+		if(!H.system && H.terrain == HEX_TERRAIN_EMPTY && !trade_lane[H])
 			H.set_terrain(terrain)
 			laid++
 		for(var/datum/hex/N as anything in neighbours(H))
@@ -496,11 +463,32 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 	if(!(length(saved) && load_terrain(saved)))
 		lay_static_terrain()
 	lay_drifters()
-	for(var/i in 1 to 5)
+	for(var/i in 1 to 8)
 		spawn_random_terrain(HEX_TERRAIN_SIGNAL)
+	for(var/i in 1 to 5)
 		spawn_random_terrain(HEX_TERRAIN_ANOMALIES)
 
+/// Stały teren nowej kampanii: z układu mapy, a bez niego wokół układów według ich typu. Do tego tunele.
 /datum/hexmap/proc/lay_static_terrain()
+	if(layout)
+		lay_layout_terrain()
+	else
+		lay_procedural_terrain()
+	lay_wormholes(layout ? 2 : 3)
+
+/// Teren z hexmap_layout.json (makieta „Trzy szlaki”: każdy rodzaj terenu w podobnej liczbie kafli)
+/datum/hexmap/proc/lay_layout_terrain()
+	for(var/list/entry in layout["terrain"])
+		if(length(entry) < 4)
+			continue
+		var/datum/hex/H = hex_at(entry[1], entry[2], entry[3])
+		var/datum/hex_terrain/T = hex_terrain(entry[4])
+		if(!H || H.system || !T || T.moving)
+			continue
+		H.set_terrain(T.id)
+
+/// Teren bez układu mapy: wokół układów według ich typu ze starmap.json i kilka losowych skupisk
+/datum/hexmap/proc/lay_procedural_terrain()
 	for(var/name in system_hexes)
 		var/datum/hex/H = system_hexes[name]
 		var/datum/star_system/S = H.system
@@ -547,16 +535,13 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 	for(var/i in 1 to 3)
 		lay_random_blob(HEX_TERRAIN_NEBULA, 5)
 	for(var/i in 1 to 3)
-		lay_random_blob(HEX_TERRAIN_ELECTRICAL, rand(2, 3))
+		lay_random_blob(HEX_TERRAIN_STORM, rand(2, 3))
 	for(var/i in 1 to 2)
 		lay_random_blob(HEX_TERRAIN_JUNK, rand(2, 3))
-	for(var/i in 1 to 2)
-		var/list/free = free_hexes()
-		if(length(free))
-			var/datum/hex/H = pick(free)
-			H.set_terrain(HEX_TERRAIN_GRAVITY)
-	// tunele: pary w tym samym sektorze, co najmniej 8 kafli od siebie
-	for(var/i in 1 to 3)
+
+/// Tunele: pary pól anomalii w tym samym sektorze, co najmniej 8 kafli od siebie
+/datum/hexmap/proc/lay_wormholes(count)
+	for(var/i in 1 to count)
 		var/list/free = free_hexes()
 		if(!length(free))
 			break
@@ -567,17 +552,17 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 				far += B
 		if(!length(far))
 			continue
-		var/datum/hex/B = pick(far)
-		link_wormhole(A, B)
+		link_wormhole(A, pick(far))
 
 /datum/hexmap/proc/lay_random_blob(terrain, amount)
 	var/list/free = free_hexes()
 	if(length(free))
 		lay_blob(pick(free), terrain, amount)
 
+/// Tunel czasoprzestrzenny: oba końce to pola anomalii wskazujące na siebie
 /datum/hexmap/proc/link_wormhole(datum/hex/A, datum/hex/B)
-	A.set_terrain(HEX_TERRAIN_WORMHOLE)
-	B.set_terrain(HEX_TERRAIN_WORMHOLE)
+	A.set_terrain(HEX_TERRAIN_ANOMALIES)
+	B.set_terrain(HEX_TERRAIN_ANOMALIES)
 	A.wormhole_pair = B
 	B.wormhole_pair = A
 
@@ -590,7 +575,7 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 	for(var/id in tiles)
 		var/datum/hex/H = hexes[id]
 		var/datum/hex_terrain/T = hex_terrain(tiles[id])
-		if(!H || H.system || !T || T.moving || T.id == HEX_TERRAIN_WORMHOLE)
+		if(!H || H.system || !T || T.moving)
 			continue
 		H.set_terrain(T.id)
 		loaded++
@@ -604,23 +589,23 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 				loaded++
 	return loaded > 0
 
-/// Stały teren do zapisu kampanii
+/// Stały teren do zapisu kampanii: bez ruchomych zjawisk, tunele jako pary
 /datum/hexmap/proc/save_terrain()
 	var/list/tiles = list()
 	var/list/pairs = list()
 	for(var/id in hexes)
 		var/datum/hex/H = hexes[id]
-		var/datum/hex_terrain/T = H.terrain_datum()
-		if(T.id == HEX_TERRAIN_EMPTY || T.moving)
-			continue
-		if(T.id == HEX_TERRAIN_WORMHOLE)
-			if(H.wormhole_pair && H.id < H.wormhole_pair.id)
+		if(H.wormhole_pair)
+			if(H.id < H.wormhole_pair.id)
 				pairs += list(list(H.id, H.wormhole_pair.id))
+			continue
+		var/datum/hex_terrain/T = H.terrain_datum()
+		if(T.id == HEX_TERRAIN_EMPTY || T.moving || moving_laid[H])
 			continue
 		tiles[id] = T.id
 	return list("tiles" = tiles, "wormholes" = pairs)
 
-/// Burze jonowe z kwazarów, karpie w sektorze neutralnym, komety przy lodowych planetach
+/// Dryfujące burze (z kwazarów, jeśli są), ławice karpi w sektorze neutralnym i komety przy lodowych planetach
 /datum/hexmap/proc/lay_drifters()
 	drifters = list()
 	var/list/quasars = list()
@@ -632,46 +617,57 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 				quasars += H
 			if("ice_planet", "icefield")
 				ice += H
-	for(var/i in 1 to 3)
-		add_drifter(HEX_TERRAIN_ION, length(quasars) ? pick(quasars) : null)
-	for(var/i in 1 to 3)
-		add_drifter(HEX_TERRAIN_CARP, null, SECTOR_NEUTRAL)
 	for(var/i in 1 to 2)
-		add_drifter(HEX_TERRAIN_COMET, length(ice) ? pick(ice) : null)
+		add_drifter(HEX_TERRAIN_STORM, length(quasars) ? pick(quasars) : null, null, 1)
+	for(var/i in 1 to 3)
+		add_drifter(HEX_TERRAIN_CARP, null, SECTOR_NEUTRAL, 3)
+	for(var/i in 1 to 2)
+		add_drifter(HEX_TERRAIN_ASTEROIDS, length(ice) ? pick(ice) : null, null, 2) // kometa: asteroidy z ogonem
 	lay_moving()
 
-/datum/hexmap/proc/add_drifter(terrain, datum/hex/near, sector)
-	var/list/start = near ? free_neighbours(near) : list()
+/// Nowe ruchome zjawisko: zaczyna przy danym kaflu albo w losowym wolnym miejscu, z ogonem z sąsiednich kafli
+/datum/hexmap/proc/add_drifter(terrain, datum/hex/near, sector, tail_len = 0)
+	var/list/start = list()
+	if(near)
+		for(var/datum/hex/N as anything in free_neighbours(near))
+			if(!trade_lane[N])
+				start += N
 	if(!length(start))
 		start = free_hexes(sector)
 	if(!length(start))
 		return
-	drifters += list(list("terrain" = terrain, "hex" = pick(start), "dir" = rand(1, 6), "tail" = list()))
+	var/datum/hex/head = pick(start)
+	var/list/tail = list()
+	for(var/datum/hex/N as anything in shuffle(free_neighbours(head)))
+		if(length(tail) >= tail_len)
+			break
+		if(!trade_lane[N])
+			tail += N
+	drifters += list(list("terrain" = terrain, "hex" = head, "dir" = rand(1, 6), "tail" = tail, "tail_len" = tail_len))
 
 /// Kładzie ruchome zjawiska na mapie od nowa (kafel z okrętem gracza zostaje, jaki był)
 /datum/hexmap/proc/lay_moving()
 	var/datum/hex/player_hex = SSstar_system.find_main_overmap()?.current_hex()
-	for(var/id in hexes)
-		var/datum/hex/H = hexes[id]
+	var/list/kept = list()
+	for(var/datum/hex/H as anything in moving_laid)
+		if(H.terrain != moving_laid[H])
+			continue // teren kafla zmienił się w międzyczasie (np. nowy układ)
 		if(H == player_hex)
+			kept[H] = H.terrain
 			continue
-		if(H.terrain in list(HEX_TERRAIN_ION, HEX_TERRAIN_CARP, HEX_TERRAIN_COMET))
-			H.set_terrain(HEX_TERRAIN_EMPTY)
+		H.set_terrain(HEX_TERRAIN_EMPTY)
+	moving_laid = kept
 	for(var/list/D as anything in drifters)
-		var/datum/hex/H = D["hex"]
-		put_moving(H, D["terrain"], player_hex)
-		if(D["terrain"] == HEX_TERRAIN_ION)
-			for(var/datum/hex/N as anything in neighbours(H))
-				if(prob(35))
-					put_moving(N, HEX_TERRAIN_ION, player_hex)
+		put_moving(D["hex"], D["terrain"], player_hex)
 		for(var/datum/hex/T as anything in D["tail"])
 			put_moving(T, D["terrain"], player_hex)
 
 /datum/hexmap/proc/put_moving(datum/hex/H, terrain, datum/hex/player_hex)
-	if(H && H != player_hex && !H.system && H.terrain == HEX_TERRAIN_EMPTY)
+	if(H && H != player_hex && !H.system && H.terrain == HEX_TERRAIN_EMPTY && !trade_lane[H])
 		H.set_terrain(terrain)
+		moving_laid[H] = terrain
 
-/// Dryf: burze i komety lecą swoim kierunkiem, karpie krążą
+/// Dryf: burze i komety lecą swoim kierunkiem, karpie krążą; ogon to ostatnie kafle zjawiska. Szlak handlowy omijają.
 /datum/hexmap/proc/drift()
 	var/datum/hex/player_hex = SSstar_system.find_main_overmap()?.current_hex()
 	for(var/list/D as anything in drifters)
@@ -680,21 +676,21 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 		if(D["terrain"] == HEX_TERRAIN_CARP)
 			var/list/options = list()
 			for(var/datum/hex/N as anything in neighbours(H))
-				if(!N.system && N != player_hex)
+				if(!N.system && N != player_hex && !trade_lane[N])
 					options += N
 			if(length(options))
 				next = pick(options)
 		else
 			var/list/dir = GLOB.hex_axial_dirs[D["dir"]]
 			next = hex_axial(H.sector, H.q + dir[1], H.r + dir[2])
-			if(!next || next.system || next == player_hex || is_edge(next) || prob(25))
+			if(!next || next.system || next == player_hex || is_edge(next) || trade_lane[next] || prob(25))
 				D["dir"] = rand(1, 6)
 				next = null
 		if(!next)
 			continue
-		if(D["terrain"] == HEX_TERRAIN_COMET)
-			var/list/tail = list(H) + D["tail"]
-			D["tail"] = tail.Copy(1, min(length(tail), 2) + 1)
+		if(D["tail_len"])
+			var/list/tail = list(H) + D["tail"] - next
+			D["tail"] = tail.Copy(1, min(length(tail), D["tail_len"]) + 1)
 		D["hex"] = next
 	lay_moving()
 
@@ -703,7 +699,7 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 	var/count = 0
 	for(var/id in hexes)
 		var/datum/hex/H = hexes[id]
-		if(H.terrain == terrain)
+		if(H.terrain == terrain && !H.wormhole_pair)
 			count++
 	if(count >= (terrain == HEX_TERRAIN_SIGNAL ? HEX_MAX_SIGNALS : HEX_MAX_ANOMALY_FIELDS))
 		return
@@ -734,8 +730,10 @@ GLOBAL_LIST_EMPTY(hex_terrains)
 	drift()
 	addtimer(CALLBACK(src, PROC_REF(drift_tick)), rand(HEX_DRIFT_MIN, HEX_DRIFT_MAX))
 
-/// Okręt gracza odlatuje z kafla: zbadany sygnał albo pole anomalii znika
+/// Okręt gracza odlatuje z kafla: zbadany sygnał albo pole anomalii znika (tunel zostaje)
 /datum/hex/proc/on_player_left()
+	if(wormhole_pair)
+		return
 	if(terrain in list(HEX_TERRAIN_SIGNAL, HEX_TERRAIN_ANOMALIES))
 		set_terrain(HEX_TERRAIN_EMPTY)
 

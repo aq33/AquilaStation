@@ -50,10 +50,10 @@
 	var/list/event_terrains = list(
 		/datum/round_event_control/aquila_hex_resource_drift = HEX_TERRAIN_ASTEROIDS,
 		/datum/round_event_control/aquila_hex_resource_pods = HEX_TERRAIN_SIGNAL,
-		/datum/round_event_control/aquila_hex_mystery_gift = HEX_TERRAIN_WORMHOLE,
+		/datum/round_event_control/aquila_hex_mystery_gift = HEX_TERRAIN_SIGNAL,
 		/datum/round_event_control/aquila_hex_derelict_satellite = HEX_TERRAIN_SIGNAL,
 		/datum/round_event_control/aquila_hex_old_vendotron = HEX_TERRAIN_JUNK,
-		/datum/round_event_control/aquila_hex_travelling_trader = HEX_TERRAIN_WORMHOLE,
+		/datum/round_event_control/aquila_hex_travelling_trader = HEX_TERRAIN_SIGNAL,
 		/datum/round_event_control/aquila_hex_intercepted_contraband = HEX_TERRAIN_MINES,
 		/datum/round_event_control/aquila_hex_bluespace_crystal_infestation = HEX_TERRAIN_ASTEROIDS,
 	)

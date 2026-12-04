@@ -39289,5 +39289,9 @@
 "<span class='warning'>Okręt główny nie jest w systemie gwiezdnym, nie przywołano kontaktów.</span>": "<span class='warning'>The main ship is not in a star system, no contacts were summoned.</span>",
 "[key_name_admin(user)] przywołał kontakt do testu analizy sygnatury: [ADMIN_VERBOSEJMP(ship)].": "[key_name_admin(user)] summoned a contact for the signature analysis test: [ADMIN_VERBOSEJMP(ship)].",
 "Sygnatura musi się zmienić przed ponowną klasyfikacją.": "The signature must change before classifying again.",
-"Ponowna klasyfikacja za ${wait} s": "Reclassify in ${wait} s"
+"Ponowna klasyfikacja za ${wait} s": "Reclassify in ${wait} s",
+"Tunel czasoprzestrzenny [col],[row]": "Wormhole [col],[row]",
+"Burza": "Storm",
+"Wyładowania w instalacji, prawa jonowe SI i zanik łączności. Część burz dryfuje.": "Electrical discharges, AI ion laws and communication blackouts. Some storms drift.",
+"Anomalie na pokładzie do zneutralizowania. Znika po zbadaniu. Para pól to tunel czasoprzestrzenny: wejście przenosi na drugi koniec.": "Anomalies on board to neutralise. Disappears once explored. A pair of fields is a wormhole: entering one takes you to the other end."
 }

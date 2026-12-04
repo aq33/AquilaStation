@@ -41,6 +41,8 @@
 		placed++
 		TEST_ASSERT_EQUAL(S.hex.system, S, "The hex of [S] points at another system")
 		TEST_ASSERT_EQUAL(S.hex.sector, S.sector || SECTOR_NEUTRAL, "[S] was put into another sector")
+		if(GLOB.hexmap.layout?["gates"])
+			continue // bramy z układu mapy sprawdza hexmap_layout
 		for(var/other_name in S.initial_adjacencies)
 			var/datum/star_system/other = SSstar_system.system_by_id(other_name)
 			if(other?.hex && other.hex.sector != S.hex.sector)
@@ -414,7 +416,7 @@
 	for(var/id in GLOB.hexmap.hexes)
 		var/datum/hex/H = GLOB.hexmap.hexes[id]
 		if(H.terrain != HEX_TERRAIN_EMPTY)
-			saved[H] = list(H.terrain, H.wormhole_pair)
+			saved[H] = list(H.terrain, H.wormhole_pair, GLOB.hexmap.moving_laid[H])
 			H.terrain = HEX_TERRAIN_EMPTY
 			H.wormhole_pair = null
 	return saved
@@ -438,7 +440,7 @@
 		TEST_ASSERT(hex_terrain(H.terrain), "Hex [id] has an unknown terrain [H.terrain]")
 		TEST_ASSERT(!H.system || istype(H.system, /datum/star_system/random/hex_empty), "The system hex [id] ([H.system]) has terrain [H.terrain]")
 		kinds[H.terrain] = TRUE
-		if(H.terrain == HEX_TERRAIN_WORMHOLE)
+		if(H.wormhole_pair)
 			TEST_ASSERT(H.wormhole_pair, "Wormhole [id] has no other end")
 			TEST_ASSERT_EQUAL(H.wormhole_pair.wormhole_pair, H, "Wormhole [id] and its other end do not point at each other")
 			TEST_ASSERT_EQUAL(H.wormhole_pair.sector, H.sector, "Wormhole [id] leads to another sector")
@@ -455,7 +457,8 @@
 		for(var/datum/hex/H as anything in before)
 			var/list/entry = before[H]
 			var/datum/hex_terrain/T = hex_terrain(entry[1])
-			if(T.moving)
+			// ruchome zjawisko albo dryfujący teren stały (kometa = pole meteorów); koniec tunelu to pole anomalii, ale stałe (zapisywane jako para)
+			if((T.moving || entry[3]) && !entry[2])
 				if(H.terrain != HEX_TERRAIN_EMPTY)
 					fail = "Moving terrain [T.id] on [H.id] was saved with the campaign"
 					break

@@ -10,7 +10,7 @@
 /// Kafle mapy hex bez stref zagrożeń: pusta przestrzeń i kafle, których treść daje sama mapa (eventy, miny, sygnał).
 /// Pole asteroid, mgławica, burze, promieniowanie i rozbłyski mają własne eventy kafla (hexmap/hex_terrain.dm), więc strefy
 /// w układzie by je dublowały.
-GLOBAL_LIST_INIT(hazard_quiet_terrains, list("empty", "signal", "carp", "anom", "wh", "mines", "meteor", "nebula", "estorm", "storm", "rad", "flare"))
+GLOBAL_LIST_INIT(hazard_quiet_terrains, list("empty", "signal", "carp", "anom", "mines", "meteor", "nebula", "storm", "rad", "flare"))
 
 /datum/star_system
 	/// AQUILA - strefy zagrożeń już rozmieszczone (apply_system_effects() bywa wołane więcej niż raz)
@@ -39,9 +39,7 @@ GLOBAL_LIST_INIT(hazard_quiet_terrains, list("empty", "signal", "carp", "anom", 
 			return "junk"
 		if("nebula", "gas")
 			return "nebula"
-		if("hazardous")
-			return "estorm"
-		if("quasar")
+		if("hazardous", "quasar")
 			return "storm"
 		if("radioactive")
 			return "rad"
@@ -63,8 +61,6 @@ GLOBAL_LIST_INIT(hazard_quiet_terrains, list("empty", "signal", "carp", "anom", 
 			)
 		if("grav")
 			return list(/obj/effect/overmap_anomaly/hazard/gravity_well = 1)
-		if("comet")
-			return list(/obj/effect/overmap_anomaly/hazard/speed/debris_field = 1)
 		if("bh") // Czarna dziura: jak dawniej w układach NSV
 			return list(/obj/effect/overmap_anomaly/hazard/speed/debris_field = 1)
 	return null
@@ -74,7 +70,7 @@ GLOBAL_LIST_INIT(hazard_quiet_terrains, list("empty", "signal", "carp", "anom", 
 	switch(terrain)
 		if("junk")
 			return rand(1, 3)
-		if("grav", "comet")
+		if("grav")
 			return 1
 	return rand(0, 2)
 

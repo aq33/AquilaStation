@@ -212,7 +212,7 @@ GLOBAL_VAR_INIT(hex_last_ship_event, 0)
 	if(!via_wormhole)
 		hex_stay_antag = FALSE
 		hex_fire_tile_event(H, TRUE)
-		if(H.terrain == HEX_TERRAIN_WORMHOLE && H.wormhole_pair)
+		if(H.wormhole_pair)
 			hex_wormhole_exit = H.wormhole_pair
 			addtimer(CALLBACK(src, PROC_REF(hex_wormhole_transit), H), 5 SECONDS)
 			return

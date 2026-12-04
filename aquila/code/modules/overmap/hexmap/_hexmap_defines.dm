@@ -39,16 +39,14 @@
 #define HEX_TERRAIN_ASTEROIDS "meteor"
 #define HEX_TERRAIN_JUNK "junk"
 #define HEX_TERRAIN_NEBULA "nebula"
-#define HEX_TERRAIN_ELECTRICAL "estorm"
-#define HEX_TERRAIN_ION "storm"
+/// Burza: dawne burze elektryczna ("estorm") i jonowa ("storm") w jednym terenie
+#define HEX_TERRAIN_STORM "storm"
 #define HEX_TERRAIN_RADIATION "rad"
 #define HEX_TERRAIN_FLARE "flare"
 #define HEX_TERRAIN_ANOMALIES "anom"
 #define HEX_TERRAIN_GRAVITY "grav"
 #define HEX_TERRAIN_CARP "carp"
-#define HEX_TERRAIN_WORMHOLE "wh"
 #define HEX_TERRAIN_BLACK_HOLE "bh"
-#define HEX_TERRAIN_COMET "comet"
 #define HEX_TERRAIN_MINES "mines"
 #define HEX_TERRAIN_SIGNAL "signal"
 
@@ -58,7 +56,7 @@
 /// Najwięcej sygnałów i pól anomalii naraz na całej mapie
 #define HEX_MAX_SIGNALS 10
 #define HEX_MAX_ANOMALY_FIELDS 12
-/// Burze, kometa i karpie przesuwają się o kafel co tyle
+/// Dryfujące burze, komety (asteroidy w ruchu) i karpie przesuwają się o kafel co tyle
 #define HEX_DRIFT_MIN (10 MINUTES)
 #define HEX_DRIFT_MAX (15 MINUTES)
 
@@ -165,7 +163,10 @@
 
 /// Zapis stanu mapy hex obok starmap.json
 #define HEXMAP_SAVE_PATH "config/starmap/hexmap.json"
-#define HEXMAP_SAVE_VERSION 1
+/// 2: układ „Trzy szlaki” (hexmap_layout.json), Burza, tunele jako pary pól anomalii. Starszy zapis = nowa kampania.
+#define HEXMAP_SAVE_VERSION 2
+/// Układ mapy hex: wymiary sektorów, pozycje układów, bramy, stały teren, Badlands i szlak handlowy
+#define HEXMAP_LAYOUT_PATH "config/starmap/hexmap_layout.json"
 /// Kopie kampanii
 #define CAMPAIGN_BACKUP_DIR "data/campaign_backups/"
 #define CAMPAIGN_BACKUP_AUTO_KEEP 10

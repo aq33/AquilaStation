@@ -283,7 +283,7 @@
 	var/datum/hex/H
 	for(var/id in GLOB.hexmap.hexes)
 		var/datum/hex/candidate = GLOB.hexmap.hexes[id]
-		if(candidate.system || candidate.terrain == HEX_TERRAIN_EMPTY || candidate.terrain == HEX_TERRAIN_WORMHOLE || GLOB.hexmap.is_edge(candidate))
+		if(candidate.system || candidate.terrain == HEX_TERRAIN_EMPTY || candidate.wormhole_pair || GLOB.hexmap.is_edge(candidate))
 			continue
 		H = candidate
 		break

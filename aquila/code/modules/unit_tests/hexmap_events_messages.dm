@@ -24,9 +24,9 @@
 		/datum/round_event_control/aquila_hex_cargo_gifts = HEX_TERRAIN_EMPTY,
 		/datum/round_event_control/aquila_hex_centcom_questionnaire = HEX_TERRAIN_EMPTY,
 		/datum/round_event_control/aquila_hex_money_bonus = HEX_TERRAIN_EMPTY,
-		/datum/round_event_control/aquila_hex_computer_update = HEX_TERRAIN_ION,
-		/datum/round_event_control/aquila_hex_new_space_law = HEX_TERRAIN_ION,
-		/datum/round_event_control/aquila_hex_ian_storm = HEX_TERRAIN_WORMHOLE,
+		/datum/round_event_control/aquila_hex_computer_update = HEX_TERRAIN_STORM,
+		/datum/round_event_control/aquila_hex_new_space_law = HEX_TERRAIN_STORM,
+		/datum/round_event_control/aquila_hex_ian_storm = HEX_TERRAIN_ANOMALIES,
 	)
 	hex_terrain(HEX_TERRAIN_EMPTY)
 	for(var/path in allowed_terrains)

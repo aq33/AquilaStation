@@ -80,7 +80,7 @@
 		/datum/round_event_control/aquila_hex_syndicate_assassination = HEX_TERRAIN_MINES,
 		/datum/round_event_control/aquila_hex_tear = HEX_TERRAIN_FLARE,
 		/datum/round_event_control/aquila_hex_demon_incursion = HEX_TERRAIN_FLARE,
-		/datum/round_event_control/aquila_hex_tear_honk = HEX_TERRAIN_WORMHOLE,
+		/datum/round_event_control/aquila_hex_tear_honk = HEX_TERRAIN_ANOMALIES,
 	)
 	var/list/antag_terrains = list(
 		/datum/round_event_control/aquila_hex_sleeper_agent = HEX_TERRAIN_MINES,

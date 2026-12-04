@@ -1,6 +1,7 @@
 // AQUILA - siatka hex mapy strategicznej. Każdy sektor (1 Sol, 2 neutralny, 3 Syndykat) to osobna mapa,
-// jak w oknie mapy gwiezdnej; sektory łączą bramy na szlakach międzysektorowych ze starmap.json.
-// Układy z mapy leżą na hexach wyliczonych z ich x, y. Pusty hex dostaje układ dopiero, gdy ktoś do niego skacze.
+// jak w oknie mapy gwiezdnej. Układ mapy z config/starmap/hexmap_layout.json („Trzy szlaki”) podaje wymiary sektorów,
+// kafle układów, bramy, Badlands i szlak handlowy; bez niego układy leżą na hexach wyliczonych z ich x, y, a sektory
+// łączą bramy na szlakach międzysektorowych ze starmap.json. Pusty hex dostaje układ dopiero, gdy ktoś do niego skacze.
 
 GLOBAL_DATUM(hexmap, /datum/hexmap)
 
@@ -42,6 +43,8 @@ GLOBAL_LIST_INIT(hex_axial_dirs, list(list(1, 0), list(1, -1), list(0, -1), list
 /datum/hex/proc/display_name()
 	if(system && !istype(system, /datum/star_system/random/hex_empty) && !system.hidden) // ukryty układ wygląda jak jego kafel
 		return system.name
+	if(wormhole_pair)
+		return "Tunel czasoprzestrzenny [col],[row]"
 	if(terrain != HEX_TERRAIN_EMPTY)
 		return "[terrain_datum().name] [col],[row]"
 	return "Pusty kafel [col],[row]"
@@ -56,6 +59,12 @@ GLOBAL_LIST_INIT(hex_axial_dirs, list(list(1, 0), list(1, -1), list(0, -1), list
 	/// nazwa układu -> /datum/hex
 	var/list/system_hexes = list()
 	var/built = FALSE
+	/// Układ mapy z hexmap_layout.json albo null (siatka z x, y układów)
+	var/list/layout
+	/// Kafle szlaku handlowego (hex -> TRUE): bez ruchomych zjawisk i losowego terenu
+	var/list/trade_lane = list()
+	/// Kafle obszaru Badlands (hex -> TRUE): tam trafiają losowe układy Badlands Lite
+	var/list/badlands_area = list()
 
 /datum/hexmap/proc/hex_by_id(id)
 	RETURN_TYPE(/datum/hex)
@@ -91,6 +100,9 @@ GLOBAL_LIST_INIT(hex_axial_dirs, list(list(1, 0), list(1, -1), list(0, -1), list
 	axial = list()
 	sectors = list()
 	system_hexes = list()
+	trade_lane = list()
+	badlands_area = list()
+	layout = hexmap_load_layout()
 	var/list/by_sector = list()
 	for(var/datum/star_system/S as anything in systems_in)
 		if(!S || istype(S, /datum/star_system/random))
@@ -121,21 +133,92 @@ GLOBAL_LIST_INIT(hex_axial_dirs, list(list(1, 0), list(1, -1), list(0, -1), list
 					min_x = min(min_x, 26)
 					max_x = max(max_x, 72)
 					max_y = max(max_y, 156)
-		var/cols = CEILING((max_x - min_x) / HEX_UNITS_PER_HEX, 1) + HEX_MARGIN * 2 + 1
-		var/rows = CEILING((max_y - min_y) / (HEX_UNITS_PER_HEX * 0.866), 1) + HEX_MARGIN * 2 + 1
-		sectors["[sec]"] = list("cols" = cols, "rows" = rows, "min_x" = min_x, "max_y" = max_y)
-		for(var/row in 0 to rows - 1)
-			for(var/col in 0 to cols - 1)
-				var/datum/hex/H = new(sec, col, row)
-				H.approx_x = min_x + (col - HEX_MARGIN + ((row & 1) ? 0.5 : 0)) * HEX_UNITS_PER_HEX
-				H.approx_y = max_y - (row - HEX_MARGIN) * HEX_UNITS_PER_HEX * 0.866
-				hexes[H.id] = H
-				axial["[sec]:[H.q]:[H.r]"] = H
+		var/list/layout_dims = layout?["sectors"]?["[sec]"]
+		if(length(layout_dims) >= 2)
+			// Układ mapy: wymiary z pliku, x, y służą tylko układom spoza pliku (hexmap_layout_position())
+			var/cols = layout_dims[1]
+			var/rows = layout_dims[2]
+			sectors["[sec]"] = list("cols" = cols, "rows" = rows, "min_x" = min_x, "max_x" = max_x, "min_y" = min_y, "max_y" = max_y, "layout" = TRUE)
+			for(var/row in 0 to rows - 1)
+				for(var/col in 0 to cols - 1)
+					var/datum/hex/H = new(sec, col, row)
+					H.approx_x = min_x + clamp((col - 1) / max(cols - 3, 1), 0, 1) * (max_x - min_x)
+					H.approx_y = max_y - clamp((row - 1) / max(rows - 3, 1), 0, 1) * (max_y - min_y)
+					hexes[H.id] = H
+					axial["[sec]:[H.q]:[H.r]"] = H
+		else
+			var/cols = CEILING((max_x - min_x) / HEX_UNITS_PER_HEX, 1) + HEX_MARGIN * 2 + 1
+			var/rows = CEILING((max_y - min_y) / (HEX_UNITS_PER_HEX * 0.866), 1) + HEX_MARGIN * 2 + 1
+			sectors["[sec]"] = list("cols" = cols, "rows" = rows, "min_x" = min_x, "max_y" = max_y)
+			for(var/row in 0 to rows - 1)
+				for(var/col in 0 to cols - 1)
+					var/datum/hex/H = new(sec, col, row)
+					H.approx_x = min_x + (col - HEX_MARGIN + ((row & 1) ? 0.5 : 0)) * HEX_UNITS_PER_HEX
+					H.approx_y = max_y - (row - HEX_MARGIN) * HEX_UNITS_PER_HEX * 0.866
+					hexes[H.id] = H
+					axial["[sec]:[H.q]:[H.r]"] = H
 		sortTim(sec_systems, GLOBAL_PROC_REF(cmp_star_system_name))
 		for(var/datum/star_system/S as anything in sec_systems)
 			place_system(S)
+	load_layout_areas()
 	built = TRUE
 	link_gates(systems_in)
+
+/// Czytany układ mapy (hexmap_layout.json) albo null
+/proc/hexmap_load_layout(path = HEXMAP_LAYOUT_PATH)
+	if(!fexists(path))
+		return
+	var/list/data
+	try
+		data = json_decode(rustg_file_read(path))
+	catch
+		return
+	if(!islist(data) || !islist(data["sectors"]) || !islist(data["systems"]))
+		return
+	return data
+
+/// Szlak handlowy i obszar Badlands z układu mapy
+/datum/hexmap/proc/load_layout_areas()
+	if(!layout)
+		return
+	for(var/key in list("trade_lane", "badlands"))
+		var/list/area = layout[key]
+		if(!islist(area) || !islist(area["cells"]))
+			continue
+		var/list/target = key == "trade_lane" ? trade_lane : badlands_area
+		for(var/list/cell in area["cells"])
+			var/datum/hex/H = length(cell) >= 2 ? hex_at(area["sector"], cell[1], cell[2]) : null
+			if(H)
+				target[H] = TRUE
+
+/**
+ * Kafel startowy układu na siatce z układu mapy: pozycja z pliku, a układ spoza pliku według x, y przeskalowanych
+ * na sektor. Losowy układ Badlands Lite trafia na najbliższy wolny kafel obszaru Badlands.
+ */
+/datum/hexmap/proc/hexmap_layout_position(datum/star_system/S, list/dims)
+	RETURN_TYPE(/datum/hex)
+	var/sec = S.sector || SECTOR_NEUTRAL
+	var/list/pos = layout["systems"][S.name]
+	if(length(pos) >= 3 && pos[1] == sec)
+		return hex_at(sec, pos[2], pos[3])
+	var/span_x = max(dims["max_x"] - dims["min_x"], 1)
+	var/span_y = max(dims["max_y"] - dims["min_y"], 1)
+	var/col = clamp(round((S.x - dims["min_x"]) / span_x * (dims["cols"] - 3) + 1, 1), 0, dims["cols"] - 1)
+	var/row = clamp(round((dims["max_y"] - S.y) / span_y * (dims["rows"] - 3) + 1, 1), 0, dims["rows"] - 1)
+	var/datum/hex/guess = hex_at(sec, col, row)
+	if(istype(S, /datum/star_system/random) && length(badlands_area))
+		var/datum/hex/best
+		var/best_distance = INFINITY
+		for(var/datum/hex/H as anything in badlands_area)
+			if(H.sector != sec || H.system || (built && H.terrain != HEX_TERRAIN_EMPTY))
+				continue
+			var/d = distance(H, guess)
+			if(d < best_distance)
+				best_distance = d
+				best = H
+		if(best)
+			return best
+	return guess
 
 /proc/cmp_star_system_name(datum/star_system/a, datum/star_system/b)
 	return sorttext(b.name, a.name)
@@ -147,11 +230,17 @@ GLOBAL_LIST_INIT(hex_axial_dirs, list(list(1, 0), list(1, -1), list(0, -1), list
 	var/list/dims = sectors["[S.sector || SECTOR_NEUTRAL]"]
 	if(!dims)
 		return
-	var/col = round((S.x - dims["min_x"]) / HEX_UNITS_PER_HEX + HEX_MARGIN, 1)
-	var/row = round((dims["max_y"] - S.y) / (HEX_UNITS_PER_HEX * 0.866) + HEX_MARGIN, 1)
-	col = clamp(col, 0, dims["cols"] - 1)
-	row = clamp(row, 0, dims["rows"] - 1)
-	var/datum/hex/start = hex_at(S.sector || SECTOR_NEUTRAL, col, row)
+	var/datum/hex/start
+	if(dims["layout"])
+		start = hexmap_layout_position(S, dims)
+	else
+		var/col = round((S.x - dims["min_x"]) / HEX_UNITS_PER_HEX + HEX_MARGIN, 1)
+		var/row = round((dims["max_y"] - S.y) / (HEX_UNITS_PER_HEX * 0.866) + HEX_MARGIN, 1)
+		col = clamp(col, 0, dims["cols"] - 1)
+		row = clamp(row, 0, dims["rows"] - 1)
+		start = hex_at(S.sector || SECTOR_NEUTRAL, col, row)
+	if(!start)
+		return
 	// Po budowie mapy (Badlands Lite co rundę, układy admina) teren już leży: układ szuka kafla bez terenu, bo wyparty
 	// teren nie wraca (zapis kampanii pomija kafle z układem), a koniec tunelu kasowałby też drugi koniec
 	var/datum/hex/free = start
@@ -186,8 +275,16 @@ GLOBAL_LIST_INIT(hex_axial_dirs, list(list(1, 0), list(1, -1), list(0, -1), list
 	system_hexes[S.name] = free
 	return free
 
-/// Bramy: szlaki ze starmap.json łączące układy różnych sektorów
+/// Bramy: z układu mapy, a bez niego szlaki ze starmap.json łączące układy różnych sektorów
 /datum/hexmap/proc/link_gates(list/systems_in)
+	if(islist(layout?["gates"]))
+		for(var/list/pair in layout["gates"])
+			var/datum/hex/A = length(pair) >= 2 ? system_hexes[pair[1]] : null
+			var/datum/hex/B = length(pair) >= 2 ? system_hexes[pair[2]] : null
+			if(A && B && A.sector != B.sector)
+				LAZYOR(A.gates, B)
+				LAZYOR(B.gates, A)
+		return
 	for(var/datum/star_system/S as anything in systems_in)
 		if(!S?.hex)
 			continue
