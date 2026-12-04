@@ -63,6 +63,18 @@
 	TEST_ASSERT_NULL(mage.anti_magic_check(TRUE, FALSE, FALSE, FALSE), "Obroża chroni przed cudzą magią")
 	TEST_ASSERT(SEND_SIGNAL(mage, COMSIG_MOB_BEFORE_SPELL_CAST, null, mage) & SPELL_CANCEL_CAST, "Obroża nie blokuje nowych zaklęć")
 	TEST_ASSERT(mage.occult_muted(), "Obroża nie blokuje mocy kultu krwi")
+	// zaklęcie krwi z dłoni (ogłuszenie) nie idzie przez akcję kultu, więc obroża blokuje je osobno
+	mage.mind_initialize()
+	var/datum/antagonist/cult/cult_datum = new
+	cult_datum.ignore_implant = TRUE
+	mage.mind.add_antag_datum(cult_datum)
+	var/datum/action/innate/cult/blood_spell/stun/stun_spell = new
+	var/obj/item/melee/blood_magic/stun/stun_hand = allocate(/obj/item/melee/blood_magic/stun, null, stun_spell)
+	var/mob/living/carbon/human/stun_target = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(!stun_hand.pre_attack(stun_target, mage), "Obroża nie blokuje zaklęcia krwi z dłoni")
+	QDEL_NULL(stun_hand)
+	qdel(stun_spell)
+	mage.mind.remove_antag_datum(/datum/antagonist/cult)
 	var/datum/action/vampire/vampire_power = new
 	vampire_power.Grant(mage)
 	TEST_ASSERT(!vampire_power.can_use(), "Obroża nie blokuje mocy wampira")

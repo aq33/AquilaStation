@@ -195,11 +195,11 @@ GLOBAL_LIST_EMPTY(aq_prisoner_collars)
 		return TRUE
 	return ..()
 
-// Talizman dotykowy (np. ogłuszenie) nie sprawdza occult_muted()
-/obj/item/talisman/attack(mob/living/target, mob/living/user)
-	if(spell_type && IS_CULTIST(user) && user.aq_antimagic_collar())
-		to_chat(user, "<span class='warning'>Obroża tłumi moc talizmanu!</span>")
-		return
+// Zaklęcie krwi trzymane w dłoni (np. ogłuszenie) działa przez afterattack, a nie przez akcję kultu z occult_muted()
+/obj/item/melee/blood_magic/pre_attack(atom/target, mob/living/user, params)
+	if(iscultist(user) && user.aq_antimagic_collar())
+		to_chat(user, "<span class='warning'>Obroża tłumi magię krwi!</span>")
+		return FALSE
 	return ..()
 
 // Wampir: wszystkie moce idą przez can_use()
