@@ -92,7 +92,7 @@
 	chair.open_machine()
 	chair.finish_interrogation()
 	TEST_ASSERT(!HAS_TRAIT(victim, TRAIT_DEAF), "The person who left the chair early stayed deaf")
-	TEST_ASSERT(!HAS_TRAIT_FROM(victim, TRAIT_BLIND, HYPNOCHAIR_TRAIT), "The person who left the chair early stayed blind")
+	TEST_ASSERT(!HAS_TRAIT_FROM(victim, TRAIT_BLIND, "hypnochair"), "The person who left the chair early stayed blind")
 	TEST_ASSERT(!victim.has_trauma_type(/datum/brain_trauma/severe/hypnotic_trigger), "The person who left the chair early still got the trigger")
 
 	// Przeciągnięcie drugiej osoby nie zamyka jej w zajętym fotelu
