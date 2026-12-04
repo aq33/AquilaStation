@@ -208,6 +208,7 @@ CONTINUOUS SECRET_EXTENDED
 ## will still be actively rebalanced around the SUGGESTED populations, not your overrides.
 ## Notes: For maximum number of players a value of -1 means no maximum. Setting minimums to
 ## VERY low numbers (< 5) can lead to errors if the roundtypes were not designed for that.
+## AQUILA: duże antagi drużynowe (kult, nuke ops, rewolucja, gangi, infiltracja i podobne) od 20 graczy.
 
 MIN_POP TRAITOR 5
 MAX_POP TRAITOR -1
@@ -230,13 +231,13 @@ MIN_POP TRAITORHORROR 10
 MAX_POP TRAITORHORROR -1
 
 
-MIN_POP NUCLEAR 15
+MIN_POP NUCLEAR 20
 MAX_POP NUCLEAR -1
 
-MIN_POP REVOLUTION 15
+MIN_POP REVOLUTION 20
 MAX_POP REVOLUTION -1
 
-MIN_POP CULT 15
+MIN_POP CULT 20
 MAX_POP CULT -1
 
 MIN_POP CHANGELING 10
@@ -254,10 +255,10 @@ MAX_POP DEVIL -1
 MIN_POP DEVIL_AGENTS 25
 MAX_POP DEVIL_AGENTS -1
 
-MIN_POP INCURSION 15
+MIN_POP INCURSION 20
 MAX_POP INCURSION -1
 
-MIN_POP GANG 15
+MIN_POP GANG 20
 MAX_POP GANG -1
 
 ## Setting at least one mode to be playable at 0/1 players is required.
@@ -273,16 +274,16 @@ MAX_POP HERESY -1
 MIN_POP DYNAMIC 10
 
 
-MIN_POP OVERTHROW 15
+MIN_POP OVERTHROW 20
 MAX_POP OVERTHROW -1
 
-MIN_POP MONKEY 15
+MIN_POP MONKEY 20
 MAX_POP MONKEY -1
 
 MIN_POP VAMPIRE 10
 MIN_POP TRAITORVAMP 10
 MIN_POP BLOODLING 15
-MIN_POP INFILTRATION 5
+MIN_POP INFILTRATION 20
 MIN_POP DARKSPAWN 20
 MIN_POP MALF 15
 
