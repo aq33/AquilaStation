@@ -20,6 +20,9 @@
 		return
 	for(var/mob/living/M in oview(XENOA_TRAIT_BALLOON_HINT_DIST, get_turf(component_parent.parent)))
 		do_hint(M)
+	//aquila: nowe usterki (aquila_*.dm) najpierw ostrzegają, a działają po chwili (PRC6)
+	if(xenoa_warning)
+		xenoa_malfunction_start()
 
 /datum/xenoartifact_trait/malfunction/do_hint(mob/user, atom/item)
 	//If they have science goggles, or equivilent, they are shown exatcly what trait this is

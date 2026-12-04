@@ -48,6 +48,9 @@
 
 	///States
 	var/calcified = FALSE
+	///aquila: opóźnienie działania cech po aktywacji (właściwość Delayed)
+	var/trigger_delay = 0
+	var/delayed_trigger_timer
 	var/calibrated = FALSE
 	var/atom/movable/artifact_particle_holder/calibrated_holder
 
@@ -104,6 +107,9 @@
 	material_description = get_material_desc()
 	//Setup description stuff
 	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examined))
+	//aquila: bodziec z mikrofalówki (stimuli.dm)
+	if(isitem(parent))
+		RegisterSignal(parent, COMSIG_ITEM_MICROWAVE_ACT, PROC_REF(on_microwave))
 
 /datum/component/xenoartifact/Destroy(force)
 	if(!QDELETED(parent))
@@ -127,11 +133,22 @@
 	return ..()
 
 ///Used to trigger all our traits in order
-/datum/component/xenoartifact/proc/trigger(force)
+/datum/component/xenoartifact/proc/trigger(force, delayed = FALSE)
 	//Timer logic
 	if((use_cooldown_timer || cooldown_override) && !force)
 		return
-	else if(use_cooldown_timer)
+	//aquila: w zamkniętym kontenerze anomalii artefakt nie działa
+	if(is_contained())
+		return
+	//aquila: właściwość Delayed odpala cechy kilka sekund po aktywacji
+	if(trigger_delay && !delayed)
+		if(delayed_trigger_timer)
+			return
+		delayed_trigger_timer = addtimer(CALLBACK(src, PROC_REF(trigger), TRUE, TRUE), trigger_delay, TIMER_STOPPABLE)
+		playsound(get_turf(parent), 'sound/machines/buzz-sigh.ogg', 20, TRUE)
+		return
+	delayed_trigger_timer = null
+	if(use_cooldown_timer)
 		reset_timer(use_cooldown_timer)
 	//Sound hint
 	if(play_hint_sound)
@@ -205,6 +222,9 @@
 	//Anti-artifact check
 	if(anti_check(target, type) && !force)
 		return
+	//aquila: zamknięty w kontenerze anomalii nie obiera celów
+	if(is_contained())
+		return
 	//Prexisting check
 	if((target in targets) && !force)
 		return
@@ -228,6 +248,9 @@
 	var/mob/living/carbon/M = user
 	if(iscarbon(user) && M.can_see_reagents() || isobserver(user))
 		examine_text += "<span class='notice'>[parent] wygląda na wykonany z materiału o cechach: [trim(material_description)].</span>"
+	//aquila: pochodzenie artefaktu widać na oko (origins.dm)
+	if(artifact_material.examine_hint)
+		examine_text += "<span class='notice'>[artifact_material.examine_hint]</span>"
 	//Special case for observers that shows all the traits
 	if(isobserver(user))
 		for(var/i in traits_catagories)

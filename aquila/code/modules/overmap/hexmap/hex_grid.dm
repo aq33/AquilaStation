@@ -403,7 +403,7 @@ GLOBAL_LIST_INIT(hex_axial_dirs, list(list(1, 0), list(1, -1), list(0, -1), list
 /// Czy frakcje są sobie wrogie (NT, SolGov i WhiteRapids to jeden blok; piraci i nieznana frakcja Alicorna wrodzy wszystkim;
 /// niezależni nikomu)
 /proc/hex_factions_hostile(a, b)
-	var/static/list/blocs = list("nanotrasen" = "nt", "solgov" = "nt", "whiterapids" = "nt", "syndicate" = "syn", "pirate" = "pir", "hostile" = "hos", "unaligned" = "neu")
+	var/static/list/blocs = list("nanotrasen" = "nt", "solgov" = "nt", "whiterapids" = "nt", "syndicate" = "syn", "pirate" = "pir", "hostile" = "hos", "unaligned" = "neu", "clockcult" = "neu")
 	var/A = blocs[a]
 	var/B = blocs[b]
 	if(!A || !B || A == B)

@@ -3835,6 +3835,8 @@ Oznaczenia w kolumnie uwag:
 | Paradox Clone | Klon paradoksu | m; istniejące |
 | Chrono Legionnaire | Chronolegionista | m; istniejące |
 | Voidwalker | Wędrowiec pustki | m; istniejące |
+| Fleshmind | Umysł z ciała | m; nowe (event mapy FTL, rój z Bubberstation) |
+| Wire Priest / Wirepriest Eye | Kapłan przewodów / oko kapłana przewodów | m / n; nowe |
 | Bingle | Bingiel | m; istniejące; l.mn. bingle |
 | Blood Worm | Krwawy robak | m; istniejące |
 | Spy | Szpieg | m; istniejące; l.mn. szpiedzy |
@@ -4205,6 +4207,12 @@ Oznaczenia w kolumnie uwag:
 | sleeper agent / numbers station | uśpiony agent / stacja numeryczna | m / ż; nowe |
 | bomb squad (Syndicate) | oddział saperów Syndykatu | m; nowe |
 | abandoned IPC | porzucony IPC | m; nowe |
+| wireweed / wireweed wall / wireweed door | mięsne przewody / ściana z przewodów / drzwi z przewodów | mnoga / ż / mnoga; nowe (Umysł z ciała) |
+| Processor Unit (fleshmind core) | jednostka procesorowa (rdzeń roju) | ż; nowe |
+| Babbler / Tormented Head / Whisperer / Psi-Modulator / Assembler / Spiker | bełkotnik / udręczona głowa / szeptacz / psi-modulator / montownia / kolcomiot | m / ż / m / m / ż / m; nowe |
+| Slicer / Floater / Globber / Stunner / Flesh Borg | Siekacz / Dryfowiec / Pluwacz / Paraliżer / Mięsny cyborg | m; nowe |
+| Himan / Treader / Phaser / Mechiver | Przerobiony człowiek / Gąsienicznik / Migotacz / Mechiwer | m; nowe |
+| Type 34-C Fleshdrive (Tyrant) | Mięsonapęd 34-C | m; nowe |
 
 ### 8c. Fauna planet (aq33/AquilaStation#744)
 
@@ -5049,6 +5057,66 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | manuscript (job) | manuskrypt | m; nowe; „manuskrypt: [zawód]”, zlecenie Dowództwa w ładowni |
 | patronage / patron (painting) | patronat / mecenas | m; istniejące (archiwum galerii); „mecenat” w opisach mechaniki |
 | Journalist / Archivist / Game Master / Artist (curator specialty) | Dziennikarz / Archiwista / Mistrz Gry / Artysta | specjalizacje bibliotekarza, tytuł na karcie ID |
+
+## Ksenoarcheologia: pracownia i artefakty (nauka, PR A)
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| heating pad | mata grzewcza | ż; bodziec ciepła i zimna (Monke) |
+| impact pad | płyta udarowa | ż; bodziec uderzenia, pomiar drgań (Goon) |
+| pitching machine | wyrzutnia | ż; bodziec rzutu (Goon) |
+| zapper | zapper | m; cewka Tesli, bodziec prądu (Monke) |
+| artifact x-ray | rentgen artefaktów | m; bodziec promieniowania, wykrywa usterki |
+| stimulus | bodziec | m; to, co maszyna podaje artefaktowi |
+| anomaly analyzer | analizator anomalii | m; rodzina efektu, zasięg, usterki, niestabilność |
+| anomaly container | kontener anomalii | m; artefakt w środku nie działa |
+| effect family | rodzina efektu | ż; organiczna, psioniczna, elektromagnetyczna, energetyczna, bluespace, syntezy, nekrotyczna, bierna |
+| activator / major / minor / malfunction | aktywator / efekt / właściwość / usterka | etykiety cech (Sturdy, Cold…) zostają po angielsku |
+| malfunction warning | ostrzeżenie usterki | n; brzęczenie i iskry 3 s przed działaniem nowej usterki |
+| Timed Countdown Device (T.C.D.) | Ładunek z Odliczaniem | m; usterka-bomba, warianty Δ Σ Ω Ψ Φ, rozbrajanie multitoolem |
+| effect harvester | zbieracz efektów | m; kopiuje efekt do baterii, artefakt traci stabilność |
+| anomaly battery | bateria anomalii | ż; poziomy: zwykła, zaawansowana, super, bluespace'owa |
+| anomaly utilizer | utylizator anomalii | m; odpala efekt z baterii z bliska |
+| artifact origin | pochodzenie artefaktu | n; starożytny, marsjański, czarodziejski, pradawny (eldritch), prekursorów (Goon) |
+| cursed item | przeklęty przedmiot | m; klątwa kultu albo heretyka, zdejmuje ją kapelan |
+| item demon | demon (w przedmiocie) | m; świadomość w przeklętym przedmiocie, gra nim duch |
+| anomaly stone | kamień anomalii | m; noszony na pasie, do 3 naraz: żelazny węzeł, błękitny pryzmat, ołowiana łza, krwawnik, bursztynowe serce, turkusowy filtr, ognisty kolec, nocne oko, żółta gąbka |
+
+## Wykopaliska (ksenoarcheologia terenowa, nauka PR B)
+
+| strange rock | dziwna skała | ż; skała ze znaleziskiem z żył na planetach i asteroidach |
+| boulder | głaz | m; kruchy, kryje duży artefakt albo zwykły artefakt |
+| large artifact | duży artefakt | m; autokloner, obcy replikator, giga wiertło, poduszkowiec obcych, głodny posąg, wielki kryształ bluespace, wielki kryształ energii |
+| excavation hammer / brush | młotek / pędzel wykopaliskowy | m; skuwanie i odsłanianie |
+| measuring tape | taśma miernicza | ż |
+| depth scanner | skaner głębokości | m |
+| anomaly locator | licznik anomalii | m; wskazuje głazy |
+| core sampler | próbnik rdzeniowy | m; próbka do spektrometru |
+| suspension field (generator) | pole zawieszenia (generator pola zawieszenia) | n; chroni kruche znaleziska |
+| automatic digger | kopacz automatyczny | m |
+| find researcher | badacz znalezisk | m; punkty badań i odkryć |
+| find recoverer | odzyskiwacz znalezisk | m; naprawia uszkodzone znaleziska |
+| reconstructor | rekonstruktor | m; wymarłe zwierzęta ze skamielin |
+| fossil | skamielina | ż; kość, czaszka, czaszka z rogami, muszla, roślina |
+| genome fragment | fragment genomu | m |
+| samak, diyaab, shantak, yithian, tindalos | samak, diyaab, shantak, yithian, tindalos | m; nazwy własne wymarłych gatunków (Bay) bez zmian |
+| dig site | stanowisko wykopalisk | n; misja „Wykopaliska” |
+| communication stones / ancient device | kamienie łączności / starożytne urządzenie | m/n; szept z kryształem słyszą posiadacze pozostałych (vg) |
+| essence printer | drukarka istoty | ż; raz drukuje nowe ciało związanej istoty (vg) |
+| speech stone | kamień mowy | m; uczy losowego języka (vg „losetta”) |
+| mysterious vendor | tajemniczy automat | m; za monetę losowy towar (vg) |
+| veil / nightmare shroud | zasłona / całun koszmaru | ż/m; przeskok; strach i ukrycie w cieniu |
+| living metal armor | pancerz z żywego metalu | m; sam się naprawia |
+| whispering blade | szepczące ostrze | n; duch gracza leczy albo wysysa nosiciela |
+| strange spectacles | dziwne okulary | lm; podgląd na odległość |
+| patched gloves / uninsulated yellow gloves | łatane rękawice / nieizolowane żółte rękawice | lm; rozpraszanie magii / porażenie dotykiem |
+| thief's gloves / charge gloves | rękawice złodzieja / rękawice szarży | lm |
+| doorjack | wytrych do śluz | m; obca karta wyłamująca śluzy, jak sekwencer kryptograficzny |
+| gravity harness | uprząż grawitacyjna | ż |
+| grappling hook | hak z liną | m |
+| "Hope" pin | przypinka „Nadzieja” | ż |
+| Dragonslayer | „Pogromca smoków” | m |
+| rush gland / explosive dust sac / watcher egg | gruczoł pędu / worek wybuchowego pyłu / jajo obserwatora | m/m/n; narządy zwierząt (Nova) |
 
 ## Techweb: inżynieria, zaopatrzenie i górnictwo
 
