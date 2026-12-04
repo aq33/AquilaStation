@@ -294,7 +294,7 @@ GLOBAL_LIST_EMPTY(telescope_signals)
 		if(length(OM.occupying_levels))
 			var/datum/space_level/SL = OM.occupying_levels[1]
 			var/turf/center = locate(round(world.maxx / 2), round(world.maxy / 2), SL.z_value)
-			// Środek poziomu bywa ścianą albo próżnią: najbliższe wolne pole z podłogą
+			// Środek poziomu bywa ścianą albo próżnią: pierwsze wolne pole z podłogą w promieniu 7 kratek
 			for(var/turf/open/floor/F in RANGE_TURFS(7, center))
 				if(!is_blocked_turf(F, TRUE))
 					return F

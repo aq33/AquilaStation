@@ -216,6 +216,9 @@
 	chest.aq_add_wound_entry("rana cięta/kłuta (nóż Wiktora), 8 obr.")
 	chest.aq_add_wound_entry("postrzał (kaliber 9mm, sygnatura A1B2), 20 obr.")
 	chest.aq_add_wound_entry("postrzał (kaliber 9mm, sygnatura C3D4), 20 obr.")
+	// Nawias w nazwie nadanej długopisem nie zmienia rodzaju rany
+	chest.aq_add_wound_entry("rana cięta/kłuta (nóż (a), 8 obr.")
+	chest.aq_add_wound_entry("rana cięta/kłuta (nóż) (b), 8 obr.")
 	var/list/sources = body.aq_autopsy_wound_sources()
 	TEST_ASSERT(("rana cięta/kłuta" in sources) && ("postrzał: kaliber 9mm" in sources), "Autopsy sources were not read from the wound log: [sources.Join(", ")]")
 	TEST_ASSERT_EQUAL(length(sources), 2, "Item names or gun signatures made separate autopsy datapoints: [sources.Join(", ")]")
@@ -374,6 +377,14 @@
 	lrt.destinations["Planeta"] = WEAKREF(planet)
 	TEST_ASSERT(lrt.place_contains("Planeta", ground), "The long-range teleporter did not recognise a tile of the planet surface")
 	TEST_ASSERT(!lrt.place_contains("Planeta", run_loc_floor_bottom_left), "The long-range teleporter treated a ship tile as the planet surface")
+	// Kratka na tym samym poziomie co powierzchnia, ale poza jej rezerwacją (np. cudza rezerwacja po przebudowie powierzchni)
+	var/turf/same_z_outside
+	for(var/turf/T as anything in block(locate(1, 1, ground.z), locate(world.maxx, 1, ground.z)))
+		if(!planet.surface.contains(T))
+			same_z_outside = T
+			break
+	if(same_z_outside)
+		TEST_ASSERT(!lrt.place_contains("Planeta", same_z_outside), "The long-range teleporter treated a tile outside the surface reservation on the same level as the planet")
 	qdel(lrt)
 
 

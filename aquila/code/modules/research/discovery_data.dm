@@ -133,7 +133,8 @@ GLOBAL_LIST_INIT(discovery_data_sources, init_discovery_data_sources())
  */
 /mob/living/carbon/proc/aq_autopsy_wound_sources()
 	. = list()
-	var/static/regex/wound_source = regex(@" - (.+) \(([^()]+)\), \d+ obr\.$")
+	// Rodzaj rany nie ma nawiasów, więc kończy się na pierwszym " (": nawias w nazwie przedmiotu nie przesuwa granicy
+	var/static/regex/wound_source = regex(@"^\S+ - ([^(]+?) \((.+)\), \d+ obr\.$")
 	for(var/obj/item/bodypart/BP as anything in bodyparts)
 		for(var/entry in BP.aq_wound_log)
 			if(!wound_source.Find(entry))
