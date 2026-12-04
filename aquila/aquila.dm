@@ -3490,6 +3490,23 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_721_wybuch_okretu.dm"
 
+// UMYSŁ Z CIAŁA (eventy mapy FTL, E9): rój z Bubberstation na kaflu anomalii grawitacyjnej
+#include "code\modules\events\hexmap\fleshmind\_fleshmind_defines.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_controller.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_structures.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_machine_corruption.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_mobs.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_tyrant.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_wire_priest.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_role_preference.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_event.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\hexmap_events_fleshmind.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_723_umysl_z_ciala.dm"
+// UMYSŁ Z CIAŁA: koniec
+
 // Żandarmeria cz. 2: zbrojownia
 #include "code\modules\security\armory_auth.dm"
 #include "code\modules\detectivework\gun_registry.dm"
