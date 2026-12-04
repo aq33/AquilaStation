@@ -72,9 +72,9 @@
 /obj/machinery/excavation_comm_device/proc/relay(obj/item/excavation_commstone/source, mob/speaker, message)
 	if(!is_active() || !message)
 		return 0
-	// Kilka kamieni u jednego posiadacza: szept przekazuje tylko pierwszy z nich, a słuchacz dostaje go raz
+	// Kilka kamieni przy sobie (te, które słyszą szept, jak w Hear): przekazuje tylko pierwszy z nich, a słuchacz dostaje go raz
 	for(var/obj/item/excavation_commstone/stone as anything in stones)
-		if(stone.loc != src && get(stone, /mob/living) == speaker)
+		if(stone.loc == speaker)
 			if(stone != source)
 				return 0
 			break

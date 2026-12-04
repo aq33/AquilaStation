@@ -141,6 +141,10 @@
 	gone.death()
 	TEST_ASSERT(isnull(printer_gone.print_body()), "Drukarka istoty wydrukowała ciało graczowi bez klienta i ducha")
 	TEST_ASSERT(!printer_gone.used, "Drukarka istoty zużyła się, choć nikogo nie wydrukowała")
+	// To samo po zgibowaniu ciała (mind.current znika): bez ducha nie ma wydruku
+	qdel(gone)
+	TEST_ASSERT(isnull(printer_gone.print_body()), "Drukarka istoty wydrukowała ciało zgibowanemu graczowi bez ducha")
+	TEST_ASSERT(!printer_gone.used, "Drukarka istoty zużyła się po zgibowaniu gracza bez ducha")
 
 	// Kamienie łączności przenoszą szept do posiadacza innego kamienia, gdy urządzenie działa
 	var/obj/machinery/excavation_comm_device/device = allocate(/obj/machinery/excavation_comm_device)
@@ -159,6 +163,14 @@
 	user.put_in_hands(third)
 	var/relayed = device.relay(first, user, "test") + device.relay(third, user, "test")
 	TEST_ASSERT_EQUAL(relayed, 1, "Szept mówiącego z dwoma kamieniami doszedł do słuchacza [relayed] razy")
+	// Kamień schowany w pudełku nie słyszy szeptu, więc nie może blokować kamienia w ręku
+	var/obj/item/storage/box/pouch = allocate(/obj/item/storage/box)
+	user.dropItemToGround(first)
+	first.forceMove(pouch)
+	user.put_in_hands(pouch)
+	TEST_ASSERT_EQUAL(device.relay(third, user, "test"), 1, "Kamień w pudełku zablokował szept z kamienia w ręku")
+	user.dropItemToGround(third)
+	user.dropItemToGround(pouch)
 
 	// Pancerz z żywego metalu sam się naprawia
 	var/obj/item/clothing/suit/armor/vest/excavation_living_metal/armor = allocate(/obj/item/clothing/suit/armor/vest/excavation_living_metal)
@@ -230,6 +242,12 @@
 		TEST_ASSERT(length(new_things), "Odzyskiwacz nie wydał przedmiotu z rodzaju [category]")
 		for(var/atom/movable/thing as anything in new_things)
 			qdel(thing)
+
+	// Generator pola złożony z płytki nie dostaje darmowego ogniwa (rozbieranie i składanie nie mnoży ogniw)
+	var/obj/machinery/suspension_generator/generator = allocate(/obj/machinery/suspension_generator)
+	TEST_ASSERT(generator.cell, "Nowy generator pola nie ma ogniwa")
+	generator.on_construction()
+	TEST_ASSERT(isnull(generator.cell), "Generator pola złożony z płytki dostał darmowe ogniwo")
 
 /// Głaz: ściana ze stanowiskiem wydaje głaz, próbka trafia do spektrometru, w polu zawieszenia odsłania się duży artefakt
 /datum/unit_test/aquila_excavation_boulder

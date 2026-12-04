@@ -32,6 +32,11 @@
 	. = ..()
 	cell = new /obj/item/stock_parts/cell/high(src)
 
+/// Zbudowany z płytki nie dostaje darmowego ogniwa (inaczej rozbieranie i składanie dawałoby ogniwa bez końca)
+/obj/machinery/suspension_generator/on_construction()
+	QDEL_NULL(cell)
+	return ..()
+
 /obj/machinery/suspension_generator/Destroy()
 	deactivate()
 	QDEL_NULL(cell)
