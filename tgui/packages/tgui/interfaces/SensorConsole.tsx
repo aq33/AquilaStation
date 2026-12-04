@@ -46,6 +46,8 @@ export type Contact = {
   classified?: string | null;
   classified_id?: string | null;
   classified_hostile?: boolean;
+  // Sekundy do możliwej ponownej klasyfikacji
+  class_wait?: number;
   signature?: { bands: number[]; quality: number };
 };
 
@@ -1584,6 +1586,7 @@ const SignaturePanel = (props: { contact: Contact }) => {
   const chosen = catalog.find((c) => c.id === pattern);
   const quality = Math.round(reading.quality * 100);
   const enough = reading.quality >= minQuality;
+  const wait = contact.class_wait || 0;
   const W = 440;
   const H = 96;
   const slot = W / Math.max(1, bandNames.length);
@@ -1617,7 +1620,11 @@ const SignaturePanel = (props: { contact: Contact }) => {
           jakość odczytu {quality}%
         </span>
       </div>
-      <svg width={W} height={H} style={{ display: 'block' }}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        width={W}
+        style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
+      >
         <line
           x1={0}
           x2={W}
@@ -1698,17 +1705,23 @@ const SignaturePanel = (props: { contact: Contact }) => {
         >
           <Button
             icon="fingerprint"
-            disabled={!chosen || !enough}
+            disabled={!chosen || !enough || wait > 0}
             tooltip={
-              enough
-                ? 'Nadaj kontaktowi klasę wybranego wzorca.'
-                : 'Za słaby odczyt: obserwuj kontakt dłużej.'
+              !enough
+                ? 'Za słaby odczyt: obserwuj kontakt dłużej.'
+                : wait > 0
+                  ? 'Sygnatura musi się zmienić przed ponowną klasyfikacją.'
+                  : 'Nadaj kontaktowi klasę wybranego wzorca.'
             }
             onClick={() =>
               chosen && act('classify', { id: contact.id, class: chosen.id })
             }
           >
-            {chosen ? 'Sklasyfikuj: ' + chosen.name : 'Wybierz wzorzec'}
+            {wait > 0
+              ? `Ponowna klasyfikacja za ${wait} s`
+              : chosen
+                ? 'Sklasyfikuj: ' + chosen.name
+                : 'Wybierz wzorzec'}
           </Button>
           {!!contact.classified && (
             <Button

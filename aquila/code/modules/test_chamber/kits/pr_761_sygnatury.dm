@@ -2,14 +2,14 @@
 // Hellfire, Nightmare, Aspala i Stalker (aquila/code/modules/overmap/ship_sprites.dm)
 
 /// Nieuzbrojona fregata Syndykatu udająca cywila (fałszywy IFF), do ćwiczenia analizy sygnatury
-/obj/structure/overmap/syndicate/ai/gunboat/signature_test
+/obj/structure/overmap/syndicate/ai/signature_test
 	name = "testowa fregata Syndykatu"
 	desc = "Fregata bez uzbrojenia do testów analizy sygnatury. Wykrywa i goni, ale nie strzela."
 	missiles = 0
 	shots_left = 0
 	torpedoes = 0
 
-/obj/structure/overmap/syndicate/ai/gunboat/signature_test/apply_weapons()
+/obj/structure/overmap/syndicate/ai/signature_test/apply_weapons()
 	return
 
 /datum/test_chamber_kit/pr_761
@@ -36,13 +36,13 @@
 		return
 	var/list/types = list(
 		/obj/structure/overmap/nanotrasen/mining_cruiser/aquila_hex_freighter/civilian/independent = 60,
-		/obj/structure/overmap/syndicate/ai/gunboat/signature_test = -60,
+		/obj/structure/overmap/syndicate/ai/signature_test = -60,
 	)
 	for(var/path in types)
 		var/offset = types[path]
 		var/turf/spot = locate(clamp(main.x + offset, 10, world.maxx - 10), clamp(main.y + offset / 2, 10, world.maxy - 10), main.z)
 		var/obj/structure/overmap/ship = new path(spot)
 		main.current_system.add_ship(ship, spot)
-		if(istype(ship, /obj/structure/overmap/syndicate/ai/gunboat/signature_test))
+		if(istype(ship, /obj/structure/overmap/syndicate/ai/signature_test))
 			ship.fake_iff_name = pick(GLOB.civilian_fake_iff_names)
 		message_admins("[key_name_admin(user)] przywołał kontakt do testu analizy sygnatury: [ADMIN_VERBOSEJMP(ship)].")

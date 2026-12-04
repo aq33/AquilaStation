@@ -34,6 +34,7 @@ GLOBAL_LIST_INIT(signature_profiles, list(
 	/obj/structure/overmap/syndicate/ai = list(0.32, 0.60, 0.45, 0.55, 0.30, 0, 0, 0.60),
 	/obj/structure/overmap/syndicate/ai/mako_carrier = list(0.36, 0.50, 0.50, 0.30, 0.30, 0, 0.60, 0.45),
 	/obj/structure/overmap/syndicate/ai/mako_flak = list(0.42, 0.55, 0.55, 0.70, 0.40, 0, 0, 0.50),
+	/obj/structure/overmap/syndicate/ai/gunboat = list(0.40, 0.66, 0.50, 0.78, 0.45, 0, 0, 0.62),
 	/obj/structure/overmap/syndicate/ai/destroyer = list(0.55, 0.55, 0.62, 0.82, 0.45, 0, 0, 0.50),
 	/obj/structure/overmap/syndicate/ai/destroyer/flak = list(0.62, 0.50, 0.62, 0.90, 0.50, 0, 0, 0.45),
 	/obj/structure/overmap/syndicate/ai/destroyer/elite = list(0.55, 0.62, 0.76, 0.93, 0.45, 0, 0, 0.56),
@@ -48,6 +49,7 @@ GLOBAL_LIST_INIT(signature_profiles, list(
 	/obj/structure/overmap/syndicate/ai/submarine = list(0.50, 0.15, 0.48, 0.60, 0.05, 0, 0, 0.38),
 	/obj/structure/overmap/syndicate/ai/submarine/elite = list(0.52, 0.15, 0.58, 0.72, 0.05, 0, 0, 0.40),
 	/obj/structure/overmap/syndicate/ai/kadesh = list(0.75, 0.50, 0.90, 0.75, 0.70, 0, 0, 0.40),
+	/obj/structure/overmap/syndicate/ai/battleship = list(0.90, 0.50, 0.88, 0.92, 0.60, 0, 0.20, 0.25),
 	/obj/structure/overmap/syndicate/ai/fistofsol = list(0.95, 0.55, 0.95, 0.95, 0.70, 0, 0.90, 0.30),
 	/obj/structure/overmap/syndicate/ai/fighter = list(0.10, 0.85, 0.20, 0.40, 0.10, 0, 0, 0.95),
 	/obj/structure/overmap/syndicate/ai/bomber = list(0.14, 0.75, 0.22, 0.55, 0.10, 0, 0, 0.85),
@@ -60,11 +62,17 @@ GLOBAL_LIST_INIT(signature_profiles, list(
 	/obj/structure/overmap/hostile/ai/alicorn = list(0.88, 0.55, 0.95, 0.90, 0.75, 0.40, 0.80, 0.40),
 ))
 
+/// Typy bez własnego wzorca, które wyglądają jak inna klasa (ta sama nazwa okrętu): typ => klasa z GLOB.signature_profiles
+GLOBAL_LIST_INIT(signature_class_aliases, list(
+	/obj/structure/overmap/spacepirate/ai/boarding = /obj/structure/overmap/spacepirate/ai/nt_missile,
+))
+
 /// Klasy, które katalog okrętu gracza zna od startu rundy
 GLOBAL_LIST_INIT(signature_catalog_start, list(
 	/obj/structure/overmap/nanotrasen/mining_cruiser/aquila_hex_freighter/civilian,
 	/obj/structure/overmap/nanotrasen/mining_cruiser/aquila_hex_freighter/civilian/independent,
 	/obj/structure/overmap/syndicate/ai,
+	/obj/structure/overmap/syndicate/ai/gunboat,
 	/obj/structure/overmap/syndicate/ai/destroyer,
 	/obj/structure/overmap/syndicate/ai/cruiser,
 	/obj/structure/overmap/syndicate/ai/carrier,
@@ -80,12 +88,16 @@ GLOBAL_LIST_INIT(signature_catalog_start, list(
 	var/list/signature_class_cooldowns
 	/// AQUILA - lazy list klas (typów), które zna katalog wzorców tego okrętu
 	var/list/signature_catalog
+	/// AQUILA - lazy list, kontakt => stałe przesunięcia szumu pasm (-1..1), skalowane przez słabość odczytu
+	var/list/signature_noise
 
 /// Klasa sygnatury typu: on sam albo najbliższy przodek z wzorcem; null, gdy żaden nie ma wzorca
 /proc/signature_class_of_type(path)
 	for(var/current = path; current && current != /obj/structure/overmap; current = type2parent(current))
 		if(GLOB.signature_profiles[current])
 			return current
+		if(GLOB.signature_class_aliases[current])
+			return GLOB.signature_class_aliases[current]
 	return null
 
 /// Nazwa klasy sygnatury w katalogu: nazwa typu z definicji
@@ -137,16 +149,34 @@ GLOBAL_LIST_INIT(signature_catalog_start, list(
 /obj/structure/overmap/proc/signature_reading(obj/structure/overmap/target)
 	var/quality = signature_quality(target)
 	var/noise = (1 - quality) * SIGNATURE_NOISE
+	// Szum jest stały dla kontaktu (losowany raz) i maleje z jakością: odczyt zbiega do prawdziwego widma,
+	// a patrzenie na kolejne aktualizacje i uśrednianie nic nie daje
+	var/list/offsets = LAZYACCESS(signature_noise, target)
+	if(!offsets)
+		offsets = list()
+		for(var/i in 1 to length(GLOB.signature_band_names))
+			offsets += rand(-100, 100) / 100
+		LAZYSET(signature_noise, target, offsets)
+	var/list/spectrum = target.signature_spectrum()
 	var/list/bands = list()
-	for(var/value in target.signature_spectrum())
-		bands += round(clamp(value + (noise ? rand(-100, 100) / 100 * noise : 0), 0.02, 1), 0.01)
+	for(var/i in 1 to length(spectrum))
+		bands += round(clamp(spectrum[i] + offsets[i] * noise, 0.02, 1), 0.01)
 	return list("bands" = bands, "quality" = quality)
 
 /// Obserwacja kontaktów przez stanowisko rozpoznania: rośnie dla widocznych, znika dla tych, których już nie widać
 /obj/structure/overmap/proc/update_signature_observation(delta_time)
+	// Kontakt, którego chwilowo nie widać, traci obserwację stopniowo, a nie od razu (migotanie na granicy zasięgu)
 	for(var/obj/structure/overmap/target as anything in signature_observation?.Copy())
-		if(QDELETED(target) || target.z != z || target.is_sensor_visible(src) < SENSOR_VISIBILITY_FAINT)
+		if(QDELETED(target) || target.z != z)
 			LAZYREMOVE(signature_observation, target)
+			LAZYREMOVE(signature_noise, target)
+		else if(target.is_sensor_visible(src) < SENSOR_VISIBILITY_FAINT)
+			var/left = signature_observation[target] - delta_time * 10 * SIGNATURE_FOCUSED_RATE
+			if(left <= 0)
+				LAZYREMOVE(signature_observation, target)
+				LAZYREMOVE(signature_noise, target)
+			else
+				signature_observation[target] = left
 	for(var/obj/structure/overmap/target as anything in current_system?.system_contents)
 		if(!istype(target) || target == src || QDELETED(target) || target.z != z || target.faction == faction || istype(target, /obj/structure/overmap/asteroid))
 			continue
@@ -158,6 +188,23 @@ GLOBAL_LIST_INIT(signature_catalog_start, list(
 	for(var/obj/structure/overmap/target as anything in signature_classes?.Copy())
 		if(QDELETED(target) || target.z != z)
 			LAZYREMOVE(signature_classes, target)
+			LAZYREMOVE(signature_class_cooldowns, target)
+
+// Listy analizy sygnatury trzymają okręty jako klucze: czyścimy usunięte co slowprocess każdego okrętu, także bez
+// działającego stanowiska rozpoznania (inaczej zniszczony kontakt nie przechodził GC)
+/obj/structure/overmap/prune_sensor_memory()
+	. = ..()
+	for(var/datum/target as anything in signature_observation?.Copy())
+		if(QDELETED(target))
+			LAZYREMOVE(signature_observation, target)
+	for(var/datum/target as anything in signature_noise?.Copy())
+		if(QDELETED(target))
+			LAZYREMOVE(signature_noise, target)
+	for(var/datum/target as anything in signature_classes?.Copy())
+		if(QDELETED(target))
+			LAZYREMOVE(signature_classes, target)
+	for(var/datum/target as anything in signature_class_cooldowns?.Copy())
+		if(QDELETED(target))
 			LAZYREMOVE(signature_class_cooldowns, target)
 
 /// Katalog wzorców tego okrętu (tworzony przy pierwszym użyciu z klas startowych)
@@ -248,6 +295,7 @@ GLOBAL_LIST_INIT(signature_catalog_start, list(
 		contact["classified"] = class ? signature_class_name(class) : null
 		contact["classified_id"] = class ? "[class]" : null
 		contact["classified_hostile"] = class ? !signature_class_civilian(class) : FALSE
+		contact["class_wait"] = max(0, round((LAZYACCESS(linked.signature_class_cooldowns, OM) - world.time) / 10))
 		if(OM.faction != linked.faction)
 			contact["signature"] = linked.signature_reading(OM)
 	var/list/catalog = list()

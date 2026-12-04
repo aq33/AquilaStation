@@ -26,8 +26,8 @@
 	player.ai_controlled = FALSE
 	if(!raider.fake_iff_name)
 		return "Wrogi okręt nie dostał fałszywego IFF przy szansie 100%"
-	if(raider.signature_class() != /obj/structure/overmap/syndicate/ai)
-		return "Kanonierka ma klasę sygnatury [raider.signature_class()] zamiast przodka /obj/structure/overmap/syndicate/ai"
+	if(raider.signature_class() != /obj/structure/overmap/syndicate/ai/gunboat)
+		return "Kanonierka ma klasę sygnatury [raider.signature_class()] zamiast /obj/structure/overmap/syndicate/ai/gunboat"
 
 	// Bez obserwacji i impulsu radaru odczyt jest za słaby
 	if(player.signature_quality(raider) >= 0.35)
@@ -45,6 +45,19 @@
 		return "Odczyt sygnatury ma [length(raider_bands)] pasm zamiast [length(GLOB.signature_band_names)]"
 	if(raider_bands[4] - civ_bands[4] < 0.3)
 		return "Pasmo uzbrojenia wroga z fałszywym IFF ([raider_bands[4]]) nie odróżnia się od cywila ([civ_bands[4]])"
+	// Szum jest stały dla kontaktu: przy słabym odczycie dwa kolejne odczyty są takie same (nie da się ich uśrednić)
+	LAZYSET(player.signature_observation, civ, 20 SECONDS)
+	var/list/first = player.signature_reading(civ)["bands"]
+	var/list/second = player.signature_reading(civ)["bands"]
+	for(var/i in 1 to length(first))
+		if(first[i] != second[i])
+			return "Odczyt przy tej samej jakości zmienia się między aktualizacjami (pasmo [i]: [first[i]] i [second[i]])"
+	LAZYSET(player.signature_observation, civ, 40 SECONDS)
+	// Kanonierka ma własną klasę, a piracki statek abordażowy wygląda jak ścigacz rakietowy o tej samej nazwie
+	if(signature_class_of_type(/obj/structure/overmap/syndicate/ai/gunboat) != /obj/structure/overmap/syndicate/ai/gunboat)
+		return "Fregata przeciwlotnicza nie ma własnej klasy sygnatury"
+	if(signature_class_of_type(/obj/structure/overmap/spacepirate/ai/boarding) != /obj/structure/overmap/spacepirate/ai/nt_missile)
+		return "Piracki statek abordażowy nie ma klasy ścigacza rakietowego"
 
 	// Klasa spoza katalogu nie przechodzi
 	if(player.classify_contact(raider, /obj/structure/overmap/syndicate/ai/kadesh) || player.get_signature_classification(raider))
@@ -60,10 +73,26 @@
 	player.classify_contact(raider, /obj/structure/overmap/syndicate/ai)
 	if(player.get_signature_classification(raider) != civ_class)
 		return "Ponowna klasyfikacja przeszła mimo odczekania"
+	// Usunięty kontakt znika z list przy czyszczeniu pamięci sensorów (bez działającego stanowiska rozpoznania)
+	var/obj/structure/overmap/syndicate/ai/gunboat/morale_test/doomed = allocate(/obj/structure/overmap/syndicate/ai/gunboat/morale_test, run_loc_floor_bottom_left)
+	LAZYSET(player.signature_observation, doomed, 40 SECONDS)
+	player.signature_reading(doomed)
+	player.classify_contact(doomed, civ_class)
+	qdel(doomed)
+	player.prune_sensor_memory()
+	if(LAZYACCESS(player.signature_observation, doomed) || LAZYACCESS(player.signature_noise, doomed) || LAZYACCESS(player.signature_classes, doomed) || LAZYACCESS(player.signature_class_cooldowns, doomed))
+		return "Usunięty kontakt został w listach analizy sygnatury"
 
-	// Poprawna klasa demaskuje
+	// Mako to inna klasa niż kanonierka: nie demaskuje
 	LAZYSET(player.signature_class_cooldowns, raider, 0)
 	player.classify_contact(raider, /obj/structure/overmap/syndicate/ai)
+	if(!raider.fake_iff_name)
+		return "Klasyfikacja jako fregata Mako zdemaskowała kanonierkę"
+	// Poprawna klasa (wyuczona po rozpoznaniu kanonierki z bliska) demaskuje
+	var/obj/structure/overmap/syndicate/ai/gunboat/morale_test/known = allocate(/obj/structure/overmap/syndicate/ai/gunboat/morale_test, run_loc_floor_bottom_left)
+	player.learn_signature_class(known)
+	LAZYSET(player.signature_class_cooldowns, raider, 0)
+	player.classify_contact(raider, /obj/structure/overmap/syndicate/ai/gunboat)
 	if(raider.fake_iff_name)
 		return "Poprawna klasyfikacja nie zdemaskowała fałszywego IFF"
 	if(!(/obj/structure/overmap/syndicate/ai in player.get_signature_catalog()))
