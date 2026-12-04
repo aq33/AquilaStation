@@ -29,12 +29,6 @@ map aquila_serendipity
 	votable
 endmap
 
-#AQ: Shrike is out of the rotation (no votes, no random rotation), admins can still change the map to it
-map shrike
-	maxplayers 24
-	voteweight 0
-endmap
-
 map atlantis
 	minplayers 20
 	maxplayers 60
