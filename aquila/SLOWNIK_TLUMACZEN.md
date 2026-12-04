@@ -914,6 +914,8 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | barrier tape | taśma odgradzająca | ż; istniejące |
 | wet floor sign | znak „mokra podłoga” | m; nowe |
 | mop bucket / janitor cart | wiadro z mopem / wózek woźnego | n / m; nowe |
+| floor buffer upgrade / vacuum upgrade | ulepszenie: polerka do podłóg / ulepszenie: odkurzacz | n; istniejące / nowe (port techweb z tg) |
+| ticket machine / ticket / ticket machine controller | automat z numerkami / numerek / sterownik automatu z numerkami | m; nowe (port techweb z tg) |
 | plant pot | doniczka | ż; istniejące |
 | shuttle | prom | m; istniejące (383×); odrzucone: wahadłowiec (7×, tylko w nazwach obszarów) |
 | escape pod | kapsuła ratunkowa | ż; istniejące |
@@ -1375,6 +1377,7 @@ Nazwy gazów są widoczne w skanerach, kanistrach i oknach TGUI. Jeśli nazwa ga
 | drinking glass | szklanka | ż; istniejące (28×) |
 | shot glass | kieliszek | m; istniejące |
 | mug | kubek | m; istniejące (7×) |
+| mauna mug | kubek Mauna | m; nowe (port techweb z tg) |
 | cup / paper cup | kubek / kubek papierowy | m; istniejące |
 | flask | piersiówka | ż; nowe; „flaszka” (istniejące 5×) dla flasks alchemicznych i ekstraktu |
 | captain's flask | piersiówka kapitana | ż; nowe |
@@ -3217,6 +3220,9 @@ Odmianę stref daje helper `strefa_pl(zone, biernik)` z `aquila/code/__HELPERS/p
 | chemical bag / blood pack | worek chemiczny / worek z krwią | m; istniejące („Worki”) |
 | IV drip / saline drip | kroplówka / kroplówka z solą fizjologiczną | ż; istniejące |
 | automated IV drip | automatyczna kroplówka | ż; nowe (AquilaMed 5) |
+| intravenous medicine bag (chem pack) | worek na lek do kroplówki | m; nowe (port techweb z tg); zgrzewa się Alt+klikiem: „zgrzany worek” |
+| portable chemical mixer | przenośny mikser chemiczny | m; nowe (port techweb z tg) |
+| medical bed / brakes | łóżko medyczne / hamulce | n / mn; nowe (port techweb z tg); osobne od łóżka na kółkach (roller) |
 | splint | szyna | ż; nowe (AquilaMed 5) |
 | crutch / wooden crutch | kula medyczna / drewniana kula | ż; nowe (AquilaMed 5) |
 | amputation shears | nożyce do amputacji | mn; nowe (AquilaMed 5) |
@@ -3253,6 +3259,7 @@ Odmianę stref daje helper `strefa_pl(zone, biernik)` z `aquila/code/__HELPERS/p
 | chem sprayer | rozpylacz chemiczny | m; istniejące („rozpylacz”) |
 | defibrillator / compact / combat | defibrylator / kompaktowy / bojowy | m; istniejące |
 | defibrillator paddles | łopatki defibrylatora | mn; istniejące |
+| (PENLITE) defibrillator mount | uchwyt defibrylatora (PENLITE) | m; istniejące / nowe (PENLITE bez tłumaczenia, to nazwa modelu) |
 | roller bed | nosze na kółkach | mn; nowe |
 | stasis unit, lifeform stasis unit | łóżko stazy | n; istniejące |
 | sleeper | sleeper | m; istniejące (sleepera, sleeperem). Odrzucony: uśpiacz. **Uwaga (C2, 29.10.2026):** sekcja 02 („sleeper → uśpiacz”) mówi co innego, a w kodzie są oba: maszyna `Sleeper.dm` ma `name = "sleeper"`, płytka, projekt w R&D, sprzęt mecha i bitrunning mają „uśpiacz”. Do rozstrzygnięcia przez koordynatora, nie ujednolicałem |
