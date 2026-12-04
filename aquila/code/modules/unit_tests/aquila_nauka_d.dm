@@ -41,10 +41,23 @@
 	pad_a.recharging = TRUE
 	pad_b.recharging = TRUE
 	console.link_pad(pad_b)
-	console.recharged(pad_a)
+	pad_a.finish_recharge()
 	TEST_ASSERT(!pad_a.recharging, "The pad that fired stayed in recharge")
 	TEST_ASSERT(pad_b.recharging, "Recharge finished on the newly linked pad instead of the one that fired")
 	pad_b.recharging = FALSE
+
+	// Konsola rozebrana w trakcie ładowania: timer końca ładowania jest na padzie, więc pad nie zostaje w ładowaniu na zawsze
+	console.link_pad(pad_a)
+	TEST_ASSERT(console.fire("send", null), "Telepad refused to fire with warm-up")
+	TEST_ASSERT(pad_a.recharging, "The pad is not recharging after a shot")
+	qdel(console)
+	var/datum/callback/recharge_cb
+	for(var/datum/timedevent/timer as anything in pad_a.active_timers)
+		if(timer.callBack?.delegate == TYPE_PROC_REF(/obj/machinery/telesci_pad, finish_recharge))
+			recharge_cb = timer.callBack
+	TEST_ASSERT(recharge_cb, "Recharge timer died with the console, so the pad would stay in recharge forever")
+	recharge_cb.Invoke()
+	TEST_ASSERT(!pad_a.recharging, "The pad stayed in recharge after its console was deconstructed")
 
 /// Wzór Goona: dwa strzały próbne wystarczą, żeby wyliczyć mnożnik i przesunięcie, a trzeci trafia dokładnie w kratkę
 /datum/unit_test/aquila_telesci_goon_formula
@@ -199,8 +212,13 @@
 	var/obj/item/bodypart/chest = body.get_bodypart(BODY_ZONE_CHEST)
 	chest.aq_add_wound_entry("rana cięta/kłuta (nóż kuchenny), 12 obr.")
 	chest.aq_add_wound_entry("postrzał (kaliber 9mm), 20 obr.")
+	// Te same rodzaje ran innymi przedmiotami i inną bronią tego kalibru nie dają nowych danych (nazwy przedmiotów można zmieniać długopisem)
+	chest.aq_add_wound_entry("rana cięta/kłuta (nóż Wiktora), 8 obr.")
+	chest.aq_add_wound_entry("postrzał (kaliber 9mm, sygnatura A1B2), 20 obr.")
+	chest.aq_add_wound_entry("postrzał (kaliber 9mm, sygnatura C3D4), 20 obr.")
 	var/list/sources = body.aq_autopsy_wound_sources()
-	TEST_ASSERT(("nóż kuchenny" in sources) && ("kaliber 9mm" in sources), "Autopsy sources were not read from the wound log: [sources.Join(", ")]")
+	TEST_ASSERT(("rana cięta/kłuta" in sources) && ("postrzał: kaliber 9mm" in sources), "Autopsy sources were not read from the wound log: [sources.Join(", ")]")
+	TEST_ASSERT_EQUAL(length(sources), 2, "Item names or gun signatures made separate autopsy datapoints: [sources.Join(", ")]")
 	var/obj/item/paper/report = allocate(/obj/item/paper)
 	report.aq_autopsy_sources = sources
 	TEST_ASSERT_EQUAL(length(scanner.new_data_on(report)), 2, "Autopsy report should give one datapoint per weapon")
@@ -311,16 +329,52 @@
 	var/mob/living/basic/butterfly/bug2 = new(ground)
 	var/obj/structure/flora/ausbushes/bush = new(ground)
 	var/mob/living/basic/butterfly/ship_bug = new(run_loc_floor_bottom_left)
+	// Zwierzę przywiezione z okrętu na planetę nie jest gatunkiem planety
+	var/mob/living/basic/mouse/brought_mouse = new(run_loc_floor_bottom_left)
+	brought_mouse.forceMove(ground)
 	TEST_ASSERT(species_catalog_add(bug) > 0, "A new animal species gave no research points")
 	TEST_ASSERT_EQUAL(species_catalog_add(bug2), 0, "The same species was catalogued twice")
 	TEST_ASSERT(species_catalog_add(bush) > 0, "A new plant species gave no research points")
 	TEST_ASSERT_EQUAL(species_catalog_add(ship_bug), 0, "An animal on the ship was catalogued as planet fauna")
+	TEST_ASSERT_EQUAL(species_catalog_add(brought_mouse), 0, "An animal brought from the ship to the planet was catalogued as planet fauna")
 	TEST_ASSERT_EQUAL(length(GLOB.planet_species_catalog), 2, "The catalogue has a wrong number of species")
 	qdel(bug)
 	qdel(bug2)
 	qdel(bush)
 	qdel(ship_bug)
+	qdel(brought_mouse)
 	GLOB.planet_species_catalog = old_catalog
+
+
+/// Telenauka i teleporter z planetą: zły strzał przywołuje jedno stworzenie fauny planety (nie rój), a teleporter
+/// rozpoznaje kratki powierzchni, żeby ściąganie nie sięgało do cudzej rezerwacji
+/datum/unit_test/planet_surface_mechanics/proc/check_telesci_planet(obj/structure/overmap/planet/planet)
+	var/turf/ground = planet_ground_turf(planet.surface)
+	var/datum/telesci_sector/sector = telesci_planet_sector(planet)
+	TEST_ASSERT(sector, "A ready planet surface has no telescience sector")
+	var/mob/living/basic/butterfly/native = new(ground)
+	var/turf/pad_turf = locate(run_loc_floor_bottom_left.x + 2, run_loc_floor_bottom_left.y + 3, run_loc_floor_bottom_left.z)
+	var/obj/machinery/telesci_pad/pad = new(pad_turf)
+	TEST_ASSERT(native.type in pad.planet_fauna_types(sector), "Planet fauna was not offered for summoning")
+	var/list/before = list()
+	for(var/mob/living/L in pad_turf)
+		before += L
+	pad.summon(1, sector)
+	var/list/summoned = list()
+	for(var/mob/living/L in pad_turf)
+		if(!(L in before))
+			summoned += L
+	TEST_ASSERT_EQUAL(length(summoned), 1, "A minor summon brought a swarm of planet fauna instead of one creature")
+	for(var/mob/living/L as anything in summoned)
+		qdel(L)
+	qdel(pad)
+	qdel(native)
+
+	var/obj/machinery/long_range_teleporter/lrt = new(locate(run_loc_floor_bottom_left.x + 3, run_loc_floor_bottom_left.y + 3, run_loc_floor_bottom_left.z))
+	lrt.destinations["Planeta"] = WEAKREF(planet)
+	TEST_ASSERT(lrt.place_contains("Planeta", ground), "The long-range teleporter did not recognise a tile of the planet surface")
+	TEST_ASSERT(!lrt.place_contains("Planeta", run_loc_floor_bottom_left), "The long-range teleporter treated a ship tile as the planet surface")
+	qdel(lrt)
 
 
 #undef TEST_ASSERT
