@@ -38634,5 +38634,7 @@
 "Przekazuje kultowi energię z magazynów SMES i poprawia jego opinię.": "Gives the cult energy from the SMES banks and improves its opinion.",
 "Raz na rundę kult przyśle maruderów, którzy pomogą okrętowi w walce.": "Once per round the cult will send marauders to help the ship in battle.",
 "kompas": "kompas",
-"Datek": "Donation"
+"Datek": "Donation",
+"aquila/icons/overmap/zebatka/maruder.dmi|maruder": "aquila/icons/overmap/zebatka/maruder.dmi|maruder",
+"aquila/icons/overmap/zebatka/wartownik.dmi|wartownik": "aquila/icons/overmap/zebatka/wartownik.dmi|wartownik"
 }

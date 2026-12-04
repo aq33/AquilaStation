@@ -443,7 +443,7 @@ GLOBAL_LIST_EMPTY(zebatka_jednostki)
 
 /obj/machinery/computer/zebatka_jednostka/proc/jednostka_zniszczona(datum/source)
 	SIGNAL_HANDLER
-	odlacz()
+	INVOKE_ASYNC(src, PROC_REF(odlacz))
 
 /obj/machinery/computer/zebatka_jednostka/proc/odlacz()
 	var/mob/living/M = sternik

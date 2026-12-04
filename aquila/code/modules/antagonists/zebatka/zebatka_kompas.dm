@@ -110,7 +110,8 @@ GLOBAL_LIST_INIT(zebatka_wazne_przedmioty, typecacheof(list(
 			return TRUE
 		zebatka_zwasalizuj(H)
 		return TRUE
-	to_chat(user, examine(user).Join("\n"))
+	var/list/opis = examine(user)
+	to_chat(user, jointext(opis, "\n"))
 	return TRUE
 
 /obj/structure/destructible/clockwork/zebatka_kompas/attackby(obj/item/I, mob/living/user, params)
