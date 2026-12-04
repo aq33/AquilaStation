@@ -340,6 +340,22 @@
       napęd rozkręca się szybciej i rzadziej ma wypadek przy skoku.'
   - rscadd: Książka kucharska w PDA kucharza pokazuje obrazki dań.
   - rscadd: Szpieg dostaje racę ewakuacyjną, a ninja boję ewakuacyjną Klanu Pająka.
+  - bugfix: Ochrona przed zamianą umysłów blokuje teraz także zamianę czarodzieja
+      i tasowanie umysłów.
+  - rscadd: '17 nowych programów nanitów: ostrze z nanitów, wampiryczna synteza, zdalny
+      sygnalizator, czujniki krwi, odżywienia i emotek, przełącznik skórny, protokoły
+      piramidy, roju, synergii i S.L.O. i inne.'
+  - rscadd: Szlamy się starzeją, a karmnik szlamów karmi je kostkami małpimi.
+  - rscadd: Rdzeń anomalii może obudzić anomalita, stworka sterowanego przez ducha.
+      Skaner odkryć odblokowuje neuromody.
+  - rscadd: Infuser DNA robi narządy z tkanek obcych stworzeń i megafauny, a badanie
+      nowego gatunku daje punkty i kredyty.
+  - rscadd: 'Psionika: rzadki gen potencjału budzi genetyk albo ciężki uraz. Ok. 85
+      mocy w 10 dziedzinach, najwyżej 3 na postać; czapka z folii chroni przed mocami.'
+  - rscadd: Migotanie noosfery rośnie od mocy i anomalii i wywołuje eventy. Skryba,
+      sonda i drenaż psioniczny w nowym węźle techwebu, olej lotofagów i quirki Telepata
+      i Tłumik psioniczny.
+  - imageadd: Ikony ostrza z nanitów (BeeStation) i narządów obcych (Paradise).
   Kmc2000, OnlineGirlfriend, mc-oofert:
   - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
       medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
