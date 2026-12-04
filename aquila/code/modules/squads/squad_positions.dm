@@ -101,7 +101,7 @@
 
 // Pełne nadpisanie (LEGACY_OVERRIDES.md): funkcja wybrana w preferencjach, potem według zawodu, potem najmniejsza drużyna
 /datum/job/register_squad(mob/living/H)
-	if(!ishuman(H))
+	if(!ishuman(H) || QDELETED(H)) // timer z after_spawn: ciało mogło zniknąć przez 5 s
 		return
 	var/mob/living/carbon/human/human = H
 	if(human.squad || !aq_squad_auto)

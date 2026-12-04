@@ -118,6 +118,9 @@ GLOBAL_DATUM_INIT(keycard_events, /datum/events, new)
 			if(!event_source)
 				sendEvent(KEYCARD_FTL_SAFETY_OVERRIDE, swipe_id)
 				. = TRUE
+		if("armory_auth") // AQ EDIT START - zbrojownia na dwie karty (aquila/code/modules/security/armory_auth.dm)
+			. = aq_request_armory_auth(swipe_id)
+		// AQ EDIT END
 
 
 /obj/machinery/keycard_auth/proc/sendEvent(event_type, obj/item/card/id/swipe_id)

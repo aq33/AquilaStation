@@ -200,12 +200,17 @@
 
 	// Balistyka
 	var/list/ballistic_lines = list()
-	if(istype(A, /obj/item/gun/ballistic))
-		var/obj/item/gun/ballistic/G = A
-		if(G.ballistic_id)
-			ballistic_lines += "Sygnatura gwintu lufy: <font color='red'>[G.ballistic_id]</font>"
+	if(istype(A, /obj/item/gun))
+		if(istype(A, /obj/item/gun/ballistic))
+			var/obj/item/gun/ballistic/G = A
+			if(G.ballistic_id)
+				ballistic_lines += "Sygnatura gwintu lufy: <font color='red'>[G.ballistic_id]</font>"
+		var/obj/item/gun/G = A
 		if(G.serial_number)
 			ballistic_lines += G.serial_filed ? "Numer seryjny: <I>spiłowany</I>" : "Numer seryjny: <font color='red'>[G.serial_number]</font>"
+			var/owner = G.aq_registered_owner()
+			if(owner)
+				ballistic_lines += "Zarejestrowana na: <font color='red'>[owner]</font>"
 	else if(istype(A, /obj/item/ammo_casing))
 		var/obj/item/ammo_casing/casing = A
 		if(casing.ballistic_id)
