@@ -3613,6 +3613,10 @@
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
 
+// KURATOR Z PRZEGLĄDU KODÓW (raport/kurator_01_przeglad_kodow.md): mecenat, rzeźba, trofea, kamera nasobna, manuskrypty, odmiany
+#include "code\modules\curator\patronage.dm"
+// KURATOR: koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"

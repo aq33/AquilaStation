@@ -38493,5 +38493,18 @@
 "Zwrócono [amount] kr. kaucji.": "Refunded [amount] cr. of bail.",
 "<b>Wyroki z poprzednich rund:</b>": "<b>Wyroki z poprzednich rund:</b>",
 "mięso foki": "seal meat",
-"Ciemny, tłusty płat mięsa foki.": "A dark, fatty slab of seal meat."
+"Ciemny, tłusty płat mięsa foki.": "A dark, fatty slab of seal meat.",
+"bambusowa": "bamboo",
+"kościana": "bone",
+"brązowa": "bronze",
+"żabia": "frog",
+"z nekropolii": "necropolis",
+"z supermaterii": "supermatter",
+"Prowizja z mecenatu obrazu: [curator_cut] kr. Stan konta: [curator.account_balance] kr.": "Cut on painting patronage: [curator_cut] cr. Account balance: [curator.account_balance] cr.",
+"Chcesz teraz zmienić ramę? Do końca zmiany możesz to zrobić Alt+klikiem, dopóki jesteś mecenasem.": "Do you want to change the frame now? You can do so later this shift with Alt-Click as long as you're the patron.",
+"Rama obrazu": "Painting Frame",
+"rama: [result]": "frame: [result]",
+"<span class='notice'>Bibliotekarz dostaje część każdej wpłaty. Za większe wpłaty mecenas wybiera ozdobniejszą ramę (Alt+klik).</span>": "<span class='notice'>The Curator gets a cut of every payment. Bigger payments let the patron pick a fancier frame (Alt-Click).</span>",
+"Ile wpłacasz za patronat nad obrazem „[current_canvas.painting_name]”? Najmniej [cost] kr. Za większe wpłaty odblokujesz ozdobniejsze ramy.": "How much do you offer for patronage of the painting \"[current_canvas.painting_name]\"? At least [cost] cr. Bigger offers unlock fancier frames.",
+"<span class='notice'>Przeciągnij kartę ID po ramie, aby zostać mecenasem i podnieść wycenę (koszt: od [get_patronage_cost()] kr.).</span>": "<span class='notice'>Swipe an ID card on the frame to become a patron and raise the valuation (cost: from [get_patronage_cost()] cr.).</span>"
 }
