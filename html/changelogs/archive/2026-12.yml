@@ -291,6 +291,15 @@
   - soundadd: Dźwięki wytrychów i wykrywacza ruchu.
   - bugfix: Naprawiono kompilację po wycofaniu Cult 4 (obroża więźnia).
   - bugfix: Naprawiono kompilację gry po cofnięciu Kultu 4 (obroża więźnia).
+  - rscadd: 'Kult Zębatki na NSV: słudzy budzą się na mosiężnym promie, przyczepiają
+      go do okrętu, ładują kompas (moc z zębatek w APC, przesłuchania załogi, ważne
+      przedmioty) i bronią Arki na overmapie skarabeuszami i maruderami.'
+  - rscadd: 'Wasale Zębatki: tymczasowa konwersja, która kończy się po odczepieniu
+      promu albo wodzie święconej.'
+  - rscadd: 'Kampania: neutralna frakcja Kultu Zębatki, przejęte układy, podatek energetyczny
+      za przelot, opinia kultu, nękanie przez maruderów i pomoc w walce.'
+  - rscdel: Tryb Kultu Zębatki z Reebe i Arką na stacji zastąpiony nowym.
+  - imageadd: Sprite'y promu, Arki, skarabeusza, marudera, wartownika, zębatki i kompasu.
   Kmc2000, OnlineGirlfriend, mc-oofert:
   - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
       medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
