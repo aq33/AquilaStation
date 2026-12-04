@@ -42,7 +42,7 @@
 
 	switch(action)
 		if("PRG_beginReconstruction")
-			if(A && A.health < 100)
+			if(A && (A.health < 100 || A.stat == DEAD)) // AQ EDIT - martwe SI z pelna integralnoscia tez da sie odbudowac
 				restoring = TRUE
 				A.notify_ghost_cloning("Twoje pliki rdzenia są przywracane!", source = computer)
 			return TRUE
