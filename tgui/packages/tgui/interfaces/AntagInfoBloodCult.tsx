@@ -1,12 +1,98 @@
 import { resolveAsset } from '../assets';
 import { useBackend, useLocalState } from '../backend';
-import { Box, Image, Section, Stack, Tabs } from '../components';
+import {
+  Box,
+  Image,
+  LabeledList,
+  ProgressBar,
+  Section,
+  Stack,
+  Tabs,
+} from '../components';
 import { Window } from '../layouts';
 import { AntagInfoHeader } from './common/AntagInfoHeader';
 import { Objective, ObjectivesSection } from './common/ObjectiveSection';
 
+type Ritual = {
+  name: string;
+  desc: string;
+  progress: number;
+  required: number;
+  reward: number;
+};
+
 type Info = {
   objectives: Objective[];
+  power?: number;
+  power_max?: number;
+  cultists?: number;
+  cultist_cap?: number;
+  prisoners?: number;
+  personal_rituals?: Ritual[];
+  shared_rituals?: Ritual[];
+};
+
+const RitualList = (props: { rituals: Ritual[] }) => {
+  const { rituals } = props;
+  if (!rituals.length) {
+    return <Box color="label">Brak rytuałów.</Box>;
+  }
+  return (
+    <LabeledList>
+      {rituals.map((ritual) => (
+        <LabeledList.Item
+          key={ritual.name}
+          label={ritual.name}
+          buttons={
+            <Box inline color="red">
+              +{ritual.reward}%
+            </Box>
+          }
+        >
+          {ritual.desc} ({ritual.progress}/{ritual.required})
+        </LabeledList.Item>
+      ))}
+    </LabeledList>
+  );
+};
+
+const RitualsSection = (_props) => {
+  const { data } = useBackend<Info>();
+  const {
+    power = 0,
+    power_max = 100,
+    cultists = 0,
+    cultist_cap = 0,
+    prisoners = 0,
+    personal_rituals = [],
+    shared_rituals = [],
+  } = data;
+  return (
+    <Section title="Moc kultu">
+      <ProgressBar
+        value={power}
+        minValue={0}
+        maxValue={power_max}
+        color={power >= power_max ? 'red' : 'bad'}
+      >
+        {power}%
+      </ProgressBar>
+      <Box mt={1}>
+        Kultyści: {cultists}/{cultist_cap}. Więźniowie: {prisoners}.
+      </Box>
+      <Box mt={1} color="label">
+        Każdy ukończony rytuał dodaje moc i losuje następny. Przy pełnej mocy
+        możecie przyzwać Nar&apos;Sie runą, na której stanie 3 kultystów. Gdy
+        kult jest pełny, runa Ofiary skuwa ofiarę zamiast ją nawracać.
+      </Box>
+      <Section title="Twoje rytuały">
+        <RitualList rituals={personal_rituals} />
+      </Section>
+      <Section title="Rytuały kultu">
+        <RitualList rituals={shared_rituals} />
+      </Section>
+    </Section>
+  );
 };
 
 const StructureAltar = (_props) => {
@@ -27,7 +113,7 @@ const StructureAltar = (_props) => {
       <Box inline textColor="#aa1c1c">
         <b>Nar&apos;Sie</b>
       </Box>
-      . Może wytworzyć 4 różne przedmioty:
+      . Może wytworzyć 3 różne przedmioty:
       <br />
       <Box inline textColor="red">
         <b>Pradawna osełka</b>
@@ -45,12 +131,6 @@ const StructureAltar = (_props) => {
       </Box>
       : mroczna flaszka z nieświętą wodą, która leczy wiernych i pali żyły
       heretyków.
-      <br />
-      <Box inline textColor="red">
-        <b>Powłoka runicznego golema</b>
-      </Box>
-      : poświęcona powłoka, która wiąże kamień duszy w konstrukt runicznego
-      golema.
     </Box>
   );
 };
@@ -831,6 +911,9 @@ export const AntagInfoBloodCult = (_props) => {
         <Stack vertical fill>
           <Stack.Item>
             <AntagInfoHeader name="Kultysta krwi" asset="bloodcult.png" />
+          </Stack.Item>
+          <Stack.Item>
+            <RitualsSection />
           </Stack.Item>
           <Stack.Item>
             <PowersSection />

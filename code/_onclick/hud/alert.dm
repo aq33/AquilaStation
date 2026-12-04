@@ -408,6 +408,8 @@ albo strzelać z broni, żeby poruszać się zgodnie z trzecią zasadą dynamiki
 			icon_state = "runed_sense0"
 			desc = "Nar'Sie żąda złożenia w ofierze: [sac_objective.target]. Dopiero wtedy można rozpocząć rytuał przywołania."
 			add_overlay(sac_objective.sac_image)
+		else if(antag.cult_team.aquila_bloodsense_power(src)) // AQ EDIT - moc kultu z rytuałów zamiast ofiary (aquila/code/modules/antagonists/cult/cult_rituals.dm)
+			return
 		else
 			var/datum/objective/eldergod/summon_objective = locate() in antag.cult_team.objectives
 			if(!summon_objective)

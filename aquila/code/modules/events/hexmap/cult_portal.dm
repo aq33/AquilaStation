@@ -53,7 +53,7 @@
 /obj/effect/anomaly/aquila_hex_cult_portal
 	name = "przerażający portal"
 	desc = "Nikt nie wie, co ani kto otworzyło ten portal. Może najbardziej rozwinięta rasa w galaktyce, a może potwór z jej głębin."
-	icon = 'aquila/icons/effects/cult_portal.dmi'
+	icon = 'aquila/icons/obj/cult_aquila.dmi'
 	icon_state = "hole"
 	light_color = LIGHT_COLOR_BLOOD_MAGIC
 	layer = ABOVE_MOB_LAYER
