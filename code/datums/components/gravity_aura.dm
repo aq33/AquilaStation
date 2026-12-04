@@ -24,7 +24,7 @@
 /datum/component/gravity_aura/Destroy(force, silent)
 	STOP_PROCESSING(SSgravity_aura, src)
 	for(var/mob/living/alert_holder in current_alerts)
-		alert_holder.RemoveElement(/datum/element/forced_gravity, gravity_strength)
+		aq_remove_gravity(alert_holder) // AQ EDIT - licznik aur o tej samej sile (aquila/code/datums/components/gravity_aura.dm)
 		alert_holder.balloon_alert(alert_holder, "Grawitacja wraca do normy...")
 	current_alerts.Cut()
 
@@ -35,10 +35,10 @@
 	for (var/mob/living/candidate in (requires_visibility ? view(range, parent) : range(range, parent)))
 		remove_alerts_from -= candidate
 		if(!(candidate in current_alerts))
-			candidate.AddElement(/datum/element/forced_gravity, gravity_strength)
+			aq_apply_gravity(candidate) // AQ EDIT - licznik aur o tej samej sile
 			current_alerts += candidate
 			candidate.balloon_alert(candidate, "Grawitacja nagle się zmienia!")
 	for (var/mob/living/alert_holder in remove_alerts_from)
-		alert_holder.RemoveElement(/datum/element/forced_gravity, gravity_strength)
+		aq_remove_gravity(alert_holder) // AQ EDIT - licznik aur o tej samej sile
 		current_alerts -= alert_holder
 		alert_holder.balloon_alert(alert_holder, "Grawitacja wraca do normy...")

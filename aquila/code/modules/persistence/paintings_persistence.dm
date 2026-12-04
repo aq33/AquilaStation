@@ -203,7 +203,13 @@ GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
 				current_canvas.patron_ckey = entry["patron_ckey"]
 				current_canvas.patron_name = entry["patron_name"]
 				current_canvas.valuation = entry_valuation
-			entry["frame_style"] = current_canvas.aquila_frame_style || "default"
+				current_canvas.last_patron = null // patronat przejął mecenas innej kopii
+				current_canvas.aquila_frame_chosen = FALSE // rama poprzedniego mecenasa nie nadpisuje wyboru nowego
+			// Styl ramy zapisuje tylko kopia, na której mecenas go wybrał; inne kopie nie cofają wyboru
+			if(current_canvas.aquila_frame_chosen || !istext(entry["frame_style"]))
+				entry["frame_style"] = current_canvas.aquila_frame_style || "default"
+			else
+				current_canvas.aquila_frame_style = entry["frame_style"]
 			if(!entry["author_name"] && current_canvas.author_name)
 				entry["author_name"] = current_canvas.author_name
 			if(!entry["round_id"] && current_canvas.aquila_round_id)
@@ -237,7 +243,8 @@ GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
 	return max(AQUILA_PAINTING_BASE_VALUATION, base_val + AQUILA_PAINTING_PATRON_STEP)
 
 /// Pozwala graczowi zostać mecenasem oprawionego obrazu, podnosząc jego wycenę.
-/obj/structure/sign/painting/proc/try_patronage(obj/item/card/id/card, mob/user)
+/// offer: wpłata wyższa niż minimalna (mecenat z tg, aquila/code/modules/curator/patronage.dm)
+/obj/structure/sign/painting/proc/try_patronage(obj/item/card/id/card, mob/user, offer)
 	if(!persistence_id || !istype(current_canvas) || current_canvas.no_save || !istype(card) || !istype(user))
 		return FALSE
 	var/datum/bank_account/buyer = card.registered_account
@@ -247,7 +254,7 @@ GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
 	if(user.ckey && current_canvas.patron_ckey == user.ckey)
 		to_chat(user, "<span class='notice'>Już jesteś mecenasem tego dzieła.</span>")
 		return FALSE
-	var/cost = get_patronage_cost()
+	var/cost = max(get_patronage_cost(), round(offer || 0))
 	if(!buyer.has_money(cost))
 		to_chat(user, "<span class='warning'>Niewystarczające środki na koncie (wymagane: [cost] kr.).</span>")
 		return FALSE
@@ -274,6 +281,7 @@ GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
 	var/datum/bank_account/dept_acc = SSeconomy?.get_dep_account(ACCOUNT_SRV) || SSeconomy?.get_dep_account(ACCOUNT_CAR)
 	if(istype(dept_acc) && budget_share > 0)
 		dept_acc.adjust_money(budget_share)
+	after_patronage(user, buyer, cost)
 
 	user.visible_message(
 		"<span class='notice'>[user] obejmuje patronat nad obrazem „[current_canvas.painting_name]” za [cost] kr.!</span>",
@@ -292,13 +300,14 @@ GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
 	if(!istype(current_canvas) || !istype(user))
 		return FALSE
 	var/cost = get_patronage_cost()
-	var/answer = tgui_alert(user, "Objąć patronat nad obrazem „[current_canvas.painting_name]” za [cost] kr.?", "Patronat", list("Zapłać", "Anuluj"))
-	if(answer != "Zapłać" || QDELETED(src) || QDELETED(card) || !user.canUseTopic(src, BE_CLOSE) || !user.is_holding(card))
+	var/balance = card.registered_account?.account_balance || 0
+	var/offer = tgui_input_number(user, "Ile wpłacasz za patronat nad obrazem „[current_canvas.painting_name]”? Najmniej [cost] kr. Za większe wpłaty odblokujesz ozdobniejsze ramy.", "Patronat", cost, max(cost, balance), cost)
+	if(!offer || QDELETED(src) || QDELETED(card) || !user.canUseTopic(src, BE_CLOSE) || !user.is_holding(card))
 		return FALSE
 	if(get_patronage_cost() != cost)
 		to_chat(user, "<span class='warning'>Wycena obrazu zmieniła się w międzyczasie. Spróbuj jeszcze raz.</span>")
 		return FALSE
-	return try_patronage(card, user)
+	return try_patronage(card, user, offer)
 
 /obj/structure/sign/painting/examine(mob/user)
 	. = ..()
@@ -312,7 +321,7 @@ GLOBAL_LIST_INIT(aquila_craftable_painting_slots, list(
 	if(current_canvas.patron_name)
 		. += "<span class='notice'>Mecenas: <b>[current_canvas.patron_name]</b>.</span>"
 	if(persistence_id && !current_canvas.no_save)
-		. += "<span class='notice'>Przeciągnij kartę ID po ramie, aby zostać mecenasem i podnieść wycenę (koszt: [get_patronage_cost()] kr.).</span>"
+		. += "<span class='notice'>Przeciągnij kartę ID po ramie, aby zostać mecenasem i podnieść wycenę (koszt: od [get_patronage_cost()] kr.).</span>"
 
 /obj/structure/sign/painting/vv_do_topic(list/href_list)
 	if(href_list[VV_HK_REMOVE_PAINTING])
