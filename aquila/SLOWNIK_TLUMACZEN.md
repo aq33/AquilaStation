@@ -3450,6 +3450,24 @@ Pojęcia z okna PANDEMIC są już po polsku i to one są wzorem.
 | fertilizer (plant nutriment) | nawóz | m; istniejące |
 | virus food | pożywka dla wirusów | ż; nowe |
 
+### B.11 Mutacje genetyczne z Goonstation, CEV-Eris i vgstation
+
+| EN | PL | Uwagi |
+|---|---|---|
+| Mass Emesis / Acidic Mass Emesis | Masowe wymioty / Kwasowe masowe wymioty | mnoga; nowe (Goonstation) |
+| Spectral Ascent | Duchowa wędrówka | ż; nowe (Goonstation) |
+| Photokinesis / Erebokinesis | Fotokineza / Erebokineza | ż; nowe (Goonstation) |
+| Self Biomass Manipulation (Dissolve) | Rozpłynięcie (zdolność: Rozpłyń się) | n; nowe (Goonstation) |
+| Midas Touch | Dotyk Midasa | m; nowe (Goonstation) |
+| Phazing | Przenikanie (zdolność: Przeniknij) | n; nowe (CEV-Eris) |
+| Antitemporal / Leisurely / Hurried Inner Ear | Odwrócony słuch / Leniwe ucho / Pośpieszne ucho | m / n / n; nowe (Goonstation) |
+| Pseudonecrosis | Pseudonekroza | ż; nowe (Goonstation) |
+| Electromagnetic Field / Electromagnetic Hypersensitivity | Pole elektromagnetyczne / Nadwrażliwość elektromagnetyczna | n / ż; nowe (Goonstation, vgstation) |
+| Mutagenic Field / High-Power Mutagenic Field | Pole mutagenne / Silne pole mutagenne | n; nowe (Goonstation) |
+| Meta-Neural Haze | Mgła umysłu | ż; nowe (Goonstation) |
+| Noir | Noir | n; nowe (Goonstation), bez tłumaczenia |
+| Plasma Metabolism | Metabolizm plazmy | m; nowe (Goonstation) |
+
 
 
 # Słownik, sekcja 04: LUDZIE I ŚWIAT
