@@ -14,6 +14,7 @@ GLOBAL_VAR_INIT(curator_stack_recipes_added, FALSE)
 	GLOB.plasma_recipes += new /datum/stack_recipe("plazmowy blok do rzeźbienia", /obj/structure/statue/carving_block/plasma, 5, time = 2 SECONDS, one_per_turf = TRUE, on_floor = TRUE)
 	GLOB.uranium_recipes += new /datum/stack_recipe("uranowy blok do rzeźbienia", /obj/structure/statue/carving_block/uranium, 5, time = 2 SECONDS, one_per_turf = TRUE, on_floor = TRUE)
 	GLOB.diamond_recipes += new /datum/stack_recipe("diamentowy blok do rzeźbienia", /obj/structure/statue/carving_block/diamond, 5, time = 2 SECONDS, one_per_turf = TRUE, on_floor = TRUE)
+	GLOB.wood_recipes += new /datum/stack_recipe("tabliczka na trofea", /obj/item/wallframe/trophy_mount, 2, time = 2 SECONDS)
 
 /obj/item/stack/sheet/mineral/Initialize(mapload, new_amount, merge = TRUE, mob/user = null)
 	add_curator_stack_recipes()

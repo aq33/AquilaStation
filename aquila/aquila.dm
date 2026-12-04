@@ -3617,6 +3617,7 @@
 #include "code\modules\curator\curator_recipes.dm"
 #include "code\modules\curator\patronage.dm"
 #include "code\modules\curator\sculpting.dm"
+#include "code\modules\curator\trophy_mount.dm"
 // KURATOR: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
