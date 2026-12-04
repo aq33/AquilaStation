@@ -301,6 +301,26 @@
   - rscdel: Tryb Kultu Zębatki z Reebe i Arką na stacji zastąpiony nowym.
   - imageadd: Sprite'y promu, Arki, skarabeusza, marudera, wartownika, zębatki i kompasu.
   - bugfix: Po ukończeniu rytuału kultu krwi nowy rytuał jest zawsze innego rodzaju.
+  - rscadd: 'Telenauka z Goonstation: telepad i konsola z wyborem sektora (pokład,
+      planeta, wrak, inny okręt), wzór do wyliczenia dwoma strzałami próbnymi, który
+      zmienia się po skoku FTL, oraz Wyślij, Ściągnij i Portal.'
+  - rscadd: Telenauka trafia dokładnie w kratkę włączonego nadajnika, także na planecie,
+      i ściąga to, co na niej stoi.
+  - rscadd: 'Złe współrzędne telenauki mają efekty uboczne: iskry, ogień, rozrzut,
+      mutację i przywołanie fauny (na planecie fauny planety).'
+  - rscadd: W goglach naukowych nieznany obiekt można zbadać samym patrzeniem.
+  - rscadd: Skaner odkryć zbiera punkty badań z raportów autopsji, chorych z objawami,
+      ekstraktów szlamu i mechów.
+  - rscadd: Wszystkie technologie B.E.P.I.S. można zdobyć jako dyski w bitrunningu.
+  - rscadd: Teleskop kwantowy odkrywa planety, wraki i ukryte układy, a dla planet
+      i wraków drukuje dysk ze współrzędnymi.
+  - rscadd: Teleporter dalekiego zasięgu przerzuca ekipę na miejsce odkryte teleskopem
+      i ściąga ją z powrotem bez promu.
+  - rscadd: Skaner pomiarowy zapisuje nowe gatunki zwierząt i roślin z planet w katalogu
+      i daje za nie punkty.
+  - tweak: Pad kwantowy zostawiony na planecie wraca na okręt, gdy powierzchnia znika.
+  - imageadd: Sprite'y telepadu, konsoli telenauki i teleportera dalekiego zasięgu
+      z Goonstation.
   Kmc2000, OnlineGirlfriend, mc-oofert:
   - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
       medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
