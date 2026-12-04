@@ -37,7 +37,7 @@
 	display_name = "Inteligentne programowanie nanitów"
 	description = "Programy nanitów, które wymagają od nanitów wykonywania złożonych działań, samodzielnego działania, wędrowania lub szukania celów."
 	prereq_ids = list("nanite_base","robotics")
-	design_ids = list("metabolic_nanites", "stealth_nanites", "memleak_nanites", "sensor_voice_nanites", "sensor_impact_nanites", "voice_nanites", "cloud_change_nanites", "nanolink_nanites") // AQUILA EDIT
+	design_ids = list("metabolic_nanites", "stealth_nanites", "memleak_nanites", "sensor_voice_nanites", "sensor_impact_nanites", "voice_nanites", "cloud_change_nanites", "nanolink_nanites", "remote_signal_nanites", "sensor_receiver_nanites", "sensor_emote_nanites", "dermal_toggle_nanites") // AQUILA EDIT
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 500, TECHWEB_POINT_TYPE_NANITES = 500)
 	export_price = 4000
 
@@ -48,7 +48,7 @@
 	description = "Programy nanitów wymagające złożonej interakcji biologicznej."
 	prereq_ids = list("nanite_base","biotech")
 	design_ids = list("regenerative_nanites", "bloodheal_nanites", "coagulating_nanites", "poison_nanites", "flesheating_nanites",\
-					"sensor_crit_nanites", "sensor_death_nanites", "sensor_health_nanites", "sensor_damage_nanites", "sensor_species_nanites", "nutrition_nanites") // AQUILA EDIT
+					"sensor_crit_nanites", "sensor_death_nanites", "sensor_health_nanites", "sensor_damage_nanites", "sensor_species_nanites", "nutrition_nanites", "sensor_blood_nanites", "sensor_nutrition_nanites") // AQUILA EDIT
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 500, TECHWEB_POINT_TYPE_NANITES = 500)
 	export_price = 5000
 
@@ -58,7 +58,7 @@
 	display_name = "Neuronowe programowanie nanitów"
 	description = "Programy nanitów działające na nerwy i tkankę mózgową."
 	prereq_ids = list("nanite_bio")
-	design_ids = list("nervous_nanites", "brainheal_nanites", "paralyzing_nanites", "stun_nanites", "selfscan_nanites", "good_mood_nanites", "bad_mood_nanites", "movement_nanites") //AQUILA EDIT
+	design_ids = list("nervous_nanites", "brainheal_nanites", "paralyzing_nanites", "stun_nanites", "selfscan_nanites", "good_mood_nanites", "bad_mood_nanites", "movement_nanites", "slowing_nanites", "word_filter_nanites") //AQUILA EDIT
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 1000, TECHWEB_POINT_TYPE_NANITES = 1000)
 	export_price = 5000
 
@@ -78,7 +78,7 @@
 	display_name = "Harmoniczne programowanie nanitów"
 	description = "Programy nanitów wymagające płynnej integracji nanitów z biologią."
 	prereq_ids = list("nanite_bio","nanite_smart","nanite_mesh")
-	design_ids = list("fakedeath_nanites", "aggressive_nanites", "defib_nanites", "regenerative_plus_nanites", "brainheal_plus_nanites", "purging_plus_nanites", "adrenaline_nanites", "camo_nanites") //AQUILA EDIT
+	design_ids = list("fakedeath_nanites", "aggressive_nanites", "defib_nanites", "regenerative_plus_nanites", "brainheal_plus_nanites", "purging_plus_nanites", "adrenaline_nanites", "camo_nanites", "vampire_nanites", "gravity_nanites", "injector_nanites", "oxygen_rush_nanites") //AQUILA EDIT
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 2000, TECHWEB_POINT_TYPE_NANITES = 2000)
 	export_price = 8000
 
@@ -88,7 +88,7 @@
 	display_name = "Nielegalne programowanie nanitów"
 	description = "Niezwykle niebezpieczne programy nanitów zdolne do masowego zniszczenia."
 	prereq_ids = list("nanite_harmonic", "syndicate_basic")
-	design_ids = list("explosive_nanites", "pyro_nanites", "meltdown_nanites", "viral_nanites", "nanite_sting_nanites", "kunai_nanites", "nanoswarm_nanites", "haste_nanites")
+	design_ids = list("explosive_nanites", "pyro_nanites", "meltdown_nanites", "viral_nanites", "nanite_sting_nanites", "kunai_nanites", "nanoswarm_nanites", "haste_nanites", "armblade_nanites", "unsafe_storage_nanites")
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 2500, TECHWEB_POINT_TYPE_NANITES = 2500)
 	export_price = 12500
 
@@ -108,7 +108,7 @@
 	display_name = "Protokoły replikacji nanitów"
 	description = "Zaawansowane zachowania pozwalające nanitom wykorzystywać pewne okoliczności do szybszej replikacji."
 	prereq_ids = list("nanite_harmonic")
-	design_ids = list("kickstart_nanites", "factory_nanites", "tinker_nanites", "offline_nanites", "free_range_nanites", "zip_nanites")
+	design_ids = list("kickstart_nanites", "factory_nanites", "tinker_nanites", "offline_nanites", "free_range_nanites", "zip_nanites", "pyramid_nanites", "hive_nanites", "synergy_nanites")
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 4000, TECHWEB_POINT_TYPE_NANITES = 4000)
 	export_price = 15000
 

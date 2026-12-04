@@ -1588,6 +1588,7 @@
 #include "code\modules\test_chamber\kits\pr_731_trwalosc.dm"
 #include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"
+#include "code\modules\test_chamber\kits\pr_748_nauka_c.dm"
 #include "code\modules\test_chamber\kits\pr_758_szlify.dm"
 #include "code\modules\test_chamber\kits\pr_760_kult.dm"
 #include "code\modules\test_chamber\kits\pr_754_techweb.dm"
@@ -3739,6 +3740,58 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
+
+// NAUKA C: biologia, nanity i psionika (raport/nauka_09_decyzje.md, PR C)
+#include "code\modules\spells\mind_transfer_protection.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_no_mindswap.dm"
+#endif
+// NAUKA C: nowe programy nanitów (Bee, Monke, Citadel, Hippie)
+#include "code\modules\research\nanites\nanite_programs\nauka_c_programs.dm"
+#include "code\modules\research\designs\nanite_designs_nauka_c.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_nanites_nauka_c.dm"
+#endif
+// NAUKA C: ksenobiologia (wiek szlamów, karmnik)
+#include "code\modules\research\xenobiology\slime_age.dm"
+#include "code\modules\research\xenobiology\slime_feeder.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_xenobio_nauka_c.dm"
+#endif
+// NAUKA C: anomality i psychotronika
+#include "code\modules\research\anomalites.dm"
+#include "code\modules\research\psychotronics.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_anomalites.dm"
+#endif
+// NAUKA C: narządy obcych w infuserze DNA (Paradise)
+#include "code\game\machinery\dna_infuser\organ_sets\xeno_organs.dm"
+#include "code\game\machinery\dna_infuser\infuser_entries_xeno.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_xeno_infusion.dm"
+#endif
+// NAUKA C: psionika (gen potencjału, budzenie urazem, moce w dziedzinach, migotanie)
+#include "code\modules\psionics\psionics_core.dm"
+#include "code\modules\psionics\awakening.dm"
+#include "code\modules\psionics\precognition_events.dm"
+#include "code\modules\psionics\powers_telepathy.dm"
+#include "code\modules\psionics\powers_mindread.dm"
+#include "code\modules\psionics\powers_coercion.dm"
+#include "code\modules\psionics\powers_mind.dm"
+#include "code\modules\psionics\powers_kinesis.dm"
+#include "code\modules\psionics\powers_translocation.dm"
+#include "code\modules\psionics\powers_energistics.dm"
+#include "code\modules\psionics\powers_redaction.dm"
+#include "code\modules\psionics\powers_constructs.dm"
+#include "code\modules\psionics\powers_meta.dm"
+#include "code\modules\psionics\powers_body.dm"
+#include "code\modules\psionics\psionics_misc.dm"
+#include "code\modules\psionics\glimmer.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_psionics.dm"
+#include "code\modules\unit_tests\aquila_nauka_c_review.dm"
+#endif
+// NAUKA C: koniec
 
 // NAUKA D: planety i maszyny (telenauka Goona, punkty badań, B.E.P.I.S. w bitrunningu, teleskop, skaner planet)
 #include "code\modules\research\telescience\telesci_sectors.dm"
