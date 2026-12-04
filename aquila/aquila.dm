@@ -3345,6 +3345,7 @@
 #include "code\modules\mecha_rework\equipment\workshop.dm"
 #include "code\modules\mecha_rework\designs.dm"
 #include "code\modules\mecha_rework\catalog.dm"
+#include "code\modules\mecha_rework\equipment\air_tank.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_mecha_rework.dm"
 #endif
@@ -3652,6 +3653,15 @@
 #include "code\modules\unit_tests\aquila_techweb_tw_c.dm"
 #endif
 // TECHWEB Z INNYCH KODÓW (ochrona, nauka, zaopatrzenie): koniec
+
+// TECHWEB Z INNYCH KODÓW: robotyka (cybernetyczne uszy, zbiornik powietrza mecha, moduły hardsuitów z tg)
+#include "code\modules\surgery\organs\cybernetic_ears.dm"
+#include "code\modules\mod\modules\modules_techweb.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_cybernetic_ears.dm"
+#include "code\modules\unit_tests\aquila_hardsuit_techweb_modules.dm"
+#endif
+// TECHWEB Z INNYCH KODÓW: robotyka - koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
