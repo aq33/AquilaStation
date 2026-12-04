@@ -3304,6 +3304,11 @@
 /obj/machinery/duct,
 /turf/open/floor/monotile/steel,
 /area/medical/genetics)
+"cOF" = (
+/obj/machinery/firealarm/directional/north,
+/obj/structure/drain,
+/turf/open/floor/monotile/light,
+/area/crew_quarters/kitchen)
 "cPm" = (
 /obj/structure/lattice/catwalk,
 /obj/structure/railing/corner,
@@ -4463,6 +4468,23 @@
 	},
 /turf/open/floor/plating,
 /area/engine/engineering)
+"eaR" = (
+/obj/effect/turf_decal/tile/green{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/green{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/machinery/duct,
+/obj/structure/drain/big,
+/turf/open/floor/monotile/steel,
+/area/hydroponics)
 "ecn" = (
 /obj/effect/decal/cleanable/blood/gibs/down,
 /obj/machinery/light/small/broken{
@@ -7582,6 +7604,11 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /turf/open/floor/plasteel/techmaint,
 /area/quartermaster/storage)
+"hfe" = (
+/obj/machinery/firealarm/directional/north,
+/obj/machinery/sheetifier,
+/turf/open/floor/plasteel/freezer,
+/area/crew_quarters/kitchen/coldroom)
 "hfF" = (
 /obj/machinery/light,
 /turf/open/floor/monotile/steel,
@@ -12939,6 +12966,17 @@
 	},
 /turf/open/floor/monotile/steel,
 /area/security)
+"mBx" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 5
+	},
+/obj/machinery/light,
+/obj/structure/extinguisher_cabinet/south,
+/obj/machinery/duct,
+/obj/machinery/iv_drip/plumbing,
+/turf/open/floor/monotile/light,
+/area/medical/medbay/central)
 "mBZ" = (
 /obj/machinery/door/airlock/ship/maintenance{
 	name = "Cargo Maintenance";
@@ -13509,6 +13547,14 @@
 	},
 /turf/open/floor/monotile/light,
 /area/medical/medbay/central)
+"nkU" = (
+/obj/machinery/airalarm/directional/south,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 8
+	},
+/obj/structure/cat_house,
+/turf/open/floor/carpet/blue,
+/area/crew_quarters/heads/cmo)
 "nlc" = (
 /obj/effect/spawner/lootdrop/costume,
 /obj/structure/closet/firecloset,
@@ -19477,6 +19523,12 @@
 	},
 /turf/open/floor/plating,
 /area/engine/engineering)
+"tcz" = (
+/obj/structure/cable,
+/obj/machinery/duct,
+/obj/structure/drain,
+/turf/open/floor/monotile/dark,
+/area/medical/morgue)
 "tcE" = (
 /obj/structure/reagent_dispensers/beerkeg,
 /turf/open/floor/carpet/black,
@@ -49985,7 +50037,7 @@ sux
 gut
 gbQ
 dUH
-aLM
+eaR
 sHn
 fku
 fku
@@ -50502,14 +50554,14 @@ sFp
 qKz
 dsU
 fku
-rUv
+cOF
 uSf
 soF
 uSf
 uSf
 uSf
 rQM
-vEl
+hfe
 pLk
 qJi
 rQM
@@ -64415,7 +64467,7 @@ reI
 thC
 pfN
 wIh
-qtC
+nkU
 reI
 bzC
 dFv
@@ -66205,7 +66257,7 @@ rMa
 jTZ
 qwg
 muw
-pjW
+mBx
 rND
 rND
 rND
@@ -66723,7 +66775,7 @@ qlY
 mdJ
 jeM
 sAS
-sAS
+tcz
 qgY
 aOK
 pZZ

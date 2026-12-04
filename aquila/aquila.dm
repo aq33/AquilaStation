@@ -3617,6 +3617,10 @@
 #include "code\modules\unit_tests\aquila_swarmer.dm"
 #endif
 // ROJOWCE: koniec
+// Podwójny magazyn maszyn produkcyjnych (dawniej w job_changes.dm usuniętego Shrike)
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_lathe_storage.dm"
+#endif
 // Komora testowa: rozwój antagonistów (AQ#725)
 #include "code\modules\test_chamber\kits\pr_725_rozwoj_antagonistow.dm"
 
