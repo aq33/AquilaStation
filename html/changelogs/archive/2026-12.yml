@@ -350,3 +350,6 @@
   - rscadd: 'Przenośna jednostka grawitacji (skrzynia w inżynierii): daje grawitację
       w promieniu kilku kratek, zasilana z ogniwa albo z kabla.'
   - imageadd: Sprite'y racji, strojów ślubnych, bukietów i przenośnej jednostki grawitacji.
+  sh4dow321:
+  - bugfix: Martwe SI z pełną integralnością (np. po utracie zasilania rdzeni) da
+      się znowu odbudować w przywracaczu integralności SI.
