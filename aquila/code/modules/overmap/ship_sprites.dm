@@ -107,9 +107,6 @@
 	overmap_native_sprite = TRUE
 	damage_states = FALSE
 
-/obj/structure/overmap/nanotrasen/frigate/starter/shrike
-	icon_state = "aquilas-no-weapons"
-
 /obj/structure/overmap/nanotrasen/frigate/Initialize(mapload)
 	turret_mounts = GLOB.aquilas_turret_mounts
 	return ..()

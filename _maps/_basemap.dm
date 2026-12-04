@@ -18,9 +18,6 @@
 		//Trawnik
 		#include "map_files\Serendipity\Serendipity1.dmm"
 		#include "map_files\Serendipity\Serendipity2.dmm"
-		//Shrike
-		#include "map_files\Shrike\Shrike2.dmm"
-		#include "map_files\Shrike\Shrike1.dmm"
 		//Atlantis
 		// AQ EDIT START - mapa jest w rotacji, więc CI ma ją kompilować
 		#include "map_files\Atlantis\Atlantis.dmm"

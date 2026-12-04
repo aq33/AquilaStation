@@ -173,3 +173,12 @@
   - imageadd: Ikony fauny z tgstation, Baystation12, Polarisa, Goonstation, SS14,
       Skyrata, Bubberstation i Monkestation.
   - soundadd: Dźwięki yeti, rośliny ludożernej, fok, dronów i innych stworzeń.
+'2026-12-04':
+  Joker66613:
+  - rscadd: Na okrętach stoją odpływy w łazienkach, kostnicach, kuchniach i hydroponice.
+  - rscadd: Atmos ma kanistry z wodorem, helem, metanem i frezonem.
+  - rscadd: W kuchniach stoi Arkuszomistrz 2000, w medbayach automatyczna kroplówka,
+      a w biurach detektywa tablica detektywa.
+  - rscadd: Przy flatpackerze stoi wózek na paczki, w gabinecie CMO domek dla kota,
+      a w zbrojowni worki z piaskiem i składane barykady.
+  - rscdel: Usunięto mapę Shrike (była poza rotacją).
