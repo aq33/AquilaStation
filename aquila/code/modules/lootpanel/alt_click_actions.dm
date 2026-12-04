@@ -183,6 +183,9 @@
 /obj/item/reagent_containers/borghypo
 	alt_click_loot = FALSE
 
+/obj/item/reagent_containers/chem_pack
+	alt_click_loot = FALSE
+
 /obj/item/reagent_containers/cooking
 	alt_click_loot = FALSE
 
@@ -232,6 +235,9 @@
 	alt_click_loot = FALSE
 
 /obj/item/storage/lockbox/medal
+	alt_click_loot = FALSE
+
+/obj/item/storage/portable_chem_mixer
 	alt_click_loot = FALSE
 
 /obj/item/storage/pod
@@ -435,6 +441,9 @@
 /obj/structure/aquarium
 	alt_click_loot = FALSE
 
+/obj/structure/bed/medical
+	alt_click_loot = FALSE
+
 /obj/structure/bodycontainer/morgue
 	alt_click_loot = FALSE
 
@@ -484,6 +493,9 @@
 	alt_click_loot = FALSE
 
 /obj/structure/ship_weapon/artillery_frame
+	alt_click_loot = FALSE
+
+/obj/structure/sign/painting
 	alt_click_loot = FALSE
 
 /obj/structure/vampire

@@ -195,6 +195,53 @@
       wymioty, Rozpłynięcie + Magnes pustki = Przenikanie, Pożeracz kamieni + Porażający
       dotyk = Metabolizm plazmy.'
   - imageadd: Ikony nowych mocy genetycznych z Goonstation.
+  - rscadd: 'Do drukowania doszły: worek na chemikalia, przenośny mikser chemiczny,
+      łóżko medyczne, uchwyt defibrylatora PENLITE, kubek grzejący, automat z numerkami
+      i odkurzacz do wózka woźnego.'
+  - rscadd: Inżynieria może wydrukować gogle obrazowania atmosfery, generator osłony
+      atmosferycznej, klucz ryglujący, rękawice majsterkowicza, świecę tlenową, zwykły
+      zbiornik gazu, RTD, dyski emitera i pręty lawowe.
+  - rscadd: Nowe dyski RCD (meble, ochrona przed przerwaniem, chłodzenie) i dysk RPD
+      do odkręcania rur.
+  - balance: Bez dysku chłodzenia druga budowa RCD naraz trwa 3 razy dłużej, a bez
+      dysku ochrony przed przerwaniem hologram budowy da się zbić.
+  - rscadd: Ochrona i nauka mogą wydrukować tarczę balistyczną, iglicę odkrywcy, fotel
+      hipnotyczny, kotwicę bluespace i wyrzutnię botów z pilotem. Autolat drukuje
+      biszkopt papierowy.
+  - rscadd: 'Robotyka może wydrukować uszy cybernetyczne (zwykłe, rentgenowskie, czułe
+      na szept), zbiornik powietrza mecha i nowe moduły hardsuitów: kinezę, transport
+      pacjenta, pojmanie przestępcy, skręt stawów, recykler, klakson, promień mikrofalowy
+      i kaczy chód.'
+  - bugfix: Kamera mecha nadąża za mechem w sieci kamer.
+  - imageadd: Sprite'y nowych przedmiotów z tg, Bee i Monkestation.
+  - rscadd: 'Uświęcona kaplica: w kaplicy nie działa magia kultu krwi, moce wampira
+      (dopóki nie ma pełnej siły) ani zdolności upiora.'
+  - rscadd: Kapłan opiera się mocom umysłu wampira (z kijem kapłańskim zawsze), próba
+      zniewolenia kapłana parzy wampira, a krew kapłana pali go zamiast karmić.
+  - rscadd: Woda święcona wypala wampirowi vitae, a przy pustym zapasie go podpala;
+      ochlapanie parzy. Długie działanie wody święconej albo modlitwa kapłana z Biblią
+      uwalnia sługę wampira.
+  - rscadd: 'Święty implant (skrzynia w cargo, zbrojownia): kultysta z implantem nie
+      użyje magii krwi.'
+  - rscadd: 'Test krwi okultystycznej: sól święcona we krwi żywego kultysty wywołuje
+      płomienie, po jednym na każdego żywego kultystę.'
+  - rscadd: Kapłan zaczyna z dwiema ramami interkomu konfesjonału (anonimowy głos,
+      zablokowana częstotliwość, emag zdejmuje blokadę).
+  - rscadd: 'Mecenat obrazów: dowolna wpłata ponad minimum, 12 ozdobnych ram od progów
+      wyceny (Alt+klik dla mecenasa), nastrój oglądających zależny od wyceny, a bibliotekarz
+      dostaje 22,5% każdej wpłaty.'
+  - rscadd: 'Rzeźbienie posągów: blok do rzeźbienia z 5 arkuszy minerału i dłuto,
+      posąg ma wygląd wybranej postaci, zwierzęcia albo przedmiotu.'
+  - rscadd: 'Tabliczka na trofea z 2 desek: wisi na ścianie, a przedmiot zawisa dokładnie
+      tam, gdzie się kliknęło.'
+  - rscadd: 'Kamera nasobna: nadaje na żywo do telewizorów rozrywkowych z szyi albo
+      z paska, bez zajmowania rąk.'
+  - rscadd: Manuskrypty zawodowe i zlecenie Dowództwa na manuskrypt wybranego zawodu
+      (4000 kr, za dowództwo więcej). Bibliotekarz spisuje każdy zawód.
+  - rscadd: 'Bibliotekarz wybiera na start specjalizację: Dziennikarz, Archiwista,
+      Mistrz Gry albo Artysta, z własnym zestawem i tytułem na karcie.'
+  - imageadd: Ikony bloku i posągu, tabliczki na trofea, kamery nasobnej i ozdobnych
+      ram obrazów (tg, vg, Shiptest).
   Kmc2000, OnlineGirlfriend, mc-oofert:
   - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
       medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
