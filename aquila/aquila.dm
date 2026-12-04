@@ -865,6 +865,7 @@
 #include "code\modules\knpc\knpc_cover_loot.dm"
 #include "code\modules\knpc\knpc_tactics.dm"
 #include "code\modules\knpc\knpc_archetypes.dm"
+#include "code\modules\knpc\knpc_variants.dm"
 #include "code\modules\mapping\random_engines.dm"
 #include "code\modules\mapping\engine_choice.dm"
 #include "code\modules\medical\bandage.dm"
@@ -1411,6 +1412,7 @@
 #include "code\modules\overmap\hazards\hazard_spawn.dm"
 #include "code\modules\overmap\terrain_background.dm"
 #include "code\modules\overmap\civilians.dm"
+#include "code\modules\overmap\signature_analysis.dm"
 #include "code\modules\overmap\dradis_window.dm"
 #include "code\modules\overmap\damage_control\dc_locker.dm"
 #include "code\modules\paperwork\contract.dm"
@@ -1587,6 +1589,7 @@
 #include "code\modules\test_chamber\kits\pr_760_kult.dm"
 #include "code\modules\test_chamber\kits\pr_754_techweb.dm"
 #include "code\modules\test_chamber\kits\pr_752_mutacje_goon.dm"
+#include "code\modules\test_chamber\kits\pr_759_knpc_frakcje.dm"
 #include "code\modules\test_chamber\kits\pr_744_fauna_planet.dm"
 #include "code\modules\test_chamber\kits\pr_724_drobiazgi_2711.dm"
 #include "code\modules\test_chamber\kits\pr_716_mapy_padalec.dm"
@@ -2812,6 +2815,7 @@
 #include "code\modules\unit_tests\aquila_przyspieszenia.dm"
 #include "code\modules\unit_tests\aquila_knpc_tactics.dm"
 #include "code\modules\unit_tests\aquila_knpc_archetypes.dm"
+#include "code\modules\unit_tests\aquila_knpc_variants.dm"
 #include "code\modules\unit_tests\aquila_knpc_sim.dm"
 #include "code\modules\unit_tests\aquila_zbiorczy_0711.dm"
 #include "code\modules\unit_tests\aquila_random_rooms.dm"
@@ -3049,6 +3053,7 @@
 #include "code\modules\unit_tests\aquila_wreck_scavenging.dm"
 #include "code\modules\unit_tests\aquila_boarding_pod.dm"
 #include "code\modules\unit_tests\aquila_civilians.dm"
+#include "code\modules\unit_tests\aquila_signature_analysis.dm"
 #include "code\modules\unit_tests\aquila_decoys.dm"
 #include "code\modules\unit_tests\aquila_harpoon.dm"
 #include "code\modules\unit_tests\aquila_antag_shuttles.dm"
@@ -3714,6 +3719,8 @@
 #endif
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_751_skrzynie.dm"
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_761_sygnatury.dm"
 // SKRZYNIE Z PRZEGLĄDU: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
