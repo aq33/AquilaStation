@@ -3621,6 +3621,9 @@
 #include "code\modules\curator\patronage.dm"
 #include "code\modules\curator\sculpting.dm"
 #include "code\modules\curator\trophy_mount.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_curator.dm"
+#endif
 // KURATOR: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
