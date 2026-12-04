@@ -3614,7 +3614,9 @@
 // BRONIE Z PRZEGLĄDU: koniec
 
 // KURATOR Z PRZEGLĄDU KODÓW (raport/kurator_01_przeglad_kodow.md): mecenat, rzeźba, trofea, kamera nasobna, manuskrypty, odmiany
+#include "code\modules\curator\curator_recipes.dm"
 #include "code\modules\curator\patronage.dm"
+#include "code\modules\curator\sculpting.dm"
 // KURATOR: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,

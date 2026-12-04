@@ -4994,4 +4994,5 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | scratchcard | zdrapka | ż; los w automatach ShadyCigs i bankomatach |
 | CentCom vault | Sejf CentCom | m; persystentna skrytka per `ckey` |
 | department stocks | giełda działów | ż; udziały działów wypłacające kwartalne dywidendy |
+| carving block | blok do rzeźbienia | m; nowe; z 5 arkuszy minerału, rzeźbi się dłutem |
 | patronage / patron (painting) | patronat / mecenas | m; istniejące (archiwum galerii); „mecenat” w opisach mechaniki |
