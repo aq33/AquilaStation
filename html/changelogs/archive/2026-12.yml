@@ -249,6 +249,11 @@
   - rscadd: Abordażyści z jednej kapsuły desantowej Syndykatu są z tej samej korporacji.
   - bugfix: Flaki i inne przedmioty przesuwane w nieważkości nie wywołują już błędu
       dryfu i lecą dalej po zakończeniu rozbryzgu.
+  - rscadd: 'Stanowisko rozpoznania: analiza sygnatury. Operator porównuje widmo kontaktu
+      z katalogiem wzorców i klasyfikuje go przed podejściem. Poprawna klasyfikacja
+      demaskuje fałszywy cywilny IFF.'
+  - rscadd: Okno sensorów pokazuje cywili osobnym kolorem i symbolem.
+  - imageadd: Nowe sprite'y okrętów Hellfire, Nightmare, Aspala i Stalker.
   Kmc2000, OnlineGirlfriend, mc-oofert:
   - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
       medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
