@@ -20,10 +20,6 @@
 	suffix = "atlas"
 	name = "\[NSV\] winda zaopatrzeniowa (Atlas)"
 
-/datum/map_template/shuttle/cargo/shrike
-	suffix = "shrike"
-	name = "\[NSV\] prom zaopatrzeniowy (Shrike)"
-
 /datum/map_template/shuttle/cargo/serendipity
 	suffix = "serendipity"
 	name = "\[NSV\] prom zaopatrzeniowy (Serendipity)"
@@ -42,10 +38,6 @@
 	suffix = "gladius"
 	name = "prom przylotów (Gladius)"
 
-/datum/map_template/shuttle/arrival/shrike
-	suffix = "shrike"
-	name = "prom przylotów (Shrike)"
-
 /datum/map_template/shuttle/arrival/serendipity
 	suffix = "serendipity"
 	name = "prom przylotów (Serendipity)"
@@ -55,17 +47,9 @@
 	port_id = "elevator"
 	suffix = "hammurabi"
 	name = "winda górnicza (Hammurabi)"
-//Mining
-
-/datum/map_template/shuttle/mining/shrike
-	suffix = "shrike"
-	name = "prom górniczy (Shrike)"
+// AQ EDIT - usunięte promy Shrike (cargo, przyloty, górniczy, kapsuła); mapa usunięta z gry
 
 //Escape
-/datum/map_template/shuttle/escape_pod/shrike
-	suffix = "shrike"
-	name = "kapsuła ratunkowa (Shrike)"
-
 /datum/map_template/shuttle/emergency/void
 	suffix = "void"
 	name = "Pustka zamiast promu ewakuacyjnego"
