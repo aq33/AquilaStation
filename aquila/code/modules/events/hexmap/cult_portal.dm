@@ -2,7 +2,7 @@
 // Like TauCeti: the announcement is a random announcement of another anomaly (here one of the E3 anomalies), it comes
 // a few seconds after the portal opens, ghosts are polled for 2-3 constructs and the remaining shells can be taken by
 // clicking the portal as a ghost (30 s apart); the portal closes when the event ends. Differences: our construct types
-// (wraith, juggernaut, proteon, artificer; no harvester, behemoth or Halloween ones), no pylons around the portal and no
+// (wraith, juggernaut, artificer; no harvester, behemoth or Halloween ones), no pylons around the portal and no
 // leash to it (we have no bounded component). The poll and the click on the portal check the same things: the ghost
 // role switch, the cultist ban, the blood cultist preference and the cultist living hours (the poll also honours the
 // cult ghost poll ignore).
@@ -53,7 +53,7 @@
 /obj/effect/anomaly/aquila_hex_cult_portal
 	name = "przerażający portal"
 	desc = "Nikt nie wie, co ani kto otworzyło ten portal. Może najbardziej rozwinięta rasa w galaktyce, a może potwór z jej głębin."
-	icon = 'aquila/icons/bloodcult/cult.dmi'
+	icon = 'aquila/icons/effects/cult_portal.dmi'
 	icon_state = "hole"
 	light_color = LIGHT_COLOR_BLOOD_MAGIC
 	layer = ABOVE_MOB_LAYER
@@ -135,7 +135,6 @@
 	var/static/list/construct_weights = list(
 		/mob/living/simple_animal/hostile/construct/wraith = 50,
 		/mob/living/simple_animal/hostile/construct/armored = 50,
-		/mob/living/simple_animal/hostile/construct/proteon = 40,
 		/mob/living/simple_animal/hostile/construct/builder = 30,
 	)
 	var/turf/portal_turf = get_turf(src)
@@ -160,7 +159,7 @@
 	if(!construct?.mind)
 		return null
 	var/datum/team/cult/cult_team = locate_team(/datum/team/cult)
-	if(cult_team?.CanConvert(construct.construct_type))
+	if(cult_team?.aquila_has_free_slot())
 		var/datum/antagonist/cult/cultist = construct.mind.add_antag_datum(/datum/antagonist/cult)
 		if(cultist)
 			return cultist

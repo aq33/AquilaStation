@@ -23434,7 +23434,7 @@
 /turf/open/floor/carpet/ship,
 /area/ai_monitored/turret_protected/aisat/hallway)
 "sBR" = (
-/obj/structure/cult/pylon,
+/obj/structure/destructible/cult/pylon,
 /turf/open/floor/plasteel/cult,
 /area/maintenance/starboard/aft)
 "sCL" = (
