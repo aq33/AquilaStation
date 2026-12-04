@@ -16,6 +16,7 @@ import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { CollarList } from './AqCollarRemote';
 
 type PrisonerId = {
   name: string;
@@ -232,6 +233,12 @@ const ManagementConsole = () => {
           <AllImplantDisplay />
         </Section>
       </Stack.Item>
+      {/* AQUILA: obroże więzienne (AqCollarRemote.tsx) */}
+      <Stack.Item grow>
+        <Section title="Obroże" scrollable fill>
+          <CollarList />
+        </Section>
+      </Stack.Item>
       <Stack.Item>
         <NoticeBox align="right" info>
           Zabezpiecz stanowisko.
@@ -276,7 +283,7 @@ export const PrisonerManagement = () => {
   const { data } = useBackend<Data>();
   const { logged_in } = data;
   return (
-    <Window width={465} height={565} title="Zarządzanie więźniami">
+    <Window width={465} height={720} title="Zarządzanie więźniami">
       <Window.Content>
         {logged_in ? <ManagementConsole /> : <LogIn />}
       </Window.Content>

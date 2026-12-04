@@ -510,6 +510,13 @@
 /turf/closed/indestructible/hoteldoor
 	alt_click_loot = FALSE
 
+// Żandarmeria cz. 2
+/obj/item/aq_motion_detector
+	alt_click_loot = FALSE
+
+/obj/machinery/gulag_teleporter/intake
+	alt_click_loot = FALSE
+
 // Sklejona para rozkleja się Alt+klikiem, pojedynczy magazynek otwiera okno kafelka (opens_loot_panel w taped_magazines.dm)
 /obj/item/ammo_box/magazine
 	alt_click_loot = FALSE
