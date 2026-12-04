@@ -4994,3 +4994,21 @@ Nazwy obszarów są w większości przetłumaczone. Nowe nazwy budujemy z tych k
 | scratchcard | zdrapka | ż; los w automatach ShadyCigs i bankomatach |
 | CentCom vault | Sejf CentCom | m; persystentna skrytka per `ckey` |
 | department stocks | giełda działów | ż; udziały działów wypłacające kwartalne dywidendy |
+
+## Techweb: inżynieria, zaopatrzenie i górnictwo
+
+| EN | PL | rodzaj/uwagi |
+|---|---|---|
+| rapid tiling device (RTD) | szybki układacz płytek (RTD) | m; RTD ndm |
+| atmospheric shield generator | generator tarczy atmosferycznej | m; nowe |
+| atmospheric shield | tarcza atmosferyczna | ż; nowe (pole generatora) |
+| atmospheric thermal imaging goggles | gogle termowizyjne atmosferyki | lm; nowe |
+| bolter wrench | klucz do rygli | m; nowe |
+| tinker's gloves | rękawice majsterkowicza | lm; nowe |
+| oxygen candle | świeca tlenowa | ż; nowe |
+| generic gas tank | butla gazowa | ż; nowe (pusta) |
+| heatproof rods | pręty żaroodporne | lm; nowe |
+| heatproof catwalk | kładka żaroodporna | ż; nowe (nad lawą) |
+| emitter diode disk | dysk diody emitera | m; nowe (elektrozakłócanie, regeneracja, podpalanie, magnetyzm) |
+| RCD upgrade: furnishing / anti-interrupt / cooling | ulepszenie RCD: meble / praca bez przerw / wzmocnione chłodzenie | n; nowe |
+| RPD upgrade: unwrench | ulepszenie RPD: odkręcanie | n; nowe |
