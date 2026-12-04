@@ -341,7 +341,8 @@ GLOBAL_LIST_EMPTY(zebatka_jednostki)
 /datum/overmap_ship_weapon/zebatka_laser/autonomous_handling()
 	var/obj/structure/overmap/OM = linked_overmap
 	for(var/obj/structure/overmap/ship in OM.current_system?.system_contents)
-		if(QDELETED(ship) || ship.faction == OM.faction || ship.z != OM.z || ship.essential)
+		// essential dostaje też okręt graczy z ładunkiem misji: tego wartownik nie pomija
+		if(QDELETED(ship) || ship.faction == OM.faction || ship.z != OM.z || (ship.essential && ship.role != MAIN_OVERMAP))
 			continue
 		if(get_dist(ship, OM) > max_ai_range)
 			continue

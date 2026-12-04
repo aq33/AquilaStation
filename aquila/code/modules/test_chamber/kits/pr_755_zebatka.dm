@@ -24,3 +24,6 @@
 	if(GLOB.zebatka || !ishuman(user) || !user.mind)
 		return
 	zebatka_przygotuj_slugi(list(user.mind), new /datum/team/clock_cult)
+	// Próba w komorze nie zmienia prawdziwej kampanii
+	if(GLOB.zebatka)
+		GLOB.zebatka.kampania = FALSE

@@ -93,6 +93,9 @@
 	invisibility = initial(invisibility)
 	resistance_flags = initial(resistance_flags)
 	if(!main?.current_system || !main.z)
+		// Okręt jest w skoku FTL: prom wyjdzie przy nim, gdy okręt wróci do układu (inaczej utknąłby w nullspace)
+		if(!QDELETED(main))
+			addtimer(CALLBACK(src, PROC_REF(zebatka_pokaz), main), 10 SECONDS)
 		return
 	var/turf/spot = locate(clamp(main.x + rand(-15, 15), 20, world.maxx - 20), clamp(main.y + rand(-15, 15), 20, world.maxy - 20), main.z)
 	main.current_system.add_ship(src, spot)

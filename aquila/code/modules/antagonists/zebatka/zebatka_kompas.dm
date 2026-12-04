@@ -53,7 +53,10 @@ GLOBAL_LIST_INIT(zebatka_wazne_przedmioty, typecacheof(list(
 	if(!Z || !is_servant_of_ratvar(user))
 		return
 	. += span_brass("Postęp: [round(Z.postep())]% (moc [round(Z.postep_energii())]%, przesłuchania [round(Z.postep_tortur())]%, przedmioty [round(Z.postep_przedmiotow())]%).")
-	. += span_brass("Przesłuchani: [length(Z.torturowani)] z [Z.tortury_wymagane]. Przedmioty: [Z.przedmioty] z [Z.przedmioty_wymagane].")
+	var/przesluchani = 0
+	for(var/datum/mind/M as anything in Z.torturowani)
+		przesluchani += Z.torturowani[M]
+	. += span_brass("Przesłuchani: [przesluchani] z [Z.tortury_wymagane]. Przedmioty: [Z.przedmioty] z [Z.przedmioty_wymagane].")
 	if(Z.faza == ZEBATKA_FAZA_ABORDAZ)
 		. += span_brass("Prom odleci za [DisplayTimeText(max(0, Z.abordaz_koniec - world.time))].")
 
@@ -151,8 +154,11 @@ GLOBAL_LIST_INIT(zebatka_wazne_przedmioty, typecacheof(list(
 	to_chat(owner.current, "<span class='heavy_brass'><font size='5'>Tykanie wypełnia ci głowę. Służysz teraz Zębatce!</font></span>")
 	to_chat(owner.current, span_brass("Jesteś wasalem: pomagaj sługom na okręcie i nie zdradzaj ich. Więź zniknie, gdy prom odczepi się od okrętu albo gdy ktoś napoi cię wodą święconą."))
 
-/// Czy kogoś da się zwasalizować (mindshield chroni)
+/// Czy kogoś da się zwasalizować (mindshield chroni). W trybie Zębatki tylko w czasie abordażu: więź zrywa dopiero
+/// odczepienie promu, odlot albo start obrony, więc wasal zrobiony w innej fazie zostałby nim na zawsze
 /proc/zebatka_mozna_zwasalizowac(mob/living/M)
+	if(GLOB.zebatka && GLOB.zebatka.faza != ZEBATKA_FAZA_ABORDAZ)
+		return FALSE
 	return is_convertable_to_clockcult(M) && !HAS_TRAIT(M, TRAIT_MINDSHIELD)
 
 /// Tymczasowa konwersja na wasala

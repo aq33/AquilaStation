@@ -38516,7 +38516,7 @@
 "Mosiężna machina ze strzałką, która kręci się bez końca. Ma uchwyty na ręce i nogi.": "A brass machine with a needle that spins endlessly. It has restraints for arms and legs.",
 "Kompas szuka układu, w którym bariera między wymiarami jest najcieńsza. Karmi go moc z zębatek w APC okrętu. Przypnij do niego pojmanego (przeciągnij go na kompas), żeby go przesłuchać, i oddaj mu ważne przedmioty z okrętu.": "The compass seeks the system where the barrier between dimensions is thinnest. It feeds on power from the cogs in the ship's APCs. Strap a captive to it (drag them onto the compass) to interrogate them, and give it important items from the ship.",
 "Postęp: [round(Z.postep())]% (moc [round(Z.postep_energii())]%, przesłuchania [round(Z.postep_tortur())]%, przedmioty [round(Z.postep_przedmiotow())]%).": "Progress: [round(Z.postep())]% (power [round(Z.postep_energii())]%, interrogations [round(Z.postep_tortur())]%, items [round(Z.postep_przedmiotow())]%).",
-"Przesłuchani: [length(Z.torturowani)] z [Z.tortury_wymagane]. Przedmioty: [Z.przedmioty] z [Z.przedmioty_wymagane].": "Interrogated: [length(Z.torturowani)] of [Z.tortury_wymagane]. Items: [Z.przedmioty] of [Z.przedmioty_wymagane].",
+"Przesłuchani: [przesluchani] z [Z.tortury_wymagane]. Przedmioty: [Z.przedmioty] z [Z.przedmioty_wymagane].": "Interrogated: [przesluchani] of [Z.tortury_wymagane]. Items: [Z.przedmioty] of [Z.przedmioty_wymagane].",
 "Prom odleci za [DisplayTimeText(max(0, Z.abordaz_koniec - world.time))].": "The shuttle leaves in [DisplayTimeText(max(0, Z.abordaz_koniec - world.time))].",
 "Uchwyty nie chcą się zamknąć.": "The restraints won't close.",
 "Kompas przyjmie tylko pojmanego członka załogi.": "The compass only accepts a captured crew member.",
@@ -38609,8 +38609,8 @@
 "Kompas wskazał układ, w którym bariera jest najcieńsza! Za [DisplayTimeText(ZEBATKA_CZAS_ODLICZANIA)] wszyscy słudzy wrócą na prom, a prom odleci postawić tam Arkę.": "The compass has found the system where the barrier is thinnest! In [DisplayTimeText(ZEBATKA_CZAS_ODLICZANIA)] all servants will return to the shuttle, and the shuttle will leave to raise the Ark there.",
 "Czujniki wykrywają potężny skok energii przy kadłubie. Coś przygotowuje się do skoku.": "Sensors detect a massive energy spike at the hull. Something is preparing to jump.",
 "Anomalia energetyczna": "Energy anomaly",
-"Kult Zębatki: brak układu na Arkę.": "Clockwork Cult: no system available for the Ark.",
-"Kult Zębatki: Arka nie dostała miejsca w układzie [cel.name].": "Clockwork Cult: the Ark could not be placed in the [cel.name] system.",
+"Kult Zębatki: brak układu na Arkę, prom odlatuje bez niej.": "Clockwork Cult: no system for the Ark, the shuttle leaves without it.",
+"Kult Zębatki: Arka nie dostała miejsca w układzie [cel.name], prom odlatuje bez niej.": "Clockwork Cult: the Ark found no place in the [cel.name] system, the shuttle leaves without it.",
 "Prom jest w Arce w układzie [cel.name]. Siadajcie do konsol skarabeuszy (lewa komora) i maruderów (prawa komora). Skarabeusze budują wartowników i zębatki, maruderzy strzelają włóczniami. Arka musi przetrwać [DisplayTimeText(ZEBATKA_CZAS_OBRONY)].": "The shuttle is inside the Ark in the [cel.name] system. Take the scarab consoles (left chamber) and marauder consoles (right chamber). Scarabs build sentinels and cogs, marauders fire spears. The Ark must survive [DisplayTimeText(ZEBATKA_CZAS_OBRONY)].",
 "Mosiężna jednostka odczepiła się od kadłuba i skoczyła do układu [cel.name], gdzie wznosi się ogromna struktura. Napęd FTL jest zakłócony przez [DisplayTimeText(ZEBATKA_BLOKADA_FTL)]. Zniszczcie Arkę, zanim minie [DisplayTimeText(ZEBATKA_CZAS_OBRONY)].": "The brass vessel detached from the hull and jumped to the [cel.name] system, where a huge structure is rising. The FTL drive is jammed for [DisplayTimeText(ZEBATKA_BLOKADA_FTL)]. Destroy the Ark before [DisplayTimeText(ZEBATKA_CZAS_OBRONY)] pass.",
 "Arka Zębatki": "Clockwork Ark",
@@ -38636,5 +38636,6 @@
 "kompas": "kompas",
 "Datek": "Donation",
 "aquila/icons/overmap/zebatka/maruder.dmi|maruder": "aquila/icons/overmap/zebatka/maruder.dmi|maruder",
-"aquila/icons/overmap/zebatka/wartownik.dmi|wartownik": "aquila/icons/overmap/zebatka/wartownik.dmi|wartownik"
+"aquila/icons/overmap/zebatka/wartownik.dmi|wartownik": "aquila/icons/overmap/zebatka/wartownik.dmi|wartownik",
+  "Kompas nie znalazł miejsca na Arkę. Prom skacze w nadprzestrzeń. Wrócicie innym razem.": "The compass found no place for the Ark. The shuttle jumps into hyperspace. You will return another time."
 }

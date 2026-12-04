@@ -39,7 +39,9 @@ GLOBAL_DATUM(zebatka, /datum/zebatka)
 	. = ..()
 	// Bez progu nawróceń: Arka z Bee nie otwiera się sama (check_ark_status)
 	GLOB.critical_servant_count = null
-	main_cult = new
+	// post_setup z Bee już założył drużynę: drugi zespół zostałby pusty w raporcie końca rundy
+	if(!main_cult)
+		main_cult = new
 	zebatka_przygotuj_slugi(minds, main_cult)
 
 /datum/game_mode/clockcult/generate_report()
@@ -163,6 +165,8 @@ GLOBAL_DATUM(zebatka, /datum/zebatka)
 	var/arka_atakowana = FALSE
 	var/datum/zebatka_blokada_ftl/blokada
 	var/proby_przylotu = 0
+	/// Wynik idzie do kampanii (FALSE w komorze testowej, żeby próba nie zmieniała zapisu hexmap.json)
+	var/kampania = TRUE
 
 /datum/zebatka/New()
 	GLOB.zebatka = src
@@ -301,29 +305,48 @@ GLOBAL_DATUM(zebatka, /datum/zebatka)
 	if(!cel)
 		cel = main?.current_system
 	if(!cel)
-		message_admins("Kult Zębatki: brak układu na Arkę.")
+		message_admins("Kult Zębatki: brak układu na Arkę, prom odlatuje bez niej.")
+		nieudana_obrona()
 		return
-	if(main)
-		blokada = new(main)
 	// Arka niesie własny poziom overmapy (jak okręt graczy), więc jej układ jest wczytany, zanim przyleci załoga
 	arka = new /obj/structure/overmap/zebatka/arka()
 	cel.add_ship(arka)
 	if(!arka.z)
-		message_admins("Kult Zębatki: Arka nie dostała miejsca w układzie [cel.name].")
-	else
-		arka.zebatka_rozstaw_obrone()
+		message_admins("Kult Zębatki: Arka nie dostała miejsca w układzie [cel.name], prom odlatuje bez niej.")
+		var/obj/structure/overmap/zebatka/arka/bez_miejsca = arka
+		arka = null
+		qdel(bez_miejsca)
+		nieudana_obrona()
+		return
+	if(main)
+		blokada = new(main)
+	arka.zebatka_rozstaw_obrone()
 	obrona_koniec = world.time + ZEBATKA_CZAS_OBRONY
 	zasob = ZEBATKA_ZASOB_START
 	wiadomosc_slugom("Prom jest w Arce w układzie [cel.name]. Siadajcie do konsol skarabeuszy (lewa komora) i maruderów (prawa komora). Skarabeusze budują wartowników i zębatki, maruderzy strzelają włóczniami. Arka musi przetrwać [DisplayTimeText(ZEBATKA_CZAS_OBRONY)].")
 	priority_announce("Mosiężna jednostka odczepiła się od kadłuba i skoczyła do układu [cel.name], gdzie wznosi się ogromna struktura. Napęd FTL jest zakłócony przez [DisplayTimeText(ZEBATKA_BLOKADA_FTL)]. Zniszczcie Arkę, zanim minie [DisplayTimeText(ZEBATKA_CZAS_OBRONY)].", "Arka Zębatki", 'sound/magic/clockwork/ark_activation.ogg')
 	log_game("Clockcult ark spawned in [cel.name]")
 
+/// Arka nie stanęła na mapie: prom odlatuje ze sługami (remis), zamiast wygrać bez walki
+/datum/zebatka/proc/nieudana_obrona()
+	zakoncz(ZEBATKA_WYNIK_REMIS)
+	priority_announce("Mosiężna jednostka odczepiła się od kadłuba i skoczyła w nadprzestrzeń.", "Anomalia energetyczna")
+	for(var/mob/living/L in zebatka_moby_na_promie())
+		if(is_servant_of_ratvar(L))
+			to_chat(L, span_largebrass("Kompas nie znalazł miejsca na Arkę. Prom skacze w nadprzestrzeń. Wrócicie innym razem."))
+			L.ghostize(FALSE)
+			qdel(L)
+	if(!QDELETED(prom))
+		var/obj/structure/overmap/craft = prom
+		prom = null
+		qdel(craft)
+
 /// Słudzy wracają na prom, pojmani wracają na okręt
 /datum/zebatka/proc/zbierz_na_prom()
 	var/list/spawns = GLOB.servant_spawns
 	for(var/datum/mind/M as anything in GLOB.servants_of_ratvar)
 		var/mob/living/L = M.current
-		if(!istype(L) || L.stat == DEAD || zebatka_na_promie(L))
+		if(!istype(L) || L.stat == DEAD || !get_turf(L) || zebatka_na_promie(L))
 			continue
 		if(length(spawns))
 			try_warp_servant(L, get_turf(pick(spawns)), FALSE)
@@ -402,7 +425,8 @@ GLOBAL_DATUM(zebatka, /datum/zebatka)
 	faza = ZEBATKA_FAZA_KONIEC
 	wynik = nowy_wynik
 	QDEL_NULL(blokada)
-	zebatka_kampania_wynik(wynik, cel, !arka_atakowana)
+	if(kampania)
+		zebatka_kampania_wynik(wynik, cel, !arka_atakowana)
 	log_game("Clockcult round result: [wynik]")
 	message_admins("Kult Zębatki: wynik [wynik].")
 
@@ -472,10 +496,14 @@ GLOBAL_DATUM(zebatka, /datum/zebatka)
 /proc/zebatka_na_promie(atom/A)
 	return istype(get_area(A), /area/shuttle/sabre/arrival/zebatka)
 
+/// Żywe moby na promie, także w szafkach, workach i maszynach (area zawiera tylko to, co leży na polach)
 /proc/zebatka_moby_na_promie()
 	. = list()
-	for(var/area/A as anything in zebatka_obszary_promu())
-		for(var/mob/living/L in A)
+	var/list/obszary = zebatka_obszary_promu()
+	if(!length(obszary))
+		return
+	for(var/mob/living/L as anything in GLOB.mob_living_list)
+		if(get_area(L) in obszary)
 			. += L
 
 /// Bezpieczne pole na okręcie graczy (dla pojmanych odsyłanych z promu)
