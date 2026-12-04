@@ -46,6 +46,9 @@
 		return "[template_type]: the crew isn't inside the craft ([crew_area])"
 	if(crewman.get_overmap() != craft)
 		return "[template_type]: the crew belongs to [crewman.get_overmap()] instead of the craft"
+	// Statek bez śluzy (prom Zębatki) nie ląduje: reszta sprawdza wyjście i rygle
+	if(!initial(template.arrival_has_exit))
+		return null
 	if(!length(craft.shuttle_exit_turfs()))
 		return "[template_type]: the craft has no airlock to leave through"
 	// W locie za śluzą jest próżnia parkingu: śluzy w obrysie kadłuba mają rygle aż do zadokowania
