@@ -26,6 +26,7 @@
 	)
 	data["safety_override"] = !!linked?.ftl_safety_override
 	data["position"] = ftl_position_data()
+	data["calibration"] = calibration_ui_data() // kalibracja kanałów napędu (ftl_calibration.dm)
 	return data
 
 /// Położenie okrętu: układ, kafel i sektor mapy hex, a w trakcie skoku cel

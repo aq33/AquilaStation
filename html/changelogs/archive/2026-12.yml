@@ -174,6 +174,16 @@
       Skyrata, Bubberstation i Monkestation.
   - soundadd: Dźwięki yeti, rośliny ludożernej, fok, dronów i innych stworzeń.
 '2026-12-04':
+  Gandalf2k15, xPokee, StrangeWeirdKitten, Macleod962:
+  - rscadd: 'Mapa FTL: na kaflu anomalii grawitacyjnej może wykiełkować Umysł z ciała,
+      biomechaniczny rój, który rozrasta się przewodami, przejmuje maszyny i wytwarza
+      potwory. Zniszczenie jego jednostki procesorowej kończy rój.'
+  - rscadd: 'Nowa rola ducha: kapłan przewodów (z preferencją), który wybiera miejsce
+      rdzenia i kieruje rozrostem roju.'
+  - rscadd: 'Nowe moby roju: Siekacz, Dryfowiec, Pluwacz, Paraliżer, Mięsny cyborg,
+      Przerobiony człowiek, Gąsienicznik, Migotacz, Mechiwer i boss Mięsonapęd 34-C.'
+  - imageadd: Sprite'y Umysłu z ciała z Bubberstation (CEV-Eris).
+  - soundadd: Dźwięki Umysłu z ciała z Bubberstation (CEV-Eris).
   Joker66613:
   - rscadd: Na okrętach stoją odpływy w łazienkach, kostnicach, kuchniach i hydroponice.
   - rscadd: Atmos ma kanistry z wodorem, helem, metanem i frezonem.
@@ -300,6 +310,36 @@
       za przelot, opinia kultu, nękanie przez maruderów i pomoc w walce.'
   - rscdel: Tryb Kultu Zębatki z Reebe i Arką na stacji zastąpiony nowym.
   - imageadd: Sprite'y promu, Arki, skarabeusza, marudera, wartownika, zębatki i kompasu.
+  - bugfix: Po ukończeniu rytuału kultu krwi nowy rytuał jest zawsze innego rodzaju.
+  - rscadd: 'Telenauka z Goonstation: telepad i konsola z wyborem sektora (pokład,
+      planeta, wrak, inny okręt), wzór do wyliczenia dwoma strzałami próbnymi, który
+      zmienia się po skoku FTL, oraz Wyślij, Ściągnij i Portal.'
+  - rscadd: Telenauka trafia dokładnie w kratkę włączonego nadajnika, także na planecie,
+      i ściąga to, co na niej stoi.
+  - rscadd: 'Złe współrzędne telenauki mają efekty uboczne: iskry, ogień, rozrzut,
+      mutację i przywołanie fauny (na planecie fauny planety).'
+  - rscadd: W goglach naukowych nieznany obiekt można zbadać samym patrzeniem.
+  - rscadd: Skaner odkryć zbiera punkty badań z raportów autopsji, chorych z objawami,
+      ekstraktów szlamu i mechów.
+  - rscadd: Wszystkie technologie B.E.P.I.S. można zdobyć jako dyski w bitrunningu.
+  - rscadd: Teleskop kwantowy odkrywa planety, wraki i ukryte układy, a dla planet
+      i wraków drukuje dysk ze współrzędnymi.
+  - rscadd: Teleporter dalekiego zasięgu przerzuca ekipę na miejsce odkryte teleskopem
+      i ściąga ją z powrotem bez promu.
+  - rscadd: Skaner pomiarowy zapisuje nowe gatunki zwierząt i roślin z planet w katalogu
+      i daje za nie punkty.
+  - tweak: Pad kwantowy zostawiony na planecie wraca na okręt, gdy powierzchnia znika.
+  - imageadd: Sprite'y telepadu, konsoli telenauki i teleportera dalekiego zasięgu
+      z Goonstation.
+  - balance: Nuke ops, rewolucja, kult krwi, gangi, incursion, overthrow i małpy losują
+      się od 20 graczy, kult Ratvara od 20, infiltracja od 15. Drużyna nuke ops w
+      środku rundy też wymaga 20 graczy.
+  - rscdel: Trawnik nie ma roli pilota.
+  - rscadd: Automat Zbrojownia Żandarmska ma ostrą amunicję do służbowego P99.
+  - rscadd: 'Stary komputer FTL ma kalibrację dwóch kanałów na oscyloskopie: zestrojony
+      napęd rozkręca się szybciej i rzadziej ma wypadek przy skoku.'
+  - rscadd: Książka kucharska w PDA kucharza pokazuje obrazki dań.
+  - rscadd: Szpieg dostaje racę ewakuacyjną, a ninja boję ewakuacyjną Klanu Pająka.
   Kmc2000, OnlineGirlfriend, mc-oofert:
   - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
       medipeny ratunkowe, wózek inwalidzki i szafa grająca.'

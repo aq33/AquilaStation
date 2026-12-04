@@ -1588,6 +1588,7 @@
 #include "code\modules\test_chamber\kits\pr_731_trwalosc.dm"
 #include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"
+#include "code\modules\test_chamber\kits\pr_758_szlify.dm"
 #include "code\modules\test_chamber\kits\pr_760_kult.dm"
 #include "code\modules\test_chamber\kits\pr_754_techweb.dm"
 #include "code\modules\test_chamber\kits\pr_752_mutacje_goon.dm"
@@ -3491,6 +3492,23 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_721_wybuch_okretu.dm"
 
+// UMYSŁ Z CIAŁA (eventy mapy FTL, E9): rój z Bubberstation na kaflu anomalii grawitacyjnej
+#include "code\modules\events\hexmap\fleshmind\_fleshmind_defines.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_controller.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_structures.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_machine_corruption.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_mobs.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_tyrant.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_wire_priest.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_role_preference.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_event.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\hexmap_events_fleshmind.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_723_umysl_z_ciala.dm"
+// UMYSŁ Z CIAŁA: koniec
+
 // Żandarmeria cz. 2: zbrojownia
 #include "code\modules\security\armory_auth.dm"
 #include "code\modules\detectivework\gun_registry.dm"
@@ -3720,6 +3738,22 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
+
+// NAUKA D: planety i maszyny (telenauka Goona, punkty badań, B.E.P.I.S. w bitrunningu, teleskop, skaner planet)
+#include "code\modules\research\telescience\telesci_sectors.dm"
+#include "code\modules\research\telescience\telesci_pad.dm"
+#include "code\modules\research\telescience\telesci_console.dm"
+#include "code\modules\research\telescience\telescope.dm"
+#include "code\modules\research\discovery_data.dm"
+#include "code\modules\research\bepis_disks.dm"
+#include "code\modules\planets\planet_quantum_pads.dm"
+#include "code\modules\planets\species_catalog.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_nauka_d.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_746_nauka_d.dm"
+// NAUKA D: koniec
 
 // KURATOR Z PRZEGLĄDU KODÓW (raport/kurator_01_przeglad_kodow.md): mecenat, rzeźba, trofea, kamera nasobna, manuskrypty, odmiany
 #include "code\modules\broadcast\bodycam.dm"

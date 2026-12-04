@@ -43,6 +43,39 @@
 		pylon.drift_calibration()
 	TEST_ASSERT(pylon.cal_target_freq >= 1 && pylon.cal_target_freq <= 8, "The target wave drifted out of range")
 
+/// AQUILA - stary komputer FTL (Seegson) stroi kanały zamiast pylonów: dopasowanie zmienia szybkość rozkręcania
+/datum/unit_test/ftl_calibration_legacy
+
+/datum/unit_test/ftl_calibration_legacy/Run()
+	var/obj/machinery/computer/ship/ftl_computer/drive = allocate(/obj/machinery/computer/ship/ftl_computer)
+	STOP_PROCESSING(SSmachines, drive)
+	TEST_ASSERT(length(drive.cal_channels) == 2, "The legacy FTL computer has no calibration channels")
+	for(var/datum/ftl_calibration_channel/channel as anything in drive.cal_channels)
+		channel.target_freq = 3
+		channel.target_phase = 45
+		channel.freq = 3
+		channel.phase = 45
+	TEST_ASSERT(drive.calibration_quality() == 1, "A perfectly tuned legacy drive isn't fully calibrated")
+	TEST_ASSERT(ftl_calibration_mishap_chance(drive.calibration_quality()) == 0, "A perfectly tuned legacy drive can still misjump")
+
+	// Rozkręcanie: dobrze zestrojony napęd ładuje się szybciej niż rozstrojony
+	drive.active = TRUE
+	drive.ftl_state = FTL_STATE_SPOOLING
+	drive.progress = 0
+	drive.process()
+	var/tuned_progress = drive.progress
+	for(var/datum/ftl_calibration_channel/channel as anything in drive.cal_channels)
+		channel.freq = 8
+		channel.target_freq = 1
+	TEST_ASSERT(drive.calibration_quality() == 0, "A detuned legacy drive still matches")
+	drive.progress = 0
+	drive.process()
+	TEST_ASSERT(tuned_progress > drive.progress, "A tuned legacy drive doesn't spool faster than a detuned one ([tuned_progress] vs [drive.progress])")
+
+	drive.active = FALSE
+	drive.ftl_state = FTL_STATE_IDLE
+	STOP_PROCESSING(SSmachines, drive)
+
 /datum/unit_test/ftl_calibration/Destroy()
 	// Najpierw pylon (sam wypisuje się z rdzenia), potem rdzeń
 	QDEL_NULL(pylon)
