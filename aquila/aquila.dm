@@ -3613,6 +3613,20 @@
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
 
+// TECHWEB Z INNYCH KODÓW: medycyna i serwis (raport/techweb_01_przeglad_kodow.md)
+#include "code\game\machinery\defibrillator_mount_charging.dm"
+#include "code\game\objects\structures\medical_bed.dm"
+#include "code\modules\paperwork\ticket_machine.dm"
+#include "code\modules\reagents\chemistry\portable_chem_mixer.dm"
+#include "code\modules\reagents\reagent_containers\chem_pack.dm"
+#include "code\modules\reagents\reagent_containers\maunamug.dm"
+#include "code\modules\research\designs\techweb_medycyna_serwis.dm"
+#include "code\modules\vehicles\janicart_vacuum.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_techweb_medycyna_serwis.dm"
+#endif
+// TECHWEB Z INNYCH KODÓW: medycyna i serwis - koniec
+
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md
 #include "code\modules\tracy\tracy.dm"
