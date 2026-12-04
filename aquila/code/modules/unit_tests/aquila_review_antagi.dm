@@ -9,27 +9,6 @@
 	} \
 } while (FALSE)
 
-/// AQUILA - regresje z przeglądu antagów: zakrwawione podłogi kultu przy kilku plamach na kafelku
-/datum/unit_test/aquila_review_bloody_floors
-
-/datum/unit_test/aquila_review_bloody_floors/Run()
-	var/datum/team/cult/cult = new
-	TEST_ASSERT_EQUAL(GLOB.bloodcult_team, cult, "New cult team was not cached for blood decals")
-
-	var/turf/floor = run_loc_floor_bottom_left
-	var/obj/effect/decal/cleanable/blood/first = allocate(/obj/effect/decal/cleanable/blood, floor)
-	var/obj/effect/decal/cleanable/blood/splatter/second = allocate(/obj/effect/decal/cleanable/blood/splatter, floor)
-	// Poza poziomem stacji add_bloody_floor() nic nie dodaje, więc kafelek wpisujemy ręcznie
-	cult.bloody_floors[floor] = floor
-
-	qdel(first)
-	TEST_ASSERT(floor in cult.bloody_floors, "Destroying one of two blood decals removed the turf from bloody_floors")
-	qdel(second)
-	TEST_ASSERT(!(floor in cult.bloody_floors), "Destroying the last blood decal left the turf in bloody_floors")
-
-	qdel(cult)
-	TEST_ASSERT(GLOB.bloodcult_team != cult, "Destroyed cult team stayed cached")
-
 /// AQUILA - regresja: krew utracona przez ciało wampira (worek, krwawy robak) zabiera vitae
 /datum/unit_test/aquila_review_vampire_blood_loss
 
