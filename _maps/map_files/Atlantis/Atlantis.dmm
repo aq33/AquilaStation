@@ -120,6 +120,101 @@
 	},
 /turf/open/floor/plasteel/techmaint,
 /area/maintenance/nsv/deck2/starboard/fore)
+"aal" = (
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/lattice/catwalk/over/ship,
+/obj/structure/disposalpipe/segment{
+	dir = 6
+	},
+/turf/open/floor/plating,
+/area/nsv/weapons)
+"aam" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/structure/fireaxecabinet{
+	pixel_y = 30
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/monotile/steel,
+/area/engine/engineering)
+"aan" = (
+/obj/machinery/door/airlock/ship/engineering/glass{
+	name = "Engineering";
+	req_access_txt = "24;10"
+	},
+/obj/effect/landmark/zebra_interlock_point,
+/obj/machinery/door/firedoor/border_only{
+	dir = 4
+	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 8
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/monotile/dark,
+/area/engine/engineering)
+"aao" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/monotile/steel,
+/area/engine/engineering)
+"aap" = (
+/obj/machinery/atmospherics/pipe/simple/purple/hidden{
+	dir = 4
+	},
+/obj/effect/spawner/structure/window/plasma/reinforced,
+/turf/open/floor/plating,
+/area/engine/atmos)
+"aaq" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 6
+	},
+/turf/open/floor/carpet/police,
+/area/security/detectives_office)
+"aar" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/structure/extinguisher_cabinet/south,
+/turf/open/floor/carpet/police,
+/area/security/detectives_office)
 "aaR" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -134,10 +229,6 @@
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/science)
-"aba" = (
-/obj/item/storage/aq_st580_case,
-/turf/open/floor/durasteel/techfloor_grid,
-/area/ai_monitored/security/armory)
 "abh" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/multiz,
@@ -1447,20 +1538,6 @@
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plating,
 /area/nsv/weapons)
-"bfn" = (
-/obj/machinery/shower{
-	pixel_y = 20
-	},
-/obj/structure/window/reinforced/tinted{
-	dir = 4
-	},
-/obj/structure/curtain/obscuring/grey{
-	icon_state = "closed";
-	opacity = 1;
-	open = 0
-	},
-/turf/open/floor/plasteel/ridged/steel,
-/area/maintenance/department/engine/atmos)
 "bfr" = (
 /obj/machinery/door/airlock/research/glass/incinerator/toxmix_interior,
 /obj/effect/mapping_helpers/airlock/locked,
@@ -1478,16 +1555,6 @@
 	},
 /turf/open/floor/engine,
 /area/science/mixing/chamber)
-"bfQ" = (
-/obj/structure/rack,
-/obj/item/grenade/barrier,
-/obj/item/grenade/barrier,
-/obj/item/grenade/barrier,
-/obj/item/grenade/barrier,
-/obj/item/grenade/barrier,
-/obj/item/grenade/barrier,
-/turf/open/floor/plasteel/grid/techfloor,
-/area/ai_monitored/security/armory)
 "bfY" = (
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
@@ -1791,19 +1858,6 @@
 	},
 /turf/open/space/basic,
 /area/space/nearstation)
-"brp" = (
-/obj/effect/turf_decal/tile/ship/green,
-/obj/effect/turf_decal/tile/ship/green{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/ship/green{
-	dir = 4
-	},
-/obj/machinery/complaint_box{
-	pixel_y = 28
-	},
-/turf/open/floor/durasteel/alt,
-/area/hallway/nsv/deck2/primary)
 "brL" = (
 /obj/effect/turf_decal/tile/ship/neutral{
 	dir = 1
@@ -1847,13 +1901,6 @@
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/science)
-"bvq" = (
-/obj/machinery/atmospherics/pipe/simple/purple/hidden{
-	dir = 4
-	},
-/obj/effect/spawner/structure/window/plasma/reinforced,
-/turf/open/floor/plating,
-/area/engine/atmos)
 "bvN" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -3934,6 +3981,21 @@
 	},
 /turf/open/floor/plasteel/grid/steel,
 /area/hallway/secondary/exit)
+"dcv" = (
+/obj/machinery/shower{
+	pixel_y = 20
+	},
+/obj/structure/window/reinforced/tinted{
+	dir = 4
+	},
+/obj/structure/curtain/obscuring/grey{
+	icon_state = "closed";
+	opacity = 1;
+	open = 0
+	},
+/obj/structure/drain,
+/turf/open/floor/plasteel/ridged/steel,
+/area/maintenance/department/engine/atmos)
 "dcy" = (
 /obj/structure/cable,
 /obj/machinery/light/small,
@@ -4497,6 +4559,14 @@
 /obj/machinery/camera/autoname,
 /turf/template_noop,
 /area/maintenance/nsv/deck2/port/fore)
+"dDO" = (
+/obj/structure/detectiveboard{
+	pixel_y = 32
+	},
+/turf/open/floor/wood{
+	color = "grey"
+	},
+/area/security/detectives_office)
 "dEg" = (
 /obj/structure/window/reinforced{
 	dir = 1
@@ -5193,19 +5263,6 @@
 	},
 /turf/open/floor/plasteel/grid/steel,
 /area/hallway/secondary/exit)
-"emK" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/structure/extinguisher_cabinet/south,
-/turf/open/floor/carpet/police,
-/area/security/detectives_office)
 "emW" = (
 /obj/effect/turf_decal/tile/ship/half/purple{
 	dir = 1
@@ -6317,13 +6374,6 @@
 	},
 /turf/open/floor/durasteel/techfloor_grid,
 /area/nsv/weapons/access_corridor)
-"fhm" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
-	dir = 8
-	},
-/obj/item/storage/aq_st580_case,
-/turf/open/floor/durasteel/techfloor_grid,
-/area/ai_monitored/security/armory)
 "fhz" = (
 /obj/effect/turf_decal/box/corners{
 	dir = 4
@@ -7484,19 +7534,6 @@
 	},
 /turf/open/floor/monotile/steel,
 /area/storage/eva)
-"gjr" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/open/floor/monotile/steel,
-/area/engine/engineering)
 "gjN" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /turf/closed/wall/r_wall,
@@ -7713,16 +7750,6 @@
 	dir = 8
 	},
 /turf/open/floor/durasteel/techfloor_grid,
-/area/security/brig)
-"gso" = (
-/obj/structure/mineral_door/cell_bars{
-	id = "pw_2"
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/duct,
-/turf/open/floor/monotile/light,
 /area/security/brig)
 "gsp" = (
 /obj/machinery/door/airlock/ship/maintenance,
@@ -7994,19 +8021,6 @@
 	icon_state = "platingdmg1"
 	},
 /area/maintenance/department/engine/atmos)
-"gEA" = (
-/obj/machinery/atmospherics/pipe/simple/general/hidden{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/ship/half/police{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 5
-	},
-/obj/machinery/computer/arcade/minesweeper,
-/turf/open/floor/monotile/steel,
-/area/security/prison)
 "gEW" = (
 /obj/effect/turf_decal/tile/ship/half/green,
 /obj/machinery/duct,
@@ -8295,6 +8309,10 @@
 	},
 /turf/open/floor/durasteel/alt,
 /area/hallway/secondary/exit)
+"gVc" = (
+/obj/machinery/portable_atmospherics/canister/frezon,
+/turf/open/floor/plasteel/grid/steel,
+/area/engine/atmos)
 "gVd" = (
 /obj/machinery/power/smes/engineering,
 /obj/effect/turf_decal/ship/techfloor{
@@ -9588,6 +9606,16 @@
 	},
 /turf/open/floor/plasteel/techmaint,
 /area/maintenance/nsv/deck2/starboard/fore)
+"hVL" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_3"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/duct,
+/turf/open/floor/monotile/light,
+/area/security/brig)
 "hVN" = (
 /obj/effect/turf_decal/tile/ship/half/yellow/orlen{
 	dir = 1
@@ -12513,16 +12541,6 @@
 "krU" = (
 /turf/open/floor/durasteel/techfloor_grid,
 /area/hallway/nsv/deck2/primary)
-"ksP" = (
-/obj/effect/turf_decal/tile/ship/green,
-/obj/effect/turf_decal/tile/ship/green{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/ship/green{
-	dir = 4
-	},
-/turf/open/floor/durasteel/alt,
-/area/hallway/nsv/deck2/primary)
 "ksQ" = (
 /obj/machinery/door/airlock/ship/maintenance,
 /obj/effect/landmark/zebra_interlock_point,
@@ -12908,6 +12926,16 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/nsv/weapons)
+"kIL" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_1"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/duct,
+/turf/open/floor/monotile/light,
+/area/security/brig)
 "kJk" = (
 /turf/closed/wall/steel,
 /area/science)
@@ -14832,16 +14860,6 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /turf/open/floor/plasteel/ridged/steel,
 /area/science/robotics)
-"moy" = (
-/obj/structure/cable/yellow,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/lattice/catwalk/over/ship,
-/obj/structure/disposalpipe/segment{
-	dir = 6
-	},
-/turf/open/floor/plating,
-/area/nsv/weapons)
 "mpe" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -16494,6 +16512,11 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plating,
 /area/maintenance/nsv/deck2/starboard/fore)
+"nHP" = (
+/obj/machinery/atmospherics/pipe/simple/purple/visible,
+/obj/machinery/portable_atmospherics/canister/methane,
+/turf/open/floor/plasteel/grid/steel,
+/area/engine/atmos)
 "nIh" = (
 /obj/effect/turf_decal/tile/orange{
 	dir = 1
@@ -17193,16 +17216,6 @@
 /obj/machinery/firealarm/directional/north,
 /turf/open/floor/monotile/dark,
 /area/engine/engineering)
-"okR" = (
-/obj/structure/mineral_door/cell_bars{
-	id = "pw_1"
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/duct,
-/turf/open/floor/monotile/light,
-/area/security/brig)
 "ole" = (
 /obj/structure/cable,
 /turf/open/floor/monotile/dark,
@@ -17299,6 +17312,13 @@
 	},
 /turf/open/floor/carpet/black,
 /area/chapel/office)
+"oop" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 8
+	},
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/durasteel/techfloor_grid,
+/area/ai_monitored/security/armory)
 "ooK" = (
 /obj/structure/railing,
 /turf/open/floor/monotile/dark,
@@ -18580,6 +18600,19 @@
 "prY" = (
 /turf/open/floor/carpet/black,
 /area/science)
+"psm" = (
+/obj/effect/turf_decal/tile/ship/green,
+/obj/effect/turf_decal/tile/ship/green{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/ship/green{
+	dir = 4
+	},
+/obj/machinery/complaint_box{
+	pixel_y = 28
+	},
+/turf/open/floor/durasteel/alt,
+/area/hallway/nsv/deck2/primary)
 "psV" = (
 /obj/machinery/door/poddoor/shutters/ship{
 	id = "pw1_3";
@@ -19462,16 +19495,6 @@
 /obj/machinery/airalarm/directional/east,
 /turf/open/floor/monotile/steel,
 /area/hallway/nsv/deck2/primary)
-"pYe" = (
-/obj/structure/mineral_door/cell_bars{
-	id = "pw_3"
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/duct,
-/turf/open/floor/monotile/light,
-/area/security/brig)
 "pYw" = (
 /obj/structure/railing{
 	dir = 1
@@ -19519,6 +19542,19 @@
 /obj/machinery/atmospherics/pipe/manifold/general/visible,
 /turf/open/floor/plating,
 /area/science/mixing)
+"pZY" = (
+/obj/structure/rack,
+/obj/item/grenade/barrier,
+/obj/item/grenade/barrier,
+/obj/item/grenade/barrier,
+/obj/item/grenade/barrier,
+/obj/item/grenade/barrier,
+/obj/item/grenade/barrier,
+/obj/item/stack/sheet/mineral/sandbags{
+	amount = 20
+	},
+/turf/open/floor/plasteel/grid/techfloor,
+/area/ai_monitored/security/armory)
 "qaX" = (
 /obj/effect/turf_decal/ship/techfloor{
 	dir = 8
@@ -20928,6 +20964,10 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/engine/atmos)
+"rjX" = (
+/obj/structure/flatpack_cart,
+/turf/open/floor/durasteel/techfloor_grid,
+/area/engine/engineering)
 "rlo" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 9
@@ -21319,6 +21359,10 @@
 /obj/item/stack/rods,
 /turf/open/space/basic,
 /area/space/nearstation)
+"rDx" = (
+/obj/machinery/portable_atmospherics/canister/hydrogen,
+/turf/open/floor/plasteel/grid/steel,
+/area/engine/atmos)
 "rDB" = (
 /obj/effect/decal/cleanable/generic,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -21732,6 +21776,15 @@
 	icon_state = "platingdmg1"
 	},
 /area/security/brig)
+"sbl" = (
+/obj/structure/cable,
+/obj/structure/peacekeeper_barricade/metal/plasteel/folding_metal{
+	closed = 1;
+	density = 0;
+	icon_state = "folding_metal_closed_0"
+	},
+/turf/open/floor/durasteel/techfloor_grid,
+/area/ai_monitored/security/armory)
 "sbp" = (
 /obj/machinery/ammo_sorter{
 	id = "atlas1";
@@ -22048,18 +22101,6 @@
 "sjG" = (
 /turf/closed/wall/steel,
 /area/space/nearstation)
-"slf" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 6
-	},
-/turf/open/floor/carpet/police,
-/area/security/detectives_office)
 "sli" = (
 /obj/effect/turf_decal/tile/ship/police{
 	dir = 1
@@ -24711,6 +24752,13 @@
 /obj/structure/cable,
 /turf/open/floor/durasteel/alt,
 /area/hallway/secondary/exit)
+"uov" = (
+/obj/machinery/genpop_interface{
+	pixel_x = -26
+	},
+/obj/machinery/gulag_teleporter/intake,
+/turf/open/floor/plasteel/grid/techfloor,
+/area/security/brig)
 "uoy" = (
 /obj/structure/closet/emcloset,
 /turf/open/floor/plating,
@@ -25393,6 +25441,16 @@
 	},
 /turf/open/floor/engine/airless/light,
 /area/maintenance/nsv/deck2/starboard/fore)
+"uXe" = (
+/obj/structure/mineral_door/cell_bars{
+	id = "pw_2"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/duct,
+/turf/open/floor/monotile/light,
+/area/security/brig)
 "uXs" = (
 /obj/effect/turf_decal/tile/ship/half/green,
 /obj/effect/landmark/zebra_interlock_point,
@@ -25818,6 +25876,10 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/engine/engineering)
+"vvw" = (
+/obj/machinery/portable_atmospherics/canister/helium,
+/turf/open/floor/plasteel/grid/steel,
+/area/engine/atmos)
 "vwC" = (
 /obj/machinery/shower{
 	dir = 4;
@@ -26603,22 +26665,6 @@
 /obj/effect/landmark/start/security_officer,
 /turf/open/floor/monotile/steel,
 /area/security/brig)
-"wcV" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/structure/fireaxecabinet{
-	pixel_y = 30
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/open/floor/monotile/steel,
-/area/engine/engineering)
 "wde" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/light/small{
@@ -26720,22 +26766,34 @@
 	},
 /turf/open/floor/durasteel/techfloor_grid,
 /area/security/brig)
+"wgp" = (
+/obj/machinery/atmospherics/pipe/simple/general/hidden{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/ship/half/police{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 5
+	},
+/obj/machinery/computer/arcade/minesweeper,
+/turf/open/floor/monotile/steel,
+/area/security/prison)
 "wgC" = (
 /obj/structure/table/wood,
 /turf/open/floor/wood{
 	color = "grey"
 	},
 /area/engine/break_room)
-"wgQ" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
-	dir = 8
-	},
-/turf/open/floor/durasteel/techfloor_grid,
-/area/ai_monitored/security/armory)
 "whO" = (
 /obj/structure/lattice/catwalk/over/ship,
 /turf/open/floor/plating,
 /area/nsv/weapons)
+"whX" = (
+/obj/machinery/duct,
+/obj/structure/drain,
+/turf/open/floor/monotile/dark,
+/area/security/prison)
 "wim" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
@@ -27244,30 +27302,6 @@
 /obj/machinery/door/firedoor/border_only/directional/north,
 /turf/open/floor/plating,
 /area/maintenance/nsv/deck2/starboard)
-"wGT" = (
-/obj/machinery/door/airlock/ship/engineering/glass{
-	name = "Engineering";
-	req_access_txt = "24;10"
-	},
-/obj/effect/landmark/zebra_interlock_point,
-/obj/machinery/door/firedoor/border_only{
-	dir = 4
-	},
-/obj/machinery/door/firedoor/border_only{
-	dir = 8
-	},
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/open/floor/monotile/dark,
-/area/engine/engineering)
 "wHi" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -27574,6 +27608,10 @@
 	},
 /turf/open/floor/carpet/red,
 /area/engine/engineering)
+"wVL" = (
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/durasteel/techfloor_grid,
+/area/ai_monitored/security/armory)
 "wVP" = (
 /obj/structure/closet/secure_closet/brig{
 	id = "pw_3"
@@ -28163,13 +28201,6 @@
 	},
 /turf/open/floor/carpet/ship/beige_carpet,
 /area/science)
-"xuW" = (
-/obj/machinery/genpop_interface{
-	pixel_x = -26
-	},
-/obj/machinery/gulag_teleporter/intake,
-/turf/open/floor/plasteel/grid/techfloor,
-/area/security/brig)
 "xva" = (
 /obj/machinery/door/window/brigdoor/westright{
 	name = "Weapons Bay";
@@ -52988,7 +53019,7 @@ jCP
 gbG
 gbG
 fqD
-wcV
+aam
 hGq
 ooZ
 ltH
@@ -53245,7 +53276,7 @@ fRf
 clc
 bpu
 bpu
-wGT
+aan
 nrh
 bpu
 sxs
@@ -53256,7 +53287,7 @@ mjs
 fqD
 kDP
 qCY
-bvq
+aap
 hxs
 hxs
 qCY
@@ -53502,7 +53533,7 @@ rPF
 gdh
 xSQ
 hZB
-gjr
+aao
 gDN
 nrh
 cnD
@@ -53521,7 +53552,7 @@ ekl
 fQk
 dGF
 gtc
-iKM
+rjX
 ech
 xvS
 uwF
@@ -55054,7 +55085,7 @@ hSr
 pxY
 kEU
 xFc
-kcS
+rDx
 oYE
 nBT
 kcS
@@ -55311,7 +55342,7 @@ qCY
 hYc
 kEU
 xFc
-kcS
+vvw
 dje
 kcS
 kcS
@@ -55568,7 +55599,7 @@ hkf
 lFm
 pdw
 etu
-mVW
+nHP
 iXk
 kcS
 cwr
@@ -55825,7 +55856,7 @@ hxs
 kdf
 kEU
 xFc
-kcS
+gVc
 dje
 kcS
 iPe
@@ -55835,7 +55866,7 @@ wwT
 hxs
 eCB
 htf
-bfn
+dcv
 xZc
 uIs
 xry
@@ -56585,7 +56616,7 @@ gnj
 uhM
 fkJ
 nbp
-czu
+dDO
 esD
 nBN
 wkT
@@ -57359,7 +57390,7 @@ xRs
 rjf
 uvg
 lJi
-slf
+aaq
 eOy
 nbp
 qCY
@@ -57616,7 +57647,7 @@ xRs
 tWT
 ots
 qDT
-emK
+aar
 nbp
 nbp
 hGE
@@ -59133,7 +59164,7 @@ dIM
 nWI
 cpk
 vaV
-oqa
+whX
 dld
 cpk
 jyI
@@ -59151,7 +59182,7 @@ vxY
 hZh
 kfQ
 jLV
-brp
+psm
 sCM
 eSF
 iKq
@@ -59657,7 +59688,7 @@ sAZ
 wKt
 wKP
 eit
-xuW
+uov
 kKL
 ffJ
 ruD
@@ -59912,7 +59943,7 @@ aho
 eYP
 fTH
 oyb
-okR
+kIL
 ayb
 fHh
 fmS
@@ -60935,12 +60966,12 @@ bNt
 jnG
 bjx
 bQe
-gEA
+wgp
 dtU
 alU
 fTH
 oyb
-gso
+uXe
 nBK
 vSd
 rtq
@@ -61968,7 +61999,7 @@ psV
 alU
 fTH
 oyb
-pYe
+hVL
 hJc
 izZ
 fmS
@@ -63776,7 +63807,7 @@ sYP
 cds
 fsZ
 hfI
-fhm
+oop
 hvc
 rbG
 pVa
@@ -64032,9 +64063,9 @@ ual
 gcJ
 cds
 nip
-sFK
-aba
-bfQ
+sbl
+wVL
+pZY
 fbm
 ylD
 wvt
@@ -64289,7 +64320,7 @@ hpj
 sYP
 cds
 sqJ
-sFK
+sbl
 eUG
 eUG
 eUG
@@ -72531,7 +72562,7 @@ fIg
 mHU
 cRE
 mWG
-moy
+aal
 qUb
 voi
 urA

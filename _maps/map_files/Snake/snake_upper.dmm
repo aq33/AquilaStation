@@ -2861,16 +2861,6 @@
 /obj/machinery/door/airlock/ship/maintenance/defaultaccess,
 /turf/open/floor/plating,
 /area/maintenance/aft)
-"kb" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 5
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 5
-	},
-/turf/open/floor/plasteel/dark,
-/area/crew_quarters/heads/cmo)
 "kf" = (
 /obj/structure/cable,
 /obj/structure/table,
@@ -3685,6 +3675,10 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/maintenance/central)
+"mX" = (
+/obj/machinery/sheetifier,
+/turf/open/floor/plasteel/freezer,
+/area/crew_quarters/kitchen/coldroom)
 "nd" = (
 /obj/structure/closet/emcloset/anchored,
 /obj/effect/turf_decal/tile/ship/purple{
@@ -3871,16 +3865,6 @@
 	},
 /turf/open/floor/engine,
 /area/science/mixing/chamber)
-"nW" = (
-/obj/machinery/shower{
-	dir = 8
-	},
-/obj/structure/curtain{
-	dir = 8
-	},
-/obj/machinery/duct,
-/turf/open/floor/plasteel/showroomfloor,
-/area/crew_quarters/toilet)
 "nX" = (
 /obj/machinery/cell_charger{
 	dir = 1
@@ -4630,6 +4614,10 @@
 /obj/structure/closet/crate,
 /turf/open/floor/plasteel,
 /area/quartermaster/storage)
+"rd" = (
+/obj/item/storage/aq_st580_case,
+/turf/open/floor/plasteel,
+/area/ai_monitored/security/armory)
 "re" = (
 /obj/effect/turf_decal/tile/ship/purple{
 	dir = 4
@@ -4775,10 +4763,6 @@
 /obj/effect/turf_decal/tile/ship/orange,
 /turf/open/floor/plasteel/white,
 /area/medical/apothecary)
-"rN" = (
-/obj/item/storage/aq_st580_case,
-/turf/open/floor/plasteel,
-/area/ai_monitored/security/armory)
 "rR" = (
 /obj/machinery/suit_storage_unit/standard_unit,
 /obj/structure/extinguisher_cabinet/south,
@@ -5625,10 +5609,6 @@
 "vW" = (
 /turf/closed/wall/r_wall,
 /area/science/mixing)
-"vY" = (
-/obj/machinery/computer/security/wooden_tv,
-/turf/open/floor/carpet/police,
-/area/security/detectives_office)
 "wa" = (
 /obj/machinery/requests_console{
 	announcementConsole = 1;
@@ -6113,6 +6093,18 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /turf/open/floor/plating,
 /area/medical/morgue)
+"yz" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 8
+	},
+/obj/structure/peacekeeper_barricade/metal/plasteel/folding_metal{
+	closed = 1;
+	density = 0;
+	icon_state = "folding_metal_closed_0"
+	},
+/turf/open/floor/engine,
+/area/ai_monitored/security/armory)
 "yD" = (
 /obj/item/plant_tray/pot/random,
 /turf/open/floor/carpet/ship/beige_carpet,
@@ -6431,13 +6423,6 @@
 	},
 /turf/open/openspace/airless,
 /area/space/nearstation)
-"AP" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
-	dir = 8
-	},
-/turf/open/floor/engine,
-/area/ai_monitored/security/armory)
 "AQ" = (
 /obj/structure/bodycontainer/morgue{
 	dir = 2
@@ -6445,6 +6430,15 @@
 /obj/item/radio/intercom/directional/north,
 /turf/open/floor/plating,
 /area/medical/morgue)
+"AT" = (
+/obj/structure/cable/multiz,
+/obj/structure/peacekeeper_barricade/metal/plasteel/folding_metal{
+	closed = 1;
+	density = 0;
+	icon_state = "folding_metal_closed_0"
+	},
+/turf/open/floor/engine,
+/area/ai_monitored/security/armory)
 "AW" = (
 /obj/machinery/newscaster/security_unit/south,
 /obj/structure/bed,
@@ -7076,6 +7070,10 @@
 /obj/structure/disposaloutlet,
 /turf/open/floor/plating/airless,
 /area/medical/virology)
+"EB" = (
+/obj/structure/drain,
+/turf/open/floor/plating,
+/area/medical/morgue)
 "ED" = (
 /obj/effect/turf_decal/tile/ship/purple{
 	dir = 8
@@ -9171,14 +9169,6 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/maintenance/central)
-"Oy" = (
-/obj/item/clothing/glasses/hud/health/pathology,
-/obj/structure/table,
-/obj/machinery/reagentgrinder,
-/obj/item/radio/intercom/directional/south,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/turf/open/floor/plasteel/white,
-/area/medical/virology)
 "Oz" = (
 /turf/open/floor/plasteel,
 /area/maintenance/fore)
@@ -9330,6 +9320,13 @@
 	},
 /turf/open/floor/carpet/royalblack,
 /area/crew_quarters/heads/chief)
+"Pl" = (
+/obj/machinery/computer/security/wooden_tv,
+/obj/structure/detectiveboard{
+	pixel_y = 32
+	},
+/turf/open/floor/carpet/police,
+/area/security/detectives_office)
 "Pm" = (
 /obj/machinery/computer/pandemic,
 /obj/structure/reagent_dispensers/virusfood{
@@ -9487,14 +9484,6 @@
 	},
 /turf/open/floor/carpet/purple,
 /area/crew_quarters/heads/hor)
-"PZ" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/camera/autoname,
-/obj/machinery/vitals_scanning_pad,
-/turf/open/floor/plasteel/white,
-/area/medical/virology)
 "Qb" = (
 /turf/closed/wall/steel,
 /area/medical/morgue)
@@ -9542,6 +9531,19 @@
 /obj/structure/ladder,
 /turf/open/floor/plasteel/white,
 /area/medical/apothecary)
+"Qq" = (
+/obj/structure/rack,
+/obj/item/storage/box/handcuffs,
+/obj/item/storage/box/flashbangs{
+	pixel_x = -2;
+	pixel_y = -2
+	},
+/obj/machinery/light/small,
+/obj/item/stack/sheet/mineral/sandbags{
+	amount = 20
+	},
+/turf/open/floor/engine,
+/area/ai_monitored/security/armory)
 "Qt" = (
 /obj/machinery/light_switch/west,
 /obj/effect/turf_decal/siding/white{
@@ -9637,10 +9639,6 @@
 	},
 /turf/open/floor/plasteel,
 /area/quartermaster/storage)
-"QO" = (
-/obj/structure/cable/multiz,
-/turf/open/floor/engine,
-/area/ai_monitored/security/armory)
 "QP" = (
 /obj/machinery/newscaster/security_unit/west,
 /obj/machinery/modular_fabricator/autolathe,
@@ -9842,6 +9840,14 @@
 /obj/structure/fans/tiny,
 /turf/open/floor/plating,
 /area/science/test_area)
+"RH" = (
+/obj/item/clothing/glasses/hud/health/pathology,
+/obj/structure/table,
+/obj/machinery/reagentgrinder,
+/obj/item/radio/intercom/directional/south,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/turf/open/floor/plasteel/white,
+/area/medical/virology)
 "RI" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 8
@@ -9931,16 +9937,6 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/maintenance/central)
-"RY" = (
-/obj/structure/rack,
-/obj/item/storage/box/handcuffs,
-/obj/item/storage/box/flashbangs{
-	pixel_x = -2;
-	pixel_y = -2
-	},
-/obj/machinery/light/small,
-/turf/open/floor/engine,
-/area/ai_monitored/security/armory)
 "RZ" = (
 /obj/machinery/door/airlock/ship/medical/glass{
 	name = "Chemical Factory";
@@ -10525,6 +10521,14 @@
 	},
 /turf/open/floor/plasteel,
 /area/science/robotics)
+"Vl" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/camera/autoname,
+/obj/machinery/vitals_scanning_pad,
+/turf/open/floor/plasteel/white,
+/area/medical/virology)
 "Vm" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -10608,6 +10612,17 @@
 /obj/machinery/light/very_dim/directional/east,
 /turf/open/floor/plasteel/techmaint,
 /area/science/robotics)
+"Vt" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 5
+	},
+/obj/structure/cat_house,
+/turf/open/floor/plasteel/dark,
+/area/crew_quarters/heads/cmo)
 "Vu" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -10962,6 +10977,17 @@
 /obj/structure/cable,
 /turf/open/floor/plasteel/dark,
 /area/science/explab)
+"Xq" = (
+/obj/machinery/shower{
+	dir = 8
+	},
+/obj/structure/curtain{
+	dir = 8
+	},
+/obj/machinery/duct,
+/obj/structure/drain,
+/turf/open/floor/plasteel/showroomfloor,
+/area/crew_quarters/toilet)
 "Xr" = (
 /obj/structure/reagent_dispensers/watertank,
 /obj/effect/turf_decal/tile/ship/purple,
@@ -38573,7 +38599,7 @@ dL
 dL
 eF
 UK
-vY
+Pl
 zi
 us
 wX
@@ -40368,7 +40394,7 @@ zQ
 zQ
 sZ
 YR
-rt
+EB
 po
 Qb
 qz
@@ -43971,7 +43997,7 @@ tM
 Hz
 XV
 HU
-XV
+mX
 tM
 iJ
 zJ
@@ -43982,7 +44008,7 @@ sF
 hW
 ri
 to
-kb
+Vt
 ox
 qY
 Pm
@@ -44499,7 +44525,7 @@ Ui
 gK
 LK
 mb
-Oy
+RH
 UB
 oI
 zQ
@@ -44755,7 +44781,7 @@ nN
 nN
 hu
 JA
-PZ
+Vl
 dA
 gc
 Ez
@@ -51431,7 +51457,7 @@ gm
 mV
 ib
 KB
-nW
+Xq
 Js
 Js
 bR
@@ -53990,7 +54016,7 @@ yd
 gW
 Pg
 xs
-rN
+rd
 CO
 gW
 wP
@@ -54247,7 +54273,7 @@ zQ
 gW
 oe
 xs
-rN
+rd
 CO
 gW
 Af
@@ -55274,8 +55300,8 @@ zQ
 zQ
 gW
 Bw
-AP
-RY
+yz
+Qq
 gW
 gW
 GX
@@ -55531,7 +55557,7 @@ zQ
 zQ
 gW
 Vp
-QO
+AT
 Tk
 gW
 gW
