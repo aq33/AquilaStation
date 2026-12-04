@@ -187,13 +187,7 @@ Technically zero are needed, but those manually set are immune to deletion from 
 	new /datum/overmap_ship_weapon/pdc_mount(src, FALSE)
 	new /datum/overmap_ship_weapon/gauss(src)
 
-/obj/structure/overmap/nanotrasen/frigate/starter/shrike //TEMP UNTIL WE DIVERSIFY TYPES MORE
-	icon_state = "shrike"
-
-/obj/structure/overmap/nanotrasen/frigate/starter/shrike/apply_weapons()
-	new /datum/overmap_ship_weapon/gauss(src, FALSE)
-	new /datum/overmap_ship_weapon/pdc_mount(src, FALSE)
-	new /datum/overmap_ship_weapon/hybrid_railgun(src)
+// AQ EDIT - usunięty okręt gracza Shrike (mapa usunięta z gry)
 
 /obj/structure/overmap/nanotrasen/frigate/starter //Currently assigned to Jeppison and Atlas
 	role = MAIN_OVERMAP

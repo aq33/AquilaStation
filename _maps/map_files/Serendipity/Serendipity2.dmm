@@ -3451,6 +3451,14 @@
 /obj/structure/rack,
 /turf/open/floor/engine/vacuum,
 /area/nsv/hanger)
+"pS" = (
+/obj/machinery/power/apc/auto_name/west,
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/flatpack_cart,
+/turf/open/floor/monotile/steel,
+/area/engine/storage_shared)
 "pT" = (
 /obj/machinery/button/door{
 	id = "muni_public";
@@ -5410,6 +5418,22 @@
 	},
 /turf/open/floor/engine/air,
 /area/engine/atmos)
+"AM" = (
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/portable_atmospherics/canister/hydrogen,
+/turf/open/floor/plasteel/dark/side{
+	dir = 5
+	},
+/area/engine/engine_room)
 "AN" = (
 /obj/structure/railing{
 	dir = 1
@@ -5797,6 +5821,21 @@
 /obj/machinery/telecomms/broadcaster/preset_left,
 /turf/open/floor/circuit/green/telecomms,
 /area/comms)
+"Dx" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/light/floor,
+/obj/structure/sign/poster/official/random{
+	pixel_x = -32
+	},
+/obj/machinery/portable_atmospherics/canister/methane,
+/turf/open/floor/plasteel/dark/side{
+	dir = 4
+	},
+/area/engine/engine_room)
 "Dy" = (
 /obj/structure/disposalpipe/trunk{
 	dir = 4
@@ -7268,6 +7307,18 @@
 /obj/machinery/firealarm/directional/north,
 /turf/open/floor/monotile/steel,
 /area/engine/storage_shared)
+"LO" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/firealarm/directional/west,
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
+	dir = 8
+	},
+/obj/machinery/portable_atmospherics/canister/frezon,
+/turf/open/floor/plasteel/dark/side{
+	dir = 4
+	},
+/area/engine/engine_room)
 "LR" = (
 /obj/structure/railing{
 	dir = 1
@@ -8278,6 +8329,20 @@
 /obj/machinery/power/apc/auto_name/north,
 /turf/open/floor/plating,
 /area/maintenance/starboard)
+"QK" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 1
+	},
+/obj/structure/sign/warning/nosmoking/circle{
+	pixel_x = -29
+	},
+/obj/machinery/portable_atmospherics/canister/helium,
+/turf/open/floor/plasteel/dark/side{
+	dir = 4
+	},
+/area/engine/engine_room)
 "QQ" = (
 /obj/machinery/lazylift/master/aircraft_elevator,
 /obj/machinery/camera/autoname{
@@ -38222,10 +38287,10 @@ VL
 BU
 Ad
 VL
-Pg
-go
-ra
-eB
+AM
+QK
+Dx
+LO
 Rr
 vK
 vl
@@ -43871,7 +43936,7 @@ Ya
 SH
 mt
 Za
-Ze
+pS
 ye
 rU
 UN
