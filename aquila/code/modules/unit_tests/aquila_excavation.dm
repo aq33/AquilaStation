@@ -63,7 +63,7 @@
 		var/list/table = GLOB.excavation_loot[tier]
 		TEST_ASSERT(length(table), "Pusty stopień łupów [tier]")
 		for(var/find_type in table)
-			TEST_ASSERT(ispath(find_type, /obj/item) || ispath(find_type, /obj/effect/spawner) || ispath(find_type, /obj/structure), "Zły typ w łupach: [find_type]")
+			TEST_ASSERT(ispath(find_type, /obj/item) || ispath(find_type, /obj/effect/spawner) || ispath(find_type, /obj/structure) || ispath(find_type, /obj/machinery), "Zły typ w łupach: [find_type]")
 			TEST_ASSERT(table[find_type] > 0, "Typ [find_type] ma wagę 0")
 			var/atom/movable/found = excavation_spawn_find(find_type, T)
 			if(ispath(find_type, /obj/effect/spawner))
@@ -81,6 +81,79 @@
 	// Bez efektów: na tym kafelku leży znacznik obszaru testów
 	for(var/atom/movable/leftover in T)
 		if(!ismob(leftover) && !iseffect(leftover))
+			qdel(leftover)
+
+/// Specjalne znaleziska działają: kamień mowy, automat, doorjack, drukarka istoty, kamienie łączności, pancerz, rękawice złodzieja
+/datum/unit_test/aquila_excavation_special_finds
+
+/datum/unit_test/aquila_excavation_special_finds/Run()
+	var/turf/T = run_loc_floor_bottom_left
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+
+	// Kamień mowy uczy swojego języka raz
+	var/obj/item/excavation_speech_stone/stone = allocate(/obj/item/excavation_speech_stone)
+	stone.taught_language = /datum/language/draconic
+	TEST_ASSERT(!user.has_language(/datum/language/draconic, TRUE), "Człowiek zna draconic przed dotknięciem kamienia")
+	TEST_ASSERT(stone.teach(user), "Kamień mowy nie nauczył języka")
+	TEST_ASSERT(user.has_language(/datum/language/draconic, TRUE), "Po dotknięciu kamienia człowiek nie mówi w draconic")
+	TEST_ASSERT(!stone.teach(user), "Kamień mowy uczył drugi raz tego samego języka")
+
+	// Automat zjada monetę i wydaje towar
+	var/obj/structure/excavation_vendor/vendor = allocate(/obj/structure/excavation_vendor)
+	var/obj/item/coin/iron/coin = allocate(/obj/item/coin/iron)
+	var/atom/movable/product = vendor.vend(coin, null)
+	TEST_ASSERT(QDELETED(coin), "Automat nie zjadł monety")
+	TEST_ASSERT(product && !QDELETED(product), "Automat nie wydał towaru za monetę")
+	qdel(product)
+
+	// Doorjack wyłamuje zasiloną śluzę i zużywa ładunek
+	var/obj/machinery/door/airlock/public/airlock = allocate(/obj/machinery/door/airlock/public)
+	airlock.set_machine_stat(airlock.machine_stat & ~NOPOWER)
+	var/obj/item/excavation_doorjack/doorjack = allocate(/obj/item/excavation_doorjack)
+	var/charges = doorjack.charges
+	TEST_ASSERT(doorjack.jack(airlock, null), "Doorjack nie wyłamał zasilonej śluzy")
+	TEST_ASSERT(airlock.operating, "Śluza nie zaczęła się otwierać po doorjacku")
+	TEST_ASSERT_EQUAL(doorjack.charges, charges - 1, "Doorjack nie zużył ładunku")
+	TEST_ASSERT(!doorjack.jack(airlock, null), "Doorjack zużył ładunek na otwierającej się śluzie")
+
+	// Drukarka istoty drukuje ciało związanej istoty z jej DNA, i tylko raz
+	var/obj/structure/excavation_essence_printer/printer = allocate(/obj/structure/excavation_essence_printer)
+	printer.bind(user)
+	var/mob/living/carbon/human/copy = printer.print_body()
+	TEST_ASSERT(istype(copy) && !QDELETED(copy), "Drukarka istoty nie wydrukowała ciała")
+	TEST_ASSERT_EQUAL(copy.real_name, user.real_name, "Wydrukowane ciało ma inne imię")
+	TEST_ASSERT_EQUAL(copy.dna.unique_enzymes, user.dna.unique_enzymes, "Wydrukowane ciało ma inne DNA")
+	TEST_ASSERT(printer.used, "Drukarka istoty nie zużyła się po wydruku")
+	TEST_ASSERT(isnull(printer.print_body()), "Drukarka istoty wydrukowała drugie ciało")
+	qdel(copy)
+
+	// Kamienie łączności przenoszą szept do posiadacza innego kamienia, gdy urządzenie działa
+	var/obj/machinery/excavation_comm_device/device = allocate(/obj/machinery/excavation_comm_device)
+	var/mob/living/carbon/human/listener = allocate(/mob/living/carbon/human)
+	var/obj/item/excavation_commstone/first = device.stones[1]
+	var/obj/item/excavation_commstone/second = device.stones[2]
+	user.put_in_hands(first)
+	listener.put_in_hands(second)
+	device.anchored = FALSE
+	TEST_ASSERT_EQUAL(device.relay(first, user, "test"), 0, "Odkręcone urządzenie przeniosło szept")
+	device.anchored = TRUE
+	device.set_machine_stat(device.machine_stat & ~NOPOWER)
+	TEST_ASSERT_EQUAL(device.relay(first, user, "test"), 1, "Działające urządzenie nie przeniosło szeptu do drugiego kamienia")
+
+	// Pancerz z żywego metalu sam się naprawia
+	var/obj/item/clothing/suit/armor/vest/excavation_living_metal/armor = allocate(/obj/item/clothing/suit/armor/vest/excavation_living_metal)
+	armor.obj_integrity = 1
+	armor.regenerate(armor.max_integrity)
+	TEST_ASSERT_EQUAL(armor.obj_integrity, armor.max_integrity, "Pancerz z żywego metalu się nie naprawił")
+
+	// Rękawice złodzieja włączają ciche zdejmowanie
+	var/obj/item/clothing/gloves/color/black/excavation_thief/gloves = allocate(/obj/item/clothing/gloves/color/black/excavation_thief)
+	TEST_ASSERT(!excavation_thief_gloves(user), "Bez rękawic złodzieja zdejmowanie jest ciche")
+	user.equip_to_slot_if_possible(gloves, ITEM_SLOT_GLOVES)
+	TEST_ASSERT(excavation_thief_gloves(user), "Rękawice złodzieja nie włączają cichego zdejmowania")
+
+	for(var/atom/movable/leftover in T)
+		if(!ismob(leftover) && !iseffect(leftover) && !(leftover in allocated))
 			qdel(leftover)
 
 /// Kopacz odsłania znalezisko, badacz daje punkty badań i odkryć, odzyskiwacz naprawia uszkodzone znalezisko

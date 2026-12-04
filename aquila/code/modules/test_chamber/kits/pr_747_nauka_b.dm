@@ -9,7 +9,8 @@
 	4) Maszyny: kopacz skuwa skały sam, badacz daje punkty badań i odkryć, odzyskiwacz naprawia uszkodzone znaleziska. \
 	5) Czaszkę użyj w ręce i dokładaj kości (szkielet, tabliczka długopisem); skamieliny włóż do rekonstruktora: 4 fragmenty genomu dają wymarłe zwierzę, roślina daje nasiona. \
 	6) Różdżki i laski to artefakty z ustalonymi cechami: etykieciarka ma je rozpoznać. \
-	7) Sprawdź oba tryby sterowania: skuwanie i maszyny to zwykły lewy klik (w combat mode i na intencjach)."
+	7) Nowe znaleziska: kamień mowy (użyj w ręce: nowy język), tajemniczy automat (wrzuć monetę), starożytne urządzenie (przykręć kluczem, wyjmij kryształy pustą ręką, szepnij z kryształem w ręce), drukarka istoty (dotknij, zgiń, po 30 s nowe ciało), zasłona i hak z liną (kliknij daleki cel), doorjack (kliknij śluzę), rękawice szarży (tryb rzutu + klik pustą ręką), nieizolowane żółte rękawice (uderz w combat mode), uprząż grawitacyjna (na pasie, przełącz tryb), całun koszmaru (na szyi, przycisk akcji). \
+	8) Sprawdź oba tryby sterowania: skuwanie, maszyny i nowe znaleziska to zwykły lewy klik (w combat mode i na intencjach), porażenie rękawicami tylko w combat mode albo na intencji krzywdy."
 	items = list(
 		/obj/item/pickaxe = 1,
 		/obj/item/storage/belt/excavation/full = 1,
@@ -25,6 +26,19 @@
 		/obj/item/excavation_wand/teleport = 1,
 		/obj/item/clothing/mask/gas/excavation_breather = 1,
 		/obj/item/pen = 1,
+		/obj/item/excavation_speech_stone = 1,
+		/obj/item/coin/iron = 3,
+		/obj/item/excavation_veil = 1,
+		/obj/item/excavation_grapple = 1,
+		/obj/item/excavation_doorjack = 1,
+		/obj/item/clothing/gloves/fingerless/excavation_charge = 1,
+		/obj/item/clothing/gloves/color/yellow/excavation_shocking = 1,
+		/obj/item/excavation_gravity_harness = 1,
+		/obj/item/clothing/neck/cloak/excavation_nightmare = 1,
+		/obj/structure/excavation_vendor = 1,
+		/obj/machinery/excavation_comm_device = 1,
+		/obj/structure/excavation_essence_printer = 1,
+		/obj/item/wrench = 1,
 		/obj/machinery/excavation/digger = 1,
 		/obj/machinery/excavation/researcher = 1,
 		/obj/machinery/excavation/recoverer = 1,
