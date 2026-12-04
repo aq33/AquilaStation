@@ -1409,6 +1409,7 @@
 #include "code\modules\overmap\hazards\hazard_spawn.dm"
 #include "code\modules\overmap\terrain_background.dm"
 #include "code\modules\overmap\civilians.dm"
+#include "code\modules\overmap\signature_analysis.dm"
 #include "code\modules\overmap\dradis_window.dm"
 #include "code\modules\overmap\damage_control\dc_locker.dm"
 #include "code\modules\paperwork\contract.dm"
@@ -3049,6 +3050,7 @@
 #include "code\modules\unit_tests\aquila_wreck_scavenging.dm"
 #include "code\modules\unit_tests\aquila_boarding_pod.dm"
 #include "code\modules\unit_tests\aquila_civilians.dm"
+#include "code\modules\unit_tests\aquila_signature_analysis.dm"
 #include "code\modules\unit_tests\aquila_decoys.dm"
 #include "code\modules\unit_tests\aquila_harpoon.dm"
 #include "code\modules\unit_tests\aquila_antag_shuttles.dm"
@@ -3712,6 +3714,8 @@
 #endif
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_751_skrzynie.dm"
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_761_sygnatury.dm"
 // SKRZYNIE Z PRZEGLĄDU: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
