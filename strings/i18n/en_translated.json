@@ -38493,5 +38493,8 @@
 "Zwrócono [amount] kr. kaucji.": "Refunded [amount] cr. of bail.",
 "<b>Wyroki z poprzednich rund:</b>": "<b>Wyroki z poprzednich rund:</b>",
 "mięso foki": "seal meat",
-"Ciemny, tłusty płat mięsa foki.": "A dark, fatty slab of seal meat."
+"Ciemny, tłusty płat mięsa foki.": "A dark, fatty slab of seal meat.",
+"Kanał α": "Channel α",
+"Kanał β": "Channel β",
+"OSTRZEŻENIE: rozstrojone kanały napędu. Translacja niestabilna.": "WARNING: drive channels out of tune. Translation unstable."
 }

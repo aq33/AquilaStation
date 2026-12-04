@@ -17,6 +17,7 @@ import {
   ConsoleWindow,
   MONO,
 } from './common/ShipConsole';
+import { FtlCalibration } from './FtlCalibration';
 
 type Tracked = {
   name: string;
@@ -147,7 +148,7 @@ export const FTLComputer = () => {
   const { data } = useBackend<Data>();
   const { ftl, position, safety_override } = data;
   return (
-    <ConsoleWindow width={360} height={520}>
+    <ConsoleWindow width={420} height={720}>
       <ConsoleBar>
         <span style={{ color: COLOR.muted }}>Napęd FTL:</span>
         <span style={{ fontFamily: MONO, color: stateColour(ftl.state) }}>
@@ -177,6 +178,7 @@ export const FTLComputer = () => {
           </Box>
         </ConsolePanel>
         <LegacyDrive ftl={ftl} />
+        <FtlCalibration />
       </ConsoleBody>
     </ConsoleWindow>
   );
