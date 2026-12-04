@@ -101,12 +101,18 @@
 		return
 	return ..()
 
+//Bateria, która opuściła zbieracz inną drogą (zniszczenie, wybuch), nie zostaje w zmiennej
+/obj/machinery/xenoarchaeology_machine/harvester/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(gone == battery)
+		battery = null
+
 /obj/machinery/xenoarchaeology_machine/harvester/alt_activate_machine(mob/user)
 	if(!battery)
 		return
-	battery.forceMove(drop_location())
-	user?.put_in_hands(battery)
-	battery = null
+	var/obj/item/xenoa_battery/old = battery
+	old.forceMove(drop_location())
+	user?.put_in_hands(old)
 	playsound(src, 'sound/machines/click.ogg', 40, TRUE)
 
 /obj/machinery/xenoarchaeology_machine/harvester/activate_machine()
@@ -165,6 +171,22 @@
 		/datum/xenoartifact_trait/major/combusting,
 		/datum/xenoartifact_trait/major/timestop,
 		/datum/xenoartifact_trait/major/defending,
+		//Bronie z bliska: utylizator nie może być pałką
+		/datum/xenoartifact_trait/major/harming,
+		/datum/xenoartifact_trait/major/leeching,
+		/datum/xenoartifact_trait/major/bloodletting,
+		/datum/xenoartifact_trait/major/stunning,
+		/datum/xenoartifact_trait/major/petrifying,
+		/datum/xenoartifact_trait/major/blinding,
+		/datum/xenoartifact_trait/major/scrambling,
+		/datum/xenoartifact_trait/major/repairing/corroding,
+		/datum/xenoartifact_trait/major/cursing,
+		//Wytwórcy wartości: utylizator przy każdym włożeniu baterii buduje cechę od nowa, więc limity „raz na artefakt” by się zerowały
+		/datum/xenoartifact_trait/major/mitotic,
+		/datum/xenoartifact_trait/major/materializing,
+		/datum/xenoartifact_trait/major/sacrificial,
+		/datum/xenoartifact_trait/major/gilding,
+		/datum/xenoartifact_trait/major/appraising,
 	))
 	if(!ispath(trait_type, /datum/xenoartifact_trait/major))
 		return FALSE
@@ -220,12 +242,17 @@
 	to_chat(user, "<span class='notice'>Wkładasz [I] do [src].</span>")
 	playsound(src, 'sound/machines/click.ogg', 40, TRUE)
 
+/obj/item/xenoa_utilizer/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(gone == battery)
+		battery = null
+		if(!QDELETED(src))
+			rebuild_effect()
+
 /obj/item/xenoa_utilizer/AltClick(mob/user)
 	if(!battery || !user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 		return ..()
 	var/obj/item/xenoa_battery/old = battery
-	battery = null
-	rebuild_effect()
 	old.forceMove(drop_location())
 	user.put_in_hands(old)
 	playsound(src, 'sound/machines/click.ogg', 40, TRUE)

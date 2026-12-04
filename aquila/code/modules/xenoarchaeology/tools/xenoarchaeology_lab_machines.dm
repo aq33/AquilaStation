@@ -269,12 +269,15 @@
 ///Ułamek nagrody kalibracji (najsłabszy kalibrator daje 1/4 ceny × dp_rate) za zniszczenie artefaktu
 #define XENOA_EXPERIMENTOR_DESTROY_RATE (1 / 8)
 
-/obj/machinery/rnd/experimentor/ui_act(action, list/params)
+/obj/machinery/rnd/experimentor/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(action != "experiment" || !loaded_item || !(loaded_item in src))
 		return ..()
 	var/datum/component/xenoartifact/artifact_component = loaded_item.GetComponent(/datum/component/xenoartifact)
 	if(!artifact_component)
 		return ..()
+	//Bez ..() trzeba samemu sprawdzić, czy okno jest interaktywne (podgląd z daleka nie może eksperymentować)
+	if(!ui || ui.status != UI_INTERACTIVE)
+		return TRUE
 	if(machine_stat & (NOPOWER|BROKEN))
 		return TRUE
 	if(recentlyExperimented)
@@ -300,7 +303,9 @@
 			target_techweb?.add_point_type(TECHWEB_POINT_TYPE_DISCOVERY, reward)
 			say("Zniszczono artefakt [artifact], co dało [reward] punktów odkryć.")
 			investigate_log("Experimentor destroyed artifact [artifact] for [reward] discovery points.", INVESTIGATE_EXPERIMENTOR)
-			ejectItem(TRUE)
+			//Bez ejectItem(): w trybie klonowania zrobiłby kopię i nie usunął artefaktu
+			loaded_item = null
+			qdel(artifact)
 		else
 			say("Ten bodziec jest zbyt nieprecyzyjny dla anomalii. Użyj maszyn pracowni ksenoarcheologii.")
 	addtimer(CALLBACK(src, PROC_REF(reset_exp)), resetTime)

@@ -212,6 +212,8 @@
 	)
 	var/list/chosen
 	var/stack_amount = 5
+	///Ile razy jeszcze coś wytworzy (bez limitu artefakt z zegarem byłby drukarką pieniędzy)
+	var/uses_left = 10
 
 /datum/xenoartifact_trait/major/materializing/New(atom/_parent)
 	chosen = categories[pick(categories)]
@@ -219,8 +221,9 @@
 
 /datum/xenoartifact_trait/major/materializing/trigger(datum/source, _priority, atom/override)
 	. = ..()
-	if(!.)
+	if(!. || uses_left <= 0)
 		return
+	uses_left--
 	var/spawn_type = pick(chosen)
 	if(ispath(spawn_type, /obj/item/stack))
 		new spawn_type(xenoa_turf(), max(1, round(stack_amount * xenoa_power())))
@@ -236,6 +239,7 @@
 	label_desc = "Materializing Δ: artefakt wypluwa doskonałe części maszyn."
 	rarity = XENOA_TRAIT_WEIGHT_EPIC
 	conductivity = 48
+	uses_left = 5
 	categories = list("parts" = list(/obj/item/stock_parts/capacitor/quadratic, /obj/item/stock_parts/scanning_module/triphasic, /obj/item/stock_parts/manipulator/femto, /obj/item/stock_parts/micro_laser/quadultra, /obj/item/stock_parts/matter_bin/bluespace))
 
 /datum/xenoartifact_trait/major/materializing/parts/get_dictionary_hint()
@@ -418,6 +422,8 @@
 	rarity = XENOA_TRAIT_WEIGHT_UNCOMMON
 	weight = 33
 	conductivity = 45
+	///Czy już dał nowy artefakt
+	var/gave_artifact = FALSE
 
 /datum/xenoartifact_trait/major/sacrificial/trigger(datum/source, _priority, atom/override)
 	. = ..()
@@ -436,7 +442,9 @@
 	var/turf/center = xenoa_turf()
 	center.visible_message("<span class='warning'>[component_parent.parent] pochłania ofiarę i zaczyna lśnić czerwienią.</span>")
 	playsound(center, 'sound/magic/enter_blood.ogg', 50, TRUE)
-	if(offered >= 4 && prob(25))
+	//Nowy artefakt tylko raz, inaczej kostki małp dawałyby farmę artefaktów
+	if(offered >= 4 && !gave_artifact && prob(25))
+		gave_artifact = TRUE
 		new /obj/item/xenoartifact(center)
 	else if(offered >= 2)
 		new /obj/item/coin/gold(center)
