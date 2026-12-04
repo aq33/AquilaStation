@@ -1036,6 +1036,10 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /turf/open/floor/durasteel/techfloor_grid,
 /area/nsv/weapons/gauss)
+"aMk" = (
+/obj/machinery/portable_atmospherics/canister/helium,
+/turf/open/floor/plasteel/grid/steel,
+/area/engine/atmos)
 "aMy" = (
 /obj/effect/turf_decal/tile/ship/half/blue{
 	dir = 8
@@ -8901,6 +8905,19 @@
 	icon_state = "panelscorched"
 	},
 /area/space/nearstation)
+"htI" = (
+/obj/structure/rack,
+/obj/item/grenade/barrier,
+/obj/item/grenade/barrier,
+/obj/item/grenade/barrier,
+/obj/item/grenade/barrier,
+/obj/item/grenade/barrier,
+/obj/item/grenade/barrier,
+/obj/item/stack/sheet/mineral/sandbags{
+	amount = 20
+	},
+/turf/open/floor/plasteel/grid/techfloor,
+/area/ai_monitored/security/armory)
 "huf" = (
 /obj/machinery/atmospherics/pipe/simple/general/hidden{
 	dir = 4
@@ -11322,6 +11339,11 @@
 /obj/machinery/duct,
 /turf/open/floor/plating,
 /area/maintenance/department/engine/atmos)
+"jva" = (
+/obj/machinery/atmospherics/pipe/simple/purple/visible,
+/obj/machinery/portable_atmospherics/canister/methane,
+/turf/open/floor/plasteel/grid/steel,
+/area/engine/atmos)
 "jvH" = (
 /obj/effect/turf_decal/tile/ship/half/police,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
@@ -11516,6 +11538,10 @@
 /obj/structure/chair/fancy/gauss/east,
 /turf/open/floor/monotile/dark,
 /area/nsv/weapons/gauss)
+"jDY" = (
+/obj/machinery/portable_atmospherics/canister/hydrogen,
+/turf/open/floor/plasteel/grid/steel,
+/area/engine/atmos)
 "jEF" = (
 /obj/machinery/computer/atmos_control/tank/nitrous_tank,
 /obj/machinery/atmospherics/pipe/simple/green/visible{
@@ -13468,6 +13494,10 @@
 	},
 /turf/closed/wall/r_wall,
 /area/maintenance/nsv/deck2/starboard/fore)
+"lfv" = (
+/obj/machinery/portable_atmospherics/canister/frezon,
+/turf/open/floor/plasteel/grid/steel,
+/area/engine/atmos)
 "lgh" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -18192,6 +18222,11 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/security/brig)
+"oYi" = (
+/obj/machinery/duct,
+/obj/structure/drain,
+/turf/open/floor/monotile/dark,
+/area/security/prison)
 "oYo" = (
 /obj/effect/turf_decal/ship/techfloor{
 	dir = 4
@@ -20672,6 +20707,10 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /turf/open/floor/plasteel/ridged/steel,
 /area/science/robotics)
+"rao" = (
+/obj/structure/flatpack_cart,
+/turf/open/floor/durasteel/techfloor_grid,
+/area/engine/engineering)
 "raq" = (
 /obj/structure/window/reinforced,
 /obj/machinery/door/firedoor/border_only,
@@ -21742,6 +21781,21 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/nsv/weapons)
+"rZB" = (
+/obj/machinery/shower{
+	pixel_y = 20
+	},
+/obj/structure/window/reinforced/tinted{
+	dir = 4
+	},
+/obj/structure/curtain/obscuring/grey{
+	icon_state = "closed";
+	opacity = 1;
+	open = 0
+	},
+/obj/structure/drain,
+/turf/open/floor/plasteel/ridged/steel,
+/area/maintenance/department/engine/atmos)
 "sao" = (
 /turf/open/floor/plating{
 	icon_state = "platingdmg1"
@@ -23001,6 +23055,15 @@
 /obj/structure/cable,
 /turf/open/floor/circuit/telecomms,
 /area/science/xenobiology)
+"teN" = (
+/obj/structure/cable,
+/obj/structure/peacekeeper_barricade/metal/plasteel/folding_metal{
+	closed = 1;
+	density = 0;
+	icon_state = "folding_metal_closed_0"
+	},
+/turf/open/floor/durasteel/techfloor_grid,
+/area/ai_monitored/security/armory)
 "tfR" = (
 /obj/effect/turf_decal/tile/ship/half/police,
 /turf/open/floor/monotile/dark,
@@ -24029,6 +24092,14 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/security/warden)
+"tSD" = (
+/obj/structure/detectiveboard{
+	pixel_y = 32
+	},
+/turf/open/floor/wood{
+	color = "grey"
+	},
+/area/security/detectives_office)
 "tSW" = (
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plating,
@@ -53501,7 +53572,7 @@ ekl
 fQk
 dGF
 gtc
-iKM
+rao
 ech
 xvS
 uwF
@@ -55034,7 +55105,7 @@ hSr
 pxY
 kEU
 xFc
-kcS
+jDY
 oYE
 nBT
 kcS
@@ -55291,7 +55362,7 @@ qCY
 hYc
 kEU
 xFc
-kcS
+aMk
 dje
 kcS
 kcS
@@ -55548,7 +55619,7 @@ hkf
 lFm
 pdw
 etu
-mVW
+jva
 iXk
 kcS
 cwr
@@ -55805,7 +55876,7 @@ hxs
 kdf
 kEU
 xFc
-kcS
+lfv
 dje
 kcS
 iPe
@@ -55815,7 +55886,7 @@ wwT
 hxs
 eCB
 htf
-bfn
+rZB
 xZc
 uIs
 xry
@@ -56565,7 +56636,7 @@ gnj
 uhM
 fkJ
 nbp
-czu
+tSD
 esD
 nBN
 wkT
@@ -59113,7 +59184,7 @@ dIM
 nWI
 cpk
 vaV
-oqa
+oYi
 dld
 cpk
 jyI
@@ -64012,9 +64083,9 @@ ual
 gcJ
 cds
 nip
-sFK
+teN
 eUG
-bfQ
+htI
 fbm
 ylD
 wvt
@@ -64269,7 +64340,7 @@ hpj
 sYP
 cds
 sqJ
-sFK
+teN
 eUG
 eUG
 eUG

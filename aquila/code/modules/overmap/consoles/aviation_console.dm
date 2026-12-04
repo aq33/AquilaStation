@@ -237,7 +237,7 @@ GLOBAL_LIST_EMPTY(aviation_fighter_launchers)
 
 #undef AVIATION_MESSAGE_SENT
 
-/// Kontrola lotów w stylu konsol goon (rzędy konsol na mostkach, np. Shrike, gdzie zastąpiła zbędny DRADIS)
+/// Kontrola lotów w stylu konsol goon (rzędy konsol na mostkach, zamiast zbędnego DRADIS)
 /obj/machinery/computer/ship/fighter_controller/console
 	icon = 'nsv13/goonstation/icons/obj/computer.dmi'
 	icon_keyboard = null
