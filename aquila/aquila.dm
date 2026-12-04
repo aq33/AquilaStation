@@ -1581,6 +1581,8 @@
 #include "code\modules\test_chamber\kits\pr_731_trwalosc.dm"
 #include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"
+#include "code\modules\test_chamber\kits\pr_754_techweb.dm"
+#include "code\modules\test_chamber\kits\pr_752_mutacje_goon.dm"
 #include "code\modules\test_chamber\kits\pr_744_fauna_planet.dm"
 #include "code\modules\test_chamber\kits\pr_724_drobiazgi_2711.dm"
 #include "code\modules\test_chamber\kits\pr_716_mapy_padalec.dm"
@@ -2304,6 +2306,7 @@
 #include "code\datums\mutations\yog\_yog.dm"
 #include "code\datums\mutations\monke\_monke.dm"
 #include "code\datums\mutations\paradise\_paradise.dm"
+#include "code\datums\mutations\goon\_goon.dm"
 #include "code\datums\mutations\goon_ikony.dm"
 #include "code\game\machinery\dna_infuser\_dna_infuser.dm"
 
@@ -3117,6 +3120,7 @@
 #include "code\modules\unit_tests\aquila_kaplan.dm"
 #include "code\modules\unit_tests\aquila_tg_kosz_ekspres.dm"
 #include "code\modules\unit_tests\aquila_goon_genetics_icons.dm"
+#include "code\modules\unit_tests\aquila_goon_mutations.dm"
 #include "code\modules\unit_tests\aquila_polonium_polskie.dm"
 #include "code\modules\unit_tests\aquila_iv_drip_beam.dm"
 #include "code\modules\unit_tests\aquila_infiltrator_uplink.dm"
@@ -3360,6 +3364,7 @@
 #include "code\modules\mecha_rework\equipment\workshop.dm"
 #include "code\modules\mecha_rework\designs.dm"
 #include "code\modules\mecha_rework\catalog.dm"
+#include "code\modules\mecha_rework\equipment\air_tank.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_mecha_rework.dm"
 #endif
@@ -3642,6 +3647,68 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_749_nauka_a.dm"
 // NAUKA PR A: koniec
+
+// TECHWEB Z INNYCH KODÓW: medycyna i serwis (raport/techweb_01_przeglad_kodow.md)
+#include "code\game\machinery\defibrillator_mount_charging.dm"
+#include "code\game\objects\structures\medical_bed.dm"
+#include "code\modules\paperwork\ticket_machine.dm"
+#include "code\modules\reagents\chemistry\portable_chem_mixer.dm"
+#include "code\modules\reagents\reagent_containers\chem_pack.dm"
+#include "code\modules\reagents\reagent_containers\maunamug.dm"
+#include "code\modules\research\designs\techweb_medycyna_serwis.dm"
+#include "code\modules\vehicles\janicart_vacuum.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_techweb_medycyna_serwis.dm"
+#endif
+// TECHWEB Z INNYCH KODÓW: medycyna i serwis - koniec
+
+// TECHWEB: INŻYNIERIA, ZAOPATRZENIE I GÓRNICTWO (raport/techweb_01_przeglad_kodow.md)
+#include "code\game\objects\items\rcd_upgrades.dm"
+#include "code\game\objects\items\rpd_upgrade.dm"
+#include "code\game\objects\items\rtd.dm"
+#include "code\game\objects\items\engineering_techweb.dm"
+#include "code\game\machinery\atmos_shield_gen.dm"
+#include "code\modules\clothing\glasses\atmos_imaging.dm"
+#include "code\modules\power\emitter_disks.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_techweb_inzynieria.dm"
+#endif
+// TECHWEB: INŻYNIERIA: koniec
+
+// TECHWEB Z INNYCH KODÓW: ochrona, nauka, zaopatrzenie (raport/techweb_01_dane/polecane.py)
+#include "code\game\objects\items\shield_ballistic.dm"
+#include "code\modules\projectiles\pin_explorer.dm"
+#include "code\datums\brain_damage\hypnotic_trigger.dm"
+#include "code\game\machinery\hypnochair.dm"
+#include "code\modules\bluespace_anchor\bluespace_anchor.dm"
+#include "code\game\machinery\botpad.dm"
+#include "code\modules\paperwork\paper_biscuit.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_techweb_tw_c.dm"
+#endif
+// TECHWEB Z INNYCH KODÓW (ochrona, nauka, zaopatrzenie): koniec
+
+// TECHWEB Z INNYCH KODÓW: robotyka (cybernetyczne uszy, zbiornik powietrza mecha, moduły hardsuitów z tg)
+#include "code\modules\surgery\organs\cybernetic_ears.dm"
+#include "code\modules\mod\modules\modules_techweb.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_cybernetic_ears.dm"
+#include "code\modules\unit_tests\aquila_hardsuit_techweb_modules.dm"
+#endif
+// TECHWEB Z INNYCH KODÓW: robotyka - koniec
+
+// SKRZYNIE Z PRZEGLĄDU KODÓW (raport/skrzynie_01_przeglad_kodow.md)
+#include "code\modules\food_and_drinks\mre.dm"
+#include "code\modules\clothing\wedding.dm"
+#include "code\datums\components\gravity_aura.dm"
+#include "code\game\machinery\portagrav.dm"
+#include "code\modules\cargo\packs_wybrane.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_skrzynie_wybrane.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_751_skrzynie.dm"
+// SKRZYNIE Z PRZEGLĄDU: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md

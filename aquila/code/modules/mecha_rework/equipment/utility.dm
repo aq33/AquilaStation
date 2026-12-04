@@ -490,10 +490,19 @@
 		cam = new(M)
 		cam.network = list("ss13", "rd")
 		cam.c_tag = "Mech: [M.name]"
+	RegisterSignal(M, COMSIG_MOVABLE_MOVED, PROC_REF(on_chassis_moved))
 
 /obj/item/mecha_parts/mecha_equipment/aq_utility/camera/detach(atom/moveto)
+	if(chassis)
+		UnregisterSignal(chassis, COMSIG_MOVABLE_MOVED)
 	QDEL_NULL(cam)
 	return ..()
+
+/// Kamera jedzie z mechem: sieć kamer musi przeliczyć widok w nowym miejscu (jak kamera cyborga)
+/obj/item/mecha_parts/mecha_equipment/aq_utility/camera/proc/on_chassis_moved(datum/source)
+	SIGNAL_HANDLER
+	if(cam)
+		GLOB.cameranet.updatePortableCamera(cam)
 
 /obj/item/mecha_parts/mecha_equipment/aq_utility/camera/Destroy()
 	QDEL_NULL(cam)
