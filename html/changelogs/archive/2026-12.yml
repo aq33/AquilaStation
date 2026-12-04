@@ -353,3 +353,7 @@
   sh4dow321:
   - bugfix: Martwe SI z pełną integralnością (np. po utracie zasilania rdzeni) da
       się znowu odbudować w przywracaczu integralności SI.
+  - bugfix: Limit wampirów z rotacji ważonej działa w trybie wampira.
+  - bugfix: Lepsze manipulatory w hodowcy organów zmniejszają zużycie odczynników
+      i czas druku.
+  - spellcheck: Opis przycisku zmiany szczepu bloba podaje wybór z 6 szczepów.
