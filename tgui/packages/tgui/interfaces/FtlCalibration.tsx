@@ -75,18 +75,26 @@ const Scope = (props: { pylon: CalibrationPylon }) => {
   );
 };
 
-export const FtlCalibration = () => {
+export const FtlCalibration = (props: { channels?: boolean }) => {
+  const { channels } = props;
   const { act, data } = useBackend<Data>();
   const cal = data.calibration;
   if (!cal || !cal.pylons.length) {
     return null;
   }
   return (
-    <Section title="Kalibracja pylonów:">
-      <Box mb={1}>
-        Zielona fala to cel, żółta to ustawienie pylonu. Pokryj je, zanim
-        pylony skończą ładowanie.
-      </Box>
+    <Section title={channels ? 'Kalibracja kanałów:' : 'Kalibracja pylonów:'}>
+      {channels ? (
+        <Box mb={1}>
+          Zielona fala to cel, żółta to ustawienie kanału. Pokryj je, zanim
+          napęd skończy ładowanie.
+        </Box>
+      ) : (
+        <Box mb={1}>
+          Zielona fala to cel, żółta to ustawienie pylonu. Pokryj je, zanim
+          pylony skończą ładowanie.
+        </Box>
+      )}
       <Box mb={1}>
         Jakość kalibracji: <b>{cal.quality}%</b>, ładowanie ×{cal.charge_mult},
         szansa wypadku przy skoku: <b>{cal.mishap}%</b>

@@ -1589,6 +1589,7 @@
 #include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"
 #include "code\modules\test_chamber\kits\pr_748_nauka_c.dm"
+#include "code\modules\test_chamber\kits\pr_758_szlify.dm"
 #include "code\modules\test_chamber\kits\pr_760_kult.dm"
 #include "code\modules\test_chamber\kits\pr_754_techweb.dm"
 #include "code\modules\test_chamber\kits\pr_752_mutacje_goon.dm"
@@ -3370,6 +3371,7 @@
 #include "code\modules\mecha_rework\equipment\air_tank.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_mecha_rework.dm"
+#include "code\modules\unit_tests\aquila_wiki_code_fixes.dm"
 #endif
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_672_mechy.dm"
@@ -3472,6 +3474,7 @@
 #include "code\modules\power\core_ejection.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_core_ejection.dm"
+#include "code\modules\unit_tests\aquila_ai_fixer_dead_full_health.dm"
 #endif
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_708_wyrzut_rdzenia.dm"
@@ -3490,6 +3493,23 @@
 // HFR: koniec
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_721_wybuch_okretu.dm"
+
+// UMYSŁ Z CIAŁA (eventy mapy FTL, E9): rój z Bubberstation na kaflu anomalii grawitacyjnej
+#include "code\modules\events\hexmap\fleshmind\_fleshmind_defines.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_controller.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_structures.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_machine_corruption.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_mobs.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_tyrant.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_wire_priest.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_role_preference.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_event.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\hexmap_events_fleshmind.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_723_umysl_z_ciala.dm"
+// UMYSŁ Z CIAŁA: koniec
 
 // Żandarmeria cz. 2: zbrojownia
 #include "code\modules\security\armory_auth.dm"
