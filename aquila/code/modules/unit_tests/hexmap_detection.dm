@@ -102,15 +102,31 @@
 	var/datum/trader_item/aquila_region_map/badlands/map = new
 	map.on_purchase(ship)
 	var/bought = GLOB.hexmap.region_known(HEX_REGION_BADLANDS)
-	// mapy znanego już rejonu nie da się kupić (pieniądze schodziłyby bez skutku)
-	var/datum/trader/station = new
-	var/second_purchase = station.attempt_purchase(map, null)
-	qdel(station)
 	qdel(map)
+	// mapy znanego już rejonu nie da się kupić (pieniądze schodziłyby bez skutku), a nieznanego tak, z tym samym kupującym
+	var/datum/trader/station = new
+	var/mob/living/carbon/human/buyer = allocate(/mob/living/carbon/human, ship) // na pokładzie okrętu
+	var/datum/bank_account/cargo = SSeconomy.get_dep_account(ACCOUNT_CAR)
+	TEST_ASSERT(cargo, "No cargo account")
+	var/saved_balance = cargo.account_balance
+	cargo.account_balance = 100000
+	var/datum/trader_item/aquila_region_map/badlands/known_map = new
+	var/known_purchase = station.attempt_purchase(known_map, buyer)
+	var/balance_after_known = cargo.account_balance
+	GLOB.hexmap.known_regions = list()
+	var/datum/trader_item/aquila_region_map/badlands/new_map = new
+	var/new_purchase = station.attempt_purchase(new_map, buyer)
+	var/balance_after_new = cargo.account_balance
+	cargo.account_balance = saved_balance
+	qdel(known_map)
+	qdel(station)
 	GLOB.hexmap.known_regions = saved_regions
 	hex_fog_reset_cache()
 	TEST_ASSERT(bought, "A bought Badlands map did not reveal the Badlands")
-	TEST_ASSERT(!second_purchase, "A map of an already known region could be bought")
+	TEST_ASSERT(!known_purchase, "A map of an already known region could be bought")
+	TEST_ASSERT_EQUAL(balance_after_known, 100000, "A refused map of a known region still cost money")
+	TEST_ASSERT(new_purchase, "A map of an unknown region could not be bought by the same buyer")
+	TEST_ASSERT(balance_after_new < 100000, "A bought map of an unknown region cost nothing")
 
 /// Dane panelu zaznaczonego kafla z konsoli nawigacji okrętu (bez trasy: okręt „w locie”)
 /datum/unit_test/hexmap_detection/proc/hex_console_data(obj/structure/overmap/ship, datum/hex/H)

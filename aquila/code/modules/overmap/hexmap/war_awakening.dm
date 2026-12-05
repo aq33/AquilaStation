@@ -68,7 +68,8 @@ GLOBAL_LIST_INIT(hex_faction_raids, list(
 
 /// Odpala pierwszy event frakcji, który może wystartować
 /datum/hex_mercs/proc/run_faction_event(faction)
-	if(!trigger_events || SSovermap_mode?.already_ended)
+	// wyłącznik losowych eventów (werb admina, sandbox) obejmuje też przebudzenia i najazdy, jak eventy z kafli
+	if(!trigger_events || SSovermap_mode?.already_ended || !CONFIG_GET(flag/allow_random_events))
 		return
 	var/players = get_active_player_count(alive_check = TRUE, afk_check = TRUE, human_check = TRUE)
 	for(var/path in GLOB.hex_faction_raids[faction])

@@ -10160,7 +10160,7 @@
 "<span class='notice'>Naprawy w terenie można wykonać spawarką.</span>": "<span class='notice'>Field repairs can be performed with a welder.</span>",
 "<span class='notice'>Napychasz [O] do [src].</span>": "<span class='notice'>You stuff [O] into [src].</span>",
 "<span class='notice'>Napęd FTL okrętu głównego naładowany do pełna.</span>": "<span class='notice'>The main ship's FTL drive is fully charged.</span>",
-"<span class='notice'>Napęd naładowany, czarna dziura na kaflu [H.col],[H.row]. Przebudzenie Pustki działa od razu.</span>": "<span class='notice'>Drive charged, black hole on hex [H.col],[H.row]. The Void awakens at once.</span>",
+"<span class='notice'>Napęd naładowany, czarna dziura na kaflu [H.col],[H.row]. Pustka uśpiona, jej przebudzenie działa od razu.</span>": "<span class='notice'>Drive charged, black hole on hex [H.col],[H.row]. The Void is asleep and awakens at once.</span>",
 "<span class='notice'>Narządy fauny lawy zgrywają się ze sobą! Żar i pył przestają ci szkodzić.</span>": "<span class='notice'>The lava fauna organs mesh together! Heat and ash no longer harm you.</span>",
 "<span class='notice'>Następna burza ([ongoing_weather]) uderzy za [butchertime(ongoing_weather.next_hit_time - world.time)].</span>": "<span class='notice'>The next [ongoing_weather] will hit in [butchertime(ongoing_weather.next_hit_time - world.time)].</span>",
 "<span class='notice'>Nasza koncentracja została przerwana!</span>": "<span class='notice'>Our concentration has been broken!</span>",

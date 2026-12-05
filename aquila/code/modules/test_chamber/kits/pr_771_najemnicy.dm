@@ -27,10 +27,12 @@
 		main.hex_resume_charging()
 	GLOB.hex_mercs.campaign_rounds = max(GLOB.hex_mercs.campaign_rounds, 1)
 	GLOB.hex_mercs.awaken_min_time = 0
+	// Pustka mogła się obudzić w tej kampanii wcześniej: zestaw usypia ją, żeby dało się sprawdzić przebudzenie
+	GLOB.hex_mercs.awakened[HEX_CLIENT_VOID] = FALSE
 	var/list/free = GLOB.hexmap.free_neighbours(here)
 	if(!length(free))
 		to_chat(user, "<span class='warning'>Wokół okrętu nie ma wolnego kafla na czarną dziurę.</span>")
 		return
 	var/datum/hex/H = pick(free)
 	H.set_terrain(HEX_TERRAIN_BLACK_HOLE)
-	to_chat(user, "<span class='notice'>Napęd naładowany, czarna dziura na kaflu [H.col],[H.row]. Przebudzenie Pustki działa od razu.</span>")
+	to_chat(user, "<span class='notice'>Napęd naładowany, czarna dziura na kaflu [H.col],[H.row]. Pustka uśpiona, jej przebudzenie działa od razu.</span>")
