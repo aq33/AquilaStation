@@ -69,4 +69,5 @@
 	GLOB.hex_war.setup(save?["war"])
 	GLOB.hex_mercs = new
 	GLOB.hex_mercs.load(save?["mercs"])
+	SSticker.OnRoundstart(CALLBACK(GLOB.hex_mercs, TYPE_PROC_REF(/datum/hex_mercs, schedule_round_effects)))
 	SSticker.OnRoundstart(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(hex_spawn_nuke_crate)))

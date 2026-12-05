@@ -39465,5 +39465,8 @@
 "Kampania zakończona: kompania zdobyła [HEX_FAME_WIN]. rangę sławy. Następna runda zaczyna nową kampanię (kopia: Server → Campaign Backups).": "Campaign over: the company has reached fame rank [HEX_FAME_WIN]. The next round starts a new campaign (backup: Server → Campaign Backups).",
 "Sztab Nanotrasen ewakuowany z układu [old_hq] do układu [new_hq]. Nowa kwatera główna dostaje garnizon, wojna trwa dalej.": "The Nanotrasen staff has evacuated from [old_hq] to [new_hq]. The new headquarters gets a garrison, the war goes on.",
 "Sława kompanii": "Company fame",
-"${fame_rank} (${fame}/${fame_win}). Kampania kończy się na randze ${fame_win}.": "${fame_rank} (${fame}/${fame_win}). The campaign ends at rank ${fame_win}."
+"${fame_rank} (${fame}/${fame_win}). Kampania kończy się na randze ${fame_win}.": "${fame_rank} (${fame}/${fame_win}). The campaign ends at rank ${fame_win}.",
+"Gwiazda w układzie [H.system] pulsuje czerwienią, a sensory łapią modlitwy w języku, którego nikt nie zna. Mroczne Siły się przebudziły i od teraz zlecają kontrakty.": "The star in [H.system] pulses red and the sensors pick up prayers in a language nobody knows. The Dark Powers have awakened and now offer contracts.",
+"Czarna dziura odpowiada na sygnały okrętu. Coś po drugiej stronie was zauważyło: Pustka się przebudziła i od teraz zleca kontrakty.": "The black hole answers the ship's signals. Something on the other side has noticed you: the Void has awakened and now offers contracts.",
+"[hex_rep_faction_name(faction)] przesyła kompanii [HEX_REP_GIFT] kr w uznaniu za dotychczasowe kontrakty. Środki są na koncie zaopatrzenia.": "[hex_rep_faction_name(faction)] sends the company [HEX_REP_GIFT] cr in recognition of past contracts. The funds are in the supply account."
 }

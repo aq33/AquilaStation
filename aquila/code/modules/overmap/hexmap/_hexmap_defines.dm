@@ -204,3 +204,11 @@
 /// Tyle punktów (rang) kończy kampanię
 #define HEX_FAME_WIN 10
 #define HEX_SECTOR_SYNDICATE 3
+/// Przebudzenie Mrocznych Sił i Pustki najwcześniej po tylu minutach rundy
+#define HEX_AWAKEN_MIN_TIME (30 MINUTES)
+#define HEX_REP_TIER_HATED 6
+/// Dar od frakcji, u której kompania jest „Uwielbiona” (raz na rundę, na konto zaopatrzenia)
+#define HEX_REP_GIFT 5000
+#define HEX_REP_GIFT_TIME (10 MINUTES)
+/// Najazd frakcji, u której kompania jest „Znienawidzona” („Wyklęci”: w połowie i w dwukrotności tego czasu)
+#define HEX_REP_RAID_TIME (30 MINUTES)
