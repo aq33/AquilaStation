@@ -50,6 +50,9 @@
 	var/datum/action/cooldown/spell/psionic/power = new /datum/action/cooldown/spell/psionic/psionic_radar(psion)
 	power.Grant(psion)
 	TEST_ASSERT(power.can_cast_spell(FALSE), "An awakened psion cannot use a power")
+	// losowe przebudzenia mogły dać mutację odporności psionicznej, która osłania z założenia
+	if(psion.dna.check_mutation(/datum/mutation/psy_resist))
+		psion.dna.remove_mutation(/datum/mutation/psy_resist)
 	var/obj/item/implant/mindshield/implant = new(psion)
 	implant.implant(psion, null, TRUE)
 	TEST_ASSERT(!psion.psionic_shielded(), "The loyalty implant shields from psionics")
