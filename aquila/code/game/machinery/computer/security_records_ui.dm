@@ -3,6 +3,14 @@
 // mandaty, wydruki i listy gończe działają bez zmian. Podmenu z temp (statusy, rangi, potwierdzenia)
 // są rozbierane na tekst i przyciski.
 
+/obj/machinery/computer/secure_data
+	/// Czy zamiast rekordu jest otwarta zakładka „Broń” (rejestr broni i spis zbrojowni)
+	var/aq_gun_view = FALSE
+	/// Wynik ostatniego sprawdzenia braków w zbrojowni: lista list("name", "serial")
+	var/list/aq_armory_missing_result
+	/// Godzina ostatniego sprawdzenia braków
+	var/aq_armory_checked_at
+
 /obj/machinery/computer/secure_data/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -41,6 +49,13 @@
 			"criminal" = statuses["[record.fields["name"]]|[record.fields["id"]]"] || "",
 		))
 	data["records"] = records
+	data["gun_view"] = aq_gun_view
+	if(aq_gun_view)
+		data["guns"] = aq_gun_registry_ui_data()
+		data["armory_manifest_ready"] = !!GLOB.aq_armory_manifest
+		data["armory_manifest_time"] = GLOB.aq_armory_manifest_time
+		data["armory_missing"] = aq_armory_missing_result
+		data["armory_checked_at"] = aq_armory_checked_at
 	if(screen == 3)
 		data["active_ref"] = istype(active1, /datum/data/record) ? REF(active1) : null
 		data["general"] = security_general_data()
@@ -113,8 +128,21 @@
 	. = ..()
 	if(.)
 		return
+	switch(action)
+		if("gun_view")
+			if(!authenticated)
+				return
+			aq_gun_view = !aq_gun_view
+			return TRUE
+		if("armory_check")
+			if(!authenticated || !GLOB.aq_armory_manifest)
+				return
+			aq_armory_missing_result = aq_armory_missing(GLOB.aq_armory_manifest, aq_armory_manifest_scan(aq_station_armory_turfs()))
+			aq_armory_checked_at = station_time_timestamp()
+			return TRUE
 	if(action != "topic")
 		return
+	aq_gun_view = FALSE
 	var/list/href_list = list()
 	for(var/key in params)
 		if(key == "src")

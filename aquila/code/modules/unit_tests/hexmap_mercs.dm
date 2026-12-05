@@ -75,6 +75,10 @@
 	TEST_ASSERT_EQUAL(hex_roll_contract_client(/datum/overmap_gamemode/patrol), HEX_CLIENT_NT, "Patrol has no Nanotrasen client")
 	TEST_ASSERT(!hex_roll_contract_client(/datum/overmap_gamemode/shakedown), "The shakedown cruise has a client")
 
+	// każda misja do wyboru poza rejsem próbnym ma kontrakt (nowa misja bez wariantów nie przejdzie po cichu)
+	for(var/tag in GLOB.mission_choice_names)
+		TEST_ASSERT(tag == "shakedown" || length(GLOB.hex_contract_variants[tag]), "Mission [tag] has no contract variants in war_contracts.dm")
+
 	// warianty: znane frakcje i ładunki
 	for(var/tag in GLOB.hex_contract_variants)
 		var/list/variants = GLOB.hex_contract_variants[tag]

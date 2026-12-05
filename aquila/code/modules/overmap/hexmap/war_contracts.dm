@@ -43,6 +43,13 @@ GLOBAL_LIST_INIT(hex_contract_variants, list(
 		HEX_CLIENT_DARK = list("title" = "Krwawy kamień", "brief" = "Mroczne Siły chcą kamienia, który leży głęboko pod powierzchnią.", "rivals" = list(HEX_CLIENT_WIZARDS)),
 		HEX_CLIENT_VOID = list("title" = "Ciemna materia", "brief" = "Pustka chce tego, co odwiert wyciągnie z pustych komór pod skorupą.", "rivals" = list(HEX_CLIENT_WIZARDS)),
 	),
+	"planet_excavation" = list(
+		HEX_CLIENT_NT = list("title" = "Wykopaliska dla nauki", "brief" = "Nanotrasen płaci za artefakty i skamieliny z wykopalisk.", "rivals" = list(HEX_CLIENT_UNDERWORLD)),
+		HEX_CLIENT_UNDERWORLD = list("title" = "Rabunek wykopalisk", "brief" = "Półświatek chce artefaktów z wykopalisk na czarny rynek.", "rivals" = list(HEX_CLIENT_NT)),
+		HEX_CLIENT_WIZARDS = list("title" = "Relikwie dawnych magów", "brief" = "Czarodzieje szukają reliktów zakopanych pod powierzchnią planety.", "rivals" = list(HEX_CLIENT_DARK)),
+		HEX_CLIENT_DARK = list("title" = "Zakopany ołtarz", "brief" = "Mroczne Siły chcą wydobyć to, co ktoś kiedyś zakopał na tej planecie.", "rivals" = list(HEX_CLIENT_WIZARDS)),
+		HEX_CLIENT_VOID = list("title" = "Kości z Pustki", "brief" = "Pustka chce szczątków istot, które przyszły z drugiej strony.", "rivals" = list(HEX_CLIENT_WIZARDS)),
+	),
 	"boarding" = list(
 		HEX_CLIENT_NT = list("title" = "Abordaż dla floty", "brief" = "Nanotrasen płaci za zdobycie okrętu Syndykatu.", "rivals" = list(HEX_CLIENT_UNDERWORLD)),
 		HEX_CLIENT_UNDERWORLD = list("title" = "Łup dla Tortugi", "brief" = "Półświatek chce okrętu Syndykatu dla Tortugi.", "rivals" = list(HEX_CLIENT_NT)),

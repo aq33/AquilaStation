@@ -60,6 +60,8 @@ GLOBAL_LIST_INIT(high_priority_sentience, typecacheof(list(
 			continue
 		if((L in GLOB.player_list) || L.mind || (L.flags_1 & HOLOGRAM_1))
 			continue
+		if(istype(L, /mob/living/basic/fleshmind)) // AQ EDIT - moby Umysłu z ciała są tylko NPC
+			continue
 		if(is_type_in_typecache(L, GLOB.high_priority_sentience))
 			hi_pri += L
 		else

@@ -2,7 +2,8 @@
 // Każda broń prochowa ma ukrytą sygnaturę gwintu lufy, która trafia na łuskę i pocisk przy strzale.
 // Pocisk może utknąć w ciele jako fragment (bez wpływu na walkę, wyjmuje się go chirurgią usuwania ciał obcych)
 // albo zostać zdeformowany na podłodze pod ścianą. Skaner detektywa odczytuje sygnaturę.
-// Broń ma też widoczny numer seryjny, który można spiłować śrubokrętem (PPM, 6 s, głośno).
+// Broń (prochowa i energetyczna) ma też widoczny numer seryjny, który można spiłować śrubokrętem (PPM, 6 s, głośno).
+// Energetyczna nie ma sygnatury gwintu. Numer łączy się z rejestrem broni (gun_registry.dm).
 // Obcięcie lufy zmienia sygnaturę.
 
 GLOBAL_LIST_EMPTY(used_ballistic_ids)
@@ -37,17 +38,48 @@ GLOBAL_LIST_EMPTY(used_gun_serials)
 
 // Broń
 
+/obj/item/gun
+	/// Prefiks producenta w numerze seryjnym (null: broń bez numeru)
+	var/serial_prefix
+	/// Widoczny numer seryjny
+	var/serial_number
+	/// Czy numer seryjny spiłowano
+	var/serial_filed = FALSE
+
 /obj/item/gun/ballistic
 	/// Czy broń dostaje sygnaturę gwintu i numer seryjny
 	var/has_ballistic_id = TRUE
 	/// Ukryta sygnatura gwintu lufy, odczytywana skanerem
 	var/ballistic_id
-	/// Prefiks producenta w numerze seryjnym
-	var/serial_prefix = "NT"
-	/// Widoczny numer seryjny
-	var/serial_number
-	/// Czy numer seryjny spiłowano
-	var/serial_filed = FALSE
+	serial_prefix = "NT"
+
+// Broń energetyczna: numer seryjny bez sygnatury gwintu. Zabawki, narzędzia i broń obcych bez numeru.
+/obj/item/gun/energy
+	serial_prefix = "NT"
+/obj/item/gun/energy/alien
+	serial_prefix = null
+/obj/item/gun/energy/chrono_gun
+	serial_prefix = null
+/obj/item/gun/energy/dueling
+	serial_prefix = null
+/obj/item/gun/energy/floragun
+	serial_prefix = null
+/obj/item/gun/energy/gravity_gun
+	serial_prefix = null
+/obj/item/gun/energy/kinetic_accelerator
+	serial_prefix = null
+/obj/item/gun/energy/meteorgun
+	serial_prefix = null
+/obj/item/gun/energy/plasmacutter
+	serial_prefix = null
+/obj/item/gun/energy/printer
+	serial_prefix = null
+/obj/item/gun/energy/wormhole_projector
+	serial_prefix = null
+/obj/item/gun/energy/laser/bluetag
+	serial_prefix = null
+/obj/item/gun/energy/laser/redtag
+	serial_prefix = null
 
 /obj/item/gun/ballistic/automatic/toy
 	has_ballistic_id = FALSE
@@ -75,7 +107,12 @@ GLOBAL_LIST_EMPTY(used_gun_serials)
 		if(serial_prefix)
 			serial_number = generate_gun_serial(serial_prefix)
 
-/obj/item/gun/ballistic/examine(mob/user)
+/obj/item/gun/energy/Initialize(mapload)
+	. = ..()
+	if(serial_prefix)
+		serial_number = generate_gun_serial(serial_prefix)
+
+/obj/item/gun/examine(mob/user)
 	. = ..()
 	if(serial_number && get_dist(user, src) <= 1)
 		if(serial_filed)
@@ -88,7 +125,7 @@ GLOBAL_LIST_EMPTY(used_gun_serials)
 	if(. && ballistic_id)
 		ballistic_id = generate_ballistic_id() // skrócona lufa, nowe rysy na pociskach
 
-/obj/item/gun/ballistic/screwdriver_act_secondary(mob/living/user, obj/item/tool)
+/obj/item/gun/screwdriver_act_secondary(mob/living/user, obj/item/tool)
 	. = ..()
 	if(. || !serial_number)
 		return

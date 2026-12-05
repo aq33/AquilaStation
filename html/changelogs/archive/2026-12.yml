@@ -174,6 +174,16 @@
       Skyrata, Bubberstation i Monkestation.
   - soundadd: Dźwięki yeti, rośliny ludożernej, fok, dronów i innych stworzeń.
 '2026-12-04':
+  Gandalf2k15, xPokee, StrangeWeirdKitten, Macleod962:
+  - rscadd: 'Mapa FTL: na kaflu anomalii grawitacyjnej może wykiełkować Umysł z ciała,
+      biomechaniczny rój, który rozrasta się przewodami, przejmuje maszyny i wytwarza
+      potwory. Zniszczenie jego jednostki procesorowej kończy rój.'
+  - rscadd: 'Nowa rola ducha: kapłan przewodów (z preferencją), który wybiera miejsce
+      rdzenia i kieruje rozrostem roju.'
+  - rscadd: 'Nowe moby roju: Siekacz, Dryfowiec, Pluwacz, Paraliżer, Mięsny cyborg,
+      Przerobiony człowiek, Gąsienicznik, Migotacz, Mechiwer i boss Mięsonapęd 34-C.'
+  - imageadd: Sprite'y Umysłu z ciała z Bubberstation (CEV-Eris).
+  - soundadd: Dźwięki Umysłu z ciała z Bubberstation (CEV-Eris).
   Joker66613:
   - rscadd: Na okrętach stoją odpływy w łazienkach, kostnicach, kuchniach i hydroponice.
   - rscadd: Atmos ma kanistry z wodorem, helem, metanem i frezonem.
@@ -254,6 +264,140 @@
       demaskuje fałszywy cywilny IFF.'
   - rscadd: Okno sensorów pokazuje cywili osobnym kolorem i symbolem.
   - imageadd: Nowe sprite'y okrętów Hellfire, Nightmare, Aspala i Stalker.
+  - bugfix: Hipotermia i odmrożenia nie działają na postać w trybie boga (godmode),
+      więc zimno nie wytrąca jej już przedmiotów z rąk.
+  - rscdel: Usunięty kult krwi „Cult 4” (słowa run, talizmany, oddanie, tatuaże, Zaćmienie).
+  - rscadd: 'Wraca stary kult krwi: magia krwi, runy z listy, budowle i Komunia, teraz
+      cały po polsku.'
+  - rscadd: Kult ma limit kultystów (od 5 do 9 zależnie od liczby graczy). Przy pełnym
+      kulcie runa Ofiary skuwa ofiarę upiornymi więzami, a więzień czeka na wolne
+      miejsce.
+  - rscadd: Kultyści wykonują rytuały (2 osobiste na kultystę i 3 wspólne), które
+      nabijają moc kultu. Pełna moc zastępuje ofiarę z wybranej osoby i odblokowuje
+      przyzwanie Nar'Sie, do którego wystarczy 3 kultystów.
+  - balance: Czerwone oczy i aureole kultystów pojawiają się przy 40% i 75% mocy kultu,
+      nie od odsetka kultystów.
+  - rscadd: 'Maszyna przyjęcia zatrzymanego przy GenPopie: przebiera, wydaje kartę
+      i ustawia status w kartotece.'
+  - rscadd: 'Obroże więzienne: antymagiczna (blokuje też moce kultu i wampira), wstrząsowa
+      i wybuchowa, sterowane z konsoli więźniów i pilota.'
+  - rscadd: Automat z saperem w permie.
+  - rscadd: 'Zlecenie dowództwa: prom z więźniami do osadzenia.'
+  - rscadd: Kraty celi na klucz i wytrychy z minigrą (szafki, skrzynie, kajdanki,
+      kraty).
+  - rscadd: Przecinanie kajdanek prawym przyciskiem, przykuwanie przedmiotu do ręki,
+      skuwanie dwóch osób i więzy z taśmy.
+  - rscadd: Paralizator X24 strzela elektrodą na przewodzie.
+  - rscadd: Zamek magnetyczny na drzwi, młot taranujący, ładunki wyłomowe, szybkie
+      ogniwa, wykrywacz ruchu i skórki pałki.
+  - rscadd: Zbrojownia otwierana na dwie karty, spis zbrojowni i rejestr broni w rekordach
+      Żandarmerii.
+  - rscadd: Przenośna wieżyczka ST-580 w zbrojowni i w cargo oraz program sterowania
+      wieżyczkami.
+  - rscadd: Skrzynka na skargi na każdej mapie rotacji.
+  - rscadd: Ochroniarz do wynajęcia z kriokapsuły u WhiteRapids.
+  - imageadd: Sprite'y obroży, wytrychów, krat, zamka, młota, wykrywacza i skórek
+      pałki; wieżyczka ST-580 z TerraGov Marine Corps.
+  - soundadd: Dźwięki wytrychów i wykrywacza ruchu.
+  - bugfix: Naprawiono kompilację po wycofaniu Cult 4 (obroża więźnia).
+  - bugfix: Naprawiono kompilację gry po cofnięciu Kultu 4 (obroża więźnia).
+  - rscadd: 'Kult Zębatki na NSV: słudzy budzą się na mosiężnym promie, przyczepiają
+      go do okrętu, ładują kompas (moc z zębatek w APC, przesłuchania załogi, ważne
+      przedmioty) i bronią Arki na overmapie skarabeuszami i maruderami.'
+  - rscadd: 'Wasale Zębatki: tymczasowa konwersja, która kończy się po odczepieniu
+      promu albo wodzie święconej.'
+  - rscadd: 'Kampania: neutralna frakcja Kultu Zębatki, przejęte układy, podatek energetyczny
+      za przelot, opinia kultu, nękanie przez maruderów i pomoc w walce.'
+  - rscdel: Tryb Kultu Zębatki z Reebe i Arką na stacji zastąpiony nowym.
+  - imageadd: Sprite'y promu, Arki, skarabeusza, marudera, wartownika, zębatki i kompasu.
+  - bugfix: Po ukończeniu rytuału kultu krwi nowy rytuał jest zawsze innego rodzaju.
+  - rscadd: 'Telenauka z Goonstation: telepad i konsola z wyborem sektora (pokład,
+      planeta, wrak, inny okręt), wzór do wyliczenia dwoma strzałami próbnymi, który
+      zmienia się po skoku FTL, oraz Wyślij, Ściągnij i Portal.'
+  - rscadd: Telenauka trafia dokładnie w kratkę włączonego nadajnika, także na planecie,
+      i ściąga to, co na niej stoi.
+  - rscadd: 'Złe współrzędne telenauki mają efekty uboczne: iskry, ogień, rozrzut,
+      mutację i przywołanie fauny (na planecie fauny planety).'
+  - rscadd: W goglach naukowych nieznany obiekt można zbadać samym patrzeniem.
+  - rscadd: Skaner odkryć zbiera punkty badań z raportów autopsji, chorych z objawami,
+      ekstraktów szlamu i mechów.
+  - rscadd: Wszystkie technologie B.E.P.I.S. można zdobyć jako dyski w bitrunningu.
+  - rscadd: Teleskop kwantowy odkrywa planety, wraki i ukryte układy, a dla planet
+      i wraków drukuje dysk ze współrzędnymi.
+  - rscadd: Teleporter dalekiego zasięgu przerzuca ekipę na miejsce odkryte teleskopem
+      i ściąga ją z powrotem bez promu.
+  - rscadd: Skaner pomiarowy zapisuje nowe gatunki zwierząt i roślin z planet w katalogu
+      i daje za nie punkty.
+  - tweak: Pad kwantowy zostawiony na planecie wraca na okręt, gdy powierzchnia znika.
+  - imageadd: Sprite'y telepadu, konsoli telenauki i teleportera dalekiego zasięgu
+      z Goonstation.
+  - balance: Nuke ops, rewolucja, kult krwi, gangi, incursion, overthrow i małpy losują
+      się od 20 graczy, kult Ratvara od 20, infiltracja od 15. Drużyna nuke ops w
+      środku rundy też wymaga 20 graczy.
+  - rscdel: Trawnik nie ma roli pilota.
+  - rscadd: Automat Zbrojownia Żandarmska ma ostrą amunicję do służbowego P99.
+  - rscadd: 'Stary komputer FTL ma kalibrację dwóch kanałów na oscyloskopie: zestrojony
+      napęd rozkręca się szybciej i rzadziej ma wypadek przy skoku.'
+  - rscadd: Książka kucharska w PDA kucharza pokazuje obrazki dań.
+  - rscadd: Szpieg dostaje racę ewakuacyjną, a ninja boję ewakuacyjną Klanu Pająka.
+  - bugfix: Ochrona przed zamianą umysłów blokuje teraz także zamianę czarodzieja
+      i tasowanie umysłów.
+  - rscadd: '17 nowych programów nanitów: ostrze z nanitów, wampiryczna synteza, zdalny
+      sygnalizator, czujniki krwi, odżywienia i emotek, przełącznik skórny, protokoły
+      piramidy, roju, synergii i S.L.O. i inne.'
+  - rscadd: Szlamy się starzeją, a karmnik szlamów karmi je kostkami małpimi.
+  - rscadd: Rdzeń anomalii może obudzić anomalita, stworka sterowanego przez ducha.
+      Skaner odkryć odblokowuje neuromody.
+  - rscadd: Infuser DNA robi narządy z tkanek obcych stworzeń i megafauny, a badanie
+      nowego gatunku daje punkty i kredyty.
+  - rscadd: 'Psionika: rzadki gen potencjału budzi genetyk albo ciężki uraz. Ok. 85
+      mocy w 10 dziedzinach, najwyżej 3 na postać; czapka z folii chroni przed mocami.'
+  - rscadd: Migotanie noosfery rośnie od mocy i anomalii i wywołuje eventy. Skryba,
+      sonda i drenaż psioniczny w nowym węźle techwebu, olej lotofagów i quirki Telepata
+      i Tłumik psioniczny.
+  - imageadd: Ikony ostrza z nanitów (BeeStation) i narządów obcych (Paradise).
+  - rscadd: 'Wykopaliska: w ścianach skalnych planet i asteroid są żyły dziwnej skały.
+      Górnicy ją rozkuwają, a naukowcy skuwają młotkiem wykopaliskowym i odsłaniają
+      pędzlem. Skucie za głęboko niszczy znalezisko.'
+  - rscadd: Kopacz automatyczny, badacz znalezisk (punkty badań i odkryć) i odzyskiwacz
+      znalezisk (naprawia uszkodzone znaleziska), torba i pas ksenoarcheologa, nowe
+      węzły techwebu i skrzynia cargo.
+  - rscadd: 'Ze skał wypadają skamieliny, nasiona prehistoryczne i ponad 40 przedmiotów
+      specjalnych: maska oddechowa bez butli, maska poltergeista, zlewka bez dna,
+      wampiryczna statuetka, różdżki i laski-artefakty, laser reliktowy i inne.'
+  - rscadd: Na planetach są głazy z dużymi artefaktami (autokloner, obcy replikator,
+      giga wiertło, poduszkowiec, głodny posąg, wielkie kryształy). Prowadzi do nich
+      licznik anomalii; próbnik, spektrometr i pole zawieszenia pomagają je wydobyć.
+  - rscadd: Misja „Wykopaliska” i zlecenie handlowe na skamieliny.
+  - rscadd: Szkielety na wystawę i rekonstruktor, który ze skamielin odtwarza wymarłe
+      zwierzęta i nasiona.
+  - rscadd: 'Kolejne znaleziska ze skał: kamienie łączności, drukarka istoty, kamień
+      mowy, tajemniczy automat, zasłona, całun koszmaru, pancerz z żywego metalu,
+      obce laski uzdrowienia i ożywienia, dziwne okulary, łatane rękawice, nieizolowane
+      żółte rękawice, rękawice złodzieja, wytrych do śluz, rękawice szarży, uprząż
+      grawitacyjna, przypinka „Nadzieja”, hak z liną i narządy zwierząt.'
+  - rscadd: Odzyskiwacz znalezisk może złożyć z uszkodzonej broni „Pogromcę smoków”,
+      obcą laskę ożywienia albo szepczące ostrze z duchem gracza.
+  - imageadd: Sprite'y starożytnego urządzenia, kryształów łączności, drukarki istoty,
+      kamienia mowy i tajemniczego automatu z vgstation.
+  - imageadd: Ikony narzędzi, maszyn, znalezisk, głazów i wymarłych zwierząt z Nova
+      Sector i Baystation12.
+  - rscadd: 'Pracownia ksenoarcheologii: mata grzewcza, płyta udarowa, wyrzutnia,
+      rentgen i zapper budzą każda inny aktywator artefaktu.'
+  - rscadd: Analizator anomalii i kontener anomalii (zamknięty artefakt nie działa).
+  - rscadd: HEV ma przełącznik ochrony przed anomaliami, a naukowcy dostali własny
+      HEV zamiast szczypiec.
+  - rscadd: 79 nowych efektów artefaktów w pięciu rodzinach i 12 nowych właściwości.
+  - rscadd: 33 nowe usterki artefaktów. Każda najpierw ostrzega iskrami i brzęczeniem.
+  - rscadd: Zbieracz efektów, baterie anomalii w czterech poziomach i utylizator anomalii.
+  - rscadd: 'Pięć pochodzeń artefaktów: starożytne, marsjańskie, czarodziejskie, pradawne
+      i prekursorów.'
+  - rscadd: Przeklęte przedmioty z klątwą kultu albo heretyka, czasem z demonem w
+      środku. Kapelan zdejmuje klątwę.
+  - rscadd: Kamienie anomalii z planet. Noszone na pasie dają premie, ale napromieniowują.
+  - rscdel: Usunięte aktywatory Greedy, Signal i Hungry.
+  - imageadd: Sprite'y maszyn pracowni i pochodzeń artefaktów z Goonstation, nowe
+      sprite'y kamieni anomalii.
   Kmc2000, OnlineGirlfriend, mc-oofert:
   - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
       medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
@@ -264,3 +408,13 @@
   - rscadd: 'Przenośna jednostka grawitacji (skrzynia w inżynierii): daje grawitację
       w promieniu kilku kratek, zasilana z ogniwa albo z kabla.'
   - imageadd: Sprite'y racji, strojów ślubnych, bukietów i przenośnej jednostki grawitacji.
+  sh4dow321:
+  - bugfix: Martwe SI z pełną integralnością (np. po utracie zasilania rdzeni) da
+      się znowu odbudować w przywracaczu integralności SI.
+  - bugfix: Limit wampirów z rotacji ważonej działa w trybie wampira.
+  - bugfix: Lepsze manipulatory w hodowcy organów zmniejszają zużycie odczynników
+      i czas druku.
+  - spellcheck: Opis przycisku zmiany szczepu bloba podaje wybór z 6 szczepów.
+'2026-12-05':
+  Joker66613:
+  - bugfix: Obroża antymagiczna blokuje zaklęcia krwi trzymane w dłoni starego kultu.

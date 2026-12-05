@@ -8,7 +8,6 @@
 #include "code\__DEFINES\bingle.dm"
 #include "code\__DEFINES\bladder.dm"
 #include "code\__DEFINES\blood_worm.dm"
-#include "code\__DEFINES\bloodcult.dm"
 #include "code\__DEFINES\bounty_market.dm"
 #include "code\__DEFINES\broadcast.dm"
 #include "code\__DEFINES\crafting.dm"
@@ -33,6 +32,7 @@
 #include "code\__DEFINES\market.dm"
 #include "code\__DEFINES\melee.dm"
 #include "code\__DEFINES\miasma.dm"
+#include "code\__DEFINES\mind_ui.dm"
 #include "code\__DEFINES\mining_mobs.dm"
 #include "code\__DEFINES\misc.dm"
 #include "code\__DEFINES\movespeed_modification.dm"
@@ -73,6 +73,7 @@
 #include "code\__DEFINES\robotyka_implanty.dm"
 #include "code\__DEFINES\organs_med5.dm"
 #include "code\__DEFINES\organs_med6.dm"
+#include "code\__DEFINES\zebatka.dm"
 #include "code\__HELPERS\names.dm"
 #include "code\__HELPERS\game.dm"
 #include "code\__HELPERS\markov.dm"
@@ -425,6 +426,9 @@
 #include "code\modules\antagonists\spy\spy_bounty_handler.dm"
 #include "code\modules\antagonists\spy\spy_uplink.dm"
 #include "code\modules\antagonists\spy\spy_bounty_photo.dm"
+#include "code\modules\antagonists\cult\cult_limit.dm"
+#include "code\modules\antagonists\cult\cult_rituals.dm"
+#include "code\modules\antagonists\cult\cult_holy.dm"
 #include "code\modules\antagonists\devil\sintouched\objectives.dm"
 #include "code\modules\antagonists\hijacked_ai\hijacked_ai.dm"
 #include "code\modules\antagonists\horror\horror.dm"
@@ -678,6 +682,7 @@
 #include "code\modules\broadcast\spesstv.dm"
 #include "code\modules\broadcast\telescreen.dm"
 #include "code\modules\cargo\packs.dm"
+#include "code\modules\cargo\supplypod.dm"
 #include "code\modules\cargo\civilian_bounty\bounty.dm"
 #include "code\modules\cargo\civilian_bounty\bounty_cube.dm"
 #include "code\modules\cargo\civilian_bounty\bounty_machinery.dm"
@@ -1588,6 +1593,9 @@
 #include "code\modules\test_chamber\kits\pr_731_trwalosc.dm"
 #include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"
+#include "code\modules\test_chamber\kits\pr_748_nauka_c.dm"
+#include "code\modules\test_chamber\kits\pr_758_szlify.dm"
+#include "code\modules\test_chamber\kits\pr_760_kult.dm"
 #include "code\modules\test_chamber\kits\pr_754_techweb.dm"
 #include "code\modules\test_chamber\kits\pr_752_mutacje_goon.dm"
 #include "code\modules\test_chamber\kits\pr_759_knpc_frakcje.dm"
@@ -1597,6 +1605,8 @@
 #include "code\modules\test_chamber\kits\pr_720_eventy_mapy.dm"
 #include "code\modules\test_chamber\kits\pr_726_detektyw.dm"
 #include "code\modules\test_chamber\kits\pr_722_zandarmeria_kartoteka.dm"
+// Żandarmeria cz. 2: saper
+#include "code\modules\test_chamber\kits\pr_740_saper.dm"
 #include "code\modules\test_chamber\kits\pr_736_wybrane_pozaziemscy.dm"
 #include "code\modules\test_chamber\kits\pr_695_dowodztwo.dm"
 #include "code\modules\test_chamber\kits\pr_717_reagenty.dm"
@@ -1774,7 +1784,6 @@
 // #include "code\modules\test_chamber\kits\pr_489_shipbreaking.dm"
 // #include "code\modules\test_chamber\kits\pr_510_wiremod_tg.dm"
 // #include "code\modules\test_chamber\kits\pr_507_sec_med.dm"
-// #include "code\modules\test_chamber\kits\pr_509_kult_krwi.dm"
 // #include "code\modules\test_chamber\kits\pr_512_sprint.dm"
 // #include "code\modules\test_chamber\kits\pr_513_emotki_rewolucja_misje.dm"
 // #include "code\modules\test_chamber\kits\pr_515_ui_porzadki.dm"
@@ -2042,27 +2051,35 @@
 // Tagi triage (potrzebują definicji naklejek z bloku wyżej)
 #include "code\modules\medical\triage.dm"
 #include "code\modules\xenoarchaeology\component\materials.dm"
+#include "code\modules\xenoarchaeology\component\origins.dm"
 #include "code\modules\xenoarchaeology\component\xenoartifact.dm"
+#include "code\modules\xenoarchaeology\component\stimuli.dm"
 #include "code\modules\xenoarchaeology\misc\exports.dm"
+#include "code\modules\xenoarchaeology\misc\hev.dm"
 #include "code\modules\xenoarchaeology\misc\integration.dm"
 #include "code\modules\xenoarchaeology\misc\items.dm"
+#include "code\modules\xenoarchaeology\misc\cursed.dm"
 #include "code\modules\xenoarchaeology\misc\pearl.dm"
+#include "code\modules\xenoarchaeology\misc\stones.dm"
 #include "code\modules\xenoarchaeology\misc\tutorial.dm"
 #include "code\modules\xenoarchaeology\tools\console\xenoarchaeology_console.dm"
 #include "code\modules\xenoarchaeology\tools\console\xenoarchaeology_seller.dm"
 #include "code\modules\xenoarchaeology\tools\nuclear_wand.dm"
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_labeler.dm"
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_machines.dm"
+#include "code\modules\xenoarchaeology\tools\xenoarchaeology_lab_machines.dm"
+#include "code\modules\xenoarchaeology\tools\xenoarchaeology_analyzer.dm"
+#include "code\modules\xenoarchaeology\tools\xenoarchaeology_harvester.dm"
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_tracker.dm"
 #include "code\modules\xenoarchaeology\traits\_misc.dm"
 #include "code\modules\xenoarchaeology\traits\_xenoartifact_traits.dm"
+#include "code\modules\xenoarchaeology\traits\_aquila_common.dm"
 #include "code\modules\xenoarchaeology\traits\activators\_activators.dm"
 #include "code\modules\xenoarchaeology\traits\activators\edible.dm"
 #include "code\modules\xenoarchaeology\traits\activators\flammable.dm"
 #include "code\modules\xenoarchaeology\traits\activators\item_key.dm"
 #include "code\modules\xenoarchaeology\traits\activators\observational.dm"
 #include "code\modules\xenoarchaeology\traits\activators\pitched.dm"
-#include "code\modules\xenoarchaeology\traits\activators\signal.dm"
 #include "code\modules\xenoarchaeology\traits\activators\sturdy.dm"
 #include "code\modules\xenoarchaeology\traits\activators\weighted.dm"
 #include "code\modules\xenoarchaeology\traits\majors\_majors.dm"
@@ -2089,6 +2106,11 @@
 #include "code\modules\xenoarchaeology\traits\majors\seeding.dm"
 #include "code\modules\xenoarchaeology\traits\majors\shadow_realm.dm"
 #include "code\modules\xenoarchaeology\traits\majors\temporal.dm"
+#include "code\modules\xenoarchaeology\traits\majors\aquila_organic.dm"
+#include "code\modules\xenoarchaeology\traits\majors\aquila_psionic.dm"
+#include "code\modules\xenoarchaeology\traits\majors\aquila_energy.dm"
+#include "code\modules\xenoarchaeology\traits\majors\aquila_synthesis.dm"
+#include "code\modules\xenoarchaeology\traits\majors\aquila_necrotic.dm"
 #include "code\modules\xenoarchaeology\traits\malfunction\_malfunctions.dm"
 #include "code\modules\xenoarchaeology\traits\malfunction\animal.dm"
 #include "code\modules\xenoarchaeology\traits\malfunction\explosion.dm"
@@ -2099,6 +2121,7 @@
 #include "code\modules\xenoarchaeology\traits\malfunction\strip.dm"
 #include "code\modules\xenoarchaeology\traits\malfunction\trauma.dm"
 #include "code\modules\xenoarchaeology\traits\malfunction\vomit.dm"
+#include "code\modules\xenoarchaeology\traits\malfunction\aquila_malfunctions.dm"
 #include "code\modules\xenoarchaeology\traits\minors\_minors.dm"
 #include "code\modules\xenoarchaeology\traits\minors\aerodynamic.dm"
 #include "code\modules\xenoarchaeology\traits\minors\anchor.dm"
@@ -2120,6 +2143,7 @@
 #include "code\modules\xenoarchaeology\traits\minors\signaller.dm"
 #include "code\modules\xenoarchaeology\traits\minors\slippery.dm"
 #include "code\modules\xenoarchaeology\traits\minors\sticky.dm"
+#include "code\modules\xenoarchaeology\traits\minors\aquila_minors.dm"
 #include "code\modules\vending\sticker.dm"
 // Botanika z Bee (BeeStation/BeeStation-Hornet#14133)
 #include "code\modules\botany\_compat.dm"
@@ -2825,6 +2849,7 @@
 #include "code\modules\unit_tests\aquila_food_cooking_reagents.dm"
 #include "code\modules\unit_tests\aquila_review_kable_swiatlo.dm"
 #include "code\modules\unit_tests\aquila_review_antagi.dm"
+#include "code\modules\unit_tests\aquila_kult_rytualy.dm"
 #include "code\modules\unit_tests\aquila_review_antag_refs.dm"
 #include "code\modules\unit_tests\aquila_review_klikanie_chirurgia.dm"
 #include "code\modules\unit_tests\aquila_attack_animations.dm"
@@ -2847,7 +2872,6 @@
 #include "code\modules\unit_tests\aquila_audyt_regresje.dm"
 #include "code\modules\unit_tests\aquila_audyt_ekonomia.dm"
 #include "code\modules\unit_tests\aquila_audyt_warstwy.dm"
-#include "code\modules\unit_tests\aquila_bloodcult.dm"
 #include "code\modules\unit_tests\aquila_circuit_library.dm"
 #include "code\modules\unit_tests\aquila_defecate_here.dm"
 #include "code\modules\unit_tests\aquila_bristol_scale.dm"
@@ -2964,6 +2988,9 @@
 #include "code\modules\unit_tests\aquila_citationinator.dm"
 #include "code\modules\unit_tests\aquila_detective_tools.dm"
 #include "code\modules\unit_tests\aquila_criminal_status.dm"
+// Żandarmeria cz. 2: saper
+#include "code\modules\unit_tests\aquila_zandarmeria_saper.dm"
+#include "code\modules\unit_tests\aquila_supplypod_take_contents.dm"
 #include "code\modules\unit_tests\aquila_soft_lighting.dm"
 #include "code\modules\unit_tests\aquila_spesstv.dm"
 #include "code\modules\unit_tests\aquila_munitions_forge.dm"
@@ -3246,7 +3273,9 @@
 
 // Heretyk z tg (osobny plik z includami)
 #include "heretic.dm"
-#include "bloodcult.dm"
+// Panele HUD na umyśle (mind_ui z vgstation): panel rewolucji, menu RPG Loot
+#include "code\datums\mind_ui\_base_mind.dm"
+#include "code\datums\mind_ui\compat.dm"
 
 // Wersja angielska (aquila/code/modules/i18n/): same nadpisania procedur, dołączane na samym końcu,
 // żeby szły po oryginałach. Odpięcie: usunąć ten blok, testy aquila_game_language, aquila_foreigner, aquila_foreigner_pda i aquila_squad_order_translation w bloku UNIT_TESTS
@@ -3366,6 +3395,7 @@
 #include "code\modules\mecha_rework\equipment\air_tank.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_mecha_rework.dm"
+#include "code\modules\unit_tests\aquila_wiki_code_fixes.dm"
 #endif
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_672_mechy.dm"
@@ -3468,6 +3498,7 @@
 #include "code\modules\power\core_ejection.dm"
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_core_ejection.dm"
+#include "code\modules\unit_tests\aquila_ai_fixer_dead_full_health.dm"
 #endif
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_708_wyrzut_rdzenia.dm"
@@ -3486,6 +3517,104 @@
 // HFR: koniec
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_721_wybuch_okretu.dm"
+
+// UMYSŁ Z CIAŁA (eventy mapy FTL, E9): rój z Bubberstation na kaflu anomalii grawitacyjnej
+#include "code\modules\events\hexmap\fleshmind\_fleshmind_defines.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_controller.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_structures.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_machine_corruption.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_mobs.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_tyrant.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_wire_priest.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_role_preference.dm"
+#include "code\modules\events\hexmap\fleshmind\fleshmind_event.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\hexmap_events_fleshmind.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_723_umysl_z_ciala.dm"
+// UMYSŁ Z CIAŁA: koniec
+
+// Żandarmeria cz. 2: zbrojownia
+#include "code\modules\security\armory_auth.dm"
+#include "code\modules\detectivework\gun_registry.dm"
+#include "code\modules\paperwork\armory_manifest.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_zandarmeria_zbrojownia.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_740_zbrojownia.dm"
+// Żandarmeria cz. 2: zbrojownia - koniec
+
+// Żandarmeria cz. 2: kajdanki
+#include "code\datums\elements\cuffsnapping.dm"
+#include "code\datums\elements\cuffable_item.dm"
+#include "code\datums\status_effects\cuffed_item.dm"
+#include "code\modules\security\restraints.dm"
+#include "code\modules\security\mutual_cuffs.dm"
+#ifdef UNIT_TESTS
+// Żandarmeria cz. 2: kajdanki
+#include "code\modules\unit_tests\aquila_zandarmeria_kajdanki.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_740_kajdanki.dm"
+// Żandarmeria cz. 2: kajdanki - koniec
+
+// Żandarmeria cz. 2: sprzet
+#include "code\modules\projectiles\taser_tether.dm"
+#include "code\game\objects\items\devices\magnetic_lock.dm"
+#include "code\game\objects\items\melee\breaching_hammer.dm"
+#include "code\game\objects\items\grenades\breaching_charge.dm"
+#include "code\modules\projectiles\guns\energy\quick_cell.dm"
+#include "code\game\objects\items\devices\motion_detector.dm"
+#include "code\game\objects\items\melee\baton_skins.dm"
+#ifdef UNIT_TESTS
+// Żandarmeria cz. 2: sprzet
+#include "code\modules\unit_tests\aquila_zandarmeria_sprzet.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_740_sprzet.dm"
+// Żandarmeria cz. 2: sprzet: koniec
+
+// Żandarmeria cz. 2: wiezyczki (D18 wieżyczka ST-580 i program sterowania, C16 ochroniarz z kriokapsuły)
+#include "code\game\machinery\porta_turret\turret_log.dm"
+#include "code\game\machinery\porta_turret\st580.dm"
+#include "code\modules\modular_computers\file_system\programs\turret_control.dm"
+#include "code\modules\overmap\hired_crew.dm"
+#ifdef UNIT_TESTS
+// Żandarmeria cz. 2: wiezyczki
+#include "code\modules\unit_tests\aquila_zandarmeria_wiezyczki.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_740_wiezyczki.dm"
+// Żandarmeria cz. 2: wiezyczki: koniec
+
+// Żandarmeria cz. 2: obroze (maszyna przyjęcia zatrzymanego A01, obroże więzienne A25 i C05)
+#include "code\game\machinery\intake_processor.dm"
+#include "code\modules\clothing\neck\prisoner_collar.dm"
+#ifdef UNIT_TESTS
+// Żandarmeria cz. 2: obroze
+#include "code\modules\unit_tests\aquila_zandarmeria_obroze.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_740_obroze.dm"
+// Żandarmeria cz. 2: obroze – koniec
+
+// Żandarmeria cz. 2: saper
+#include "code\game\machinery\computer\minesweeper.dm"
+#include "code\modules\overmap\contract_prisoners.dm"
+
+// Żandarmeria cz. 2: wytrychy (minigra z Mojave Sun, kajdanki, kraty celi na klucz)
+#include "code\__DEFINES\lockpicking.dm"
+#include "code\modules\locks\lockpicking.dm"
+#include "code\modules\locks\lockpicks.dm"
+#include "code\modules\locks\cell_bars.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_zandarmeria_wytrychy.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_740_wytrychy.dm"
+// Żandarmeria cz. 2: wytrychy - koniec
 
 // WIRUSOLOGIA: chmury patogenów, odporność, skup szczepionek, nowe objawy/choroby, okulary i mata skanująca
 #include "code\modules\virology\pathogen_cloud.dm"
@@ -3636,6 +3765,114 @@
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
 
+
+// NAUKA: PRACOWNIA I ARTEFAKTY (PR A)
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_xenoarch_lab.dm"
+#include "code\modules\unit_tests\aquila_xenoarch_traits.dm"
+#include "code\modules\unit_tests\aquila_xenoarch_gear.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_749_nauka_a.dm"
+// NAUKA PR A: koniec
+
+// NAUKA B: WYKOPALISKA (dziwne skały, narzędzia, maszyny, głazy, skamieliny, rekonstruktor, misja)
+#include "code\__DEFINES\excavation.dm"
+#include "code\modules\xenoarchaeology\excavation\boulder.dm"
+#include "code\modules\xenoarchaeology\excavation\excavatable.dm"
+#include "code\modules\xenoarchaeology\excavation\field_tools.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_archangel.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_bay.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_gear.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_goon.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_rare.dm"
+#include "code\modules\xenoarchaeology\excavation\finds_vg.dm"
+#include "code\modules\xenoarchaeology\excavation\fossils.dm"
+#include "code\modules\xenoarchaeology\excavation\loot.dm"
+#include "code\modules\xenoarchaeology\excavation\machines.dm"
+#include "code\modules\xenoarchaeology\excavation\mission.dm"
+#include "code\modules\xenoarchaeology\excavation\reconstructor.dm"
+#include "code\modules\xenoarchaeology\excavation\research.dm"
+#include "code\modules\xenoarchaeology\excavation\skeletons.dm"
+#include "code\modules\xenoarchaeology\excavation\storage.dm"
+#include "code\modules\xenoarchaeology\excavation\strange_rock.dm"
+#include "code\modules\xenoarchaeology\excavation\suspension.dm"
+#include "code\modules\xenoarchaeology\excavation\tools.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_excavation.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_747_nauka_b.dm"
+// NAUKA B: koniec
+
+// NAUKA C: biologia, nanity i psionika (raport/nauka_09_decyzje.md, PR C)
+#include "code\modules\spells\mind_transfer_protection.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_no_mindswap.dm"
+#endif
+// NAUKA C: nowe programy nanitów (Bee, Monke, Citadel, Hippie)
+#include "code\modules\research\nanites\nanite_programs\nauka_c_programs.dm"
+#include "code\modules\research\designs\nanite_designs_nauka_c.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_nanites_nauka_c.dm"
+#endif
+// NAUKA C: ksenobiologia (wiek szlamów, karmnik)
+#include "code\modules\research\xenobiology\slime_age.dm"
+#include "code\modules\research\xenobiology\slime_feeder.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_xenobio_nauka_c.dm"
+#endif
+// NAUKA C: anomality i psychotronika
+#include "code\modules\research\anomalites.dm"
+#include "code\modules\research\psychotronics.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_anomalites.dm"
+#endif
+// NAUKA C: narządy obcych w infuserze DNA (Paradise)
+#include "code\game\machinery\dna_infuser\organ_sets\xeno_organs.dm"
+#include "code\game\machinery\dna_infuser\infuser_entries_xeno.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_xeno_infusion.dm"
+#endif
+// NAUKA C: psionika (gen potencjału, budzenie urazem, moce w dziedzinach, migotanie)
+#include "code\modules\psionics\psionics_core.dm"
+#include "code\modules\psionics\awakening.dm"
+#include "code\modules\psionics\precognition_events.dm"
+#include "code\modules\psionics\powers_telepathy.dm"
+#include "code\modules\psionics\powers_mindread.dm"
+#include "code\modules\psionics\powers_coercion.dm"
+#include "code\modules\psionics\powers_mind.dm"
+#include "code\modules\psionics\powers_kinesis.dm"
+#include "code\modules\psionics\powers_translocation.dm"
+#include "code\modules\psionics\powers_energistics.dm"
+#include "code\modules\psionics\powers_redaction.dm"
+#include "code\modules\psionics\powers_constructs.dm"
+#include "code\modules\psionics\powers_meta.dm"
+#include "code\modules\psionics\powers_body.dm"
+#include "code\modules\psionics\psionics_misc.dm"
+#include "code\modules\psionics\glimmer.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_psionics.dm"
+#include "code\modules\unit_tests\aquila_nauka_c_review.dm"
+#endif
+// NAUKA C: koniec
+
+// NAUKA D: planety i maszyny (telenauka Goona, punkty badań, B.E.P.I.S. w bitrunningu, teleskop, skaner planet)
+#include "code\modules\research\telescience\telesci_sectors.dm"
+#include "code\modules\research\telescience\telesci_pad.dm"
+#include "code\modules\research\telescience\telesci_console.dm"
+#include "code\modules\research\telescience\telescope.dm"
+#include "code\modules\research\discovery_data.dm"
+#include "code\modules\research\bepis_disks.dm"
+#include "code\modules\planets\planet_quantum_pads.dm"
+#include "code\modules\planets\species_catalog.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_nauka_d.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_746_nauka_d.dm"
+// NAUKA D: koniec
+
 // KURATOR Z PRZEGLĄDU KODÓW (raport/kurator_01_przeglad_kodow.md): mecenat, rzeźba, trofea, kamera nasobna, manuskrypty, odmiany
 #include "code\modules\broadcast\bodycam.dm"
 #include "code\modules\curator\curator_recipes.dm"
@@ -3726,6 +3963,19 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_761_sygnatury.dm"
 // SKRZYNIE Z PRZEGLĄDU: koniec
+
+// KULT ZĘBATKI NA NSV: prom, kompas, obrona Arki, kampania
+#include "code\modules\antagonists\zebatka\zebatka_tryb.dm"
+#include "code\modules\antagonists\zebatka\zebatka_prom.dm"
+#include "code\modules\antagonists\zebatka\zebatka_kompas.dm"
+#include "code\modules\antagonists\zebatka\zebatka_obrona.dm"
+#include "code\modules\antagonists\zebatka\zebatka_kampania.dm"
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_zebatka.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_755_zebatka.dm"
+// KULT ZĘBATKI: koniec
 
 // Profiler byond-tracy: MUSI być ostatnim include'em całego builda (BYOND inicjuje zmienne statyczne od końca,
 // więc ta rusza pierwsza, przed Master i mapą). Opis: tools/tracy/README.md

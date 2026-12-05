@@ -234,6 +234,19 @@ type Data = {
   nukes_loaded: number;
   missiles: Missile[];
   objective_hexes: string[];
+  zebatka?: Zebatka | null;
+};
+
+// Kult Zębatki w układzie, w którym jest okręt (aquila/code/modules/antagonists/zebatka/zebatka_kampania.dm)
+type Zebatka = {
+  uklad: string | null;
+  kwota: number;
+  zaplacono: boolean;
+  zwolniony: boolean;
+  termin: number;
+  opinia: number;
+  nekanie: boolean;
+  pomoc: boolean;
 };
 
 const DEFCON_COLOR: Record<number, string> = {
@@ -320,6 +333,7 @@ const FACTION_NAME: Record<string, string> = {
   unaligned: 'Niezależni',
   uncharted: 'Niezbadany',
   hostile: 'Nieznana frakcja',
+  clockcult: 'Kult Zębatki',
 };
 
 const FACTION_COLOR: Record<string, string> = {
@@ -331,6 +345,7 @@ const FACTION_COLOR: Record<string, string> = {
   unaligned: '#b07a1c',
   uncharted: '#555',
   hostile: '#5a1f4a',
+  clockcult: '#b18b25',
 };
 
 const BLOC: Record<string, string | undefined> = {
@@ -340,6 +355,7 @@ const BLOC: Record<string, string | undefined> = {
   syndicate: 'syn',
   pirate: 'pir',
   unaligned: 'neu',
+  clockcult: 'neu',
 };
 
 const hostile = (a?: string | null, b?: string | null) => {
@@ -587,6 +603,7 @@ export const HexStarmap = () => {
     mode = 'nav',
     astro,
     admin,
+    zebatka,
   } = data;
   const [panelTab, setPanelTab] = useState<
     'hex' | 'commanders' | 'war' | 'legend'
@@ -1411,6 +1428,10 @@ export const HexStarmap = () => {
               )}
               {mode === 'nav' && (
                 <Stack.Item>
+                  <ZebatkaSection
+                    zebatka={zebatka}
+                    canControl={!!can_control}
+                  />
                   <DriveSection
                     ship={ship}
                     chip={chip}
@@ -2195,5 +2216,86 @@ const CommandersPanel = (props: { commanders: Commander[] }) => {
         </Box>
       ))}
     </>
+  );
+};
+
+const ZebatkaSection = (props: {
+  zebatka?: Zebatka | null;
+  canControl: boolean;
+}) => {
+  const { act } = useBackend();
+  const { zebatka, canControl } = props;
+  if (!zebatka) {
+    return null;
+  }
+  const tutaj = !!zebatka.uklad;
+  const dlug = tutaj && !zebatka.zaplacono && !zebatka.zwolniony;
+  return (
+    <NoticeBox danger={dlug || zebatka.nekanie}>
+      <Box bold>
+        {tutaj
+          ? `Układ ${zebatka.uklad} należy do Kultu Zębatki`
+          : 'Kult Zębatki jest wam przychylny'}
+      </Box>
+      <Box>{`Opinia kultu o załodze: ${zebatka.opinia}`}</Box>
+      {tutaj && zebatka.zwolniony && (
+        <Box>Kult przepuszcza okręt bez opłaty.</Box>
+      )}
+      {tutaj && !zebatka.zwolniony && zebatka.zaplacono && (
+        <Box>Podatek zapłacony.</Box>
+      )}
+      {dlug && (
+        <Box>
+          {`Podatek energetyczny: ${zebatka.kwota} MJ z magazynów SMES.`}
+          {zebatka.nekanie
+            ? ' Kult wysłał maruderów.'
+            : ` Czas na zapłatę: ${zebatka.termin} s.`}
+        </Box>
+      )}
+      <Box mt={1}>
+        {dlug && (
+          <>
+            <Button
+              icon="bolt"
+              disabled={!canControl}
+              onClick={() => act('zebatka_zaplac')}
+            >
+              Zapłać
+            </Button>
+            {!zebatka.nekanie && (
+              <Button
+                icon="ban"
+                color="bad"
+                disabled={!canControl}
+                onClick={() => act('zebatka_odmow')}
+              >
+                Odmów
+              </Button>
+            )}
+          </>
+        )}
+        {tutaj && (
+          <Button
+            icon="gift"
+            disabled={!canControl}
+            tooltip="Przekazuje kultowi energię z magazynów SMES i poprawia jego opinię."
+            onClick={() => act('zebatka_datek')}
+          >
+            Datek
+          </Button>
+        )}
+        {zebatka.pomoc && (
+          <Button
+            icon="shield-alt"
+            color="good"
+            disabled={!canControl}
+            tooltip="Raz na rundę kult przyśle maruderów, którzy pomogą okrętowi w walce."
+            onClick={() => act('zebatka_pomoc')}
+          >
+            Poproś o pomoc
+          </Button>
+        )}
+      </Box>
+    </NoticeBox>
   );
 };

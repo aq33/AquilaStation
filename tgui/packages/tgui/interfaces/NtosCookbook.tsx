@@ -21,6 +21,7 @@ type Ingredient = {
 
 type CookRecipe = {
   id: string;
+  icon?: string | null;
   name: string;
   desc: string | null;
   method: string;
@@ -193,40 +194,66 @@ const RecipeRow = (props: { recipe: CookRecipe }) => {
       mb={1}
       p={1}
       style={{
+        display: 'flex',
+        gap: '8px',
         borderLeft: '3px solid rgba(255, 255, 255, 0.2)',
         background: 'rgba(0, 0, 0, 0.15)',
       }}
     >
-      <Box bold>
-        {recipe.amount ? `${recipe.amount}× ` : ''}
-        {recipe.name}
-        {!!recipe.learned && (
-          <Box inline color="average" ml={1} style={{ fontWeight: 'normal' }}>
-            (trzeba się nauczyć)
+      {/* obrazek dania z arkusza „cookbook” (cookbook_catalog.dm) */}
+      <Box
+        style={{
+          flex: 'none',
+          width: '64px',
+          height: '64px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: 'rgba(0, 0, 0, 0.25)',
+        }}
+      >
+        {!!recipe.icon && (
+          <Box
+            className={recipe.icon}
+            style={{
+              transform: 'scale(2)',
+              imageRendering: 'pixelated',
+            }}
+          />
+        )}
+      </Box>
+      <Box style={{ flex: 1, minWidth: 0 }}>
+        <Box bold>
+          {recipe.amount ? `${recipe.amount}× ` : ''}
+          {recipe.name}
+          {!!recipe.learned && (
+            <Box inline color="average" ml={1} style={{ fontWeight: 'normal' }}>
+              (trzeba się nauczyć)
+            </Box>
+          )}
+        </Box>
+        {!!recipe.desc && <Box color="label">{recipe.desc}</Box>}
+        {recipe.ingredients.length > 0 && (
+          <Box mt={0.5}>
+            <Box inline color="good">
+              Z:
+            </Box>{' '}
+            {listIngredients(recipe.ingredients)}
+          </Box>
+        )}
+        {recipe.tools.length > 0 && (
+          <Box color="label">Potrzebne: {recipe.tools.join(', ')}</Box>
+        )}
+        {!!recipe.steps && (
+          <Box mt={0.5}>
+            {recipe.steps.map((stepText, index) => (
+              <Box key={index}>
+                {index + 1}. {stepText}
+              </Box>
+            ))}
           </Box>
         )}
       </Box>
-      {!!recipe.desc && <Box color="label">{recipe.desc}</Box>}
-      {recipe.ingredients.length > 0 && (
-        <Box mt={0.5}>
-          <Box inline color="good">
-            Z:
-          </Box>{' '}
-          {listIngredients(recipe.ingredients)}
-        </Box>
-      )}
-      {recipe.tools.length > 0 && (
-        <Box color="label">Potrzebne: {recipe.tools.join(', ')}</Box>
-      )}
-      {!!recipe.steps && (
-        <Box mt={0.5}>
-          {recipe.steps.map((stepText, index) => (
-            <Box key={index}>
-              {index + 1}. {stepText}
-            </Box>
-          ))}
-        </Box>
-      )}
     </Box>
   );
 };

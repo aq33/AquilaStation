@@ -73,7 +73,7 @@
 
 /datum/xenoartifact_trait/activator/flammable/get_dictionary_hint()
 	. = ..()
-	return list(XENOA_TRAIT_HINT_MATERIAL, XENOA_TRAIT_HINT_TRIGGER("'gorące' narzędzie"), list("icon" = "exclamation", "desc" = "Ta cecha po czasie uzbrajania aktywuje się na najbliższym żywym celu."))
+	return list(XENOA_TRAIT_HINT_MATERIAL, XENOA_TRAIT_HINT_TRIGGER("'gorące' narzędzie"), list("icon" = "exclamation", "desc" = "Ta cecha po czasie uzbrajania aktywuje się na najbliższym żywym celu.")) + stimulus_hint()
 
 /datum/xenoartifact_trait/activator/flammable/proc/reset_timer()
 	if(search_cooldown_timer)

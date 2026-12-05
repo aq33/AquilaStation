@@ -16,4 +16,5 @@
 					/obj/item/citationinator = 10, // Citationinator (security/citationinator.dm)
 					/obj/item/law_planner = 4, // planer zarzutów (security/law_planner.dm)
 					/obj/item/holowarrant = 3, // projektor nakazu (security/holowarrant.dm)
-					/obj/item/aq_breathalyzer = 4) // alkomat (security/breathalyzer.dm)
+					/obj/item/aq_breathalyzer = 4, // alkomat (security/breathalyzer.dm)
+					/obj/item/ammo_box/magazine/glock/lethal = 8) // ostra amunicja do służbowego P99 (na start żandarm ma gumową)
