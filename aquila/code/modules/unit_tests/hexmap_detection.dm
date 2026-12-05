@@ -36,8 +36,13 @@
 		GLOB.hexmap.terrain_memory -= vague_hex
 		var/shown = hex_fog_terrain(vague_hex, visible)
 		var/name = hex_fog_name(vague_hex, visible)
+		// panel zaznaczonego kafla: nieznany teren nie zdradza, że zatrzymuje skok
+		vague_hex.set_terrain(HEX_TERRAIN_CARP) // ruchomy: nie jest znany z mapy rejonu
+		var/list/vague_data = hex_console_data(ship, vague_hex)
 		vague_hex.set_terrain(HEX_TERRAIN_EMPTY)
 		TEST_ASSERT_EQUAL(shown, HEX_TERRAIN_UNKNOWN, "A signal at the edge of the sensor range was shown as [shown]")
+		TEST_ASSERT_EQUAL(vague_data["terrain"], HEX_TERRAIN_UNKNOWN, "The console showed an unknown carp shoal as [vague_data["terrain"]]")
+		TEST_ASSERT(!vague_data["stops"] && !vague_data["blocks"], "The console revealed that an unknown hex stops the jump")
 		TEST_ASSERT(findtext(name, "Nieznane zjawisko"), "A signal at the edge of the sensor range was named [name]")
 
 	// poza zasięgiem: ruchomy teren tylko z pamięci, stały tylko w znanym rejonie
@@ -59,6 +64,12 @@
 		var/remembered = hex_fog_terrain(far_hex, visible)
 		GLOB.hexmap.terrain_memory -= far_hex
 		far_hex.set_terrain(HEX_TERRAIN_EMPTY)
+		// panel zaznaczonego kafla: zapamiętane asteroidy (teren już się zmienił) zatrzymują skok jak na mapie
+		GLOB.hexmap.terrain_memory[far_hex] = HEX_TERRAIN_ASTEROIDS
+		var/list/far_data = hex_console_data(ship, far_hex)
+		GLOB.hexmap.terrain_memory -= far_hex
+		TEST_ASSERT_EQUAL(far_data["terrain"], HEX_TERRAIN_ASTEROIDS, "The console did not show remembered asteroids")
+		TEST_ASSERT(far_data["stops"], "Remembered asteroids do not stop the jump in the console")
 		TEST_ASSERT_EQUAL(unseen, HEX_TERRAIN_EMPTY, "A signal out of sensor range was shown without being seen")
 		TEST_ASSERT_EQUAL(remembered, HEX_TERRAIN_SIGNAL, "A remembered signal out of sensor range was not shown")
 	if(syndicate_static)
@@ -93,6 +104,13 @@
 	hex_fog_reset_cache()
 	TEST_ASSERT(bought, "A bought Badlands map did not reveal the Badlands")
 	TEST_ASSERT(!second_purchase, "A map of an already known region could be bought")
+
+/// Dane panelu zaznaczonego kafla z konsoli nawigacji okrętu (bez trasy: okręt „w locie”)
+/datum/unit_test/hexmap_detection/proc/hex_console_data(obj/structure/overmap/ship, datum/hex/H)
+	var/obj/machinery/computer/ship/navigation/nav = allocate(/obj/machinery/computer/ship/navigation, ship)
+	nav.has_overmap()
+	nav.hex_selected = H
+	return nav.hex_selected_data(null)
 
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL
