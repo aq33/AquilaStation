@@ -260,12 +260,28 @@ def led_redraw(image, panel, label):
     return out
 
 
-def fallback(state, english, report, where):
-    """Guzik, którego nie da się czysto przerobić: napis z angielskiej kopii (hud_en_icons.py)."""
+def frame_bytes(frames):
+    return [f.convert("RGBA").tobytes() for f in frames]
+
+
+def fallback(state, english, report, where, original=None):
+    """Guzik, którego nie da się czysto przerobić: napis z angielskiej kopii (hud_en_icons.py).
+
+    original: ten stan w upstreamie (angielski oryginał), jeśli wołający go zna."""
     try:
-        state.frames = list(english.get_state(state.name).frames)
+        frames = list(english.get_state(state.name).frames)
     except KeyError:
         return
+    # hud_en_icons.py też pomija niektóre stany (np. inna liczba klatek niż w upstreamie): jego
+    # "kopia" to wtedy grafika źródłowa (może mieć polski napis), a nie angielskie zastępstwo
+    if frame_bytes(frames) == frame_bytes(state.frames):
+        if original is not None and frame_bytes(original.frames) == frame_bytes(state.frames):
+            report.append((where, state.name, "bez zmian (grafika z upstreamu, bez polskiego napisu)", None))
+        else:
+            # nie podajemy tego jako zastępstwa EN: grafika Aquili, której nie przerobił żaden generator
+            report.append((where, state.name, "BEZ TŁUMACZENIA (kopia EN = grafika źródłowa, sprawdź napis)", None))
+        return
+    state.frames = frames
     report.append((where, state.name, "EN (zapasowo)", None))
 
 
@@ -275,10 +291,10 @@ def translate_state(state, original, english, report, where):
         return
     if len(original.frames) != len(state.frames):
         # inna liczba klatek niż w upstreamie: klatek nie da się sparować, napis z kopii angielskiej
-        fallback(state, english, report, where)
+        fallback(state, english, report, where, original)
         return
     if (where, state.name) in FORCE_ENGLISH:
-        fallback(state, english, report, where)
+        fallback(state, english, report, where, original)
         return
     frames = []
     used = None
@@ -291,10 +307,10 @@ def translate_state(state, original, english, report, where):
         used = result[1]
     if not used:
         # żadna klatka nie dała się przerobić: napis angielski, nie polski
-        fallback(state, english, report, where)
+        fallback(state, english, report, where, original)
         return
     if None in frames:
-        fallback(state, english, report, where)
+        fallback(state, english, report, where, original)
         return
     state.frames = frames
     report.append((where, state.name, label, used))
@@ -329,7 +345,7 @@ def translate_swap(cur, up, english, report, where):
     if not results or None in results.values():
         for name in ("swap_1", "swap_1_m", "swap_2"):
             if name in names:
-                fallback(cur.get_state(name), english, report, where)
+                fallback(cur.get_state(name), english, report, where, up.get_state(name))
         return
     for left_name, (image, box) in results.items():
         left = cur.get_state(left_name)

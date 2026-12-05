@@ -76,6 +76,16 @@ class MergeTest(unittest.TestCase):
         })
         self.assertEqual(saved, {"Otwórz": "Открыть", "Zamknij": "Закрыть"})
 
+    def test_uszkodzona_partia(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            with open(os.path.join(directory, "batch_002.json"), "w", encoding="utf-8") as f:
+                f.write("[{\"id\": 1, \"pl\"")  # przerwany zapis
+            with open(os.path.join(directory, "batch_001.json"), "w", encoding="utf-8") as f:
+                json.dump([{"id": 1, "pl": "Otwórz", "ru": "Открыть"}], f, ensure_ascii=False)
+            self.assertEqual(rt.batch_candidates(directory), {"001:1": "Открыть"})
+
 
 class LineLiteralsTest(unittest.TestCase):
     def test_napisy_z_zagniezdzonych_wstawek(self):

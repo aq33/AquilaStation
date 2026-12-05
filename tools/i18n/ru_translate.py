@@ -146,6 +146,9 @@ def batches(args):
     # więc każda generacja partii ma własny katalog
     if glob.glob(os.path.join(args.dir, "out_*.json")) or os.path.exists(os.path.join(args.dir, "index.json")):
         sys.exit(f"{args.dir} ma już partie (index.json) albo wyniki out_*.json: użyj nowego katalogu")
+    # bez index.json to pozostałości po przerwanym batches: nie należą do żadnej generacji
+    for old in glob.glob(os.path.join(args.dir, "batch_*.json")):
+        os.remove(old)
     index = {}
     number = 0
     for start in range(0, len(todo), args.size):
@@ -172,7 +175,13 @@ def batch_candidates(directory):
         match = re.fullmatch(r"batch_(\d+)\.json", os.path.basename(path))
         if not match:
             continue
-        for item in json.load(open(path, encoding="utf-8")):
+        try:
+            items = json.load(open(path, encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            # np. pozostałość po przerwanym batches: bez kandydatów z tej partii "=" odrzuci check()
+            print("pomijam uszkodzoną partię:", path, error)
+            continue
+        for item in items if isinstance(items, list) else []:
             if isinstance(item, dict) and "ru" in item:
                 out[f"{match.group(1)}:{item.get('id')}"] = item["ru"]
     return out
