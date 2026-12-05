@@ -97,7 +97,8 @@ GLOBAL_VAR_INIT(hex_last_ship_event, 0)
 	var/is_antag = hex_midround_antag_events()[E.type]
 	if(!GLOB.hexmap?.built)
 		return TRUE
-	return !is_antag && !hex_tile_environment_events()[E.type] && !hex_disabled_events()[E.type]
+	// event właśnie uruchamiany z mapy śpi z hex_triggered (okno anulowania): losowanie nie bierze go z pominięciem warunków
+	return !is_antag && !E.hex_triggered && !hex_tile_environment_events()[E.type] && !hex_disabled_events()[E.type]
 
 /datum/controller/subsystem/events/spawnEvent()
 	. = ..()
@@ -206,13 +207,14 @@ GLOBAL_VAR_INIT(hex_last_ship_event, 0)
 	var/datum/hex/H = GLOB.hexmap.hex_of_system(S)
 	if(!H)
 		return
+	GLOB.hexmap.discover_region(GLOB.hexmap.hex_region(H)) // wlot do sektora Syndykatu albo Badlands odkrywa ich stały teren (war_fog.dm)
 	// Wylot z tunelu to dalszy ciąg tego samego wejścia: bez drugiego eventu i bez powrotu tunelem
 	var/via_wormhole = (H == hex_wormhole_exit)
 	hex_wormhole_exit = null
 	if(!via_wormhole)
 		hex_stay_antag = FALSE
 		hex_fire_tile_event(H, TRUE)
-		if(H.terrain == HEX_TERRAIN_WORMHOLE && H.wormhole_pair)
+		if(H.wormhole_pair)
 			hex_wormhole_exit = H.wormhole_pair
 			addtimer(CALLBACK(src, PROC_REF(hex_wormhole_transit), H), 5 SECONDS)
 			return

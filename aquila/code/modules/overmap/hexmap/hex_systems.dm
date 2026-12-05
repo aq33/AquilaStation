@@ -29,8 +29,8 @@
 			for(var/i in 1 to rand(6, 10))
 				var/obj/structure/space_mine/M = new /obj/structure/space_mine(null, "syndicate", src)
 				contents_positions[M] = list("x" = rand(5, world.maxx - 5), "y" = rand(5, world.maxy - 5))
-		if(HEX_TERRAIN_WORMHOLE)
-			hex.hex_spawn_wormhole_anomaly() // skan sondą daje punkty tuneli (badania układów FTL, hex_ftl_chip.dm)
+	if(hex?.wormhole_pair)
+		hex.hex_spawn_wormhole_anomaly() // skan sondą daje punkty tuneli (badania układów FTL, hex_ftl_chip.dm)
 
 /datum/star_system/random/hex_empty/remove_ship(obj/structure/overmap/OM, turf/new_location, is_ftl_jump = TRUE)
 	. = ..()
@@ -61,8 +61,13 @@
 		save = null // zapis z innej mapy: teren i wojna od nowa, jak w kampanii bez zapisu
 	GLOB.hexmap.generate_terrain(save?["terrain"])
 	GLOB.hexmap.restore_contamination(save?["contamination"])
+	if(islist(save?["known_regions"]))
+		GLOB.hexmap.known_regions = save["known_regions"]
 	GLOB.hexmap.start_terrain_timers()
 	GLOB.hexmap.place_facilities()
 	GLOB.hex_war = new
 	GLOB.hex_war.setup(save?["war"])
+	GLOB.hex_mercs = new
+	GLOB.hex_mercs.load(save?["mercs"])
+	SSticker.OnRoundstart(CALLBACK(GLOB.hex_mercs, TYPE_PROC_REF(/datum/hex_mercs, schedule_round_effects)))
 	SSticker.OnRoundstart(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(hex_spawn_nuke_crate)))

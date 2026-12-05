@@ -3,7 +3,7 @@ import { Box, Button, Icon, Section, Table } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
 import { notorietyName } from './constants';
-import type { CommsConsoleData } from './types';
+import type { CommsConsoleData, Reputation } from './types';
 
 const STATUS_MAP = {
   0: {
@@ -38,6 +38,10 @@ export function PageObjectives(props) {
     mission_choices = [],
     mission_choice_extension,
     can_choose_mission,
+    reputation = [],
+    fame,
+    fame_rank,
+    fame_win,
   } = data;
 
   return (
@@ -80,6 +84,12 @@ export function PageObjectives(props) {
                 </Button>
               }
             >
+              {!!choice.client_name && (
+                <Box mb={0.5} color="label">
+                  Zleceniodawca: {choice.client_name} ({choice.reputation}).
+                  Kontrakt: {choice.contract}.
+                </Box>
+              )}
               {choice.brief}
             </Section>
           ))}
@@ -111,6 +121,50 @@ export function PageObjectives(props) {
           </Section>
         </>
       )}
+      {fame_win !== undefined && (
+        <Section title="Sława kompanii">
+          {fame_rank} ({fame}/{fame_win}). Kampania kończy się na randze{' '}
+          {fame_win}.
+        </Section>
+      )}
+      {reputation.length > 0 && <ReputationSection reputation={reputation} />}
+    </Section>
+  );
+}
+
+// AQUILA - najemnicy: reputacja kompanii u frakcji (Syndykat jest zawsze wrogi)
+const TIER_COLORS = [
+  '',
+  'good',
+  'good',
+  'olive',
+  'label',
+  'average',
+  'bad',
+  'bad',
+];
+
+function ReputationSection(props: { reputation: Reputation[] }) {
+  const { reputation } = props;
+  return (
+    <Section title="Reputacja kompanii">
+      <Table>
+        {reputation.map((entry) => (
+          <Table.Row key={entry.id}>
+            <Table.Cell px={0.5}>{entry.name}</Table.Cell>
+            <Table.Cell
+              collapsing
+              px={0.5}
+              color={TIER_COLORS[entry.tier_index]}
+            >
+              {entry.tier}
+            </Table.Cell>
+            <Table.Cell collapsing px={0.5} textAlign="right">
+              {entry.value}
+            </Table.Cell>
+          </Table.Row>
+        ))}
+      </Table>
     </Section>
   );
 }

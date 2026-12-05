@@ -59,7 +59,7 @@
 	for(var/datum/star_system/S as anything in SSstar_system.systems)
 		if(S.hex && !istype(S, /datum/star_system/random/hex_empty) && S.alignment != S.owner)
 			occupied[S.name] = S.alignment
-	return list("occupied" = occupied, "commanders" = commander_data, "fleets" = fleet_data, "stores" = stores, "next_id" = next_commander_id, "tension" = tension, "nuke_stocks" = nuke_stocks, "nuke_cooldown" = nuke_cooldown, "hq_lost" = hq_lost_rounds, "fortunes" = fortunes, "syndicate_defeated" = syndicate_defeated, "hq_relocations" = hq_relocations, "evac_announce" = pending_evac_announce)
+	return list("occupied" = occupied, "commanders" = commander_data, "fleets" = fleet_data, "stores" = stores, "next_id" = next_commander_id, "tension" = tension, "nuke_stocks" = nuke_stocks, "nuke_cooldown" = nuke_cooldown, "hq_lost" = hq_lost_rounds, "fortunes" = fortunes, "hq_relocations" = hq_relocations, "evac_announce" = pending_evac_announce)
 
 /// Napięcie i zapasy atomówek z zapisu (niezależnie od tego, czy floty dało się odtworzyć)
 /datum/hex_war/proc/restore_nuclear(list/saved)
@@ -78,8 +78,6 @@
 		for(var/faction in cooldown)
 			if(isnum(cooldown[faction]) && cooldown[faction] > 0)
 				nuke_built_at[faction] = world.time + cooldown[faction] - HEX_WAR_NUKE_COOLDOWN
-	if(saved["syndicate_defeated"])
-		syndicate_defeated = TRUE
 	var/list/relocations = saved["hq_relocations"]
 	if(islist(relocations))
 		hq_relocations = relocations.Copy()

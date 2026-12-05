@@ -17,9 +17,9 @@
 
 /datum/unit_test/aquila_hex_failures_pools/Run()
 	var/list/allowed_terrains = list(
-		/datum/round_event_control/aquila_hex_apc_scramble = HEX_TERRAIN_ELECTRICAL,
-		/datum/round_event_control/aquila_hex_electrical_fire = HEX_TERRAIN_ELECTRICAL,
-		/datum/round_event_control/aquila_hex_door_runtime = HEX_TERRAIN_ION,
+		/datum/round_event_control/aquila_hex_apc_scramble = HEX_TERRAIN_STORM,
+		/datum/round_event_control/aquila_hex_electrical_fire = HEX_TERRAIN_STORM,
+		/datum/round_event_control/aquila_hex_door_runtime = HEX_TERRAIN_STORM,
 		/datum/round_event_control/aquila_hex_radiation_leak = HEX_TERRAIN_RADIATION,
 		/datum/round_event_control/aquila_hex_atmos_leak = HEX_TERRAIN_EMPTY,
 		/datum/round_event_control/aquila_hex_canister_leak = HEX_TERRAIN_EMPTY,

@@ -18,12 +18,15 @@
 	// Tylko po udanym zapisie kampanii (save() zwraca 0) i tylko pliku kampanii, nie pliku tymczasowego kopii
 	if(. != 0 || !campaign_file || !initialized || !GLOB.hexmap?.built)
 		return
-	// Koniec rundy liczy się raz: rundy bez kwatery głównej rozstrzygają wojnę (war_end.dm)
+	// Koniec rundy liczy się raz: rundy bez kwatery głównej przenoszą sztab NT (war_end.dm), 10. ranga sławy kończy kampanię
 	var/loser
 	// Tylko prawdziwy koniec rundy: restart w trakcie rundy też zapisuje kampanię, ale nie rozlicza wojny
 	if(GLOB.hex_war?.ready && !GLOB.hex_war.round_tallied && SSticker.current_state >= GAME_STATE_FINISHED)
 		GLOB.hex_war.round_tallied = TRUE
-		loser = GLOB.hex_war.round_end_tally()
+		GLOB.hex_war.round_end_tally()
+		if(GLOB.hex_mercs?.campaign_won())
+			loser = "fame"
+		GLOB.hex_mercs?.round_end()
 	if(hexmap_write(HEXMAP_SAVE_PATH))
 		campaign_backup("auto")
 	if(loser)
@@ -50,7 +53,9 @@
 		"saved_at" = time2text(world.realtime, "YYYY-MM-DD hh:mm:ss"),
 		"terrain" = GLOB.hexmap.save_terrain(),
 		"contamination" = GLOB.hexmap.save_contamination(),
+		"known_regions" = GLOB.hexmap.known_regions,
 		"war" = GLOB.hex_war?.ready ? GLOB.hex_war.serialize() : previous?["war"],
+		"mercs" = (GLOB.hex_war?.ready && GLOB.hex_mercs) ? GLOB.hex_mercs.serialize() : previous?["mercs"],
 	)
 	fdel(path)
 	rustg_file_write(json_encode(data), path)

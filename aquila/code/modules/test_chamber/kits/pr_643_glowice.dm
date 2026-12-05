@@ -18,7 +18,7 @@
 		Wybuch amunicji: podpal worek prochu (np. zapalniczką i plazmą na podłodze) albo strzel w niego; po 2–4 s syczenia wybucha, a wyjęty z ognia stygnie. \
 		Strefy: Debug > Toggle overmap hazards; na kaflu złomowiska widać na DRADIS pola szczątków; szybki przelot przez pole ściąga odłamki, a pole ukrywa okręt i zakłóca radio. Pole asteroid, mgławica, burze, promieniowanie i rozbłyski nie mają stref, bo robią je eventy kafla. \
 		Pole przyciągania: zespawnuj przy okręcie /obj/effect/overmap_anomaly/hazard/gravity_well (ciągnie do środka, z wyłączonymi silnikami nie uciekniesz). \
-		Tło według terenu: w View Variables obecnego układu ustaw hex_terrain_id (meteor, junk, nebula, estorm, storm, rad, flare, anom, grav, carp, wh, comet, mines), potem Call Proc force_parallax_update z 0 na okręcie; nad tłem układu pojawia się pył, szczątki, mgła, błyski, zorza, poświata, karpie albo miny. \
+		Tło według terenu: w View Variables obecnego układu ustaw hex_terrain_id (meteor, junk, nebula, storm, rad, flare, anom, grav, carp, mines), potem Call Proc force_parallax_update z 0 na okręcie; nad tłem układu pojawia się pył, szczątki, mgła, błyski, zorza, poświata, karpie albo miny. \
 		Martwa załoga: na okręcie Syndykatu po pierwszym trafieniu View Variables > ship_modules, w każdym module crew_lost = 1, potem Call Proc apply_effects na ship_modules; okręt milknie, przestaje strzelać i dryfuje."
 	items = list(
 		/obj/item/powder_bag = 2,

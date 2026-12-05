@@ -38,10 +38,10 @@
 
 /datum/unit_test/aquila_hex_plagues/Run()
 	var/list/event_terrains = list(
-		/datum/round_event_control/aquila_hex_grub_infestation = HEX_TERRAIN_ELECTRICAL,
-		/datum/round_event_control/aquila_hex_powercreeper = HEX_TERRAIN_ELECTRICAL,
-		/datum/round_event_control/aquila_hex_metroid_infestation = HEX_TERRAIN_COMET,
-		/datum/round_event_control/aquila_hex_abominable_infestation = HEX_TERRAIN_COMET,
+		/datum/round_event_control/aquila_hex_grub_infestation = HEX_TERRAIN_STORM,
+		/datum/round_event_control/aquila_hex_powercreeper = HEX_TERRAIN_STORM,
+		/datum/round_event_control/aquila_hex_metroid_infestation = HEX_TERRAIN_ASTEROIDS,
+		/datum/round_event_control/aquila_hex_abominable_infestation = HEX_TERRAIN_ASTEROIDS,
 		/datum/round_event_control/aquila_hex_mimite_infestation = HEX_TERRAIN_JUNK,
 		/datum/round_event_control/aquila_hex_eye_horror = HEX_TERRAIN_NEBULA,
 		/datum/round_event_control/aquila_hex_hog = HEX_TERRAIN_ASTEROIDS,
