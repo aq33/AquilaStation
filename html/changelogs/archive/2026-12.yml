@@ -439,3 +439,10 @@
       się do innego układu.'
   - rscadd: Stocznie sprzedają okręty najemników z nazwą AQ.
   - imageadd: Grafitowo-pomarańczowe sprite'y fregaty, krążownika i myśliwca najemników.
+  - bugfix: Puszczenie przycisku myszy znowu kończy ogień automatyczny, przeciąganie
+      w plecaku i holowanie w minigrze wędkarskiej.
+  - bugfix: Roboty w restauracji płacą cenę zupy na zamówienie i premię za dobrze
+      przyrządzone danie.
+  - bugfix: Ślady krwi uwzględniają ranę trzymaną na konkretnej kończynie.
+  - bugfix: Pusta powłoka neuromodu ma znowu ikonę.
+  - bugfix: Przemiana małpy w człowieka bez jednej z kończyn nie wyrzuca błędu.
