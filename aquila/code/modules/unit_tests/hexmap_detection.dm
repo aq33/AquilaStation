@@ -30,6 +30,9 @@
 		if(!vague_hex && visible[H] == HEX_DETECT_VAGUE && !H.system && H.terrain == HEX_TERRAIN_EMPTY)
 			vague_hex = H
 
+	/// Ile przypadków panelu kafla w konsoli się wykonało (układ mapy i start kampanii są stałe, więc oba muszą)
+	var/console_cases = 0
+
 	// na skraju zasięgu nierozpoznane zjawisko to „nieznane zjawisko”, a pamięć tego nie zmienia
 	if(vague_hex)
 		vague_hex.set_terrain(HEX_TERRAIN_SIGNAL)
@@ -39,6 +42,7 @@
 		// panel zaznaczonego kafla: nieznany teren nie zdradza, że zatrzymuje skok
 		vague_hex.set_terrain(HEX_TERRAIN_CARP) // ruchomy: nie jest znany z mapy rejonu
 		var/list/vague_data = hex_console_data(ship, vague_hex)
+		console_cases++
 		vague_hex.set_terrain(HEX_TERRAIN_EMPTY)
 		TEST_ASSERT_EQUAL(shown, HEX_TERRAIN_UNKNOWN, "A signal at the edge of the sensor range was shown as [shown]")
 		TEST_ASSERT_EQUAL(vague_data["terrain"], HEX_TERRAIN_UNKNOWN, "The console showed an unknown carp shoal as [vague_data["terrain"]]")
@@ -67,11 +71,13 @@
 		// panel zaznaczonego kafla: zapamiętane asteroidy (teren już się zmienił) zatrzymują skok jak na mapie
 		GLOB.hexmap.terrain_memory[far_hex] = HEX_TERRAIN_ASTEROIDS
 		var/list/far_data = hex_console_data(ship, far_hex)
+		console_cases++
 		GLOB.hexmap.terrain_memory -= far_hex
 		TEST_ASSERT_EQUAL(far_data["terrain"], HEX_TERRAIN_ASTEROIDS, "The console did not show remembered asteroids")
 		TEST_ASSERT(far_data["stops"], "Remembered asteroids do not stop the jump in the console")
 		TEST_ASSERT_EQUAL(unseen, HEX_TERRAIN_EMPTY, "A signal out of sensor range was shown without being seen")
 		TEST_ASSERT_EQUAL(remembered, HEX_TERRAIN_SIGNAL, "A remembered signal out of sensor range was not shown")
+	TEST_ASSERT_EQUAL(console_cases, 2, "The console panel checks were skipped: no unidentified hex at the sensor edge or no hex out of range")
 	if(syndicate_static)
 		var/list/saved_regions = GLOB.hexmap.known_regions.Copy()
 		var/saved_memory = GLOB.hexmap.terrain_memory[syndicate_static]
