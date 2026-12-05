@@ -84,10 +84,15 @@
 	var/datum/trader_item/aquila_region_map/badlands/map = new
 	map.on_purchase(ship)
 	var/bought = GLOB.hexmap.region_known(HEX_REGION_BADLANDS)
+	// mapy znanego już rejonu nie da się kupić (pieniądze schodziłyby bez skutku)
+	var/datum/trader/station = new
+	var/second_purchase = station.attempt_purchase(map, null)
+	qdel(station)
 	qdel(map)
 	GLOB.hexmap.known_regions = saved_regions
 	hex_fog_reset_cache()
 	TEST_ASSERT(bought, "A bought Badlands map did not reveal the Badlands")
+	TEST_ASSERT(!second_purchase, "A map of an already known region could be bought")
 
 #undef TEST_ASSERT
 #undef TEST_ASSERT_EQUAL

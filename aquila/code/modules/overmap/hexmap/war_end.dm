@@ -66,7 +66,10 @@ GLOBAL_LIST_INIT(hex_war_end_sides, list("nanotrasen"))
 	S.alignment = faction
 	var/datum/star_system/new_hq = relocate_syndicate_hq(S)
 	log_game("HEXWAR: the player's ship took the Syndicate headquarters in [S], the staff moves to [new_hq || "nowhere"]")
-	priority_announce("Kwatera główna Syndykatu w układzie [S] zajęta. [new_hq ? "Sztab Syndykatu ucieka do układu [new_hq], wojna trwa dalej." : "Syndykat nie ma dokąd przenieść sztabu, ale wojna trwa dalej."]", "Dowództwo Floty White Rapids")
+	if(new_hq)
+		priority_announce("Kwatera główna Syndykatu w układzie [S] zajęta. Sztab Syndykatu ucieka do układu [new_hq], wojna trwa dalej.", "Dowództwo Floty White Rapids")
+	else
+		priority_announce("Kwatera główna Syndykatu w układzie [S] zajęta. Syndykat nie ma dokąd przenieść sztabu, ale wojna trwa dalej.", "Dowództwo Floty White Rapids")
 	GLOB.hex_mercs?.add_fame(S.name == "Abassi" ? HEX_FAME_CAPITAL : HEX_FAME_SYNDICATE, "zajęcie kwatery Syndykatu w układzie [S]")
 	return TRUE
 

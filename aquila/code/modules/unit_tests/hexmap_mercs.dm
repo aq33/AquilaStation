@@ -66,7 +66,32 @@
 	failed.add_contract_cargo(/datum/overmap_objective/cargo/transfer/aquila_contract/weapons)
 	TEST_ASSERT_EQUAL(length(failed.objectives), 1, "The client parcel did not replace a courier cargo")
 	TEST_ASSERT(istype(failed.objectives[1], /datum/overmap_objective/cargo/transfer/aquila_contract/weapons), "The courier has no client parcel")
+	// Kurier z samymi darowiznami: przesyłka też zastępuje ładunek, nie dochodzi jako czwarty cel
+	QDEL_LIST(failed.objectives)
+	failed.objectives = list(new /datum/overmap_objective/cargo/donation/food)
+	failed.add_contract_cargo(/datum/overmap_objective/cargo/transfer/aquila_contract/weapons)
+	TEST_ASSERT_EQUAL(length(failed.objectives), 1, "The client parcel was added next to a donation instead of replacing it")
+	QDEL_LIST(failed.objectives)
 	qdel(failed)
+
+	// wymuszony powrót po przypomnieniach woła victory() bez wykonanych celów: kontrakt przepada, sławy nie ma
+	var/datum/overmap_gamemode/courier/forced = new
+	forced.contract_client = HEX_CLIENT_UNDERWORLD
+	forced.objectives = list(new /datum/overmap_objective/cargo/donation/food)
+	TEST_ASSERT(!forced.objectives_done(), "An objective in progress counts as done")
+	var/underworld_before = M.get_rep(HEX_CLIENT_UNDERWORLD)
+	var/fame_before = M.fame
+	var/saved_override = SSovermap_mode.admin_override
+	var/saved_completed = SSovermap_mode.objectives_completed
+	SSovermap_mode.admin_override = TRUE // victory() kończy się przed głosowaniem i skokiem powrotnym
+	forced.victory()
+	SSovermap_mode.admin_override = saved_override
+	SSovermap_mode.objectives_completed = saved_completed
+	TEST_ASSERT_EQUAL(M.get_rep(HEX_CLIENT_UNDERWORLD), underworld_before + HEX_REP_CONTRACT_FAIL, "A forced return paid an unfinished contract")
+	TEST_ASSERT_EQUAL(M.fame, fame_before, "A forced return gave fame for an unfinished mission")
+	TEST_ASSERT(!forced.fame_awarded, "A forced return marked the mission fame as awarded")
+	QDEL_LIST(forced.objectives)
+	qdel(forced)
 
 	// „Wyklęci” nie dostają kontraktów: patrol ma tylko wariant NT
 	M.reputation[HEX_CLIENT_NT] = -80

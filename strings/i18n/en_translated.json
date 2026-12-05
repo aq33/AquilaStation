@@ -43332,5 +43332,9 @@
 "<span class='warning'>Wokół okrętu nie ma wolnego kafla na czarną dziurę.</span>": "<span class='warning'>There is no free hex around the ship for the black hole.</span>",
 "<span class='notice'>Napęd naładowany, czarna dziura na kaflu [H.col],[H.row]. Przebudzenie Pustki działa od razu.</span>": "<span class='notice'>Drive charged, black hole on hex [H.col],[H.row]. The Void awakens at once.</span>",
 "Zestaw nie zrzuca przedmiotów: ładuje napęd, kładzie czarną dziurę obok okrętu i pozwala obudzić Pustkę od razu (bez czekania na drugą rundę i 30. minutę). \\": "The kit drops no items: it charges the drive, places a black hole next to the ship and lets the Void awaken at once (without waiting for the second round and the 30th minute). \\",
-"Wojna frakcji zakończona.": "The faction war is over."
+"Wojna frakcji zakończona.": "The faction war is over.",
+"Kwatera główna Syndykatu w układzie [S] zajęta. Sztab Syndykatu ucieka do układu [new_hq], wojna trwa dalej.": "The Syndicate headquarters in the [S] system has been captured. The Syndicate staff flees to the [new_hq] system; the war goes on.",
+"Kwatera główna Syndykatu w układzie [S] zajęta. Syndykat nie ma dokąd przenieść sztabu, ale wojna trwa dalej.": "The Syndicate headquarters in the [S] system has been captured. The Syndicate has nowhere to move its staff, but the war goes on.",
+"Konsola nawigacji zna już ten rejon, mapa nie jest potrzebna.": "The navigation console already knows this region; the map is not needed.",
+"<span class='notice'>Konsola nawigacji zna już ten rejon, mapa nie jest potrzebna.</span>": "<span class='notice'>The navigation console already knows this region; the map is not needed.</span>"
 }

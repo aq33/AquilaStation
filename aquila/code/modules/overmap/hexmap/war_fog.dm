@@ -247,6 +247,14 @@ GLOBAL_LIST_EMPTY(hex_fog_cache)
 	price = 2000
 	region = HEX_REGION_BADLANDS
 
+/// Mapy rejonu, który załoga już zna, nie da się kupić: inaczej pieniądze schodzą bez skutku (oferta mogła zostać sprzed odkrycia)
+/datum/trader/attempt_purchase(datum/trader_item/item, mob/living/carbon/user)
+	var/datum/trader_item/aquila_region_map/region_map = item
+	if(istype(region_map) && GLOB.hexmap?.region_known(region_map.region))
+		to_chat(user, "<span class='notice'>Konsola nawigacji zna już ten rejon, mapa nie jest potrzebna.</span>")
+		return FALSE
+	return ..()
+
 /// Każda stacja sprzedaje mapy rejonów, których załoga jeszcze nie zna
 /datum/trader/stock_items()
 	if(GLOB.hexmap?.built)

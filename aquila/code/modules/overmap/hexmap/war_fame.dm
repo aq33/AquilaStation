@@ -62,7 +62,7 @@ GLOBAL_LIST_INIT(hex_fame_ranks, list(
 	return HEX_FAME_MISSION
 
 /datum/overmap_gamemode/victory()
-	if(!fame_awarded && GLOB.hex_mercs && GLOB.hexmap?.built)
+	if(!fame_awarded && GLOB.hex_mercs && GLOB.hexmap?.built && objectives_done())
 		fame_awarded = TRUE
 		GLOB.hex_mercs.add_fame(mission_fame(), "misja [mission_choice_name(type)]")
 	return ..()

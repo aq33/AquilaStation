@@ -190,6 +190,8 @@
 	var/list/visible = hex_fog_visible(linked)
 	var/shown_terrain = hex_fog_terrain(H, visible)
 	var/terrain_seen = shown_terrain == H.terrain
+	// zapamiętany teren (dryfująca burza) ma własne skutki dla trasy, nieznany żadnych
+	var/datum/hex_terrain/shown_datum = shown_terrain == HEX_TERRAIN_UNKNOWN ? null : hex_terrain(shown_terrain)
 	var/list/out = list(
 		"hex" = H.id,
 		"sector" = H.sector,
@@ -205,8 +207,8 @@
 		"capital" = is_real && S.is_capital,
 		"terrain" = shown_terrain,
 		"detection" = visible[H] || 0,
-		"stops" = terrain_seen ? GLOB.hexmap.stops(H) : FALSE,
-		"blocks" = terrain_seen ? GLOB.hexmap.blocks(H) : FALSE,
+		"stops" = terrain_seen ? GLOB.hexmap.stops(H) : (shown_datum?.stops || FALSE),
+		"blocks" = terrain_seen ? GLOB.hexmap.blocks(H) : (shown_datum?.blocks || FALSE),
 		"wormhole_to" = terrain_seen ? H.wormhole_pair?.display_name() : null,
 		"nuke_blocker" = here ? linked.hex_nuke_blocker(H, TRUE) : "Okręt jest w locie.",
 	)

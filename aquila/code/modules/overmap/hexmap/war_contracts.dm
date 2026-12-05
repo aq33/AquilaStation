@@ -136,9 +136,9 @@ GLOBAL_LIST_INIT(hex_contract_variants, list(
 		mode.add_contract_cargo(cargo_type)
 	log_game("HEXMERCS: contract [mode.config_tag] for [client] ([variant["title"]])")
 
-/// Kurier dla innego zleceniodawcy niż NT: jeden ładunek zastępuje tematyczna przesyłka
+/// Kurier dla innego zleceniodawcy niż NT: jeden ładunek (przekazanie albo darowizna) zastępuje tematyczna przesyłka
 /datum/overmap_gamemode/proc/add_contract_cargo(cargo_type)
-	for(var/datum/overmap_objective/cargo/transfer/O in objectives)
+	for(var/datum/overmap_objective/cargo/O in objectives)
 		if(O.instanced)
 			continue
 		objectives -= O
@@ -168,8 +168,28 @@ GLOBAL_LIST_INIT(hex_contract_variants, list(
 		GLOB.hex_mercs.adjust_rep(rival, HEX_REP_CONTRACT_RIVAL)
 	minor_announce("Kontrakt dla frakcji [client_name] wykonany. Reputacja: [hex_rep_tier_name(GLOB.hex_mercs.get_rep(contract_client))].", "Kompania najemników")
 
+// statusy celów z overmap_mode.dm (tam #undef na końcu pliku)
+#define STATUS_COMPLETED 1
+#define STATUS_FAILED 2
+#define STATUS_OVERRIDE 3
+
+/// Czy cele misji są naprawdę wykonane, jak w check_completion(): wymuszony powrót po przypomnieniach woła victory() bez nich
+/datum/overmap_gamemode/proc/objectives_done()
+	for(var/datum/overmap_objective/O in objectives)
+		if(O.status == STATUS_OVERRIDE)
+			return TRUE
+	for(var/datum/overmap_objective/O in objectives)
+		if(O.status == STATUS_COMPLETED || (O.status == STATUS_FAILED && !O.ignore_check))
+			continue
+		return FALSE
+	return TRUE
+
+#undef STATUS_COMPLETED
+#undef STATUS_FAILED
+#undef STATUS_OVERRIDE
+
 /datum/overmap_gamemode/victory()
-	settle_contract(TRUE)
+	settle_contract(objectives_done())
 	return ..()
 
 /datum/overmap_gamemode/defeat()
