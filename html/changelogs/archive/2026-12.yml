@@ -418,3 +418,24 @@
 '2026-12-05':
   Joker66613:
   - bugfix: Obroża antymagiczna blokuje zaklęcia krwi trzymane w dłoni starego kultu.
+  - rscadd: 'Mapa FTL ma nowy układ „Trzy szlaki”: szlak handlowy bez zagrożeń, szlak
+      wojenny przed Rubikonem i Badlands z czarną dziurą.'
+  - rscadd: Burza zastępuje burzę elektryczną i jonową; dwie burze dryfują po mapie.
+      Tunele łączą pary pól anomalii.
+  - rscadd: 'Wykrywanie na trzech poziomach: kafel obok w pełni, 2 kafle dalej rodzaj
+      terenu, 3 kafle dalej znak zapytania. Sektor Syndykatu i Badlands trzeba odkryć
+      albo kupić mapę.'
+  - rscadd: Załoga to kompania najemników z reputacją u Nanotrasen, Półświatka, Czarodziejów,
+      Mrocznych Sił i Pustki (7 progów). Syndykat jest zawsze wrogi.
+  - rscadd: Każda misja do wyboru to kontrakt od zleceniodawcy; wykonany podnosi u
+      niego reputację i obniża u jego przeciwników.
+  - rscadd: 'Sława kompanii: punkty za misje i zajęcie kwatery Syndykatu, 10. ranga
+      kończy kampanię.'
+  - rscadd: Mroczne Siły budzą się przy gwieździe demonów, Pustka przy czarnej dziurze;
+      od tej chwili zlecają kontrakty.
+  - rscadd: Uwielbiające frakcje przysyłają pieniądze, a znienawidzone najeżdżają
+      okręt.
+  - balance: 'Utrata kwatery nie kończy już kampanii: sztab NT i Syndykatu przenosi
+      się do innego układu.'
+  - rscadd: Stocznie sprzedają okręty najemników z nazwą AQ.
+  - imageadd: Grafitowo-pomarańczowe sprite'y fregaty, krążownika i myśliwca najemników.
