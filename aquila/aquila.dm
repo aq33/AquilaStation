@@ -1261,6 +1261,7 @@
 #include "code\modules\overmap\hexmap\war_missions.dm"
 #include "code\modules\overmap\hexmap\war_reputation.dm"
 #include "code\modules\overmap\hexmap\war_contracts.dm"
+#include "code\modules\overmap\hexmap\war_fame.dm"
 #include "code\modules\overmap\hexmap\war_merc_ships.dm"
 #include "code\modules\overmap\nano_well_oc_modules.dm"
 #include "code\modules\holomap\station_map_engineering.dm"

@@ -1,9 +1,10 @@
-// AQUILA - koniec kampanii wojny frakcji (raport/ftl_mapa_07). Nanotrasen przegrywa, gdy HEX_WAR_END_ROUNDS rund z rzędu
-// wróg trzyma jego kwaterę przez co najmniej połowę rundy. Syndykat przegrywa tylko wtedy, gdy okręt gracza zdobędzie jego
-// kwaterę w Abassi (sztaby AI tam nie idą): gracz dobija Syndykat. Wynik liczy zapis kampanii na koniec rundy; wtedy powstaje
-// kopia kampanii, mapa gwiezdna wraca do domyślnej (jak „Hard Restart + New Campaign” admina), a wynik ogłasza start następnej rundy.
+// AQUILA - kwatery główne i koniec kampanii (raport/ftl_mapa_07, ftl_mapa_10 §5 i §9). Wojna frakcji nie kończy się
+// utratą kwatery: Nanotrasen po HEX_WAR_END_ROUNDS rundach bez kwatery przenosi sztab na zaplecze (war_retake.dm), a kwaterę
+// Syndykatu zdobywa tylko okręt gracza; wtedy Syndykat przenosi sztab do innego swojego układu, a kompania dostaje sławę.
+// Kampanię kończy tylko 10. ranga sławy kompanii (war_fame.dm): z końcem rundy powstaje kopia kampanii, mapa gwiezdna
+// wraca do domyślnej (jak „Hard Restart + New Campaign” admina), a wynik ogłasza start następnej rundy.
 
-/// Strony, które mogą przegrać przez utratę kwatery na kilka rund (Syndykat przegrywa przez zdobycie kwatery przez gracza)
+/// Strony, które po kilku rundach bez kwatery przenoszą sztab (kwaterę Syndykatu zdobywa okręt gracza)
 GLOBAL_LIST_INIT(hex_war_end_sides, list("nanotrasen"))
 
 /datum/hex_war
@@ -15,8 +16,6 @@ GLOBAL_LIST_INIT(hex_war_end_sides, list("nanotrasen"))
 	/// więc o rundzie decyduje to, kto ją trzymał przez większość rundy, nie stan w chwili zapisu)
 	var/round_turns = 0
 	var/list/hq_hostile_turns = list()
-	/// Okręt gracza zdobył kwaterę Syndykatu: wojna kończy się zwycięstwem z końcem rundy
-	var/syndicate_defeated = FALSE
 	/// Kolejne tury, w których okręt gracza stoi w kwaterze Syndykatu bez wrogich flot
 	var/capture_turns = 0
 
@@ -50,10 +49,10 @@ GLOBAL_LIST_INIT(hex_war_end_sides, list("nanotrasen"))
 	var/datum/star_system/S = ship ? SSstar_system.ships[ship]?["current_system"] : null
 	player_capture_step(S, ship?.faction)
 
-/// Krok zdobywania: kwatera Syndykatu bez wrogich flot przez HEX_WAR_PLAYER_CAPTURE_TURNS tur przechodzi na stronę okrętu.
-/// Zwraca TRUE, gdy kwatera właśnie padła.
+/// Krok zdobywania: kwatera Syndykatu bez wrogich flot przez HEX_WAR_PLAYER_CAPTURE_TURNS tur przechodzi na stronę okrętu,
+/// a Syndykat przenosi sztab. Zwraca TRUE, gdy kwatera właśnie padła.
 /datum/hex_war/proc/player_capture_step(datum/star_system/S, faction)
-	if(syndicate_defeated || !S || !faction || S.owner != "syndicate" || !S.has_facility(HEX_FAC_HQ) || !hex_factions_hostile(faction, "syndicate"))
+	if(!S || !faction || S.owner != "syndicate" || !S.has_facility(HEX_FAC_HQ) || !hex_factions_hostile(faction, "syndicate") || hex_factions_hostile("syndicate", S.alignment))
 		capture_turns = 0
 		return FALSE
 	if(length(hex_hostile_fleets_in(S, faction)))
@@ -63,16 +62,32 @@ GLOBAL_LIST_INIT(hex_war_end_sides, list("nanotrasen"))
 	if(capture_turns < HEX_WAR_PLAYER_CAPTURE_TURNS)
 		priority_announce("Obrona kwatery głównej Syndykatu w układzie [S] rozbita. Utrzymajcie układ jeszcze kilka minut, żeby ją zająć.", "Dowództwo Floty White Rapids")
 		return FALSE
-	syndicate_defeated = TRUE
 	capture_turns = 0
 	S.alignment = faction
-	log_game("HEXWAR: the player's ship took the Syndicate headquarters in [S]")
-	priority_announce("Kwatera główna Syndykatu w układzie [S] zajęta. Syndykat przegrywa wojnę w sektorze, kampania zakończy się z końcem rundy.", "Dowództwo Floty White Rapids")
+	var/datum/star_system/new_hq = relocate_syndicate_hq(S)
+	log_game("HEXWAR: the player's ship took the Syndicate headquarters in [S], the staff moves to [new_hq || "nowhere"]")
+	priority_announce("Kwatera główna Syndykatu w układzie [S] zajęta. [new_hq ? "Sztab Syndykatu ucieka do układu [new_hq], wojna trwa dalej." : "Syndykat nie ma dokąd przenieść sztabu, ale wojna trwa dalej."]", "Dowództwo Floty White Rapids")
+	GLOB.hex_mercs?.add_fame(S.name == "Abassi" ? HEX_FAME_CAPITAL : HEX_FAME_SYNDICATE, "zajęcie kwatery Syndykatu w układzie [S]")
 	return TRUE
 
-/// Koniec rundy: liczy rundy bez kwatery. Zwraca stronę, która przegrała wojnę, albo null.
+/// Sztab Syndykatu po utracie kwatery: najbliższy układ Syndykatu bez kwatery, najlepiej w tym samym sektorze
+/datum/hex_war/proc/relocate_syndicate_hq(datum/star_system/old_hq)
+	var/datum/star_system/best
+	var/best_score
+	for(var/datum/star_system/S as anything in SSstar_system.systems)
+		if(S == old_hq || !S.hex || S.hidden || S.owner != "syndicate" || S.has_facility(HEX_FAC_HQ) || hex_factions_hostile("syndicate", S.alignment))
+			continue
+		var/score = (S.hex.sector == old_hq.hex?.sector) ? GLOB.hexmap.distance(S.hex, old_hq.hex) : 1000
+		if(!best || score < best_score)
+			best = S
+			best_score = score
+	if(!best) // kwatera zostaje w zajętym układzie: zdobyć ją znowu można dopiero, gdy Syndykat ją odbije
+		return null
+	relocate_hq(old_hq, best)
+	return best
+
+/// Koniec rundy: liczy rundy bez kwatery; po HEX_WAR_END_ROUNDS rundach Nanotrasen przenosi sztab (war_retake.dm)
 /datum/hex_war/proc/round_end_tally()
-	. = syndicate_defeated ? "syndicate" : null
 	var/list/lost_now = list()
 	for(var/faction in GLOB.hex_war_end_sides)
 		lost_now[faction] = hq_lost_this_round(faction)
@@ -84,24 +99,17 @@ GLOBAL_LIST_INIT(hex_war_end_sides, list("nanotrasen"))
 			continue
 		hq_lost_rounds[faction] = (hq_lost_rounds[faction] || 0) + 1
 		log_game("HEXWAR: [faction] ends round [hq_lost_rounds[faction]] in a row without its headquarters")
-		if(hq_lost_rounds[faction] < HEX_WAR_END_ROUNDS)
-			continue
-		// Pierwsza utrata kwatery NT: ewakuacja sztabu na zaplecze zamiast przegranej (war_retake.dm)
-		if(faction == "nanotrasen" && evacuate_nt_hq())
-			continue
-		if(!.)
-			. = faction
+		if(hq_lost_rounds[faction] >= HEX_WAR_END_ROUNDS && faction == "nanotrasen")
+			evacuate_nt_hq()
 
-/// Tekst wyniku wojny dla graczy
-/proc/hex_war_end_text(loser)
-	if(loser == "syndicate")
-		return "Wojna zakończona: okręt Nanotrasen zajął kwaterę główną Syndykatu. Nanotrasen wygrywa wojnę w sektorze."
-	return "Wojna zakończona: Nanotrasen przez [HEX_WAR_END_ROUNDS] rundy z rzędu nie odbiło swojej kwatery głównej. Syndykat wygrywa wojnę w sektorze."
+/// Tekst końca kampanii dla graczy
+/proc/hex_war_end_text(result)
+	return "Kampania zakończona: kompania najemników zdobyła [HEX_FAME_WIN]. rangę sławy ([hex_fame_rank_name(HEX_FAME_WIN)])."
 
-/// Przegrana wojna: kopia kampanii, mapa gwiezdna i mapa hex od nowa, wynik do ogłoszenia w następnej rundzie
+/// Koniec kampanii: kopia kampanii, mapa gwiezdna i mapa hex od nowa (z nią reputacja i sława), wynik do ogłoszenia w następnej rundzie
 /datum/controller/subsystem/star_system/proc/hex_war_end_campaign(loser)
 	var/path = campaign_starmap_path()
-	log_game("HEXWAR: the war is over, [loser] lost its headquarters for [HEX_WAR_END_ROUNDS] rounds in a row")
+	log_game("HEXWAR: the campaign is over ([loser])")
 	if(!path || !campaign_backup("koniec-wojny"))
 		log_game("HEXWAR: the campaign backup failed, the campaign is kept instead of starting a new one")
 		return FALSE
@@ -114,10 +122,10 @@ GLOBAL_LIST_INIT(hex_war_end_sides, list("nanotrasen"))
 	ship_structure_wipe_all("koniec wojny frakcji")
 	fdel(HEX_WAR_END_FILE)
 	rustg_file_write(json_encode(list("loser" = loser, "at" = time2text(world.realtime, "YYYY-MM-DD hh:mm:ss"))), HEX_WAR_END_FILE)
-	message_admins("Wojna frakcji zakończona: [loser] stracił kwaterę główną na [HEX_WAR_END_ROUNDS] rundy. Następna runda zaczyna nową kampanię (kopia: Server → Campaign Backups).")
+	message_admins("Kampania zakończona: kompania zdobyła [HEX_FAME_WIN]. rangę sławy. Następna runda zaczyna nową kampanię (kopia: Server → Campaign Backups).")
 	return TRUE
 
-/// Start rundy po zakończonej wojnie: ogłoszenie wyniku i nowej kampanii
+/// Start rundy po zakończonej kampanii: ogłoszenie wyniku i nowej kampanii
 /datum/hex_war/proc/announce_war_end()
 	if(!fexists(HEX_WAR_END_FILE))
 		return

@@ -731,54 +731,71 @@
 		return Fail(fail)
 	TEST_ASSERT(saved_count_ok && full, "The escort limit check is off")
 
-/// Nanotrasen po HEX_WAR_END_ROUNDS rundach bez kwatery ewakuuje sztab na zaplecze, przegrywa dopiero po utracie także nowej
-/// kwatery; krótkie zajęcie się nie liczy, a tura z okrętem walczącym przy kwaterze nie idzie do rund bez kwatery
+/// Nanotrasen po HEX_WAR_END_ROUNDS rundach bez kwatery ewakuuje sztab na zaplecze, a po utracie także nowej kwatery
+/// ewakuuje się dalej: utrata kwatery nie kończy kampanii. Krótkie zajęcie się nie liczy, a tura z okrętem walczącym przy
+/// kwaterze nie idzie do rund bez kwatery
 /datum/unit_test/hexmap_war_campaign_end
 
 /datum/unit_test/hexmap_war_campaign_end/Run()
 	var/datum/hex_war/W = GLOB.hex_war
 	var/datum/star_system/hq = W.nt_hq_system()
 	var/datum/star_system/fallback = SSstar_system.system_by_id(GLOB.hex_war_nt_fallbacks[1])
+	var/datum/star_system/fallback2 = SSstar_system.system_by_id(GLOB.hex_war_nt_fallbacks[2])
 	if(!hq || !fallback || fallback.owner != "nanotrasen")
 		return // No Nanotrasen headquarters or fallback on this map
+	if(fallback2 && (fallback2.owner != "nanotrasen" || fallback2.has_facility(HEX_FAC_HQ)))
+		fallback2 = null
 	var/list/saved_lost = W.hq_lost_rounds.Copy()
 	var/saved_alignment = hq.alignment
 	var/saved_fallback_alignment = fallback.alignment
+	var/saved_fallback2_alignment = fallback2?.alignment
 	var/list/saved_hq_facilities = LAZYCOPY(hq.war_facilities)
 	var/list/saved_fallback_facilities = LAZYCOPY(fallback.war_facilities)
+	var/list/saved_fallback2_facilities = LAZYCOPY(fallback2?.war_facilities)
 	var/list/saved_relocations = W.hq_relocations.Copy()
+	var/list/saved_all_facilities = list() // ewakuacja może pójść też na dalsze zaplecze z listy
+	for(var/datum/star_system/S as anything in SSstar_system.systems)
+		if(S.owner == "nanotrasen")
+			saved_all_facilities[S] = LAZYCOPY(S.war_facilities)
 	var/saved_turns = W.round_turns
 	var/list/saved_hostile = W.hq_hostile_turns.Copy()
-	var/saved_defeated = W.syndicate_defeated
 	var/saved_announce = W.pending_evac_announce
-	W.syndicate_defeated = FALSE
 	W.hq_relocations = list()
 	W.hq_lost_rounds = list("nanotrasen" = HEX_WAR_END_ROUNDS - 2)
 	W.round_turns = 0
 	W.hq_hostile_turns = list()
 	fallback.alignment = "nanotrasen"
+	if(fallback2)
+		fallback2.alignment = "nanotrasen"
 	hq.alignment = "syndicate"
-	var/first = W.round_end_tally()
-	var/evacuation = W.round_end_tally()
+	W.round_end_tally()
+	var/early = fallback.has_facility(HEX_FAC_HQ)
+	W.round_end_tally()
 	var/moved = fallback.has_facility(HEX_FAC_HQ) && !hq.has_facility(HEX_FAC_HQ)
-	// Nowa kwatera też w rękach wroga przez HEX_WAR_END_ROUNDS rund: teraz już przegrana
+	// Nowa kwatera też w rękach wroga przez HEX_WAR_END_ROUNDS rund: sztab ucieka dalej
 	fallback.alignment = "syndicate"
-	var/loser
 	for(var/i in 1 to HEX_WAR_END_ROUNDS)
-		loser = W.round_end_tally()
-	// Okręt walczący przy zajętej kwaterze wstrzymuje licznik
+		W.round_end_tally()
+	var/moved_again = !fallback2 || (fallback2.has_facility(HEX_FAC_HQ) && !fallback.has_facility(HEX_FAC_HQ))
+	// Kwatery wracają na miejsce. Okręt walczący przy zajętej kwaterze wstrzymuje licznik
+	for(var/datum/star_system/S as anything in saved_all_facilities)
+		S.war_facilities = LAZYCOPY(saved_all_facilities[S])
+	hq.war_facilities = saved_hq_facilities.Copy()
+	fallback.war_facilities = saved_fallback_facilities.Copy()
+	if(fallback2)
+		fallback2.war_facilities = saved_fallback2_facilities.Copy()
 	W.round_turns = 0
 	W.hq_hostile_turns = list()
-	W.track_hq_control(fallback.hex)
+	W.track_hq_control(hq.hex)
 	var/paused = !W.hq_hostile_turns["nanotrasen"]
 	// Krótkie zajęcie w chwili zapisu nie liczy się, jeśli przez większość rundy kwatera była w rękach właściciela
 	W.hq_lost_rounds = list()
 	W.round_turns = 0
 	W.hq_hostile_turns = list()
-	fallback.alignment = "nanotrasen"
+	hq.alignment = "nanotrasen"
 	for(var/i in 1 to 4)
 		W.track_hq_control(null)
-	fallback.alignment = "syndicate"
+	hq.alignment = "syndicate"
 	W.track_hq_control(null)
 	W.round_end_tally()
 	var/after_blip = W.hq_lost_rounds["nanotrasen"]
@@ -786,19 +803,22 @@
 	W.hq_relocations = saved_relocations
 	W.round_turns = saved_turns
 	W.hq_hostile_turns = saved_hostile
-	W.syndicate_defeated = saved_defeated
 	W.pending_evac_announce = saved_announce
+	for(var/datum/star_system/S as anything in saved_all_facilities)
+		S.war_facilities = saved_all_facilities[S]
 	hq.war_facilities = saved_hq_facilities
 	fallback.war_facilities = saved_fallback_facilities
 	hq.alignment = saved_alignment
 	fallback.alignment = saved_fallback_alignment
-	TEST_ASSERT(first != "nanotrasen", "The war ended one round too early")
-	TEST_ASSERT(!evacuation, "Losing the first headquarters ended the war instead of evacuating the staff")
+	if(fallback2)
+		fallback2.war_facilities = saved_fallback2_facilities
+		fallback2.alignment = saved_fallback2_alignment
+	TEST_ASSERT(!early, "The staff evacuated one round too early")
 	TEST_ASSERT(moved, "The headquarters did not move to [fallback]")
-	TEST_ASSERT_EQUAL(loser, "nanotrasen", "Losing the evacuated headquarters as well did not end the war")
-	TEST_ASSERT(paused, "A turn with the ship fighting at the headquarters counted towards the defeat")
+	TEST_ASSERT(moved_again, "Losing the evacuated headquarters did not move the staff to [fallback2]")
+	TEST_ASSERT(paused, "A turn with the ship fighting at the headquarters counted towards the evacuation")
 	TEST_ASSERT(!after_blip, "A headquarters held for most of the round counted as lost because of the last turn")
-	TEST_ASSERT(findtext(hex_war_end_text("syndicate"), "Nanotrasen wygrywa"), "The end of the war names the wrong winner")
+	TEST_ASSERT(findtext(hex_war_end_text("fame"), "sławy"), "The end of the campaign does not name the fame")
 
 /// Misja „Odbij kwaterę”: kończy się sukcesem po odbiciu, a nie blokuje końca rundy, gdy reszta misji jest zamknięta
 /datum/unit_test/hexmap_war_retake_mission
@@ -837,8 +857,9 @@
 	TEST_ASSERT(open_status == 0 || !saved_objectives, "The retake mission closed while the headquarters was still lost")
 
 /// Kwaterę Syndykatu zdobywa tylko okręt gracza: przy wrogiej flocie nic się nie dzieje, po HEX_WAR_PLAYER_CAPTURE_TURNS turach
-/// bez obrony wojna jest wygrana; sztaby AI nie biorą jej za cel
+/// bez obrony kwatera pada, Syndykat przenosi sztab do innego układu, a kompania dostaje sławę; sztaby AI nie biorą jej za cel
 /datum/unit_test/hexmap_war_player_capture
+	var/datum/hex_mercs/saved_mercs
 
 /datum/unit_test/hexmap_war_player_capture/Run()
 	var/datum/hex_war/W = GLOB.hex_war
@@ -849,11 +870,16 @@
 			break
 	if(!hq)
 		return // No Syndicate headquarters on this map
+	saved_mercs = GLOB.hex_mercs
+	GLOB.hex_mercs = new
 	var/saved_alignment = hq.alignment
-	var/saved_defeated = W.syndicate_defeated
 	var/saved_turns = W.capture_turns
 	var/list/saved_fleets = hq.fleets.Copy()
-	W.syndicate_defeated = FALSE
+	var/list/saved_relocations = W.hq_relocations.Copy()
+	var/list/saved_facilities = list()
+	for(var/datum/star_system/S as anything in SSstar_system.systems)
+		if(S.owner == "syndicate")
+			saved_facilities[S] = LAZYCOPY(S.war_facilities)
 	W.capture_turns = 0
 	var/ai_target = W.in_goal("nanotrasen", hq)
 	// Z obroną w układzie zdobywanie nie rusza
@@ -868,17 +894,30 @@
 	var/captured = FALSE
 	for(var/i in 1 to HEX_WAR_PLAYER_CAPTURE_TURNS)
 		captured = W.player_capture_step(hq, "nanotrasen")
-	var/loser = W.round_end_tally()
+	var/still_hq = hq.has_facility(HEX_FAC_HQ)
+	var/datum/star_system/new_hq = SSstar_system.system_by_id(W.hq_relocations[hq.name])
+	var/new_hq_ok = new_hq?.has_facility(HEX_FAC_HQ) && new_hq.owner == "syndicate"
+	var/fame = GLOB.hex_mercs.fame
+	var/expected_fame = hq.name == "Abassi" ? HEX_FAME_CAPITAL : HEX_FAME_SYNDICATE
 	guard.current_system = null
 	qdel(guard)
 	hq.fleets = saved_fleets
 	hq.alignment = saved_alignment
-	W.syndicate_defeated = saved_defeated
 	W.capture_turns = saved_turns
+	W.hq_relocations = saved_relocations
+	for(var/datum/star_system/S as anything in saved_facilities)
+		S.war_facilities = saved_facilities[S]
 	TEST_ASSERT(!ai_target, "The Nanotrasen staff took the Syndicate headquarters as a target")
 	TEST_ASSERT(!defended && !defended_turns, "The headquarters started to fall with its defence still there")
 	TEST_ASSERT(captured, "The headquarters did not fall after [HEX_WAR_PLAYER_CAPTURE_TURNS] turns without defence")
-	TEST_ASSERT_EQUAL(loser, "syndicate", "Taking the Syndicate headquarters did not end the war")
+	TEST_ASSERT(!still_hq, "The captured system is still the Syndicate headquarters")
+	TEST_ASSERT(new_hq_ok, "The Syndicate staff did not move to another system")
+	TEST_ASSERT_EQUAL(fame, expected_fame, "Taking the Syndicate headquarters gave the wrong fame")
+
+/datum/unit_test/hexmap_war_player_capture/Destroy()
+	if(saved_mercs)
+		GLOB.hex_mercs = saved_mercs
+	return ..()
 
 
 /// Konwój wchodzi na kafel obok floty piratów: piraci skaczą za nim (przechwycenie), więc w kaflu konwoju zaczyna się walka

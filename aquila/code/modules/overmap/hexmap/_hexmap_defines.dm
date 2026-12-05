@@ -197,3 +197,10 @@
 #define HEX_REP_CONTRACT_WIN 15
 #define HEX_REP_CONTRACT_RIVAL -10
 #define HEX_REP_CONTRACT_FAIL -5
+/// Sława: punkt za misję, dwa w sektorze Syndykatu (i atak na Rubikon albo inna kwatera Syndykatu), pięć za kwaterę w Abassi
+#define HEX_FAME_MISSION 1
+#define HEX_FAME_SYNDICATE 2
+#define HEX_FAME_CAPITAL 5
+/// Tyle punktów (rang) kończy kampanię
+#define HEX_FAME_WIN 10
+#define HEX_SECTOR_SYNDICATE 3

@@ -18,12 +18,14 @@
 	// Tylko po udanym zapisie kampanii (save() zwraca 0) i tylko pliku kampanii, nie pliku tymczasowego kopii
 	if(. != 0 || !campaign_file || !initialized || !GLOB.hexmap?.built)
 		return
-	// Koniec rundy liczy się raz: rundy bez kwatery głównej rozstrzygają wojnę (war_end.dm)
+	// Koniec rundy liczy się raz: rundy bez kwatery głównej przenoszą sztab NT (war_end.dm), 10. ranga sławy kończy kampanię
 	var/loser
 	// Tylko prawdziwy koniec rundy: restart w trakcie rundy też zapisuje kampanię, ale nie rozlicza wojny
 	if(GLOB.hex_war?.ready && !GLOB.hex_war.round_tallied && SSticker.current_state >= GAME_STATE_FINISHED)
 		GLOB.hex_war.round_tallied = TRUE
-		loser = GLOB.hex_war.round_end_tally()
+		GLOB.hex_war.round_end_tally()
+		if(GLOB.hex_mercs?.campaign_won())
+			loser = "fame"
 		GLOB.hex_mercs?.round_end()
 	if(hexmap_write(HEXMAP_SAVE_PATH))
 		campaign_backup("auto")

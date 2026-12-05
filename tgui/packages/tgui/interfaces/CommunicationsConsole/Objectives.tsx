@@ -39,6 +39,9 @@ export function PageObjectives(props) {
     mission_choice_extension,
     can_choose_mission,
     reputation = [],
+    fame,
+    fame_rank,
+    fame_win,
   } = data;
 
   return (
@@ -117,6 +120,12 @@ export function PageObjectives(props) {
             </Table>
           </Section>
         </>
+      )}
+      {fame_win !== undefined && (
+        <Section title="Sława kompanii">
+          {fame_rank} ({fame}/{fame_win}). Kampania kończy się na randze{' '}
+          {fame_win}.
+        </Section>
       )}
       {reputation.length > 0 && <ReputationSection reputation={reputation} />}
     </Section>
