@@ -19462,6 +19462,7 @@
 "<span class='warning'>Obracając pokrętłem, trzymaj [I] w jednej z rąk!</span>": "<span class='warning'>Hold [I] in one of your hands while you manipulate the dial!</span>",
 "<span class='warning'>Obroża jeszcze się ładuje.</span>": "<span class='warning'>The collar is still charging.</span>",
 "<span class='warning'>Obroża nie jest zatrzaśnięta na niczyjej szyi. Detonacja zablokowana.</span>": "<span class='warning'>The collar is not locked on anyone's neck. Detonation blocked.</span>",
+"<span class='warning'>Obroża tłumi magię krwi!</span>": "<span class='warning'>The collar suppresses the blood magic!</span>",
 "<span class='warning'>Obroża tłumi moc talizmanu!</span>": "<span class='warning'>The collar suppresses the talisman's power!</span>",
 "<span class='warning'>Obroża tłumi twoje moce!</span>": "<span class='warning'>The collar suppresses your powers!</span>",
 "<span class='warning'>Obrót jest zablokowany!</span>": "<span class='warning'>The rotation is locked!</span>",
