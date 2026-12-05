@@ -3962,6 +3962,8 @@
 #include "code\modules\test_chamber\kits\pr_751_skrzynie.dm"
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_761_sygnatury.dm"
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_771_najemnicy.dm"
 // SKRZYNIE Z PRZEGLĄDU: koniec
 
 // KULT ZĘBATKI NA NSV: prom, kompas, obrona Arki, kampania

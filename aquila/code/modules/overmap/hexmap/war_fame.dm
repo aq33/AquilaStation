@@ -74,6 +74,12 @@ GLOBAL_LIST_INIT(hex_fame_ranks, list(
 	if(rubicon && mode)
 		mode.fame_awarded = FALSE
 
+/// Cele przydzielone przez dowództwo (bez wyboru kapitana albo z głosowania) dochodzą do tego samego trybu: to nowa misja
+/datum/controller/subsystem/overmap_mode/request_additional_objectives()
+	. = ..()
+	if(mode && !extension_choice_pending)
+		mode.fame_awarded = FALSE
+
 /// Konsola łączności: sława i ranga kompanii obok reputacji
 /obj/machinery/computer/communications/ui_data(mob/user)
 	. = ..()

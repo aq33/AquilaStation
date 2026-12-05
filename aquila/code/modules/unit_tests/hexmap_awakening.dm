@@ -40,9 +40,9 @@
 	black_hole = hole
 	hole.terrain = HEX_TERRAIN_BLACK_HOLE
 	var/datum/hex/demon
-	for(var/name in GLOB.hex_demon_stars)
+	for(var/name in GLOB.hexmap.system_hexes)
 		demon = GLOB.hexmap.system_hexes[name]
-		if(demon && hex_awakening_faction(demon) == HEX_CLIENT_DARK) // nie obok podstawionej czarnej dziury
+		if(hex_is_demon_star(demon.system) && hex_awakening_faction(demon) == HEX_CLIENT_DARK) // nie obok podstawionej czarnej dziury
 			break
 		demon = null
 
@@ -76,6 +76,12 @@
 	if(cursed && !SSevents.wizardmode && cursed.occurrences < cursed.max_occurrences)
 		TEST_ASSERT(hex_event_can_spawn(cursed, 100), "The wizard raid cannot start outside the wizard mode")
 		TEST_ASSERT(!cursed.canSpawnEvent(100, null), "A wizard event started outside the wizard mode without the hex map")
+	// event uruchamiany z mapy (śpi z hex_triggered na okno anulowania) nie trafia w tym czasie do losowania SSevents
+	if(cursed)
+		cursed.hex_triggered = TRUE
+		var/rollable = hex_random_event_allowed(cursed)
+		cursed.hex_triggered = FALSE
+		TEST_ASSERT(!rollable, "A faction raid waiting for its admin cancel window could be rolled again by SSevents")
 
 /datum/unit_test/hexmap_awakening/Destroy()
 	if(black_hole)

@@ -97,7 +97,8 @@ GLOBAL_VAR_INIT(hex_last_ship_event, 0)
 	var/is_antag = hex_midround_antag_events()[E.type]
 	if(!GLOB.hexmap?.built)
 		return TRUE
-	return !is_antag && !hex_tile_environment_events()[E.type] && !hex_disabled_events()[E.type]
+	// event właśnie uruchamiany z mapy śpi z hex_triggered (okno anulowania): losowanie nie bierze go z pominięciem warunków
+	return !is_antag && !E.hex_triggered && !hex_tile_environment_events()[E.type] && !hex_disabled_events()[E.type]
 
 /datum/controller/subsystem/events/spawnEvent()
 	. = ..()

@@ -819,6 +819,7 @@
 	TEST_ASSERT(paused, "A turn with the ship fighting at the headquarters counted towards the evacuation")
 	TEST_ASSERT(!after_blip, "A headquarters held for most of the round counted as lost because of the last turn")
 	TEST_ASSERT(findtext(hex_war_end_text("fame"), "sławy"), "The end of the campaign does not name the fame")
+	TEST_ASSERT(!findtext(hex_war_end_text("nanotrasen"), "sławy"), "A war end saved before the mercenary campaign was announced as a fame win")
 
 /// Misja „Odbij kwaterę”: kończy się sukcesem po odbiciu, a nie blokuje końca rundy, gdy reszta misji jest zamknięta
 /datum/unit_test/hexmap_war_retake_mission

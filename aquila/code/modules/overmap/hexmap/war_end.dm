@@ -104,6 +104,8 @@ GLOBAL_LIST_INIT(hex_war_end_sides, list("nanotrasen"))
 
 /// Tekst końca kampanii dla graczy
 /proc/hex_war_end_text(result)
+	if(result != "fame") // plik końca wojny sprzed kampanii najemników
+		return "Wojna frakcji zakończona."
 	return "Kampania zakończona: kompania najemników zdobyła [HEX_FAME_WIN]. rangę sławy ([hex_fame_rank_name(HEX_FAME_WIN)])."
 
 /// Koniec kampanii: kopia kampanii, mapa gwiezdna i mapa hex od nowa (z nią reputacja i sława), wynik do ogłoszenia w następnej rundzie

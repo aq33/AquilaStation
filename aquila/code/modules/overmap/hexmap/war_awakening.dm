@@ -4,8 +4,9 @@
 // ona frakcją z reputacją i kontraktami. Skutki reputacji co rundę: u „Uwielbionych” frakcja raz na rundę przysyła
 // pieniądze na konto zaopatrzenia, „Znienawidzeni” dostają jeden najazd jej ludzi, „Wyklęci” dwa.
 
-/// Układy gwiazd demonów: tu budzą się Mroczne Siły
-GLOBAL_LIST_INIT(hex_demon_stars, list("Lalande 21185", "Feliciana", "Rubicon", "Economus", "Abassi", "Romulus"))
+/// Gwiazda demonów (typ układu z mapy gwiezdnej): tu budzą się Mroczne Siły
+/proc/hex_is_demon_star(datum/star_system/S)
+	return S?.system_type?["tag"] == "demonstar"
 
 /// Eventy przebudzenia i najazdów frakcji (pierwszy, który może wystartować)
 GLOBAL_LIST_INIT(hex_faction_raids, list(
@@ -44,7 +45,7 @@ GLOBAL_LIST_INIT(hex_faction_raids, list(
 	for(var/datum/hex/N as anything in GLOB.hexmap.neighbours(H) + H)
 		if(N.terrain == HEX_TERRAIN_BLACK_HOLE)
 			return HEX_CLIENT_VOID
-	if(H.system && (H.system.name in GLOB.hex_demon_stars))
+	if(hex_is_demon_star(H.system))
 		return HEX_CLIENT_DARK
 	return null
 
@@ -127,7 +128,8 @@ GLOBAL_LIST_INIT(hex_faction_raids, list(
 
 /obj/structure/overmap/hex_on_arrival(datum/star_system/S)
 	. = ..()
-	if(GLOB.hex_mercs && GLOB.hexmap?.built && SSticker.current_state == GAME_STATE_PLAYING)
+	// po końcu misji przebudzenie (raz na kampanię) przepadłoby bez midroundu
+	if(GLOB.hex_mercs && GLOB.hexmap?.built && SSticker.current_state == GAME_STATE_PLAYING && !SSovermap_mode?.already_ended)
 		GLOB.hex_mercs.check_awakening(GLOB.hexmap.hex_of_system(S))
 
 /// Eventy czarodzieja startują tylko w trybie czarodzieja; najazd Czarodziejów z mapy hex pomija tę blokadę (reszta warunków zostaje)
