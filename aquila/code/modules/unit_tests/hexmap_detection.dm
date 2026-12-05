@@ -16,8 +16,9 @@
 /datum/unit_test/hexmap_detection/Run()
 	var/obj/structure/overmap/ship = SSstar_system.find_main_overmap()
 	var/datum/hex/here = ship?.current_hex()
-	if(!here || ship.hex_sensor_range() < HEX_FOG_SHIP)
-		return // okręt w locie, poza mapą albo w mgławicy
+	// bez wczesnego wyjścia: przy starcie kampanii okręt stoi w układzie, a kafel układu nie ma terenu (mgławicy)
+	TEST_ASSERT(here, "The main ship is not on a hex")
+	TEST_ASSERT_EQUAL(ship.hex_sensor_range(), HEX_FOG_SHIP, "The main ship has a reduced sensor range")
 	hex_fog_reset_cache()
 	var/list/visible = hex_fog_visible(ship)
 
