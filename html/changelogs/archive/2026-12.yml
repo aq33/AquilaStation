@@ -415,3 +415,6 @@
   - bugfix: Lepsze manipulatory w hodowcy organów zmniejszają zużycie odczynników
       i czas druku.
   - spellcheck: Opis przycisku zmiany szczepu bloba podaje wybór z 6 szczepów.
+'2026-12-05':
+  Joker66613:
+  - bugfix: Obroża antymagiczna blokuje zaklęcia krwi trzymane w dłoni starego kultu.
