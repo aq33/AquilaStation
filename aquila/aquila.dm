@@ -3387,6 +3387,7 @@
 #ifdef UNIT_TESTS
 #include "code\modules\unit_tests\aquila_mecha_rework.dm"
 #include "code\modules\unit_tests\aquila_wiki_code_fixes.dm"
+#include "code\modules\unit_tests\aquila_audyt_zderzenia.dm"
 #endif
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_672_mechy.dm"

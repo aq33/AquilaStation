@@ -188,6 +188,8 @@ SUBSYSTEM_DEF(restaurant)
 
 ///Ile robot płaci za to zamówienie
 /datum/venue/proc/get_order_price(obj/item/order_item, order)
+	if(order_item?.venue_value)
+		return order_item.venue_value
 	return FOOD_PRICE_NORMAL
 
 ///Robot dostał zamówienie: płaci i je

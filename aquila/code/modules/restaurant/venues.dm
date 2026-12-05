@@ -49,10 +49,8 @@
 		return initial(object_to_order.name)
 	return ..()
 
-/datum/venue/restaurant/get_order_price(obj/item/order_item, order)
-	if(order_item.venue_value)
-		return order_item.venue_value
-	return FOOD_PRICE_NORMAL
+// Cena dania (venue_value) jest w bazowym /datum/venue/proc/get_order_price(). Wersja restauracji bez ..() stała tu
+// po nadpisaniach z soup_extras.dm i cooking_recipe.dm i je przykrywała (zupa na zamówienie, premia za jakość).
 
 
 /////BAR/////
