@@ -447,7 +447,7 @@
 		return // okręt w locie albo poza mapą
 	var/list/visible = hex_fog_visible(ship)
 	TEST_ASSERT(visible[here], "The ship does not see its own hex")
-	for(var/datum/hex/H as anything in GLOB.hexmap.hexes_in_range(here, HEX_FOG_SHIP))
+	for(var/datum/hex/H as anything in GLOB.hexmap.hexes_in_range(here, ship.hex_sensor_range()))
 		TEST_ASSERT(visible[H], "The ship does not see [H.id], [GLOB.hexmap.distance(here, H)] hexes away")
 	for(var/list/entry in hex_fog_fleet_data(ship))
 		if(hex_factions_allied(ship.faction, entry["alignment"]))

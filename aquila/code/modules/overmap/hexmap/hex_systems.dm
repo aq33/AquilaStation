@@ -61,6 +61,8 @@
 		save = null // zapis z innej mapy: teren i wojna od nowa, jak w kampanii bez zapisu
 	GLOB.hexmap.generate_terrain(save?["terrain"])
 	GLOB.hexmap.restore_contamination(save?["contamination"])
+	if(islist(save?["known_regions"]))
+		GLOB.hexmap.known_regions = save["known_regions"]
 	GLOB.hexmap.start_terrain_timers()
 	GLOB.hexmap.place_facilities()
 	GLOB.hex_war = new

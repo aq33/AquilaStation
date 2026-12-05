@@ -1,0 +1,93 @@
+// AQUILA - wykrywanie na mapie hex (war_fog.dm): trzy poziomy wokół okrętu, „nieznane zjawisko” na skraju zasięgu,
+// ostatni znany stan poza nim i stały teren tylko w znanych rejonach.
+// The upstream assert macros are #undef'd at the end of code/modules/unit_tests/_unit_tests.dm, so this modular test carries its own copies
+#define TEST_ASSERT(assertion, reason) if (!(assertion)) { return Fail("Assertion failed: [reason || "No reason"]") }
+
+#define TEST_ASSERT_EQUAL(a, b, message) do { \
+	var/lhs = ##a; \
+	var/rhs = ##b; \
+	if (lhs != rhs) { \
+		return Fail("Expected [isnull(lhs) ? "null" : lhs] to be equal to [isnull(rhs) ? "null" : rhs].[message ? " [message]" : ""]"); \
+	} \
+} while (FALSE)
+
+/datum/unit_test/hexmap_detection
+
+/datum/unit_test/hexmap_detection/Run()
+	var/obj/structure/overmap/ship = SSstar_system.find_main_overmap()
+	var/datum/hex/here = ship?.current_hex()
+	if(!here || ship.hex_sensor_range() < HEX_FOG_SHIP)
+		return // okręt w locie, poza mapą albo w mgławicy
+	hex_fog_reset_cache()
+	var/list/visible = hex_fog_visible(ship)
+
+	// poziomy wykrycia według odległości (sojuszniczy układ może dać lepszy poziom, nigdy gorszy)
+	var/datum/hex/vague_hex
+	for(var/datum/hex/H as anything in GLOB.hexmap.hexes_in_range(here, HEX_FOG_SHIP))
+		var/d = GLOB.hexmap.distance(here, H)
+		var/expected = d <= 1 ? HEX_DETECT_FULL : (d == 2 ? HEX_DETECT_TYPE : HEX_DETECT_VAGUE)
+		TEST_ASSERT(visible[H] && visible[H] <= expected, "Hex [H.id] [d] hexes from the ship has detection [visible[H] || "none"], expected [expected] or better")
+		if(!vague_hex && visible[H] == HEX_DETECT_VAGUE && !H.system && H.terrain == HEX_TERRAIN_EMPTY)
+			vague_hex = H
+
+	// na skraju zasięgu nierozpoznane zjawisko to „nieznane zjawisko”, a pamięć tego nie zmienia
+	if(vague_hex)
+		vague_hex.set_terrain(HEX_TERRAIN_SIGNAL)
+		GLOB.hexmap.terrain_memory -= vague_hex
+		var/shown = hex_fog_terrain(vague_hex, visible)
+		var/name = hex_fog_name(vague_hex, visible)
+		vague_hex.set_terrain(HEX_TERRAIN_EMPTY)
+		TEST_ASSERT_EQUAL(shown, HEX_TERRAIN_UNKNOWN, "A signal at the edge of the sensor range was shown as [shown]")
+		TEST_ASSERT(findtext(name, "Nieznane zjawisko"), "A signal at the edge of the sensor range was named [name]")
+
+	// poza zasięgiem: ruchomy teren tylko z pamięci, stały tylko w znanym rejonie
+	var/datum/hex/far_hex
+	var/datum/hex/syndicate_static
+	for(var/id in GLOB.hexmap.hexes)
+		var/datum/hex/H = GLOB.hexmap.hexes[id]
+		if(visible[H] || H.system)
+			continue
+		if(!far_hex && H.terrain == HEX_TERRAIN_EMPTY && H.sector == SECTOR_NEUTRAL)
+			far_hex = H
+		if(!syndicate_static && H.sector == SECTOR_SYNDICATE && H.terrain != HEX_TERRAIN_EMPTY && GLOB.hexmap.terrain_is_static(H))
+			syndicate_static = H
+	if(far_hex)
+		far_hex.set_terrain(HEX_TERRAIN_SIGNAL)
+		GLOB.hexmap.terrain_memory -= far_hex
+		var/unseen = hex_fog_terrain(far_hex, visible)
+		GLOB.hexmap.terrain_memory[far_hex] = HEX_TERRAIN_SIGNAL
+		var/remembered = hex_fog_terrain(far_hex, visible)
+		GLOB.hexmap.terrain_memory -= far_hex
+		far_hex.set_terrain(HEX_TERRAIN_EMPTY)
+		TEST_ASSERT_EQUAL(unseen, HEX_TERRAIN_EMPTY, "A signal out of sensor range was shown without being seen")
+		TEST_ASSERT_EQUAL(remembered, HEX_TERRAIN_SIGNAL, "A remembered signal out of sensor range was not shown")
+	if(syndicate_static)
+		var/list/saved_regions = GLOB.hexmap.known_regions.Copy()
+		var/saved_memory = GLOB.hexmap.terrain_memory[syndicate_static]
+		GLOB.hexmap.terrain_memory -= syndicate_static
+		GLOB.hexmap.known_regions = list()
+		var/before = hex_fog_terrain(syndicate_static, visible)
+		var/first_discovery = GLOB.hexmap.discover_region("[SECTOR_SYNDICATE]")
+		var/after = hex_fog_terrain(syndicate_static, visible)
+		GLOB.hexmap.known_regions = saved_regions
+		if(!isnull(saved_memory))
+			GLOB.hexmap.terrain_memory[syndicate_static] = saved_memory
+		hex_fog_reset_cache()
+		TEST_ASSERT_EQUAL(before, HEX_TERRAIN_EMPTY, "Static terrain of the undiscovered Syndicate sector was shown")
+		TEST_ASSERT(first_discovery, "Discovering the Syndicate sector did not count as new")
+		TEST_ASSERT_EQUAL(after, syndicate_static.terrain, "Static terrain of the discovered Syndicate sector was not shown")
+	TEST_ASSERT(GLOB.hexmap.region_known("[SECTOR_NEUTRAL]"), "The neutral sector is not known from the start")
+
+	// mapa rejonu ze stacji odkrywa rejon
+	var/list/saved_regions = GLOB.hexmap.known_regions.Copy()
+	GLOB.hexmap.known_regions = list()
+	var/datum/trader_item/aquila_region_map/badlands/map = new
+	map.on_purchase(ship)
+	var/bought = GLOB.hexmap.region_known(HEX_REGION_BADLANDS)
+	qdel(map)
+	GLOB.hexmap.known_regions = saved_regions
+	hex_fog_reset_cache()
+	TEST_ASSERT(bought, "A bought Badlands map did not reveal the Badlands")
+
+#undef TEST_ASSERT
+#undef TEST_ASSERT_EQUAL

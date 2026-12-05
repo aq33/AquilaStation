@@ -146,11 +146,13 @@
 				gates += list(list("a" = S.hex.id, "b" = G.id))
 	data["gates"] = gates
 
-	// Teren: tylko kafle z terenem (sygnały, anomalie i burze zmieniają się w trakcie rundy). Przegląd wszystkich
-	// kafli co sekundę dla każdego widza był drogi, więc lista jest wspólna i odświeżana co 5 s.
-	var/list/terrain_data = GLOB.hexmap.terrain_ui_data()
+	// Teren przez wykrywanie okrętu (war_fog.dm): tylko kafle z terenem, poziomy wykrycia i znane rejony. Lista jest
+	// wspólna dla okrętu i odświeżana co 5 s, bo przegląd wszystkich kafli co sekundę dla każdego widza był drogi.
+	var/list/terrain_data = hex_fog_terrain_data(linked)
 	data["terrain"] = terrain_data["terrain"]
 	data["wormholes"] = terrain_data["wormholes"]
+	data["fog"] = terrain_data["fog"]
+	data["regions"] = terrain_data["regions"]
 
 	// Zasięg: kafle, na które okręt może skoczyć teraz
 	var/list/reach = list()
@@ -184,12 +186,16 @@
 	var/datum/star_system/S = H.system
 	// Ukryty układ (niepokazany na liście układów) wygląda jak zwykły kafel, inaczej zaznaczenie zdradziłoby jego dane
 	var/is_real = S && !istype(S, /datum/star_system/random/hex_empty) && !S.hidden
+	// teren i nazwa przez wykrywanie okrętu: kafla poza zasięgiem nie widać lepiej po zaznaczeniu
+	var/list/visible = hex_fog_visible(linked)
+	var/shown_terrain = hex_fog_terrain(H, visible)
+	var/terrain_seen = shown_terrain == H.terrain
 	var/list/out = list(
 		"hex" = H.id,
 		"sector" = H.sector,
 		"col" = H.col,
 		"row" = H.row,
-		"name" = H.display_name(),
+		"name" = hex_fog_name(H, visible),
 		"system" = is_real,
 		"desc" = is_real ? S.desc : null,
 		"alignment" = is_real ? S.alignment : null,
@@ -197,10 +203,11 @@
 		"trader" = is_real ? S.trader?.name : null,
 		"type" = is_real ? S.system_type?["label"] : null,
 		"capital" = is_real && S.is_capital,
-		"terrain" = H.terrain,
-		"stops" = GLOB.hexmap.stops(H),
-		"blocks" = GLOB.hexmap.blocks(H),
-		"wormhole_to" = H.wormhole_pair?.display_name(),
+		"terrain" = shown_terrain,
+		"detection" = visible[H] || 0,
+		"stops" = terrain_seen ? GLOB.hexmap.stops(H) : FALSE,
+		"blocks" = terrain_seen ? GLOB.hexmap.blocks(H) : FALSE,
+		"wormhole_to" = terrain_seen ? H.wormhole_pair?.display_name() : null,
 		"nuke_blocker" = here ? linked.hex_nuke_blocker(H, TRUE) : "Okręt jest w locie.",
 	)
 	var/list/gate_names = list()
@@ -224,7 +231,7 @@
 				"cost" = cost,
 				"hexes" = route["hexes"],
 				"stopped" = stopped?.id,
-				"stopped_name" = stopped?.display_name(),
+				"stopped_name" = stopped ? hex_fog_name(stopped, visible) : null,
 				"blocker" = linked.hex_jump_blocker(cost),
 			)
 		else
@@ -298,23 +305,3 @@
 				linked.relay('nsv13/sound/effects/ship/ftl_stop.ogg', channel=CHANNEL_IMPORTANT_SHIP_ALERT)
 				linked.ftl_drive.radio.talk_into(linked.ftl_drive, "Anulowano translację FTL. Ładunek zachowany.", linked.ftl_drive.radio_channel)
 			return TRUE
-
-/datum/hexmap
-	var/list/terrain_ui_cache
-	var/terrain_ui_cache_time = 0
-
-/datum/hexmap/proc/terrain_ui_data()
-	if(terrain_ui_cache && world.time < terrain_ui_cache_time + 5 SECONDS)
-		return terrain_ui_cache
-	var/list/terrain = list()
-	var/list/wormholes = list()
-	for(var/id in hexes)
-		var/datum/hex/H = hexes[id]
-		if(H.terrain == HEX_TERRAIN_EMPTY)
-			continue
-		terrain[id] = H.terrain
-		if(H.wormhole_pair && H.id < H.wormhole_pair.id)
-			wormholes += list(list("a" = H.id, "b" = H.wormhole_pair.id))
-	terrain_ui_cache = list("terrain" = terrain, "wormholes" = wormholes)
-	terrain_ui_cache_time = world.time
-	return terrain_ui_cache

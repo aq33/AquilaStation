@@ -156,8 +156,16 @@
 #define HEX_CMD_WOUNDED "wounded"
 #define HEX_CMD_DEAD "dead"
 
-/// Mgła wojny: zasięg widoku w kaflach
+/// Mgła wojny: zasięg widoku w kaflach (dla okrętu: najdalszy poziom wykrycia)
 #define HEX_FOG_SHIP 3
+/// Poziomy wykrycia kafla (war_fog.dm): pełne, sam rodzaj terenu i kontaktu, nieznane zjawisko albo kontakt
+#define HEX_DETECT_FULL 1
+#define HEX_DETECT_TYPE 2
+#define HEX_DETECT_VAGUE 3
+/// Teren pokazywany w oknie dla kafla z czymś nierozpoznanym (nie ma własnego datumu)
+#define HEX_TERRAIN_UNKNOWN "unknown"
+/// Rejony mapy do odkrycia: sektor Syndykatu i obszar Badlands (Sol i sektor neutralny są znane od początku)
+#define HEX_REGION_BADLANDS "badlands"
 #define HEX_FOG_ALLY 1
 #define HEX_FOG_POST 3
 

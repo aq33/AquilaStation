@@ -39293,5 +39293,20 @@
 "Tunel czasoprzestrzenny [col],[row]": "Wormhole [col],[row]",
 "Burza": "Storm",
 "Wyładowania w instalacji, prawa jonowe SI i zanik łączności. Część burz dryfuje.": "Electrical discharges, AI ion laws and communication blackouts. Some storms drift.",
-"Anomalie na pokładzie do zneutralizowania. Znika po zbadaniu. Para pól to tunel czasoprzestrzenny: wejście przenosi na drugi koniec.": "Anomalies on board to neutralise. Disappears once explored. A pair of fields is a wormhole: entering one takes you to the other end."
+"Anomalie na pokładzie do zneutralizowania. Znika po zbadaniu. Para pól to tunel czasoprzestrzenny: wejście przenosi na drugi koniec.": "Anomalies on board to neutralise. Disappears once explored. A pair of fields is a wormhole: entering one takes you to the other end.",
+"Nieznane zjawisko [H.col],[H.row]": "Unknown phenomenon [H.col],[H.row]",
+"Pusty kafel [H.col],[H.row]": "Empty tile [H.col],[H.row]",
+"Niezidentyfikowany kontakt": "Unidentified contact",
+"Nieznany kontakt": "Unknown contact",
+"Mapa sektora Syndykatu": "Syndicate sector map",
+"Dane nawigacyjne sektora Syndykatu: stały teren (pola minowe, asteroidy, mgławice, burze) pojawia się w konsoli nawigacji.": "Navigation data for the Syndicate sector: its static terrain (minefields, asteroids, nebulae, storms) appears in the navigation console.",
+"<span class='notice'>Konsola nawigacji wczytała dane: [name].</span>": "<span class='notice'>The navigation console loaded the data: [name].</span>",
+"Mapa Badlands": "Badlands map",
+"Dane nawigacyjne Badlands: stały teren pustkowi na południu sektora neutralnego pojawia się w konsoli nawigacji.": "Navigation data for the Badlands: the static terrain of the wastes in the south of the neutral sector appears in the navigation console.",
+"Sensory: kafel obok okrętu w pełni, 2 kafle dalej sam rodzaj terenu i niezidentyfikowany kontakt, 3 kafle dalej „?”: nieznane zjawisko albo kontakt. Ciemniejsze kafle są poza zasięgiem i pokazują ostatni znany stan. Mgławica zawęża zasięg do 1 kafla.": "Sensors: the tiles next to the ship in full, 2 tiles away only the terrain type and an unidentified contact, 3 tiles away „?”: an unknown phenomenon or contact. Darker tiles are out of range and show the last known state. A nebula narrows the range to 1 tile.",
+"Sektor Syndykatu:": "Syndicate sector:",
+"teren znany": "terrain known",
+"teren nieznany": "terrain unknown",
+"Badlands:": "Badlands:",
+"Nieznany teren odkrywa wlot okrętu albo mapa kupiona na stacji.": "Unknown terrain is revealed by flying in or by a map bought at a station."
 }

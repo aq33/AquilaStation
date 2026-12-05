@@ -206,6 +206,7 @@ GLOBAL_VAR_INIT(hex_last_ship_event, 0)
 	var/datum/hex/H = GLOB.hexmap.hex_of_system(S)
 	if(!H)
 		return
+	GLOB.hexmap.discover_region(GLOB.hexmap.hex_region(H)) // wlot do sektora Syndykatu albo Badlands odkrywa ich stały teren (war_fog.dm)
 	// Wylot z tunelu to dalszy ciąg tego samego wejścia: bez drugiego eventu i bez powrotu tunelem
 	var/via_wormhole = (H == hex_wormhole_exit)
 	hex_wormhole_exit = null

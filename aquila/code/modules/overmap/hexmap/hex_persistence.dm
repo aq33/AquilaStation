@@ -50,6 +50,7 @@
 		"saved_at" = time2text(world.realtime, "YYYY-MM-DD hh:mm:ss"),
 		"terrain" = GLOB.hexmap.save_terrain(),
 		"contamination" = GLOB.hexmap.save_contamination(),
+		"known_regions" = GLOB.hexmap.known_regions,
 		"war" = GLOB.hex_war?.ready ? GLOB.hex_war.serialize() : previous?["war"],
 	)
 	fdel(path)
