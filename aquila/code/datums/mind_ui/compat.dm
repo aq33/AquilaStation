@@ -95,7 +95,13 @@
 		ui_object.MouseDown(location, control, params)
 	return ..()
 
+// Bez ciała ta definicja przykrywała całe MouseUp (koniec ognia automatycznego i sterowania okrętem w drag_drop.dm,
+// koniec przeciągania w siatce plecaka, puszczenie przycisku w minigrze wędkarskiej)
 /client/MouseUp(object, location, control, params)
+	if(istype(object, /obj/abstract/mind_ui_element/hoverable/movable))
+		var/obj/abstract/mind_ui_element/hoverable/movable/ui_object = object
+		ui_object.MouseUp(location, control, params)
+	return ..()
 
 // ---- /obj/abstract ----
 // W vg to baza obiektów, które nie biorą udziału w grze (elementy mind_ui w client.screen, znaczniki).

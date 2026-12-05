@@ -29,14 +29,7 @@
 /// How fast the mob bleeds for trails, held wounds bleed less
 /mob/living/proc/aq_trail_bleed_rate()
 	return 0
-
-/mob/living/carbon/aq_trail_bleed_rate()
-	var/datum/status_effect/bleeding/bleed = has_status_effect(STATUS_EFFECT_BLEED)
-	if(!bleed)
-		return 0
-	. = bleed.bleed_rate
-	if(HAS_TRAIT(src, TRAIT_BLEED_HELD))
-		. = max(0, . - BLEED_RATE_MINOR)
+// Wersja dla /mob/living/carbon jest w blood_limbs.dm (trzymanie rany zmniejsza krwawienie tej kończyny)
 
 /mob/living/proc/make_blood_trail(turf/target_turf, turf/start, was_facing, movement_direction)
 	if(!has_gravity() || (movement_type & THROWN) || !isturf(start))

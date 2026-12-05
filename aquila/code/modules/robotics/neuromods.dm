@@ -195,7 +195,7 @@ GLOBAL_LIST_INIT(aq_neuromods, aq_init_neuromods())
 /obj/item/aq_neuromod_shell
 	name = "pusta powłoka neuromodu"
 	desc = "Iniektor z pustą matrycą nerwową. Psychoskop może w niej zapisać odkryty neuromod."
-	icon = 'icons/obj/device.dmi'
+	icon = 'icons/obj/syringe.dmi'
 	icon_state = "dnainjector0"
 	w_class = WEIGHT_CLASS_TINY
 	/// Zapisany neuromod (typ /datum/aq_neuromod)
