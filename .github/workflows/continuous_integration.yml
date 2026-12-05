@@ -59,15 +59,17 @@ jobs:
           tools/bootstrap/python -m dmi.test
           tools/bootstrap/python -m mapmerge2.dmm_test
           ~/dreamchecker
-      # AQUILA - wersja angielska (moduł do odpięcia): nowy polski tekst bez wpisu w słowniku EN to błąd
-      # (--strict), bo ostrzeżeń nikt nie czytał i luki wchodziły do mastera. Teksty okien z drzewa składni
-      # (tgui/i18n-jsx.cjs), więc po budowie tgui
-      - name: Teksty bez angielskiego
+      # AQUILA - wersje angielska i rosyjska (moduł do odpięcia): nowy polski tekst bez wpisu w słowniku EN to błąd
+      # (--strict), bo ostrzeżeń nikt nie czytał i luki wchodziły do mastera; brak rosyjskiego to ostrzeżenie.
+      # Teksty okien z drzewa składni (tgui/i18n-jsx.cjs), więc po budowie tgui
+      - name: Teksty bez angielskiego i rosyjskiego
         if: github.event_name == 'pull_request'
         run: |
           git fetch --no-tags --depth=1 origin ${{ github.base_ref }}
           python tools/i18n/test_list_missing.py
           python tools/i18n/list_missing.py --changed origin/${{ github.base_ref }} --strict
+          python tools/i18n/list_missing.py --changed origin/${{ github.base_ref }} --lang ru
+          python -m unittest tools/i18n/ru_translate_test.py
   compile_all_maps:
     # AQUILA - mapy w rownoleglych czesciach (--map-shard, tools/build/build.js). dm wczytuje mapy w czasie rosnacym
     # z kwadratem ich liczby: 821 map w jednym jobie to 376 s samego wczytywania.

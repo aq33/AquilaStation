@@ -1590,6 +1590,7 @@
 // #include "code\modules\test_chamber\kits\pr_420_traitor_cele.dm"
 #include "code\modules\test_chamber\kits\test_subjects.dm"
 // Komora testowa - zestawy PR-ów niżej (usuwać razem z plikiem zestawu po przetestowaniu)
+#include "code\modules\test_chamber\kits\pr_628_jezyk_ru.dm"
 #include "code\modules\test_chamber\kits\pr_731_trwalosc.dm"
 #include "code\modules\test_chamber\kits\pr_736_wybrane_skaner.dm"
 #include "code\modules\test_chamber\kits\pr_739_mokry_magazyn.dm"

@@ -193,9 +193,10 @@ export const chatMiddleware = (store: Store) => {
       const previous = getLanguage();
       // też panel statystyk, ustawienia i reszta panelu poza czatem
       setDomLanguage(payload.language);
-      if (getLanguage() === 'en') {
-        loadDictionary().then((ready) => ready && chatRenderer.rebuildChat());
-      } else if (previous === 'en') {
+      if (getLanguage() !== 'pl') {
+        // po obu wynikach: przy błędzie setDomLanguage wraca już do 'pl', a historia ma być w jednym języku
+        loadDictionary().then(() => chatRenderer.rebuildChat());
+      } else if (previous !== 'pl') {
         chatRenderer.rebuildChat();
       }
       return next(action);

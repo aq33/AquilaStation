@@ -48,42 +48,49 @@ GLOBAL_LIST_EMPTY(aq_chat_translation_failures)
 
 // Jedno tłumaczenie na całą wiadomość, przed pętlą rozsyłania, i tylko gdy ktoś, kto ją zobaczy, mówi innym językiem
 /client/aq_ooc_prepare(raw_msg)
-	var/from_english = wants_english()
+	var/from_language = game_language()
+	/// język odbiorcy -> odbiorcy
 	var/list/readers = list()
 	for(var/client/C as anything in GLOB.clients)
 		if(!C?.prefs || !(C.prefs.chat_toggles & CHAT_OOC))
 			continue
 		if(!holder && (key in C.prefs.ignoring))
 			continue
-		if(C.wants_english() != from_english)
-			readers += C
+		var/to_language = C.game_language()
+		if(to_language != from_language)
+			LAZYADD(readers[to_language], C)
 	if(!length(readers))
 		return null
 	var/source = html_decode(raw_msg)
-	var/source_lang = from_english ? DEEPL_LANG_EN : DEEPL_LANG_PL
-	var/target_lang = from_english ? DEEPL_LANG_PL : DEEPL_LANG_EN
-	var/text
-	var/cached = SStranslation.cache_get(source_lang, target_lang, source)
-	if(!isnull(cached))
-		text = sanitize(cached)
-	else if(SStranslation.will_request(list(source), source_lang, target_lang))
-		var/id = aq_live_translation_id()
-		text = aq_live_translation_wrap(raw_msg, id)
-		SStranslation.translate(list(source), source_lang, target_lang, CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(aq_ooc_live_translated), readers, id))
-	else
-		return null
 	. = list()
-	for(var/client/C as anything in readers)
-		.[C] = text
+	// jedno tłumaczenie na język odbiorców
+	for(var/to_language in readers)
+		var/list/language_readers = readers[to_language]
+		var/source_lang = GLOB.game_language_deepl[from_language]
+		var/target_lang = GLOB.game_language_deepl[to_language]
+		var/text
+		var/cached = SStranslation.cache_get(source_lang, target_lang, source)
+		if(!isnull(cached))
+			text = sanitize(cached)
+		else if(SStranslation.will_request(list(source), source_lang, target_lang))
+			var/id = aq_live_translation_id()
+			text = aq_live_translation_wrap(raw_msg, id)
+			SStranslation.translate(list(source), source_lang, target_lang, CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(aq_ooc_live_translated), language_readers, id))
+		else
+			continue
+		for(var/client/C as anything in language_readers)
+			.[C] = text
+	if(!length(.))
+		return null
 
 /client/aq_admin_msg_for(client/recipient, msg, sanitized = TRUE, html = FALSE)
-	var/from_english = wants_english()
-	var/to_english = recipient ? recipient.wants_english() : FALSE
-	if(!msg || from_english == to_english)
+	var/from_language = game_language()
+	var/to_language = recipient ? recipient.game_language() : GAME_LANGUAGE_PL
+	if(!msg || from_language == to_language)
 		return msg
 	var/static/regex/html_tags = new(@"<[^>]*>", "g")
 	var/source = html ? html_decode(html_tags.Replace(msg, "")) : (sanitized ? html_decode(msg) : msg)
-	var/translated = aq_translate_wait(source, from_english ? DEEPL_LANG_EN : DEEPL_LANG_PL, to_english ? DEEPL_LANG_EN : DEEPL_LANG_PL)
+	var/translated = aq_translate_wait(source, GLOB.game_language_deepl[from_language], GLOB.game_language_deepl[to_language])
 	if(!translated)
 		return msg
 	return aq_admin_translation_text(msg, translated, sanitized || html)
