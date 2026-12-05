@@ -15,6 +15,9 @@
 
 	for(var/name in test_chamber_kits())
 		var/datum/test_chamber_kit/kit = test_chamber_kits()[name]
+		// Każdy rodzaj przedmiotu dostaje własne pole, a wcześniejsze zestawy (maszyny) zastawiają arenę: jak gracz, resetujemy komorę
+		if(length(chamber.free_arena_turfs()) < length(kit.items))
+			TEST_ASSERT(chamber.reset(), "Test chamber failed to reset before kit [name]")
 		// Liczymy różnicę, bo komora i wcześniejsze zestawy mogą już mieć obiekty tego typu
 		var/list/before = list()
 		for(var/path in kit.items)
