@@ -50,7 +50,7 @@
 	trigger_artifact(target)
 
 /datum/xenoartifact_trait/activator/sturdy/get_dictionary_hint()
-	return list(XENOA_TRAIT_HINT_MATERIAL)
+	return list(XENOA_TRAIT_HINT_MATERIAL) + stimulus_hint()
 
 /*
 	Timed
@@ -104,7 +104,7 @@
 
 /datum/xenoartifact_trait/activator/sturdy/timed/get_dictionary_hint()
 	. = ..()
-	return list(list("icon" = "exclamation", "desc" = "Ta cecha po czasie uzbrajania będzie cyklicznie aktywować się na najbliższym żywym celu."))
+	return list(list("icon" = "exclamation", "desc" = "Ta cecha po czasie uzbrajania będzie cyklicznie aktywować się na najbliższym żywym celu.")) + stimulus_hint()
 
 /datum/xenoartifact_trait/activator/sturdy/timed/proc/reset_timer()
 	if(search_cooldown_timer)
@@ -114,76 +114,3 @@
 /datum/xenoartifact_trait/activator/sturdy/timed/proc/indicator_hint(engaging = FALSE)
 	var/atom/atom_parent = component_parent?.parent
 	atom_parent?.balloon_alert_to_viewers("[atom_parent] [!engaging ? "przestaje tykać" : "zaczyna tykać"]!")
-
-/*
-	Hungry
-	This trait activates the artifact when it's fed
-*/
-/datum/xenoartifact_trait/activator/sturdy/hungry
-	material_desc = null
-	label_name = "Hungry"
-	label_desc = "Hungry: artefakt wygląda na wykonany z na wpół żywego, głodnego materiału. Materiał ten zdaje się aktywować, gdy się go karmi."
-	flags = XENOA_BLUESPACE_TRAIT | XENOA_URANIUM_TRAIT | XENOA_BANANIUM_TRAIT | XENOA_PEARL_TRAIT
-	weight = 32
-	///How much damage do we deal per bite?
-	var/eat_damage = 15
-	///Timer logic for biting people
-	var/bite_cooldown = 4 SECONDS
-	var/bite_timer
-	///Will we tollerate the taste of humans? Used for subtypes
-	var/maneater = FALSE
-
-/datum/xenoartifact_trait/activator/sturdy/hungry/trigger_artifact(atom/target, type, force)
-	if(component_parent.anti_check(target, type) || component_parent.calcified || get_dist(target, component_parent?.parent) > component_parent?.target_range)
-		return FALSE
-	//Find a food item
-	var/mob/living/M = target
-	var/edible
-	if(isliving(M))
-		var/list/sides = list("left", "right")
-		for(var/i in sides)
-			var/atom/atom_parent = M.get_held_items_for_side(i)
-			if(atom_parent) //Not pre-checking atom_parent can cause some runtimes
-				edible = SEND_SIGNAL(atom_parent, COMSIG_FOOD_FEED_ITEM, component_parent?.parent)
-	if(!edible && target)
-		edible = SEND_SIGNAL(target, COMSIG_FOOD_FEED_ITEM, component_parent?.parent)
-	//If food
-	var/atom/movable/movable = component_parent.parent
-	if(edible)
-		playsound(movable.loc, 'sound/items/eatfood.ogg', 60, 1, 1)
-		return ..()
-	//Otherwise, nibble the target, and spit them out, they're gross, ew
-	if(isliving(M) && !bite_timer)
-		playsound(movable.loc, 'sound/weapons/bite.ogg', 60, 1, 1)
-		movable.do_attack_animation(M)
-		var/affecting = M.get_bodypart(pick(BODY_ZONE_CHEST, BODY_ZONE_PRECISE_L_HAND, BODY_ZONE_PRECISE_R_HAND, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG))
-		var/armour_block = M.run_armor_check(null, "melee", armour_penetration = 0)
-		M.apply_damage(15, BRUTE, affecting, armour_block)
-		bite_timer = addtimer(CALLBACK(src, PROC_REF(handle_timer)), bite_cooldown, TIMER_STOPPABLE)
-		if(!maneater)
-			M.visible_message("<span class='warning'>[movable] gryzie: [M]. Chyba nie zasmakowało!</span>", "<span class='warning'>[movable] gryzie cię!\nNie smakujesz temu artefaktowi!</span>")
-			return FALSE
-		else
-			M.visible_message("<span class='warning'>[movable] gryzie: [M]. Wyraźnie smakuje!</span>", "<span class='warning'>[movable] gryzie cię!\nTemu artefaktowi bardzo smakujesz!</span>")
-			return ..()
-	return FALSE
-
-/datum/xenoartifact_trait/activator/sturdy/hungry/get_dictionary_hint()
-	return list(XENOA_TRAIT_HINT_TWIN, XENOA_TRAIT_HINT_TWIN_VARIANT("zjadać tylko jedzenie"))
-
-/datum/xenoartifact_trait/activator/sturdy/hungry/proc/handle_timer()
-	if(bite_timer)
-		deltimer(bite_timer)
-	bite_timer = null
-
-//maneater variant
-/datum/xenoartifact_trait/activator/sturdy/hungry/maneater
-	material_desc = null
-	label_name = "Hungry Δ"
-	label_desc = "Hungry Δ: artefakt wygląda na wykonany z na wpół żywego, głodnego materiału. Materiał ten zdaje się aktywować, gdy się go karmi."
-	flags = XENOA_PLASMA_TRAIT | XENOA_URANIUM_TRAIT | XENOA_BANANIUM_TRAIT | XENOA_PEARL_TRAIT
-	maneater = TRUE
-	conductivity = 8
-
-/datum/xenoartifact_trait/activator/sturdy/hungry/maneater/get_dictionary_hint()
-	return list(XENOA_TRAIT_HINT_TWIN, XENOA_TRAIT_HINT_TWIN_VARIANT("zjadać jedzenie, a także żywe istoty"))

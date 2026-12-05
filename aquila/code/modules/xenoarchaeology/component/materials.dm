@@ -40,6 +40,9 @@
 	///What icon we use in the labeler
 	var/label_icon = "circle"
 
+	///aquila: opis widoczny na oko przy oglądaniu (pochodzenia, origins.dm)
+	var/examine_hint
+
 	///Parent path - Use this if you're making a material subtype and don't change the traits
 	var/material_parent
 

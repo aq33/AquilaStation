@@ -296,11 +296,13 @@
 	var/old_floor = floor.light_color
 	belt.lit_space = list(sky, floor)
 	belt.next_phase()
-	belt.process_tint()
+	while(length(belt.tint_queue)) // process_tint() przerywa po TICK_CHECK, a test ma przebarwić całą kolejkę
+		belt.process_tint()
 	TEST_ASSERT_EQUAL(sky.light_color, belt.belt_colors[1], "The comet belt did not tint the starlight")
 	TEST_ASSERT_EQUAL(floor.light_color, old_floor, "The comet belt tinted a floor")
 	belt.next_phase()
-	belt.process_tint()
+	while(length(belt.tint_queue)) // process_tint() przerywa po TICK_CHECK, a test ma przebarwić całą kolejkę
+		belt.process_tint()
 	TEST_ASSERT_EQUAL(sky.light_color, belt.belt_colors[2], "The comet belt did not change the tint")
 	belt.end()
 	TEST_ASSERT_EQUAL(sky.light_color, old_sky, "end() did not put the starlight back")
@@ -310,7 +312,8 @@
 	var/datum/round_event/aquila_hex_comet_belt/killed = new(FALSE)
 	killed.lit_space = list(sky)
 	killed.next_phase()
-	killed.process_tint()
+	while(length(killed.tint_queue)) // process_tint() przerywa po TICK_CHECK, a test ma przebarwić całą kolejkę
+		killed.process_tint()
 	killed.kill()
 	qdel(killed)
 	TEST_ASSERT_EQUAL(sky.light_color, old_sky, "kill() did not put the starlight back")

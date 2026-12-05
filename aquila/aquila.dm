@@ -2047,27 +2047,35 @@
 // Tagi triage (potrzebują definicji naklejek z bloku wyżej)
 #include "code\modules\medical\triage.dm"
 #include "code\modules\xenoarchaeology\component\materials.dm"
+#include "code\modules\xenoarchaeology\component\origins.dm"
 #include "code\modules\xenoarchaeology\component\xenoartifact.dm"
+#include "code\modules\xenoarchaeology\component\stimuli.dm"
 #include "code\modules\xenoarchaeology\misc\exports.dm"
+#include "code\modules\xenoarchaeology\misc\hev.dm"
 #include "code\modules\xenoarchaeology\misc\integration.dm"
 #include "code\modules\xenoarchaeology\misc\items.dm"
+#include "code\modules\xenoarchaeology\misc\cursed.dm"
 #include "code\modules\xenoarchaeology\misc\pearl.dm"
+#include "code\modules\xenoarchaeology\misc\stones.dm"
 #include "code\modules\xenoarchaeology\misc\tutorial.dm"
 #include "code\modules\xenoarchaeology\tools\console\xenoarchaeology_console.dm"
 #include "code\modules\xenoarchaeology\tools\console\xenoarchaeology_seller.dm"
 #include "code\modules\xenoarchaeology\tools\nuclear_wand.dm"
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_labeler.dm"
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_machines.dm"
+#include "code\modules\xenoarchaeology\tools\xenoarchaeology_lab_machines.dm"
+#include "code\modules\xenoarchaeology\tools\xenoarchaeology_analyzer.dm"
+#include "code\modules\xenoarchaeology\tools\xenoarchaeology_harvester.dm"
 #include "code\modules\xenoarchaeology\tools\xenoarchaeology_tracker.dm"
 #include "code\modules\xenoarchaeology\traits\_misc.dm"
 #include "code\modules\xenoarchaeology\traits\_xenoartifact_traits.dm"
+#include "code\modules\xenoarchaeology\traits\_aquila_common.dm"
 #include "code\modules\xenoarchaeology\traits\activators\_activators.dm"
 #include "code\modules\xenoarchaeology\traits\activators\edible.dm"
 #include "code\modules\xenoarchaeology\traits\activators\flammable.dm"
 #include "code\modules\xenoarchaeology\traits\activators\item_key.dm"
 #include "code\modules\xenoarchaeology\traits\activators\observational.dm"
 #include "code\modules\xenoarchaeology\traits\activators\pitched.dm"
-#include "code\modules\xenoarchaeology\traits\activators\signal.dm"
 #include "code\modules\xenoarchaeology\traits\activators\sturdy.dm"
 #include "code\modules\xenoarchaeology\traits\activators\weighted.dm"
 #include "code\modules\xenoarchaeology\traits\majors\_majors.dm"
@@ -2094,6 +2102,11 @@
 #include "code\modules\xenoarchaeology\traits\majors\seeding.dm"
 #include "code\modules\xenoarchaeology\traits\majors\shadow_realm.dm"
 #include "code\modules\xenoarchaeology\traits\majors\temporal.dm"
+#include "code\modules\xenoarchaeology\traits\majors\aquila_organic.dm"
+#include "code\modules\xenoarchaeology\traits\majors\aquila_psionic.dm"
+#include "code\modules\xenoarchaeology\traits\majors\aquila_energy.dm"
+#include "code\modules\xenoarchaeology\traits\majors\aquila_synthesis.dm"
+#include "code\modules\xenoarchaeology\traits\majors\aquila_necrotic.dm"
 #include "code\modules\xenoarchaeology\traits\malfunction\_malfunctions.dm"
 #include "code\modules\xenoarchaeology\traits\malfunction\animal.dm"
 #include "code\modules\xenoarchaeology\traits\malfunction\explosion.dm"
@@ -2104,6 +2117,7 @@
 #include "code\modules\xenoarchaeology\traits\malfunction\strip.dm"
 #include "code\modules\xenoarchaeology\traits\malfunction\trauma.dm"
 #include "code\modules\xenoarchaeology\traits\malfunction\vomit.dm"
+#include "code\modules\xenoarchaeology\traits\malfunction\aquila_malfunctions.dm"
 #include "code\modules\xenoarchaeology\traits\minors\_minors.dm"
 #include "code\modules\xenoarchaeology\traits\minors\aerodynamic.dm"
 #include "code\modules\xenoarchaeology\traits\minors\anchor.dm"
@@ -2125,6 +2139,7 @@
 #include "code\modules\xenoarchaeology\traits\minors\signaller.dm"
 #include "code\modules\xenoarchaeology\traits\minors\slippery.dm"
 #include "code\modules\xenoarchaeology\traits\minors\sticky.dm"
+#include "code\modules\xenoarchaeology\traits\minors\aquila_minors.dm"
 #include "code\modules\vending\sticker.dm"
 // Botanika z Bee (BeeStation/BeeStation-Hornet#14133)
 #include "code\modules\botany\_compat.dm"
@@ -3741,6 +3756,17 @@
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_727_bronie.dm"
 // BRONIE Z PRZEGLĄDU: koniec
+
+
+// NAUKA: PRACOWNIA I ARTEFAKTY (PR A)
+#ifdef UNIT_TESTS
+#include "code\modules\unit_tests\aquila_xenoarch_lab.dm"
+#include "code\modules\unit_tests\aquila_xenoarch_traits.dm"
+#include "code\modules\unit_tests\aquila_xenoarch_gear.dm"
+#endif
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_749_nauka_a.dm"
+// NAUKA PR A: koniec
 
 // NAUKA B: WYKOPALISKA (dziwne skały, narzędzia, maszyny, głazy, skamieliny, rekonstruktor, misja)
 #include "code\__DEFINES\excavation.dm"

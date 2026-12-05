@@ -195,6 +195,13 @@ GLOBAL_LIST_EMPTY(aq_prisoner_collars)
 		return TRUE
 	return ..()
 
+// Zaklęcie krwi trzymane w dłoni (np. ogłuszenie) działa przez afterattack, a nie przez akcję kultu z occult_muted()
+/obj/item/melee/blood_magic/pre_attack(atom/target, mob/living/user, params)
+	if(iscultist(user) && user.aq_antimagic_collar())
+		to_chat(user, "<span class='warning'>Obroża tłumi magię krwi!</span>")
+		return FALSE
+	return ..()
+
 // Wampir: wszystkie moce idą przez can_use()
 /datum/action/vampire/can_use()
 	if(owner?.aq_antimagic_collar())

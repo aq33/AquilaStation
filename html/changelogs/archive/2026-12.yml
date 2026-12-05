@@ -382,6 +382,22 @@
       kamienia mowy i tajemniczego automatu z vgstation.
   - imageadd: Ikony narzędzi, maszyn, znalezisk, głazów i wymarłych zwierząt z Nova
       Sector i Baystation12.
+  - rscadd: 'Pracownia ksenoarcheologii: mata grzewcza, płyta udarowa, wyrzutnia,
+      rentgen i zapper budzą każda inny aktywator artefaktu.'
+  - rscadd: Analizator anomalii i kontener anomalii (zamknięty artefakt nie działa).
+  - rscadd: HEV ma przełącznik ochrony przed anomaliami, a naukowcy dostali własny
+      HEV zamiast szczypiec.
+  - rscadd: 79 nowych efektów artefaktów w pięciu rodzinach i 12 nowych właściwości.
+  - rscadd: 33 nowe usterki artefaktów. Każda najpierw ostrzega iskrami i brzęczeniem.
+  - rscadd: Zbieracz efektów, baterie anomalii w czterech poziomach i utylizator anomalii.
+  - rscadd: 'Pięć pochodzeń artefaktów: starożytne, marsjańskie, czarodziejskie, pradawne
+      i prekursorów.'
+  - rscadd: Przeklęte przedmioty z klątwą kultu albo heretyka, czasem z demonem w
+      środku. Kapelan zdejmuje klątwę.
+  - rscadd: Kamienie anomalii z planet. Noszone na pasie dają premie, ale napromieniowują.
+  - rscdel: Usunięte aktywatory Greedy, Signal i Hungry.
+  - imageadd: Sprite'y maszyn pracowni i pochodzeń artefaktów z Goonstation, nowe
+      sprite'y kamieni anomalii.
   Kmc2000, OnlineGirlfriend, mc-oofert:
   - rscadd: 'Nowe skrzynie w zaopatrzeniu: nadmuchiwane ściany, kabury naramienne,
       medipeny ratunkowe, wózek inwalidzki i szafa grająca.'
@@ -399,3 +415,6 @@
   - bugfix: Lepsze manipulatory w hodowcy organów zmniejszają zużycie odczynników
       i czas druku.
   - spellcheck: Opis przycisku zmiany szczepu bloba podaje wybór z 6 szczepów.
+'2026-12-05':
+  Joker66613:
+  - bugfix: Obroża antymagiczna blokuje zaklęcia krwi trzymane w dłoni starego kultu.

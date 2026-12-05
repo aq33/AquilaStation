@@ -31,7 +31,8 @@ SUBSYSTEM_DEF(xenoarchaeology)
 	var/list/labeler_traits_filter = list()
 
 	///Material weights, basically rarity - Also used to populate some other lists
-	var/list/xenoartifact_material_weights = list(XENOA_BLUESPACE = 10, XENOA_PLASMA = 8, XENOA_URANIUM = 5, XENOA_BANANIUM = 1)
+	//aquila: pochodzenia z Goona (origins.dm, XA9) są rzadkie
+	var/list/xenoartifact_material_weights = list(XENOA_BLUESPACE = 10, XENOA_PLASMA = 8, XENOA_URANIUM = 5, XENOA_BANANIUM = 1, /datum/xenoartifact_material/origin/ancient = 1, /datum/xenoartifact_material/origin/martian = 1, /datum/xenoartifact_material/origin/wizard = 1, /datum/xenoartifact_material/origin/eldritch = 1, /datum/xenoartifact_material/origin/precursor = 1)
 
 	///Trait priority list - The order is important and it represents priotity
 	var/list/xenoartifact_trait_category_priorities = list(TRAIT_PRIORITY_ACTIVATOR, TRAIT_PRIORITY_MINOR, TRAIT_PRIORITY_MALFUNCTION, TRAIT_PRIORITY_MAJOR)
