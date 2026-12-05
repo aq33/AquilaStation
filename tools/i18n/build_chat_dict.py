@@ -17,10 +17,12 @@ w strings/i18n/en_manual.json.
 
 Wynik: strings/i18n/en_chat.json (klient) i strings/i18n/en_dm.json (krótkie stałe dla serwera)
 
-Inny język (--lang ru): źródłem jest strings/i18n/ru_all.json, czyli scalone ru_original.json
-(teksty z rosyjskich serwerów, tools/i18n/ru_sources.py), ru_translated.json (tłumaczenia)
-i ru_manual.json. Tłumaczenie ma te same wstawki [...] / ${...} co polski literał.
-Wynik: strings/i18n/ru_chat.json, ru_dm.json i ru_windows.json.
+Inny język (--lang ru): źródłami są strings/i18n/ru_translated.json (tłumaczenia), opcjonalny
+ru_original.json i ru_manual.json. ru_all.json to wynik (scalone źródła), nie źródło: wpis dopisany
+tylko do niego zniknie przy następnym budowaniu. tools/i18n/ru_sources.py apply daje kandydatów
+z rosyjskich serwerów do zatwierdzenia (tools/i18n/ru_translate.py), a nie ru_original.json.
+Tłumaczenie ma te same wstawki [...] / ${...} co polski literał.
+Wynik: strings/i18n/ru_all.json, ru_chat.json, ru_dm.json i ru_windows.json.
 """
 
 import argparse
@@ -461,23 +463,22 @@ def main():
     ap.add_argument("--lang", default="en", help="język docelowy: en albo ru (pliki strings/i18n/<język>_*.json)")
     ap.add_argument("--pairs", default="strings/i18n/en_pairs.json")
     ap.add_argument("--upstream", default="strings/i18n/en_pairs_upstream.json")
-    ap.add_argument("--translated", default="strings/i18n/en_translated.json")
-    ap.add_argument("--all", default="strings/i18n/en_all.json",
-                    help="scalony słownik (w repo); baza, gdy nie ma en_pairs.json")
-    ap.add_argument("--out", default="strings/i18n/en_chat.json")
-    ap.add_argument("--dm-out", default="strings/i18n/en_dm.json",
-                    help="krótkie stałe dla DM (aquila/code/modules/i18n/translate.dm)")
+    # domyślne ścieżki zależą od --lang (strings/i18n/<język>_*.json); podana jawnie ścieżka wygrywa
+    ap.add_argument("--translated")
+    ap.add_argument("--all", help="scalony słownik (w repo); baza, gdy nie ma en_pairs.json")
+    ap.add_argument("--out", help="słownik czatu (domyślnie strings/i18n/<język>_chat.json)")
+    ap.add_argument("--dm-out", help="krótkie stałe dla DM (aquila/code/modules/i18n/translate.dm)")
+    ap.add_argument("--windows-out", help="słownik okien (domyślnie strings/i18n/<język>_windows.json)")
     ap.add_argument("--slice", nargs="*", default=DEFAULT_SLICE)
-    ap.add_argument("--manual", default="strings/i18n/en_manual.json")
-    ap.add_argument("--original", default="strings/i18n/en_original.json")
+    ap.add_argument("--manual")
+    ap.add_argument("--original")
     args = ap.parse_args()
-    if args.lang != "en":
-        # pliki języka zamiast angielskich (poza --slice)
-        for name in ("translated", "all", "manual", "original"):
-            setattr(args, name, f"strings/i18n/{args.lang}_{name}.json")
-        args.out = f"strings/i18n/{args.lang}_chat.json"
-        args.dm_out = f"strings/i18n/{args.lang}_dm.json"
-        WINDOWS_OUT = f"strings/i18n/{args.lang}_windows.json"
+    defaults = {"translated": "translated", "all": "all", "manual": "manual", "original": "original",
+                "out": "chat", "dm_out": "dm", "windows_out": "windows"}
+    for name, suffix in defaults.items():
+        if getattr(args, name) is None:
+            setattr(args, name, f"strings/i18n/{args.lang}_{suffix}.json")
+    WINDOWS_OUT = args.windows_out
 
     pairs = load_sources(args)
     # pary z historii okien są angielskie

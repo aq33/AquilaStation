@@ -85,6 +85,17 @@ jobs:
         id: apply_ru
         run: python tools/i18n/crowdin.py apply-ru crowdin_out/ru --report "$RUNNER_TEMP/raport_ru.md"
 
+      - name: Raporty w podsumowaniu przebiegu
+        # także bez zmian w plikach: odrzucona poprawka (np. zmieniona wstawka) ma powód tylko w raporcie
+        if: always()
+        run: |
+          for f in "$RUNNER_TEMP/raport.md" "$RUNNER_TEMP/raport_ru.md"; do
+            if [ -s "$f" ]; then
+              head -c 60000 "$f" >> "$GITHUB_STEP_SUMMARY"
+              echo >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+
       - name: Przebudowa słownika rosyjskiego
         # build_chat_dict.py czyta teksty okien z drzewa składni TSX (tgui/node_modules)
         # także po poprawce polskiej: zmieniony polski literał to nowy klucz słownika

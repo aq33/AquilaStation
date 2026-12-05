@@ -185,10 +185,13 @@ GLOBAL_LIST_INIT(game_language_deepl, list(
 /// Ustawia font klasy .maptext na mapie gracza (winset stylu mapy, bez zmian w skin.dmf)
 /client/proc/i18n_update_map_font()
 	set waitfor = FALSE
+	var/style = winget(src, "mapwindow.map", "style")
+	if(QDELETED(src) || !istext(style))
+		return
+	// język czytany dopiero po winget: w czasie czekania na klienta gracz mógł go znowu zmienić
 	var/want = game_language() == GAME_LANGUAGE_RU ? I18N_MAPTEXT_FONT_CYRILLIC : I18N_MAPTEXT_FONT_DEFAULT
 	var/other = want == I18N_MAPTEXT_FONT_DEFAULT ? I18N_MAPTEXT_FONT_CYRILLIC : I18N_MAPTEXT_FONT_DEFAULT
-	var/style = winget(src, "mapwindow.map", "style")
-	if(QDELETED(src) || !istext(style) || !findtext(style, other))
+	if(!findtext(style, other))
 		return
 	winset(src, "mapwindow.map", list("style" = replacetext(style, other, want)))
 

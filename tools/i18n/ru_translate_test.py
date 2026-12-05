@@ -40,6 +40,42 @@ class CheckTest(unittest.TestCase):
         self.assertIsNone(rt.check('Głód.[bonus < 5 ? " Moc rośnie.":""]', 'Голод.[bonus < 5 ? " Сила растёт.":""]'))
         self.assertIsNone(rt.check("<span class='danger'Możesz wrócić.</span>", "<span class='danger'Вы можете вернуться.</span>"))
 
+    def test_wstawki_doslownie(self):
+        # odstęp w cudzysłowie i końcowe .name zmieniają wynik wstawki
+        self.assertEqual(rt.check('Masz [jointext(x, " ")].', 'У вас [jointext(x, "")].'), "inne wstawki")
+        self.assertEqual(rt.check("Bierzesz [item.name].", "Вы берёте [item]."), "inne wstawki")
+        self.assertIsNone(rt.check("Bierzesz [item.name].", "Вы берёте [item.name]."))
+
+
+class MergeTest(unittest.TestCase):
+    def merge(self, files):
+        import argparse
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            for name, data in files.items():
+                with open(os.path.join(directory, name), "w", encoding="utf-8") as f:
+                    json.dump(data, f, ensure_ascii=False)
+            translated = os.path.join(directory, "ru_translated.json")
+            old_translated, rt.TRANSLATED = rt.TRANSLATED, translated
+            try:
+                rt.merge(argparse.Namespace(dir=directory))
+            finally:
+                rt.TRANSLATED = old_translated
+            with open(translated, encoding="utf-8") as f:
+                return json.load(f)
+
+    def test_kandydat_z_partii_i_zle_pliki(self):
+        saved = self.merge({
+            "index.json": {"001:1": "Otwórz", "001:2": "Zamknij"},
+            "batch_001.json": [{"id": 1, "pl": "Otwórz", "ru": "Открыть"}, {"id": 2, "pl": "Zamknij"}],
+            "out_001.json": {"1": "=", "2": "Закрыть"},
+            # wynik, który nie jest obiektem, i zła nazwa nie przerywają scalania pozostałych
+            "out_002.json": [],
+            "out_x.json": {"1": "Плохо"},
+        })
+        self.assertEqual(saved, {"Otwórz": "Открыть", "Zamknij": "Закрыть"})
+
 
 class LineLiteralsTest(unittest.TestCase):
     def test_napisy_z_zagniezdzonych_wstawek(self):

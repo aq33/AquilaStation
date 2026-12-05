@@ -12,7 +12,11 @@ collect potrzebuje klonów (sparse, tylko kod) w katalogu --clones; nazwy katalo
 i UPSTREAMS. Klony robić tak (Git Bash, bez MSYS_NO_PATHCONV ścieżki psują się):
     MSYS_NO_PATHCONV=1 git clone --depth 1 --filter=blob:none --sparse https://github.com/<repo> <katalog>
     cd <katalog> && MSYS_NO_PATHCONV=1 git sparse-checkout set --no-cone '/code/' '/modular_*/'
-Upstream NSV13 (up_nsv13) to `git archive nsv13up/master code nsv13`.
+SS14 Corvax (katalog corvax) potrzebuje zamiast kodu zasobów:
+    MSYS_NO_PATHCONV=1 git clone --depth 1 --filter=blob:none --sparse https://github.com/space-syndicate/space-station-14 corvax
+    cd corvax && MSYS_NO_PATHCONV=1 git sparse-checkout set --no-cone '/Resources/Locale/' '/Resources/Prototypes/'
+Upstream NSV13 (up_nsv13) to rozpakowane archiwum z remote'a nsv13up (z folderu repo):
+    mkdir -p <clones>/up_nsv13 && git archive nsv13up/master code nsv13 | tar -x -C <clones>/up_nsv13
 
 apply zapisuje kandydatów (ru_candidates.json w katalogu klonów): polski literał -> tekst
 z rosyjskiego serwera. Nie trafiają wprost do słownika, bo bywają złą parą (inny tekst o tym
@@ -84,7 +88,10 @@ def align(up_root, fork_root, votes):
         fork = read_lines(os.path.join(fork_root, rel))
         if not fork or not any(CYR.search(x) for x in fork):
             continue
-        up = ep.logical_lines(rel, read_lines(os.path.join(up_root, rel)))
+        up = read_lines(os.path.join(up_root, rel))
+        if up is None:  # nieczytelna kopia upstreamu: pomiń plik, reszta przebiegu idzie dalej
+            continue
+        up = ep.logical_lines(rel, up)
         fork = ep.logical_lines(rel, fork)
         matcher = difflib.SequenceMatcher(None, [ep.skeleton(rel, x) for x in up],
                                           [ep.skeleton(rel, x) for x in fork], autojunk=False)
@@ -171,7 +178,8 @@ def corvax(base, votes):
     en, ru = tree(os.path.join(res, "Locale", "en-US")), tree(os.path.join(res, "Locale", "ru-RU"))
     for k, v in en.items():
         r = ru.get(k)
-        if r and CYR.search(r) and v and not CYR.search(v) and "{" not in v:
+        # wstawki Fluent ({ $name }) po którejkolwiek stronie nie są gotową parą
+        if r and CYR.search(r) and v and not CYR.search(v) and "{" not in v and "{" not in r:
             votes[v][r] += 1
     for d, _, fs in os.walk(os.path.join(res, "Prototypes")):
         for f in fs:

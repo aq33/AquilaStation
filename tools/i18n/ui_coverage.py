@@ -12,6 +12,7 @@ Wynik: lista w data/i18n_ui_coverage.json (polskie resztki z plikiem i tekstem);
 języka niż angielski data/i18n_ui_coverage_<język>.json.
 """
 
+import argparse
 import json
 import os
 import re
@@ -94,7 +95,9 @@ def jsx_items():
 
 def main():
     global OUTPUT, JSX_OUTPUT
-    lang = sys.argv[sys.argv.index("--lang") + 1] if "--lang" in sys.argv else "en"
+    ap = argparse.ArgumentParser(description="Pokrycie tekstów okien TGUI tłumaczeniem")
+    ap.add_argument("--lang", default="en", choices=["en", "ru"])
+    lang = ap.parse_args().lang
     if lang != "en":
         OUTPUT = f"data/i18n_ui_coverage_{lang}.json"
         JSX_OUTPUT = f"data/i18n_jsx_coverage_{lang}.json"

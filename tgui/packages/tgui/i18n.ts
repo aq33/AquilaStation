@@ -582,7 +582,7 @@ const SPEECH_VERB = /^(<span class=['"]message['"]>)([^"<]*?)(,\s*")$/;
 /** Czasownik mowy przed cytatem: sam węzeł "mówi, \"…\"" nie pasuje do słownika ani szablonu */
 const translateSpeechVerb = (open: string): string => {
   const parts = SPEECH_VERB.exec(open);
-  const verb = parts && lookupExact(parts[2].trim());
+  const verb = parts && dictionary ? lookupExact(parts[2].trim()) : undefined;
   return parts && verb !== undefined ? parts[1] + verb + parts[3] : open;
 };
 

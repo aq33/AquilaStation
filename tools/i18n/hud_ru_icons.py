@@ -271,7 +271,11 @@ def fallback(state, english, report, where):
 
 def translate_state(state, original, english, report, where):
     label = LABELS.get(state.name)
-    if not label or len(original.frames) != len(state.frames):
+    if not label:
+        return
+    if len(original.frames) != len(state.frames):
+        # inna liczba klatek niż w upstreamie: klatek nie da się sparować, napis z kopii angielskiej
+        fallback(state, english, report, where)
         return
     if (where, state.name) in FORCE_ENGLISH:
         fallback(state, english, report, where)

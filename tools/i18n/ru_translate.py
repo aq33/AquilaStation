@@ -52,7 +52,11 @@ def is_js(text):
 
 
 def embed_keys(text):
-    """Wstawki literału: wyrażenie znormalizowane albo, dla warunku z dwoma napisami, sam warunek."""
+    """Wstawki literału: wyrażenie (bez odstępów na brzegach) albo, dla warunku z dwoma napisami, sam warunek.
+
+    Wyrażenie porównujemy dosłownie, nie przez bcd.norm_expr: ta usuwa odstępy także w cudzysłowach
+    i końcowe .name, więc [jointext(x, " ")] i [jointext(x, "")] albo [item.name] i [item] byłyby równe.
+    """
     parse = bcd.parse_js_literal if is_js(text) else bcd.parse_dm_literal
     keys = []
     for kind, val in parse(text):
@@ -62,7 +66,7 @@ def embed_keys(text):
         if condition and bcd.literal_ternary(val, is_js(text)):
             keys.append("?" + condition)
         else:
-            keys.append(bcd.norm_expr(val))
+            keys.append(val.strip())
     return collections.Counter(keys)
 
 
@@ -138,11 +142,10 @@ def batches(args):
     todo = [(pl, en) for pl, en in sorted(en_all.items())
             if isinstance(en, str) and pl not in done and re.search(r"[^\W\d_]{2}", visible(pl))]
     os.makedirs(args.dir, exist_ok=True)
-    # stare wyniki z innym indeksem partii trafiłyby przy scalaniu pod złe klucze
-    if glob.glob(os.path.join(args.dir, "out_*.json")):
-        sys.exit(f"{args.dir} ma już wyniki out_*.json: scal je (merge) i użyj nowego katalogu")
-    for old in glob.glob(os.path.join(args.dir, "batch_*.json")):
-        os.remove(old)
+    # nowy indeks w tym samym katalogu dałby starym (także spóźnionym) wynikom out_*.json złe klucze,
+    # więc każda generacja partii ma własny katalog
+    if glob.glob(os.path.join(args.dir, "out_*.json")) or os.path.exists(os.path.join(args.dir, "index.json")):
+        sys.exit(f"{args.dir} ma już partie (index.json) albo wyniki out_*.json: użyj nowego katalogu")
     index = {}
     number = 0
     for start in range(0, len(todo), args.size):
@@ -162,26 +165,50 @@ def batches(args):
     print(f"{len(todo)} tekstów ({words} słów) w {number} partiach po {args.size}")
 
 
+def batch_candidates(directory):
+    """Kandydaci w postaci, którą tłumacz widział w partii ("=" zatwierdza właśnie ich)."""
+    out = {}
+    for path in glob.glob(os.path.join(directory, "batch_*.json")):
+        match = re.fullmatch(r"batch_(\d+)\.json", os.path.basename(path))
+        if not match:
+            continue
+        for item in json.load(open(path, encoding="utf-8")):
+            if isinstance(item, dict) and "ru" in item:
+                out[f"{match.group(1)}:{item.get('id')}"] = item["ru"]
+    return out
+
+
 def merge(args):
     index = load(os.path.join(args.dir, "index.json"))
-    candidates = load(args.candidates)
+    shown = batch_candidates(args.dir)
     translated = load(TRANSLATED)
     rejected, stats = {}, collections.Counter()
     for path in sorted(glob.glob(os.path.join(args.dir, "out_*.json"))):
-        number = re.search(r"out_(\d+)", path).group(1)
+        name = os.path.basename(path)
+        match = re.fullmatch(r"out_(\d+)\.json", name)
+        if not match:
+            stats["zła nazwa: " + name] += 1
+            print("zła nazwa pliku wyniku:", path)
+            continue
+        number = match.group(1)
         try:
             data = json.load(open(path, encoding="utf-8"))
         except json.JSONDecodeError as error:
-            stats["zły JSON: " + os.path.basename(path)] += 1
+            stats["zły JSON: " + name] += 1
             print("zły JSON:", path, error)
             continue
+        if not isinstance(data, dict):
+            stats["zły JSON: " + name] += 1
+            print("zły JSON (oczekiwany obiekt {id: tekst}):", path)
+            continue
         for item_id, ru in data.items():
-            pl = index.get(f"{number}:{item_id}")
+            key = f"{number}:{item_id}"
+            pl = index.get(key)
             if pl is None:
                 stats["nieznany id"] += 1
                 continue
             if isinstance(ru, str) and ru.strip() == "=":
-                ru = candidates.get(pl, {}).get("ru")
+                ru = shown.get(key)
                 stats["kandydat zatwierdzony"] += 1
             reason = check(pl, ru)
             if reason:

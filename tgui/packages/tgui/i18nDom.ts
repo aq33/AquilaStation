@@ -254,6 +254,9 @@ const stopObserver = () => {
   });
 };
 
+/** Numer ostatniego żądania języka: odpowiedź starszego żądania nie zmienia już języka */
+let languageRequest = 0;
+
 /**
  * Język okna: "en" albo "ru" włącza tłumaczenie (po wczytaniu słownika), "pl" przywraca
  * polskie teksty. Menu Esc (tgui-escape-menu) woła to wprost z wiadomości DM.
@@ -268,13 +271,13 @@ export const setDomLanguage = (
   // zmiana języka: najpierw polskie oryginały (zmiana EN -> RU tłumaczy od nowa)
   stopObserver();
   setLanguage(language);
+  const request = ++languageRequest;
   if (getLanguage() === 'pl') {
     return;
   }
-  const requested = getLanguage();
   loadDictionary().then((ready) => {
-    if (getLanguage() !== requested) {
-      return; // w międzyczasie przyszedł inny język
+    if (request !== languageRequest) {
+      return; // w międzyczasie przyszedł inny wybór języka (także ten sam język ponownie)
     }
     if (!ready) {
       // słownik nie doszedł: następna wiadomość z tym językiem spróbuje znowu
