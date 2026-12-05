@@ -39,16 +39,14 @@
 #define HEX_TERRAIN_ASTEROIDS "meteor"
 #define HEX_TERRAIN_JUNK "junk"
 #define HEX_TERRAIN_NEBULA "nebula"
-#define HEX_TERRAIN_ELECTRICAL "estorm"
-#define HEX_TERRAIN_ION "storm"
+/// Burza: dawne burze elektryczna ("estorm") i jonowa ("storm") w jednym terenie
+#define HEX_TERRAIN_STORM "storm"
 #define HEX_TERRAIN_RADIATION "rad"
 #define HEX_TERRAIN_FLARE "flare"
 #define HEX_TERRAIN_ANOMALIES "anom"
 #define HEX_TERRAIN_GRAVITY "grav"
 #define HEX_TERRAIN_CARP "carp"
-#define HEX_TERRAIN_WORMHOLE "wh"
 #define HEX_TERRAIN_BLACK_HOLE "bh"
-#define HEX_TERRAIN_COMET "comet"
 #define HEX_TERRAIN_MINES "mines"
 #define HEX_TERRAIN_SIGNAL "signal"
 
@@ -58,7 +56,7 @@
 /// Najwięcej sygnałów i pól anomalii naraz na całej mapie
 #define HEX_MAX_SIGNALS 10
 #define HEX_MAX_ANOMALY_FIELDS 12
-/// Burze, kometa i karpie przesuwają się o kafel co tyle
+/// Dryfujące burze, komety (asteroidy w ruchu) i karpie przesuwają się o kafel co tyle
 #define HEX_DRIFT_MIN (10 MINUTES)
 #define HEX_DRIFT_MAX (15 MINUTES)
 
@@ -158,17 +156,59 @@
 #define HEX_CMD_WOUNDED "wounded"
 #define HEX_CMD_DEAD "dead"
 
-/// Mgła wojny: zasięg widoku w kaflach
+/// Mgła wojny: zasięg widoku w kaflach (dla okrętu: najdalszy poziom wykrycia)
 #define HEX_FOG_SHIP 3
+/// Poziomy wykrycia kafla (war_fog.dm): pełne, sam rodzaj terenu i kontaktu, nieznane zjawisko albo kontakt
+#define HEX_DETECT_FULL 1
+#define HEX_DETECT_TYPE 2
+#define HEX_DETECT_VAGUE 3
+/// Teren pokazywany w oknie dla kafla z czymś nierozpoznanym (nie ma własnego datumu)
+#define HEX_TERRAIN_UNKNOWN "unknown"
+/// Rejony mapy do odkrycia: sektor Syndykatu i obszar Badlands (Sol i sektor neutralny są znane od początku)
+#define HEX_REGION_BADLANDS "badlands"
 #define HEX_FOG_ALLY 1
 #define HEX_FOG_POST 3
 
 /// Zapis stanu mapy hex obok starmap.json
 #define HEXMAP_SAVE_PATH "config/starmap/hexmap.json"
-#define HEXMAP_SAVE_VERSION 1
+/// 2: układ „Trzy szlaki” (hexmap_layout.json), Burza, tunele jako pary pól anomalii. Starszy zapis = nowa kampania.
+#define HEXMAP_SAVE_VERSION 2
+/// Układ mapy hex: wymiary sektorów, pozycje układów, bramy, stały teren, Badlands i szlak handlowy
+#define HEXMAP_LAYOUT_PATH "config/starmap/hexmap_layout.json"
 /// Kopie kampanii
 #define CAMPAIGN_BACKUP_DIR "data/campaign_backups/"
 #define CAMPAIGN_BACKUP_AUTO_KEEP 10
 
 /// Identyfikator hexa: sektor, kolumna, wiersz (współrzędne offsetowe, nieparzyste wiersze przesunięte w prawo)
 #define HEX_ID(sector, col, row) "[sector]:[col]:[row]"
+
+// Najemnicy: frakcje z reputacją (Syndykat jest zawsze wrogi i reputacji nie ma)
+#define HEX_CLIENT_NT "nt"
+#define HEX_CLIENT_UNDERWORLD "polswiatek"
+#define HEX_CLIENT_WIZARDS "czarodzieje"
+#define HEX_CLIENT_DARK "mrok"
+#define HEX_CLIENT_VOID "pustka"
+#define HEX_REP_MIN -100
+#define HEX_REP_MAX 100
+/// Indeksy progów w GLOB.hex_rep_tiers (1 = Uwielbiani)
+#define HEX_REP_TIER_ACCEPTED 3
+#define HEX_REP_TIER_OUTCAST 7
+/// Kontrakt: wykonany u zleceniodawcy, wykonany u przeciwnika, niewykonany u zleceniodawcy
+#define HEX_REP_CONTRACT_WIN 15
+#define HEX_REP_CONTRACT_RIVAL -10
+#define HEX_REP_CONTRACT_FAIL -5
+/// Sława: punkt za misję, dwa w sektorze Syndykatu (i atak na Rubikon albo inna kwatera Syndykatu), pięć za kwaterę w Abassi
+#define HEX_FAME_MISSION 1
+#define HEX_FAME_SYNDICATE 2
+#define HEX_FAME_CAPITAL 5
+/// Tyle punktów (rang) kończy kampanię
+#define HEX_FAME_WIN 10
+#define HEX_SECTOR_SYNDICATE 3
+/// Przebudzenie Mrocznych Sił i Pustki najwcześniej po tylu minutach rundy
+#define HEX_AWAKEN_MIN_TIME (30 MINUTES)
+#define HEX_REP_TIER_HATED 6
+/// Dar od frakcji, u której kompania jest „Uwielbiona” (raz na rundę, na konto zaopatrzenia)
+#define HEX_REP_GIFT 5000
+#define HEX_REP_GIFT_TIME (10 MINUTES)
+/// Najazd frakcji, u której kompania jest „Znienawidzona” („Wyklęci”: w połowie i w dwukrotności tego czasu)
+#define HEX_REP_RAID_TIME (30 MINUTES)

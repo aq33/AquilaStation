@@ -92,6 +92,11 @@ export type CommsConsoleData = {
   mission_choices?: MissionChoice[];
   mission_choice_extension?: BooleanLike;
   can_choose_mission?: BooleanLike;
+  // AQUILA - najemnicy: reputacja u frakcji
+  reputation?: Reputation[];
+  fame?: number;
+  fame_rank?: string;
+  fame_win?: number;
 
   // static_data
   callShuttleReasonMinLength: number;
@@ -103,4 +108,15 @@ export type MissionChoice = {
   id: string;
   name: string;
   brief: string;
+  client_name?: string;
+  contract?: string;
+  reputation?: string;
+};
+
+export type Reputation = {
+  id: string;
+  name: string;
+  value: number;
+  tier: string;
+  tier_index: number;
 };

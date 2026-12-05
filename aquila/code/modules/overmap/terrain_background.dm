@@ -50,11 +50,9 @@
 			particles = new /particles/terrain_debris
 		if("nebula")
 			add_sheet("nebula", "#e0a0ff", 200)
-		if("estorm")
-			add_sheet("gas", "#8090c8", 170)
-			particles = new /particles/terrain_lightning
-		if("storm")
+		if("storm") // Burza: dawne burze elektryczna (błyskawice) i jonowa (falujący gaz)
 			add_sheet("nebula", "#60ffd0", 150)
+			particles = new /particles/terrain_lightning
 			filters += filter(type = "wave", x = 48, y = 0, size = 6, offset = 0)
 			animate(filters[length(filters)], offset = 1, time = 40 SECONDS, loop = -1)
 		if("rad")
@@ -76,13 +74,6 @@
 		if("carp")
 			blend_mode = BLEND_OVERLAY
 			particles = new /particles/terrain_carp
-		if("wh")
-			add_sheet("nebula", "#6090ff", 150)
-			filters += filter(type = "ripple", radius = 0, size = 16, repeat = 4, falloff = 0.6)
-			animate(filters[length(filters)], radius = 500, time = 15 SECONDS, loop = -1)
-		if("comet")
-			add_glow("#cfe6ff", 80, 4, 40, 80, 0.3, -25)
-			add_glow("#ffffff", 230, 0.12, 290, 200)
 		if("mines")
 			blend_mode = BLEND_OVERLAY
 			particles = new /particles/terrain_mine_blink

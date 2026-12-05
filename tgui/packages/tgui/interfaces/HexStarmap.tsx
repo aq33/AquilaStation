@@ -51,10 +51,12 @@ type Fleet = {
   hex: string;
   name: string;
   alignment: string;
-  ships: number;
+  ships: number | null;
   heading: string | null;
   convoy?: boolean;
   ghost?: boolean;
+  // kontakt bez rozpoznania: 2 = niezidentyfikowany, 3 = nieznany (war_fog.dm)
+  contact?: number | null;
   seen_ago?: number;
   order?: string | null;
   commander?: number | null;
@@ -224,6 +226,9 @@ type Data = {
   terrains: Terrain[];
   terrain: Record<string, string>;
   wormholes: { a: string; b: string }[];
+  // poziom wykrycia kafla: 1 pełny, 2 rodzaj, 3 nieznane zjawisko; brak = poza zasięgiem
+  fog?: Record<string, number>;
+  regions?: Record<string, boolean>;
   commanders: Commander[];
   defcon: number;
   nukes_loaded: number;
@@ -533,6 +538,46 @@ const neighbourId = (cells: Record<string, Cell>, cell: Cell, k: number) => {
   return cells[id] ? id : null;
 };
 
+// AQUILA - wykrywanie (war_fog.dm): kafle poza pełnym wykryciem przyciemnione według poziomu
+const FOG_OPACITY: Record<number, number> = { 2: 0.12, 3: 0.24 };
+
+const FogLayer = (props: { cells: Cell[]; fog: Record<string, number> }) => {
+  const { cells, fog } = props;
+  return (
+    <>
+      {cells
+        .filter((cell) => fog[cell.id] !== 1)
+        .map((cell) => (
+          <polygon
+            key={`fog-${cell.id}`}
+            points={polygon(cell)}
+            fill="#000"
+            fillOpacity={FOG_OPACITY[fog[cell.id]] ?? 0.42}
+            pointerEvents="none"
+          />
+        ))}
+    </>
+  );
+};
+
+const regionText = (known?: boolean) =>
+  known ? 'teren znany' : 'teren nieznany';
+
+const RegionLegend = (props: { regions: Record<string, boolean> }) => {
+  const { regions } = props;
+  return (
+    <Box mt={0.5} fontSize="10px" color="label">
+      <span>{'Sektor Syndykatu:'}</span> <span>{regionText(regions['3'])}</span>
+      {' · '}
+      <span>{'Badlands:'}</span> <span>{regionText(regions['badlands'])}</span>
+      {' · '}
+      <span>
+        {'Nieznany teren odkrywa wlot okrętu albo mapa kupiona na stacji.'}
+      </span>
+    </Box>
+  );
+};
+
 export const HexStarmap = () => {
   const { act, data } = useBackend<Data>();
   const {
@@ -548,6 +593,8 @@ export const HexStarmap = () => {
     terrains = [],
     terrain = {},
     wormholes = [],
+    fog = {},
+    regions = {},
     commanders = [],
     defcon = 5,
     nukes_loaded = 0,
@@ -761,6 +808,12 @@ export const HexStarmap = () => {
         {' · żółte „!”: cel misji · ☢ pocisk termojądrowy'}
       </Box>
       <Box mt={0.5} fontSize="10px" color="label">
+        {
+          'Sensory: kafel obok okrętu w pełni, 2 kafle dalej sam rodzaj terenu i niezidentyfikowany kontakt, 3 kafle dalej „?”: nieznane zjawisko albo kontakt. Ciemniejsze kafle są poza zasięgiem i pokazują ostatni znany stan. Mgławica zawęża zasięg do 1 kafla.'
+        }
+      </Box>
+      <RegionLegend regions={regions} />
+      <Box mt={0.5} fontSize="10px" color="label">
         {terrains
           .filter((t) => !!HEX_TERRAIN_ICONS[t.id])
           .map((t) => (
@@ -888,6 +941,18 @@ export const HexStarmap = () => {
                               fill={HEX_TERRAIN_COLORS[kind] || '#888'}
                               fillOpacity={0.2}
                             />
+                            {kind === 'unknown' && (
+                              <text
+                                x={cell.x}
+                                y={cell.y + 5}
+                                textAnchor="middle"
+                                fontSize="14"
+                                fontWeight="bold"
+                                fill="#d8d8d8"
+                              >
+                                ?
+                              </text>
+                            )}
                             {!!HEX_TERRAIN_ICONS[kind] && (
                               <image
                                 href={HEX_TERRAIN_ICONS[kind]}
@@ -904,6 +969,7 @@ export const HexStarmap = () => {
                           </g>
                         );
                       })}
+                    <FogLayer cells={visibleCells} fog={fog} />
                     {wormholes.map((pair) => {
                       const a = cells[pair.a];
                       const b = cells[pair.b];
@@ -1226,7 +1292,9 @@ export const HexStarmap = () => {
                               strokeWidth={2.5}
                               paintOrder="stroke"
                             >
-                              {fleet.ghost ? '?' : fleet.ships}
+                              {fleet.ghost || fleet.ships === null
+                                ? '?'
+                                : fleet.ships}
                             </text>
                           </g>
                         );
@@ -2028,7 +2096,7 @@ const WarPanel = (props: {
       continue;
     }
     row(fleet.alignment).fleets++;
-    row(fleet.alignment).ships += fleet.ships;
+    row(fleet.alignment).ships += fleet.ships || 0;
   }
   for (const c of commanders) {
     if (BLOC[c.faction]) {

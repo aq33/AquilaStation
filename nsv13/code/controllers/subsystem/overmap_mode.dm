@@ -285,7 +285,7 @@ SUBSYSTEM_DEF(overmap_mode)
 	- Communication
 	*/
 
-	var/text = "<b>[GLOB.station_name]</b>, <br>Frakcja <b>[capitalize(mode.starting_faction)]</b> przydzieliła wam następującą misję i oczekuje jej jak najszybszego wykonania. Dopilnujcie, by załoga znała cele, i odpowiednio rozdzielcie zadania."
+	var/text = "<b>[GLOB.station_name]</b>, <br>Frakcja <b>[mode.contract_faction_name()]</b> przydzieliła wam następującą misję i oczekuje jej jak najszybszego wykonania. Dopilnujcie, by załoga znała cele, i odpowiednio rozdzielcie zadania." // AQ EDIT - najemnicy: zleceniodawca kontraktu
 	var/static/title = ""
 	if(!announced_objectives)
 		title += "Odprawa misji: [random_capital_letter()][random_capital_letter()][random_capital_letter()]-[GLOB.round_id]"

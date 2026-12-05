@@ -1264,6 +1264,11 @@
 #include "code\modules\overmap\hexmap\war_nuke.dm"
 #include "code\modules\overmap\hexmap\war_trade.dm"
 #include "code\modules\overmap\hexmap\war_missions.dm"
+#include "code\modules\overmap\hexmap\war_reputation.dm"
+#include "code\modules\overmap\hexmap\war_contracts.dm"
+#include "code\modules\overmap\hexmap\war_fame.dm"
+#include "code\modules\overmap\hexmap\war_awakening.dm"
+#include "code\modules\overmap\hexmap\war_merc_ships.dm"
 #include "code\modules\overmap\nano_well_oc_modules.dm"
 #include "code\modules\holomap\station_map_engineering.dm"
 // Porty eventów z innych kodów do pul kafli mapy hex (rework mapy FTL, część C)
@@ -3118,6 +3123,10 @@
 #include "code\modules\unit_tests\hexmap_war.dm"
 #include "code\modules\unit_tests\hexmap_review.dm"
 #include "code\modules\unit_tests\hexmap_ftl_chip.dm"
+#include "code\modules\unit_tests\hexmap_layout.dm"
+#include "code\modules\unit_tests\hexmap_detection.dm"
+#include "code\modules\unit_tests\hexmap_mercs.dm"
+#include "code\modules\unit_tests\hexmap_awakening.dm"
 #include "code\modules\unit_tests\aquila_sensor_signature.dm"
 #include "code\modules\unit_tests\aquila_sensor_console.dm"
 #include "code\modules\unit_tests\aquila_ai_sensors.dm"
@@ -3954,6 +3963,8 @@
 #include "code\modules\test_chamber\kits\pr_751_skrzynie.dm"
 // Komora testowa
 #include "code\modules\test_chamber\kits\pr_761_sygnatury.dm"
+// Komora testowa
+#include "code\modules\test_chamber\kits\pr_771_najemnicy.dm"
 // SKRZYNIE Z PRZEGLĄDU: koniec
 
 // KULT ZĘBATKI NA NSV: prom, kompas, obrona Arki, kampania

@@ -104,11 +104,11 @@
 // ===== oferta stacji =====
 
 /datum/trader_item/aquila_escort
-	name = "Fregata eskorty"
-	desc = "Fregata Nanotrasen z załogą AI dołącza do waszego okrętu: skacze za wami i bije wasze cele. Najwyżej 4 okręty eskorty naraz."
+	name = "Fregata najemników"
+	desc = "Fregata kompanii (prefiks AQ) z załogą AI dołącza do waszego okrętu: skacze za wami i bije wasze cele. Najwyżej 4 okręty eskorty naraz."
 	price = 3000
 	stock = 2
-	var/escort_type = /obj/structure/overmap/nanotrasen/frigate/ai
+	var/escort_type = /obj/structure/overmap/nanotrasen/frigate/ai/aquila_merc
 	/// Ile jednostek daje jeden zakup
 	var/escort_count = 1
 
@@ -117,18 +117,18 @@
 		OM.hex_add_escort(escort_type)
 
 /datum/trader_item/aquila_escort/cruiser
-	name = "Krążownik eskorty"
-	desc = "Krążownik patrolowy Nanotrasen z załogą AI dołącza do waszego okrętu: skacze za wami i bije wasze cele. Najwyżej 4 okręty eskorty naraz."
+	name = "Krążownik najemników"
+	desc = "Krążownik kompanii (prefiks AQ) z załogą AI dołącza do waszego okrętu: skacze za wami i bije wasze cele. Najwyżej 4 okręty eskorty naraz."
 	price = 8000
 	stock = 1
-	escort_type = /obj/structure/overmap/nanotrasen/patrol_cruiser/ai
+	escort_type = /obj/structure/overmap/nanotrasen/patrol_cruiser/ai/aquila_merc
 
 /datum/trader_item/aquila_escort/fighters
-	name = "Klucz myśliwców eskorty"
-	desc = "Dwa lekkie myśliwce Viper z pilotami AI dołączają do waszego okrętu: skaczą za wami i bronią was przed myśliwcami i rakietami. Najwyżej 6 myśliwców eskorty naraz, osobno od okrętów."
+	name = "Klucz myśliwców najemników"
+	desc = "Dwa lekkie myśliwce kompanii (prefiks AQ) z pilotami AI dołączają do waszego okrętu: skaczą za wami i bronią was przed myśliwcami i rakietami. Najwyżej 6 myśliwców eskorty naraz, osobno od okrętów."
 	price = 1000
 	stock = 3
-	escort_type = /obj/structure/overmap/nanotrasen/ai/fighter
+	escort_type = /obj/structure/overmap/nanotrasen/ai/fighter/aquila_merc
 	escort_count = 2
 
 /datum/trader_item/aquila_nuke

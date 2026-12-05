@@ -1,6 +1,6 @@
 // AQUILA - obrona kwatery Nanotrasen (raport/ftl_mapa_07, decyzja z 15.11): wojna nie kończy się dla NT tak łatwo.
-// 1) Ewakuacja: gdy NT drugą rundę z rzędu traci kwaterę, sztab przenosi się na zaplecze (Argo) z nowym garnizonem,
-//    a licznik rund zaczyna od zera. Przegrana dopiero po utracie także nowej kwatery.
+// 1) Ewakuacja: gdy NT drugą rundę z rzędu traci kwaterę, sztab przenosi się na zaplecze (Argo, potem dalej) z nowym
+//    garnizonem, a licznik rund zaczyna od zera. Utrata kwatery nie kończy kampanii (kończy ją tylko sława, war_fame.dm).
 // 2) Misja dla załogi: kwatera NT w rękach wroga daje misję „Odbij kwaterę” z nagrodą, a tura, w której okręt gracza
 //    walczy w kaflu kwatery albo obok, nie liczy się do rund bez kwatery.
 
@@ -33,10 +33,8 @@ GLOBAL_LIST_INIT(hex_war_nt_fallbacks, list("Argo", "Orion's Arm", "Alpha Carina
 		return FALSE
 	return GLOB.hexmap.distance(ship_hex, hq.hex) <= 1
 
-/// Ewakuacja sztabu NT na zaplecze. Zwraca TRUE, jeśli się udała (wtedy wojna trwa dalej).
+/// Ewakuacja sztabu NT na zaplecze. Zwraca TRUE, jeśli się udała (bez wolnego zaplecza kwatera zostaje, wojna i tak trwa).
 /datum/hex_war/proc/evacuate_nt_hq()
-	if(length(hq_relocations)) // jedna ewakuacja na kampanię: utrata nowej kwatery to już przegrana
-		return FALSE
 	var/datum/star_system/old_hq = nt_hq_system()
 	if(!old_hq)
 		return FALSE
@@ -48,10 +46,9 @@ GLOBAL_LIST_INIT(hex_war_nt_fallbacks, list("Argo", "Orion's Arm", "Alpha Carina
 			break
 	if(!new_hq)
 		return FALSE
-	move_hq(old_hq, new_hq)
-	hq_relocations[old_hq.name] = new_hq.name
+	relocate_hq(old_hq, new_hq)
 	hq_lost_rounds["nanotrasen"] = 0
-	pending_evac_announce = "Sztab Nanotrasen ewakuowany z układu [old_hq] do układu [new_hq]. Nowa kwatera główna dostaje garnizon. Utrata także jej oznacza przegraną wojnę."
+	pending_evac_announce = "Sztab Nanotrasen ewakuowany z układu [old_hq] do układu [new_hq]. Nowa kwatera główna dostaje garnizon, wojna trwa dalej."
 	log_game("HEXWAR: Nanotrasen evacuates its headquarters from [old_hq] to [new_hq]")
 	return TRUE
 
@@ -59,12 +56,19 @@ GLOBAL_LIST_INIT(hex_war_nt_fallbacks, list("Argo", "Orion's Arm", "Alpha Carina
 	LAZYREMOVE(from.war_facilities, HEX_FAC_HQ)
 	LAZYOR(to_system.war_facilities, HEX_FAC_HQ)
 
+/// Przeniesienie kwatery zapamiętane w kampanii. Wpis idzie na koniec listy (także gdy z tego układu sztab już kiedyś uciekał),
+/// bo apply_hq_relocations odtwarza przeniesienia po kolei.
+/datum/hex_war/proc/relocate_hq(datum/star_system/from, datum/star_system/to_system)
+	move_hq(from, to_system)
+	hq_relocations -= from.name
+	hq_relocations[from.name] = to_system.name
+
 /// Start rundy: przeniesienia kwater z kampanii (place_facilities ustawia je od nowa z makiety) i ogłoszenie ewakuacji
 /datum/hex_war/proc/apply_hq_relocations()
 	for(var/name in hq_relocations)
 		var/datum/star_system/from = SSstar_system.system_by_id(name)
 		var/datum/star_system/to_system = SSstar_system.system_by_id(hq_relocations[name])
-		if(from && to_system)
+		if(from && to_system && from.has_facility(HEX_FAC_HQ))
 			move_hq(from, to_system)
 	if(pending_evac_announce)
 		priority_announce(pending_evac_announce, "Dowództwo Floty White Rapids")

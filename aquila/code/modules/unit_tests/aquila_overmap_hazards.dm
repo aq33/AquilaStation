@@ -138,7 +138,7 @@
 	if(length(rocks.spawn_hazard_zones(rocks.hazard_terrain())))
 		return "Pusty kafel dostał strefy zagrożeń"
 	// kafle z własnymi eventami nie dublują ich strefami
-	for(var/terrain in list("meteor", "nebula", "estorm", "storm", "rad", "flare"))
+	for(var/terrain in list("meteor", "nebula", "storm", "rad", "flare"))
 		rocks.hex_terrain_id = terrain
 		if(length(rocks.spawn_hazard_zones(rocks.hazard_terrain())))
 			rocks.hex_terrain_id = null
@@ -161,7 +161,7 @@
 
 /datum/unit_test/aquila_overmap_hazards/proc/check_terrain_background()
 	var/atom/movable/screen/parallax_layer/terrain_mid/mid = new(null, world.view)
-	for(var/terrain in list("meteor", "junk", "nebula", "estorm", "storm", "rad", "flare", "anom", "grav", "carp", "wh", "comet", "mines", "empty"))
+	for(var/terrain in list("meteor", "junk", "nebula", "storm", "rad", "flare", "anom", "grav", "carp", "mines", "empty"))
 		mid.apply_terrain(terrain)
 		if(mid.terrain != terrain)
 			qdel(mid)
