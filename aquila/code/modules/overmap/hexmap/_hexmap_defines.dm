@@ -181,3 +181,19 @@
 
 /// Identyfikator hexa: sektor, kolumna, wiersz (współrzędne offsetowe, nieparzyste wiersze przesunięte w prawo)
 #define HEX_ID(sector, col, row) "[sector]:[col]:[row]"
+
+// Najemnicy: frakcje z reputacją (Syndykat jest zawsze wrogi i reputacji nie ma)
+#define HEX_CLIENT_NT "nt"
+#define HEX_CLIENT_UNDERWORLD "polswiatek"
+#define HEX_CLIENT_WIZARDS "czarodzieje"
+#define HEX_CLIENT_DARK "mrok"
+#define HEX_CLIENT_VOID "pustka"
+#define HEX_REP_MIN -100
+#define HEX_REP_MAX 100
+/// Indeksy progów w GLOB.hex_rep_tiers (1 = Uwielbiani)
+#define HEX_REP_TIER_ACCEPTED 3
+#define HEX_REP_TIER_OUTCAST 7
+/// Kontrakt: wykonany u zleceniodawcy, wykonany u przeciwnika, niewykonany u zleceniodawcy
+#define HEX_REP_CONTRACT_WIN 15
+#define HEX_REP_CONTRACT_RIVAL -10
+#define HEX_REP_CONTRACT_FAIL -5

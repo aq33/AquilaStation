@@ -1259,6 +1259,9 @@
 #include "code\modules\overmap\hexmap\war_nuke.dm"
 #include "code\modules\overmap\hexmap\war_trade.dm"
 #include "code\modules\overmap\hexmap\war_missions.dm"
+#include "code\modules\overmap\hexmap\war_reputation.dm"
+#include "code\modules\overmap\hexmap\war_contracts.dm"
+#include "code\modules\overmap\hexmap\war_merc_ships.dm"
 #include "code\modules\overmap\nano_well_oc_modules.dm"
 #include "code\modules\holomap\station_map_engineering.dm"
 // Porty eventów z innych kodów do pul kafli mapy hex (rework mapy FTL, część C)
@@ -3092,6 +3095,7 @@
 #include "code\modules\unit_tests\hexmap_ftl_chip.dm"
 #include "code\modules\unit_tests\hexmap_layout.dm"
 #include "code\modules\unit_tests\hexmap_detection.dm"
+#include "code\modules\unit_tests\hexmap_mercs.dm"
 #include "code\modules\unit_tests\aquila_sensor_signature.dm"
 #include "code\modules\unit_tests\aquila_sensor_console.dm"
 #include "code\modules\unit_tests\aquila_ai_sensors.dm"

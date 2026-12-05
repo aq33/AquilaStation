@@ -24,6 +24,7 @@
 	if(GLOB.hex_war?.ready && !GLOB.hex_war.round_tallied && SSticker.current_state >= GAME_STATE_FINISHED)
 		GLOB.hex_war.round_tallied = TRUE
 		loser = GLOB.hex_war.round_end_tally()
+		GLOB.hex_mercs?.round_end()
 	if(hexmap_write(HEXMAP_SAVE_PATH))
 		campaign_backup("auto")
 	if(loser)
@@ -52,6 +53,7 @@
 		"contamination" = GLOB.hexmap.save_contamination(),
 		"known_regions" = GLOB.hexmap.known_regions,
 		"war" = GLOB.hex_war?.ready ? GLOB.hex_war.serialize() : previous?["war"],
+		"mercs" = (GLOB.hex_war?.ready && GLOB.hex_mercs) ? GLOB.hex_mercs.serialize() : previous?["mercs"],
 	)
 	fdel(path)
 	rustg_file_write(json_encode(data), path)
