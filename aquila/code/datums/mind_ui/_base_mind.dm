@@ -392,8 +392,7 @@ GLOBAL_LIST_INIT(mind_ui_id_to_type, list())
 /obj/abstract/mind_ui_element/hoverable/movable/MouseUp(location, control, params)
 	var/mob/M = GetUser()
 	M.client.mouse_pointer_icon = initial(M.client.mouse_pointer_icon)
-	if (moving)
-		MoveLoc(params)
+	moving = FALSE // przeciąganie kończy MouseDrop, a samo kliknięcie nie przesuwa elementu
 
 /obj/abstract/mind_ui_element/hoverable/movable/MouseDrop(over_object, src_location, over_location, src_control, over_control, params)
 	var/mob/M = GetUser()
